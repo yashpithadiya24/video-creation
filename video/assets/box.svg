@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <title>Packing Box</title>
+  <!-- Ground contact shadow -->
+  <ellipse cx="204" cy="346" rx="118" ry="18" fill="#252A32" opacity="0.16" />
+
+  <!-- Packed items peeking out of box -->
+  <g id="contents">
+    <!-- Teal folder -->
+    <polygon points="146,136 210,118 228,158 158,176" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="158,128 182,122 188,132 162,138" fill="#598C87" stroke="#252A32" stroke-width="3.5" stroke-linejoin="round" />
+    <!-- Paper stack -->
+    <polygon points="188,122 248,136 238,174 176,160" fill="#F7F4ED" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+    <!-- Desk mug -->
+    <rect x="234" y="114" width="38" height="44" rx="6" fill="#F2E9D9" stroke="#252A32" stroke-width="4" />
+    <path d="M 272 124 C 288 124, 288 146, 272 146" fill="none" stroke="#252A32" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Back open flaps -->
+  <polygon points="116,162 206,136 286,160 198,188" fill="#B68B62" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Front left box wall -->
+  <polygon points="94,168 198,194 198,334 94,300" fill="#E6C59F" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+  <!-- Top edge highlight -->
+  <line x1="102" y1="176" x2="188" y2="198" stroke="#F7F4ED" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+
+  <!-- Right shaded box wall -->
+  <polygon points="198,194 306,166 306,298 198,334" fill="#CFA67C" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Front open flaps -->
+  <polygon points="94,168 198,194 182,226 78,198" fill="#DFB995" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+  <polygon points="198,194 306,166 322,196 216,226" fill="#E6C59F" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Burnt orange packing tape & editorial label -->
+  <polygon points="114,230 176,246 176,288 114,270" fill="#F7F4ED" stroke="#252A32" stroke-width="3.5" stroke-linejoin="round" />
+  <line x1="124" y1="246" x2="164" y2="257" stroke="#34485D" stroke-width="4" stroke-linecap="round" />
+  <line x1="124" y1="260" x2="154" y2="269" stroke="#B8B1A5" stroke-width="4" stroke-linecap="round" />
+  <polygon points="242,182 266,176 266,228 242,235" fill="#D8754E" stroke="#252A32" stroke-width="3.5" stroke-linejoin="round" />
+</svg>

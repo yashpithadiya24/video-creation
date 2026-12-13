@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <title>Developer Pawn - Walking with Box</title>
+  <!-- Ground contact shadow -->
+  <ellipse cx="204" cy="358" rx="92" ry="14" fill="#252A32" opacity="0.15" />
+
+  <!-- Back walking foot/base tab -->
+  <path d="M 122 338 C 118 326, 130 318, 148 318 L 172 318 L 166 346 L 130 346 C 124 346, 122 342, 122 338 Z"
+        fill="#DDD1BC" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Front walking pedestal foot -->
+  <path d="M 164 344 C 168 324, 184 316, 206 316 L 236 316 C 252 320, 260 332, 256 348 C 254 354, 246 356, 236 356 L 176 356 C 166 356, 162 350, 164 344 Z"
+        fill="#F2E9D9" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+  <path d="M 222 316 L 236 316 C 252 320, 260 332, 256 348 C 254 354, 246 356, 236 356 L 214 356 C 226 346, 228 328, 222 316 Z"
+        fill="#DDD1BC" />
+  <path d="M 164 344 C 168 324, 184 316, 206 316 L 236 316 C 252 320, 260 332, 256 348 C 254 354, 246 356, 236 356 L 176 356 C 166 356, 162 350, 164 344 Z"
+        fill="none" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Pawn body leaning forward slightly in walk -->
+  <g id="body">
+    <path d="M 140 190 L 208 186 C 222 230, 228 276, 222 316 L 146 318 C 136 278, 134 232, 140 190 Z"
+          fill="#F2E9D9" />
+    <path d="M 188 187 L 208 186 C 222 230, 228 276, 222 316 L 196 317 C 202 276, 198 228, 188 187 Z"
+          fill="#DDD1BC" />
+    <path d="M 148 202 C 144 236, 145 272, 150 302" fill="none" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round" />
+    <path d="M 140 190 L 208 186 C 222 230, 228 276, 222 316 L 146 318 C 136 278, 134 232, 140 190 Z"
+          fill="none" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Collar & tie peeking behind box -->
+  <g id="collar-tie">
+    <polygon points="184,188 197,188 204,232 192,244 182,232" fill="#77AAA5" stroke="#252A32" stroke-width="3.5" stroke-linejoin="round" />
+    <rect x="136" y="176" width="78" height="16" rx="8" fill="#F7F4ED" stroke="#252A32" stroke-width="4" />
+  </g>
+
+  <!-- Items peeking out of carried box -->
+  <g id="box-contents">
+    <polygon points="222,190 250,174 268,194 238,210" fill="#77AAA5" stroke="#252A32" stroke-width="3.5" stroke-linejoin="round" />
+    <rect x="262" y="180" width="24" height="28" rx="4" fill="#F7F4ED" stroke="#252A32" stroke-width="3.5" />
+    <path d="M 286 186 C 296 186, 296 200, 286 200" fill="none" stroke="#252A32" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Carried packing box -->
+  <g id="carried-box">
+    <polygon points="196,204 294,196 312,210 214,220" fill="#DFB995" stroke="#252A32" stroke-width="3.5" stroke-linejoin="round" />
+    <polygon points="196,204 282,208 282,292 196,284" fill="#E6C59F" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="282,208 312,198 312,276 282,292" fill="#CFA67C" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+    <!-- Tape & label -->
+    <polygon points="232,206 248,207 248,236 232,235" fill="#D8754E" stroke="#252A32" stroke-width="3" stroke-linejoin="round" />
+    <polygon points="208,234 250,237 250,264 208,260" fill="#F7F4ED" stroke="#252A32" stroke-width="3" stroke-linejoin="round" />
+    <line x1="215" y1="244" x2="242" y2="246" stroke="#34485D" stroke-width="3" stroke-linecap="round" />
+    <line x1="215" y1="252" x2="235" y2="254" stroke="#B8B1A5" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Pawn arm hugging box -->
+  <path d="M 164 214 C 160 242, 174 260, 206 258 C 216 258, 222 244, 210 240 C 192 238, 184 228, 184 212 Z"
+        fill="#F2E9D9" stroke="#252A32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Pawn head (3/4 profile facing right) -->
+  <g id="head">
+    <circle cx="176" cy="126" r="52" fill="#F2E9D9" />
+    <path d="M 196 78 A 52 52 0 0 1 196 174 A 42 52 0 0 0 196 78 Z" fill="#DDD1BC" />
+    <path d="M 142 106 A 38 38 0 0 1 174 84" fill="none" stroke="#F7F4ED" stroke-width="6" stroke-linecap="round" />
+    <circle cx="176" cy="126" r="52" fill="none" stroke="#252A32" stroke-width="4" />
+
+    <!-- Resigned walking expression facing right -->
+    <path d="M 178 108 L 194 112" fill="none" stroke="#252A32" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 206 112 L 220 109" fill="none" stroke="#252A32" stroke-width="3.5" stroke-linecap="round" />
+    <ellipse cx="187" cy="123" rx="5.2" ry="6.5" fill="#252A32" />
+    <ellipse cx="213" cy="123" rx="5" ry="6.5" fill="#252A32" />
+    <circle cx="186" cy="120.5" r="1.8" fill="#F7F4ED" />
+    <circle cx="212" cy="120.5" r="1.8" fill="#F7F4ED" />
+    <path d="M 190 146 Q 202 142 212 147" fill="none" stroke="#252A32" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+</svg>

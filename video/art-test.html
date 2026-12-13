@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Art Test — Chessboard Office</title>
+    <style>
+      :root {
+        --warm-paper: #f2e9d9;
+        --soft-ivory: #f7f4ed;
+        --ink: #252a32;
+        --burnt-orange: #d8754e;
+        --muted-teal: #77aaa5;
+        --slate-blue: #34485d;
+        --warm-grey: #b8b1a5;
+        --stamp-red: #e10600;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--warm-paper);
+        color: var(--ink);
+        padding: 20px 24px 28px;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        font-size: 13px;
+        color: var(--slate-blue);
+        font-weight: 600;
+      }
+
+      .swatches {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .swatch {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--soft-ivory);
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        padding: 3px 10px 3px 5px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 1.5px solid var(--ink);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .backdrop-card {
+        background: var(--soft-ivory);
+        border: 3px solid var(--ink);
+        border-radius: 14px;
+        padding: 12px;
+      }
+
+      .backdrop-frame {
+        aspect-ratio: 9 / 16;
+        width: 100%;
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--warm-paper);
+      }
+
+      .backdrop-frame img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .card {
+        background: var(--soft-ivory);
+        border: 3px solid var(--ink);
+        border-radius: 14px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .preview {
+        aspect-ratio: 1 / 1;
+        width: 100%;
+        background:
+          linear-gradient(45deg, rgba(184, 177, 165, 0.14) 25%, transparent 25%),
+          linear-gradient(-45deg, rgba(184, 177, 165, 0.14) 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, rgba(184, 177, 165, 0.14) 75%),
+          linear-gradient(-45deg, transparent 75%, rgba(184, 177, 165, 0.14) 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+        background-color: var(--warm-paper);
+        border: 2px solid var(--warm-grey);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+      }
+
+      .preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .label {
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      .file {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: var(--slate-blue);
+      }
+
+      .badge {
+        display: inline-block;
+        width: fit-content;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: var(--muted-teal);
+        color: var(--soft-ivory);
+        border: 1.5px solid var(--ink);
+      }
+
+      .badge.accent {
+        background: var(--burnt-orange);
+      }
+
+      .badge.stamp {
+        background: var(--stamp-red);
+      }
+
+      @media (max-width: 1200px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .backdrop-frame {
+          max-height: 360px;
+          width: auto;
+          margin: 0 auto;
+        }
+        .grid {
+          grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Chessboard Office — SVG Art Sheet</h1>
+        <p class="subtitle">11 original SVG assets · Unified #252A32 4px ink outline · Top-left cel shading</p>
+      </div>
+      <div class="swatches">
+        <span class="swatch"><span class="dot" style="background:#F2E9D9"></span>#F2E9D9</span>
+        <span class="swatch"><span class="dot" style="background:#F7F4ED"></span>#F7F4ED</span>
+        <span class="swatch"><span class="dot" style="background:#252A32"></span>#252A32</span>
+        <span class="swatch"><span class="dot" style="background:#D8754E"></span>#D8754E</span>
+        <span class="swatch"><span class="dot" style="background:#77AAA5"></span>#77AAA5</span>
+        <span class="swatch"><span class="dot" style="background:#34485D"></span>#34485D</span>
+        <span class="swatch"><span class="dot" style="background:#B8B1A5"></span>#B8B1A5</span>
+        <span class="swatch"><span class="dot" style="background:#E10600"></span>#E10600</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="backdrop-card">
+        <div class="backdrop-frame">
+          <img src="assets/chessboard-office.svg" alt="Chessboard Office background" />
+        </div>
+        <div style="margin-top:10px; display:flex; flex-direction:column; gap:4px;">
+          <span class="badge">Scene Plate · 1080×1920</span>
+          <span class="label">Chessboard Office</span>
+          <span class="file">assets/chessboard-office.svg</span>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div class="preview"><img src="assets/pawn-calm.svg" alt="Pawn Calm" /></div>
+          <span class="badge">Character</span>
+          <div class="label">Pawn — Calm</div>
+          <div class="file">assets/pawn-calm.svg</div>
+        </article>
+
+        <article class="card">
+          <div class="preview"><img src="assets/pawn-worried.svg" alt="Pawn Worried" /></div>
+          <span class="badge">Character</span>
+          <div class="label">Pawn — Worried</div>
+          <div class="file">assets/pawn-worried.svg</div>
+        </article>
+
+        <article class="card">
+          <div class="preview"><img src="assets/pawn-walking-box.svg" alt="Pawn Walking with Box" /></div>
+          <span class="badge">Character</span>
+          <div class="label">Pawn — Walking w/ Box</div>
+          <div class="file">assets/pawn-walking-box.svg</div>
+        </article>
+
+        <article class="card">
+          <div class="preview"><img src="assets/grey-robot-pawn.svg" alt="Grey Robot Pawn" /></div>
+          <span class="badge">Character</span>
+          <div class="label">Grey Robot Pawn</div>
+          <div class="file">assets/grey-robot-pawn.svg</div>
+        </article>
+
+        <article class="card">
+          <div class="preview"><img src="assets/boss-hand.svg" alt="Boss Hand" /></div>
+          <span class="badge accent">Antagonist</span>
+          <div class="label">Giant Boss Hand</div>
+          <div class="file">assets/boss-hand.svg</div>
+        </article>
+
+        <article class="card">
+          <div class="preview"><img src="assets/desk-speaker.svg" alt="Desk Speaker" /></div>
+          <span class="badge accent">Prop</span>
+          <div class="label">Desk Speaker</div>
+          <div class="file">assets/desk-speaker.svg</div>
+        </article>
+
+        <article class="card">
+          <div class="preview"><img src="assets/arrow-keys.svg" alt="Arrow Keys" /></div>
+          <span class="badge accent">Prop</span>
+          <div class="label">Arrow Keys</div>
+          <div class="file">assets/arrow-keys.svg</div>
+        </article>
+
+        <article class="card">
+          <div class="preview"><img src="assets/box.svg" alt="Packing Box" /></div>
+          <span class="badge">Prop</span>
+          <div class="label">Packing Box</div>
+          <div class="file">assets/box.svg</div>
+        </article>
+
+        <article class="card">
+          <div class="preview"><img src="assets/giant-eraser.svg" alt="Giant Eraser" /></div>
+          <span class="badge accent">Prop</span>
+          <div class="label">Giant Eraser</div>
+          <div class="file">assets/giant-eraser.svg</div>
+        </article>
+
+        <article class="card">
+          <div class="preview"><img src="assets/wrong-move-stamp.svg" alt="WRONG MOVE Stamp" /></div>
+          <span class="badge stamp">Fixed #E10600</span>
+          <div class="label">WRONG MOVE Stamp</div>
+          <div class="file">assets/wrong-move-stamp.svg</div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <title>Desk Speaker</title>
+  <!-- Ground contact shadow -->
+  <ellipse cx="200" cy="354" rx="98" ry="15" fill="#252A32" opacity="0.16" />
+
+  <!-- Angled desk stand -->
+  <g id="stand">
+    <path d="M 126 340 L 274 340 L 258 318 L 142 318 Z"
+          fill="#252A32" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+    <rect x="172" y="294" width="56" height="26" fill="#34485D" stroke="#252A32" stroke-width="4" />
+  </g>
+
+  <!-- Speaker cabinet 2.5D side depth -->
+  <g id="cabinet">
+    <rect x="108" y="76" width="194" height="224" rx="26"
+          fill="#243342" stroke="#252A32" stroke-width="4" />
+    <!-- Main front housing -->
+    <rect x="96" y="76" width="186" height="224" rx="26"
+          fill="#34485D" stroke="#252A32" stroke-width="4" />
+    <!-- Warm paper front faceplate -->
+    <rect x="114" y="94" width="150" height="188" rx="18"
+          fill="#F2E9D9" stroke="#252A32" stroke-width="4" />
+    <!-- Top-left faceplate highlight -->
+    <path d="M 126 114 L 126 106 Q 126 102 132 102 L 198 102" fill="none" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  <!-- Upper tweeter & burnt-orange active indicator -->
+  <g id="tweeter">
+    <circle cx="189" cy="134" r="22" fill="#252A32" />
+    <circle cx="189" cy="134" r="14" fill="#34485D" stroke="#77AAA5" stroke-width="3" />
+    <circle cx="185" cy="130" r="4" fill="#F7F4ED" />
+    <!-- Burnt orange active LED bar -->
+    <rect x="228" y="108" width="22" height="8" rx="4" fill="#D8754E" stroke="#252A32" stroke-width="2.5" />
+  </g>
+
+  <!-- Main woofer cone -->
+  <g id="woofer">
+    <circle cx="189" cy="218" r="50" fill="#252A32" />
+    <circle cx="189" cy="218" r="41" fill="#77AAA5" stroke="#252A32" stroke-width="3.5" />
+    <!-- Cone cel-shadow -->
+    <path d="M 216 188 A 41 41 0 0 1 216 248 A 34 41 0 0 0 216 188 Z" fill="#598C87" />
+    <circle cx="189" cy="218" r="22" fill="#34485D" stroke="#252A32" stroke-width="3.5" />
+    <path d="M 174 206 A 18 18 0 0 1 196 200" fill="none" stroke="#F7F4ED" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Editorial sound waves -->
+  <g id="sound-waves">
+    <path d="M 314 148 Q 332 186 314 224" fill="none" stroke="#D8754E" stroke-width="5" stroke-linecap="round" />
+    <path d="M 334 128 Q 360 186 334 244" fill="none" stroke="#77AAA5" stroke-width="5" stroke-linecap="round" />
+    <path d="M 74 156 Q 58 186 74 216" fill="none" stroke="#D8754E" stroke-width="5" stroke-linecap="round" />
+  </g>
+</svg>

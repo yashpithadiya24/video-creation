@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <title>Grey Robot Pawn</title>
+  <!-- Ground contact shadow -->
+  <ellipse cx="200" cy="356" rx="76" ry="14" fill="#252A32" opacity="0.16" />
+
+  <!-- Mechanical clamp arms -->
+  <g id="arms">
+    <path d="M 152 214 L 128 228 L 128 264" fill="none" stroke="#252A32" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 152 214 L 128 228 L 128 264" fill="none" stroke="#B8B1A5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 118 266 C 118 278, 138 278, 138 266" fill="none" stroke="#252A32" stroke-width="5" stroke-linecap="round" />
+
+    <path d="M 248 214 L 272 228 L 272 264" fill="none" stroke="#252A32" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 248 214 L 272 228 L 272 264" fill="none" stroke="#958E82" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 262 266 C 262 278, 282 278, 282 266" fill="none" stroke="#252A32" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  <!-- Metallic base -->
+  <g id="base">
+    <path d="M 134 344 C 134 326, 148 314, 166 310 L 234 310 C 252 314, 266 326, 266 344 C 266 352, 258 356, 248 356 L 152 356 C 142 356, 134 352, 134 344 Z"
+          fill="#B8B1A5" />
+    <path d="M 218 310 L 234 310 C 252 314, 266 326, 266 344 C 266 352, 258 356, 248 356 L 210 356 C 224 348, 228 326, 218 310 Z"
+          fill="#958E82" />
+    <path d="M 146 340 C 148 328, 158 320, 174 318" fill="none" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round" />
+    <path d="M 134 344 C 134 326, 148 314, 166 310 L 234 310 C 252 314, 266 326, 266 344 C 266 352, 258 356, 248 356 L 152 356 C 142 356, 134 352, 134 344 Z"
+          fill="none" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+  </g>
+
+  <!-- Metallic body -->
+  <g id="body">
+    <path d="M 162 186 L 238 186 L 246 310 L 154 310 Z" fill="#B8B1A5" />
+    <path d="M 212 186 L 238 186 L 246 310 L 216 310 Z" fill="#958E82" />
+    <line x1="170" y1="198" x2="165" y2="298" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round" />
+    <path d="M 162 186 L 238 186 L 246 310 L 154 310 Z" fill="none" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+    <!-- Chest chassis plate & rivets -->
+    <rect x="174" y="210" width="52" height="46" rx="8" fill="#34485D" stroke="#252A32" stroke-width="3.5" />
+    <rect x="184" y="222" width="32" height="8" rx="4" fill="#77AAA5" />
+    <rect x="184" y="238" width="20" height="6" rx="3" fill="#B8B1A5" />
+    <circle cx="168" cy="288" r="3.5" fill="#252A32" />
+    <circle cx="232" cy="288" r="3.5" fill="#252A32" />
+    <!-- Collar ring -->
+    <rect x="156" y="174" width="88" height="16" rx="6" fill="#34485D" stroke="#252A32" stroke-width="4" />
+  </g>
+
+  <!-- Antenna -->
+  <g id="antenna">
+    <line x1="200" y1="74" x2="200" y2="52" stroke="#252A32" stroke-width="5" stroke-linecap="round" />
+    <circle cx="200" cy="48" r="8" fill="#D8754E" stroke="#252A32" stroke-width="3.5" />
+  </g>
+
+  <!-- Robot head & single teal optical visor -->
+  <g id="head">
+    <rect x="148" y="74" width="104" height="98" rx="44" fill="#B8B1A5" />
+    <path d="M 214 76 C 236 80, 250 98, 250 122 L 250 128 C 250 152, 234 170, 210 172 L 210 76 Z" fill="#958E82" />
+    <path d="M 162 110 C 162 92, 174 84, 194 84" fill="none" stroke="#F7F4ED" stroke-width="5.5" stroke-linecap="round" />
+    <rect x="148" y="74" width="104" height="98" rx="44" fill="none" stroke="#252A32" stroke-width="4" />
+
+    <!-- Visor slot -->
+    <rect x="162" y="106" width="76" height="30" rx="15" fill="#34485D" stroke="#252A32" stroke-width="3.5" />
+    <!-- Optic indicator -->
+    <rect x="176" y="116" width="48" height="10" rx="5" fill="#77AAA5" />
+    <circle cx="186" cy="121" r="3" fill="#F7F4ED" />
+    <!-- Speaker grille mouth -->
+    <line x1="184" y1="150" x2="216" y2="150" stroke="#252A32" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+</svg>

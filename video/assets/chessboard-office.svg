@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Chessboard Office</title>
+  <defs>
+    <clipPath id="board-clip">
+      <polygon points="0,1040 1080,1040 1080,1920 0,1920" />
+    </clipPath>
+  </defs>
+
+  <!-- Editorial warm-paper office back wall -->
+  <rect x="0" y="0" width="1080" height="1040" fill="#F2E9D9" />
+
+  <!-- Subtle architectural wall panels -->
+  <rect x="0" y="0" width="260" height="990" fill="#EAE0CE" />
+  <rect x="820" y="0" width="260" height="990" fill="#EAE0CE" />
+
+  <!-- Tall office daylight window (left) -->
+  <g id="office-window">
+    <rect x="74" y="160" width="286" height="640" rx="8" fill="#F7F4ED" stroke="#252A32" stroke-width="4" />
+    <line x1="217" y1="160" x2="217" y2="800" stroke="#252A32" stroke-width="4" />
+    <line x1="74" y1="420" x2="360" y2="420" stroke="#252A32" stroke-width="4" />
+    <line x1="74" y1="620" x2="360" y2="620" stroke="#252A32" stroke-width="4" />
+    <!-- Subtle window sheen -->
+    <polygon points="94,180 156,180 94,350" fill="#77AAA5" opacity="0.16" />
+    <polygon points="236,180 296,180 236,340" fill="#77AAA5" opacity="0.16" />
+  </g>
+
+  <!-- Office shelf & filing cabinet silhouette (right) -->
+  <g id="office-shelf">
+    <rect x="740" y="250" width="254" height="580" rx="8" fill="#34485D" stroke="#252A32" stroke-width="4" />
+    <line x1="740" y1="440" x2="994" y2="440" stroke="#252A32" stroke-width="4" />
+    <line x1="740" y1="630" x2="994" y2="630" stroke="#252A32" stroke-width="4" />
+    <!-- Binders on shelf -->
+    <rect x="764" y="330" width="32" height="106" rx="4" fill="#F2E9D9" stroke="#252A32" stroke-width="3.5" />
+    <rect x="802" y="346" width="28" height="90" rx="4" fill="#77AAA5" stroke="#252A32" stroke-width="3.5" />
+    <rect x="836" y="324" width="36" height="112" rx="4" fill="#D8754E" stroke="#252A32" stroke-width="3.5" />
+    <rect x="764" y="520" width="38" height="106" rx="4" fill="#B8B1A5" stroke="#252A32" stroke-width="3.5" />
+    <rect x="808" y="534" width="32" height="92" rx="4" fill="#F7F4ED" stroke="#252A32" stroke-width="3.5" />
+    <!-- Drawer handles -->
+    <rect x="768" y="660" width="198" height="68" rx="6" fill="#243342" stroke="#252A32" stroke-width="3.5" />
+    <rect x="844" y="690" width="46" height="8" rx="4" fill="#B8B1A5" />
+    <rect x="768" y="742" width="198" height="68" rx="6" fill="#243342" stroke="#252A32" stroke-width="3.5" />
+    <rect x="844" y="772" width="46" height="8" rx="4" fill="#B8B1A5" />
+  </g>
+
+  <!-- Minimalist hanging desk lamp (top center) -->
+  <g id="desk-lamp">
+    <line x1="540" y1="0" x2="540" y2="152" stroke="#252A32" stroke-width="5" />
+    <!-- Soft subtle light cone -->
+    <polygon points="452,226 628,226 860,1040 220,1040" fill="#F7F4ED" opacity="0.26" />
+    <path d="M 434 226 C 446 164, 492 146, 540 146 C 588 146, 634 164, 646 226 Z"
+          fill="#34485D" stroke="#252A32" stroke-width="4" stroke-linejoin="round" />
+    <ellipse cx="540" cy="226" rx="106" ry="14" fill="#243342" stroke="#252A32" stroke-width="4" />
+    <ellipse cx="540" cy="228" rx="44" ry="8" fill="#F7F4ED" />
+  </g>
+
+  <!-- Wainscoting & baseboard horizon line -->
+  <rect x="0" y="960" width="1080" height="80" fill="#34485D" stroke="#252A32" stroke-width="4" />
+  <rect x="0" y="960" width="1080" height="16" fill="#B8B1A5" stroke="#252A32" stroke-width="4" />
+
+  <!-- Perspective Chessboard Office Floor (vanishing point at 540, 620) -->
+  <g id="chessboard-floor" clip-path="url(#board-clip)">
+    <!-- Base light ivory floor -->
+    <rect x="0" y="1040" width="1080" height="880" fill="#F7F4ED" />
+
+    <!-- Alternating dark slate-blue tiles in exact perspective rows (vanishing point 540, 620) -->
+    <!-- Row 1: y 1040 -> 1140 -->
+    <polygon points="90,1040 270,1040 206,1140 -17,1140" fill="#34485D" />
+    <polygon points="450,1040 630,1040 651,1140 429,1140" fill="#34485D" />
+    <polygon points="810,1040 990,1040 1097,1140 874,1140" fill="#34485D" />
+
+    <!-- Row 2: y 1140 -> 1270 -->
+    <polygon points="-240,1140 -17,1140 -156,1270 -435,1270" fill="#34485D" />
+    <polygon points="206,1140 429,1140 401,1270 122,1270" fill="#34485D" />
+    <polygon points="651,1140 874,1140 958,1270 679,1270" fill="#34485D" />
+    <polygon points="1097,1140 1320,1140 1515,1270 1236,1270" fill="#34485D" />
+
+    <!-- Row 3: y 1270 -> 1440 -->
+    <polygon points="-156,1270 122,1270 13,1440 -339,1440" fill="#34485D" />
+    <polygon points="401,1270 679,1270 716,1440 364,1440" fill="#34485D" />
+    <polygon points="958,1270 1236,1270 1419,1440 1067,1440" fill="#34485D" />
+
+    <!-- Row 4: y 1440 -> 1660 -->
+    <polygon points="13,1440 364,1440 317,1660 -129,1660" fill="#34485D" />
+    <polygon points="716,1440 1067,1440 1209,1660 763,1660" fill="#34485D" />
+
+    <!-- Row 5: y 1660 -> 1920 -->
+    <polygon points="-129,1660 317,1660 261,1920 -296,1920" fill="#243342" />
+    <polygon points="317,1660 763,1660 819,1920 261,1920" fill="#34485D" />
+    <polygon points="763,1660 1209,1660 1376,1920 819,1920" fill="#243342" />
+
+    <!-- Subtle warm-paper tint on alternating light tiles -->
+    <polygon points="270,1040 450,1040 429,1140 206,1140" fill="#F2E9D9" />
+    <polygon points="630,1040 810,1040 874,1140 651,1140" fill="#F2E9D9" />
+    <polygon points="429,1140 651,1140 679,1270 401,1270" fill="#F2E9D9" />
+    <polygon points="122,1270 401,1270 364,1440 13,1440" fill="#F2E9D9" />
+    <polygon points="679,1270 958,1270 1067,1440 716,1440" fill="#F2E9D9" />
+    <polygon points="364,1440 716,1440 763,1660 317,1660" fill="#F2E9D9" />
+
+    <!-- Crisp ink perspective grid lines converging to (540, 620) -->
+    <g stroke="#252A32" stroke-width="3.5" opacity="0.85">
+      <line x1="90" y1="1040" x2="-853" y2="1920" />
+      <line x1="270" y1="1040" x2="-296" y2="1920" />
+      <line x1="450" y1="1040" x2="261" y2="1920" />
+      <line x1="630" y1="1040" x2="819" y2="1920" />
+      <line x1="810" y1="1040" x2="1376" y2="1920" />
+      <line x1="990" y1="1040" x2="1933" y2="1920" />
+
+      <line x1="0" y1="1040" x2="1080" y2="1040" />
+      <line x1="0" y1="1140" x2="1080" y2="1140" />
+      <line x1="0" y1="1270" x2="1080" y2="1270" />
+      <line x1="0" y1="1440" x2="1080" y2="1440" />
+      <line x1="0" y1="1660" x2="1080" y2="1660" />
+    </g>
+
+    <!-- Soft lower caption-zone calm scrim so white/ink captions always pop -->
+    <rect x="0" y="1380" width="1080" height="540" fill="#252A32" opacity="0.14" />
+  </g>
+</svg>
