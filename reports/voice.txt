@@ -1,0 +1,33 @@
+=== Voice Report ===
+Voice: en-US-AndrewNeural
+Rate: +0%
+Total length: 34.0080s
+Raw first word start: 0.1000s
+Trim applied: 0.0000s
+Final first word start: 0.1000s (limit <= 0.25s)
+Total words: 97
+
+=== Line Pace (target 2.5 to 3.1 words/sec) ===
+Line 1: 3.02 wps | 8 words | 0.10s-2.75s (2.65s) | OK
+  This secret code makes Rayman call out Ubisoft.
+Line 2: 2.64 wps | 18 words | 3.11s-9.94s (6.83s) | OK
+  Turn on screen narration. Pause a level. Enter eighteen arrows. Suddenly, the narrator stops talking about the game.
+Line 3: 2.97 wps | 35 words | 10.30s-22.07s (11.77s) | OK
+  It asks if developers are just pawns to throw away. Without devs, it says, there are no games. And AI will never match their love for games. Meanwhile, Ubisoft has been pushing hard into AI.
+Line 4: 3.34 wps | 19 words | 22.44s-28.12s (5.69s) | WARNING (outside 2.5-3.1 wps)
+  At the end, the voice says they are already leaving. It sounds like someone quitting, inside a cartoon game.
+Line 5: 3.30 wps | 17 words | 28.49s-33.64s (5.15s) | WARNING (outside 2.5-3.1 wps)
+  Ubisoft could patch it out soon. So, was it brave or wrong to hide this secret code?
+
+=== Scenes ===
+scene1 (IT TALKS BACK): 0.0000s -> 2.9312s (duration 2.9312s, speech 0.1000s-2.7500s)
+scene2 (18 ARROWS): 2.9312s -> 10.1188s (duration 7.1876s, speech 3.1125s-9.9375s)
+scene3 (JUST PAWNS?): 10.1188s -> 16.1688s (duration 6.0500s, speech 10.3000s-15.9875s)
+scene4 (ENTER AI): 16.1688s -> 22.2563s (duration 6.0875s, speech 16.3500s-22.0750s)
+scene5 (THEY'RE LEAVING): 22.2563s -> 28.3062s (duration 6.0499s, speech 22.4375s-28.1250s)
+scene6 (PATCH INCOMING?): 28.3062s -> 30.4188s (duration 2.1126s, speech 28.4875s-30.2375s)
+scene7 (BRAVE OR WRONG?): 30.4188s -> 34.0080s (duration 3.5892s, speech 30.6000s-33.6375s)
+
+=== Warnings ===
+Line 4: 3.34 wps
+Line 5: 3.30 wps
