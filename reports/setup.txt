@@ -1,0 +1,41 @@
+=== node -v ===
+v22.23.5
+
+=== npx hyperframes doctor ===
+
+hyperframes doctor
+
+  ✗ Version          0.9.104 → 0.10.40 available
+                     Run: npm install hyperframes@0.10.40
+  ✓ CLI binary       project-local install (node_modules) · /workspaces/video-creation/node_modules/hyperframes/bin/hyperframes.mjs
+  ✓ Node.js          v22.23.5 (linux x64)
+  ✓ CPU              2 cores · AMD EPYC 7763 64-Core Processor
+  ✓ Memory           7.8 GB total · 5.5 GB available
+  ✓ Disk             27.8 GB free
+  ✓ Frames cache     /tmp/hyperframes-extract-cache-1000 · 38.1 GB free at /tmp · default
+  ✓ Archive extractor unzip
+  ✓ Settings lock    Not locked
+  ✗ /dev/shm         64 MB
+                     Chrome needs ≥256 MB. Use: docker run --shm-size=512m
+  ✓ Environment      Docker · non-TTY
+  ✗ whisper-cpp      Not found (optional — needed for transcription)
+                     sudo apt-get install -y git cmake build-essential (Debian/Ubuntu; other distros: git, cmake and a C compiler, see https://github.com/ggml-org/whisper.cpp#building), then re-run
+  ✗ TTS (Kokoro)     Not installed (optional — local voice fallback)
+                     pip install kokoro-onnx soundfile
+  ✗ BGM (MusicGen)   Not installed (optional — local music fallback)
+                     pip install transformers torch soundfile numpy
+  ✓ onnxruntime-node Not installed (installs on first use)
+  ✓ @google/genai    Not installed (installs on first use)
+  ✗ FFmpeg           FFmpeg is required to encode video.
+                     sudo apt-get update && sudo apt-get install -y ffmpeg
+  ✗ FFprobe          FFprobe is required to probe media assets. It ships with FFmpeg but was not found on PATH.
+                     sudo apt-get update && sudo apt-get install -y ffmpeg
+  ✗ Chrome           Chrome Headless Shell is required for local rendering.
+                     Run: npx hyperframes browser ensure
+  ✗ Docker           Not found
+                     https://docs.docker.com/get-docker/
+  ✗ Docker running   Not running
+                     Start Docker Desktop or run: sudo systemctl start docker
+
+  ◇  Some checks failed — see hints above
+
