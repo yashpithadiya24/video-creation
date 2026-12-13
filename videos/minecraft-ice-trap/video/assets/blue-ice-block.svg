@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <!-- Deep Slate Blue Ice block -->
+  <!-- Top face -->
+  <polygon points="160,36 286,96 160,156 34,96" fill="#34485D" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="160,48 258,94 160,140 62,94" fill="#77AAA5" opacity="0.48"/>
+  <!-- Left face -->
+  <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="48,118 144,164 144,248 48,202" fill="#77AAA5" opacity="0.22"/>
+  <!-- Right face -->
+  <polygon points="160,156 286,96 286,220 160,280" fill="#34485D" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.28"/>
+  <!-- Crystalline highlights -->
+  <line x1="94" y1="84" x2="140" y2="62" stroke="#F7F4ED" stroke-width="6" stroke-linecap="round"/>
+  <line x1="184" y1="120" x2="232" y2="96" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import math
 import random
 import struct
@@ -9,7 +10,7 @@ import wave
 from pathlib import Path
 
 SAMPLE_RATE = 44100
-OUT_DIR = Path(__file__).resolve().parent.parent / "video" / "assets" / "sfx"
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def _clamp(val: float) -> float:
@@ -38,9 +39,9 @@ def _normalize(samples: list[float], target_peak: float = 0.70) -> list[float]:
     return [_clamp(s * scale) for s in samples]
 
 
-def _write_wav(filename: str, samples: list[float], target_peak: float = 0.70) -> Path:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = OUT_DIR / filename
+def _write_wav(out_dir: Path, filename: str, samples: list[float], target_peak: float = 0.70) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / filename
     norm = _normalize(samples, target_peak=target_peak)
 
     # Smooth 4ms fade-out at the very end to guarantee zero click.
@@ -62,82 +63,52 @@ def _write_wav(filename: str, samples: list[float], target_peak: float = 0.70) -
     return out_path
 
 
-def make_key_slam() -> list[float]:
-    """Mechanical keycap slam: crisp click transient + solid desk thud."""
-    dur = 0.18
+def make_ice_crack(pitch_hz: float, seed: int) -> list[float]:
+    """Sharp crystalline crack tick with escalating pitch."""
+    dur = 0.14
     n = int(SAMPLE_RATE * dur)
-    rng = random.Random(101)
+    rng = random.Random(seed)
     lp = 0.0
     out: list[float] = []
     for i in range(n):
         t = i / SAMPLE_RATE
-        freq = 165.0 * math.exp(-t * 18.0) + 58.0
-        thud = math.sin(2.0 * math.pi * freq * t) * _envelope(t, 0.002, 0.042, dur)
-        lp = 0.65 * lp + 0.35 * rng.uniform(-1.0, 1.0)
-        click = lp * _envelope(t, 0.0005, 0.010, dur) * 0.65
-        ping = math.sin(2.0 * math.pi * 1450.0 * t) * _envelope(t, 0.001, 0.012, dur) * 0.25
-        out.append(thud + click + ping)
+        c1 = math.sin(2.0 * math.pi * pitch_hz * t) * _envelope(t, 0.0005, 0.016, dur) * 0.60
+        c2 = math.sin(2.0 * math.pi * (pitch_hz * 1.62) * t) * _envelope(t, 0.0005, 0.012, dur) * 0.40
+        lp = 0.45 * lp + 0.55 * rng.uniform(-1.0, 1.0)
+        snap = lp * _envelope(t, 0.0004, 0.008, dur) * 0.85
+        thump = math.sin(2.0 * math.pi * 190.0 * math.exp(-t * 22.0) * t) * _envelope(t, 0.001, 0.022, dur) * 0.35
+        out.append(c1 + c2 + snap + thump)
     return out
 
 
-def make_key_tick() -> list[float]:
-    """Clean short tactile pip for arrow key light-up steps."""
-    dur = 0.09
+def make_ice_shatter() -> list[float]:
+    """Crisp brittle ice shatter + hollow drop pop."""
+    dur = 0.32
     n = int(SAMPLE_RATE * dur)
-    rng = random.Random(102)
+    rng = random.Random(204)
+    lp = 0.0
     out: list[float] = []
+    shard_times = [0.0, 0.028, 0.055, 0.09, 0.13]
+    shard_freqs = [1650.0, 2180.0, 1420.0, 2490.0, 1890.0]
     for i in range(n):
         t = i / SAMPLE_RATE
-        tone = math.sin(2.0 * math.pi * 980.0 * t) * _envelope(t, 0.001, 0.018, dur)
-        sub = math.sin(2.0 * math.pi * 490.0 * t) * _envelope(t, 0.001, 0.022, dur) * 0.45
-        snap = rng.uniform(-1.0, 1.0) * _envelope(t, 0.0005, 0.004, dur) * 0.35
-        out.append(tone + sub + snap)
-    return out
-
-
-def make_speaker_pop() -> list[float]:
-    """Warm pop-open transient + brief speaker wake chime."""
-    dur = 0.26
-    n = int(SAMPLE_RATE * dur)
-    out: list[float] = []
-    for i in range(n):
-        t = i / SAMPLE_RATE
-        pop_freq = 140.0 + 380.0 * (1.0 - math.exp(-t * 32.0))
-        pop = math.sin(2.0 * math.pi * pop_freq * t) * _envelope(t, 0.002, 0.032, dur) * 0.75
-        chime_t = max(0.0, t - 0.035)
-        chime = (
-            math.sin(2.0 * math.pi * 660.0 * chime_t) * 0.55
-            + math.sin(2.0 * math.pi * 990.0 * chime_t) * 0.25
-        ) * _envelope(chime_t, 0.004, 0.075, dur - 0.035)
-        out.append(pop + chime)
-    return out
-
-
-def make_flick_whoosh() -> list[float]:
-    """Restrained finger-flick air swoosh + light wooden piece tap."""
-    dur = 0.26
-    n = int(SAMPLE_RATE * dur)
-    rng = random.Random(104)
-    lp1 = 0.0
-    lp2 = 0.0
-    out: list[float] = []
-    for i in range(n):
-        t = i / SAMPLE_RATE
-        tap = math.sin(2.0 * math.pi * 420.0 * math.exp(-t * 25.0) * t) * _envelope(t, 0.001, 0.016, dur) * 0.65
-        noise = rng.uniform(-1.0, 1.0)
-        lp1 = 0.78 * lp1 + 0.22 * noise
-        lp2 = 0.92 * lp2 + 0.08 * lp1
-        band = lp1 - lp2
-        swish_env = math.sin(math.pi * min(1.0, t / dur)) ** 1.4
-        out.append(tap + band * swish_env * 1.4)
+        shards = 0.0
+        for st, sf in zip(shard_times, shard_freqs):
+            dt = t - st
+            if dt >= 0.0:
+                shards += math.sin(2.0 * math.pi * sf * dt) * _envelope(dt, 0.0008, 0.028, dur - st) * 0.32
+        lp = 0.38 * lp + 0.62 * rng.uniform(-1.0, 1.0)
+        burst = lp * _envelope(t, 0.001, 0.035, dur) * 0.70
+        drop = math.sin(2.0 * math.pi * (160.0 * math.exp(-t * 14.0) + 52.0) * t) * _envelope(t, 0.002, 0.06, dur) * 0.55
+        out.append(shards + burst + drop)
     return out
 
 
 def make_paper_slide() -> list[float]:
-    """Soft editorial paper/cardboard brush for cards and packing boxes."""
-    dur = 0.28
+    """Soft editorial paper card brush."""
+    dur = 0.26
     n = int(SAMPLE_RATE * dur)
-    rng = random.Random(105)
+    rng = random.Random(205)
     lp1 = 0.0
     lp2 = 0.0
     out: list[float] = []
@@ -147,107 +118,127 @@ def make_paper_slide() -> list[float]:
         lp1 = 0.55 * lp1 + 0.45 * noise
         lp2 = 0.88 * lp2 + 0.12 * lp1
         rustle = lp1 - lp2
-        env = math.sin(math.pi * min(1.0, t / dur)) ** 1.2 * _envelope(t, 0.02, 0.14, dur)
+        env = math.sin(math.pi * min(1.0, t / dur)) ** 1.2 * _envelope(t, 0.02, 0.13, dur)
         out.append(rustle * env)
     return out
 
 
-def make_belt_step() -> list[float]:
-    """Short mechanical conveyor / robot step click."""
-    dur = 0.20
+def make_paper_flick() -> list[float]:
+    """Quick crisp card flick."""
+    dur = 0.16
     n = int(SAMPLE_RATE * dur)
-    rng = random.Random(106)
-    lp = 0.0
-    out: list[float] = []
-    for i in range(n):
-        t = i / SAMPLE_RATE
-        servo = math.sin(2.0 * math.pi * 240.0 * t) * _envelope(t, 0.002, 0.035, dur) * 0.55
-        hum = math.sin(2.0 * math.pi * 120.0 * t) * _envelope(t, 0.01, 0.09, dur) * 0.35
-        lp = 0.70 * lp + 0.30 * rng.uniform(-1.0, 1.0)
-        latch = lp * _envelope(t, 0.001, 0.012, dur) * 0.50
-        out.append(servo + hum + latch)
-    return out
-
-
-def make_stamp_impact() -> list[float]:
-    """Heavy rubber-stamp slam for WRONG MOVE beat."""
-    dur = 0.36
-    n = int(SAMPLE_RATE * dur)
-    rng = random.Random(107)
-    lp = 0.0
-    out: list[float] = []
-    for i in range(n):
-        t = i / SAMPLE_RATE
-        sub_freq = 135.0 * math.exp(-t * 14.0) + 46.0
-        punch = math.sin(2.0 * math.pi * sub_freq * t) * _envelope(t, 0.002, 0.085, dur)
-        body = math.sin(2.0 * math.pi * 210.0 * t) * _envelope(t, 0.002, 0.045, dur) * 0.45
-        lp = 0.62 * lp + 0.38 * rng.uniform(-1.0, 1.0)
-        slap = lp * _envelope(t, 0.001, 0.024, dur) * 0.75
-        out.append(punch + body + slap)
-    return out
-
-
-def make_eraser_wipe() -> list[float]:
-    """Dry rubber-on-board wipe sound for giant eraser."""
-    dur = 0.34
-    n = int(SAMPLE_RATE * dur)
-    rng = random.Random(108)
+    rng = random.Random(206)
     lp1 = 0.0
     lp2 = 0.0
     out: list[float] = []
     for i in range(n):
         t = i / SAMPLE_RATE
         noise = rng.uniform(-1.0, 1.0)
-        lp1 = 0.68 * lp1 + 0.32 * noise
-        lp2 = 0.90 * lp2 + 0.10 * lp1
-        rub = lp1 - lp2
-        # Slight two-stroke wipe contour
-        pulse = 0.65 + 0.35 * math.sin(2.0 * math.pi * 6.0 * t)
-        env = math.sin(math.pi * min(1.0, t / dur)) * pulse
-        out.append(rub * env)
+        lp1 = 0.50 * lp1 + 0.50 * noise
+        lp2 = 0.86 * lp2 + 0.14 * lp1
+        flick = (lp1 - lp2) * _envelope(t, 0.004, 0.045, dur)
+        tap = math.sin(2.0 * math.pi * 520.0 * t) * _envelope(t, 0.001, 0.015, dur) * 0.35
+        out.append(flick + tap)
     return out
 
 
-def make_reveal_chime() -> list[float]:
-    """Restrained two-note editorial chime for twist or ending question."""
-    dur = 0.45
+def make_block_click() -> list[float]:
+    """Short blocky place click."""
+    dur = 0.11
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(207)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        body = math.sin(2.0 * math.pi * (380.0 * math.exp(-t * 28.0) + 140.0) * t) * _envelope(t, 0.001, 0.024, dur)
+        snap = rng.uniform(-1.0, 1.0) * _envelope(t, 0.0005, 0.006, dur) * 0.40
+        out.append(body + snap)
+    return out
+
+
+def make_freeze_chime() -> list[float]:
+    """Crisp two-note icy chime for recipe conversion and loop question."""
+    dur = 0.42
     n = int(SAMPLE_RATE * dur)
     out: list[float] = []
     for i in range(n):
         t = i / SAMPLE_RATE
         n1 = (
-            math.sin(2.0 * math.pi * 523.25 * t)
-            + 0.25 * math.sin(2.0 * math.pi * 1046.5 * t)
-        ) * _envelope(t, 0.006, 0.14, dur) * 0.55
-        t2 = max(0.0, t - 0.11)
+            math.sin(2.0 * math.pi * 659.25 * t)
+            + 0.25 * math.sin(2.0 * math.pi * 1318.5 * t)
+        ) * _envelope(t, 0.004, 0.12, dur) * 0.55
+        t2 = max(0.0, t - 0.10)
         n2 = (
-            math.sin(2.0 * math.pi * 659.25 * t2)
-            + 0.20 * math.sin(2.0 * math.pi * 1318.5 * t2)
-        ) * _envelope(t2, 0.006, 0.18, dur - 0.11) * 0.70
+            math.sin(2.0 * math.pi * 880.0 * t2)
+            + 0.22 * math.sin(2.0 * math.pi * 1760.0 * t2)
+        ) * _envelope(t2, 0.004, 0.16, dur - 0.10) * 0.65
         out.append(n1 + n2)
     return out
 
 
+def make_frostbite_thud() -> list[float]:
+    """Heavy dark-beat impact thud when Frostbite ruins the trap."""
+    dur = 0.30
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(208)
+    lp = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        freq = 140.0 * math.exp(-t * 15.0) + 48.0
+        punch = math.sin(2.0 * math.pi * freq * t) * _envelope(t, 0.002, 0.08, dur)
+        lp = 0.60 * lp + 0.40 * rng.uniform(-1.0, 1.0)
+        slap = lp * _envelope(t, 0.001, 0.020, dur) * 0.55
+        out.append(punch + slap)
+    return out
+
+
+def make_ice_step() -> list[float]:
+    """Solid muted ice footstep (no crack)."""
+    dur = 0.12
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(209)
+    lp = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        thud = math.sin(2.0 * math.pi * (190.0 * math.exp(-t * 24.0) + 75.0) * t) * _envelope(t, 0.002, 0.028, dur) * 0.70
+        lp = 0.75 * lp + 0.25 * rng.uniform(-1.0, 1.0)
+        crunch = lp * _envelope(t, 0.001, 0.015, dur) * 0.45
+        out.append(thud + crunch)
+    return out
+
+
 GENERATORS = {
-    "key_slam.wav": (make_key_slam, 0.68),
-    "key_tick.wav": (make_key_tick, 0.50),
-    "speaker_pop.wav": (make_speaker_pop, 0.65),
-    "flick_whoosh.wav": (make_flick_whoosh, 0.60),
-    "paper_slide.wav": (make_paper_slide, 0.48),
-    "belt_step.wav": (make_belt_step, 0.55),
-    "stamp_impact.wav": (make_stamp_impact, 0.75),
-    "eraser_wipe.wav": (make_eraser_wipe, 0.52),
-    "reveal_chime.wav": (make_reveal_chime, 0.55),
+    "ice_crack_1.wav": (lambda: make_ice_crack(1050.0, 201), 0.52),
+    "ice_crack_2.wav": (lambda: make_ice_crack(1320.0, 202), 0.56),
+    "ice_crack_3.wav": (lambda: make_ice_crack(1620.0, 203), 0.62),
+    "ice_shatter.wav": (make_ice_shatter, 0.64),
+    "paper_slide.wav": (make_paper_slide, 0.46),
+    "paper_flick.wav": (make_paper_flick, 0.48),
+    "block_click.wav": (make_block_click, 0.50),
+    "freeze_chime.wav": (make_freeze_chime, 0.50),
+    "frostbite_thud.wav": (make_frostbite_thud, 0.66),
+    "ice_step.wav": (make_ice_step, 0.48),
 }
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate WAV sound effects for a video.")
+    parser.add_argument("name", nargs="?", default=None, help="Video folder name under videos/")
+    args = parser.parse_args()
+
+    if args.name:
+        out_dir = ROOT / "videos" / args.name / "video" / "assets" / "sfx"
+    else:
+        out_dir = ROOT / "video" / "assets" / "sfx"
+
     created: list[Path] = []
     for filename, (fn, peak) in GENERATORS.items():
-        path = _write_wav(filename, fn(), target_peak=peak)
+        path = _write_wav(out_dir, filename, fn(), target_peak=peak)
         created.append(path)
         print(f"Created {path} ({path.stat().st_size} bytes)")
-    print(f"Generated {len(created)} WAV files in {OUT_DIR}")
+    print(f"Generated {len(created)} WAV files in {out_dir}")
 
 
 if __name__ == "__main__":

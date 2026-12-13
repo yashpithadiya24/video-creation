@@ -1,0 +1,273 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Anton";
+      src: url("assets/fonts/Anton-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f2e9d9;
+    }
+
+    #s7-camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 48%;
+    }
+
+    #s7-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    /* Matches Scene 1 header layout for seamless loop back to Frame 0 */
+    #s7-header {
+      position: absolute;
+      left: 90px;
+      top: 220px;
+      width: 840px;
+      z-index: 12;
+    }
+
+    #s7-kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: #34485d;
+      color: #f7f4ed;
+      border: 3px solid #252a32;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    #s7-headline {
+      font-family: "Anton", sans-serif;
+      font-weight: 400;
+      font-size: 132px;
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      color: #252a32;
+      text-transform: uppercase;
+    }
+
+    #s7-headline .accent {
+      color: #d8754e;
+    }
+
+    /* Identical bridge & abyss framing to Scene 1 Frame 0 */
+    #s7-abyss {
+      position: absolute;
+      left: 110px;
+      top: 760px;
+      width: 860px;
+      height: 460px;
+      border-radius: 22px;
+      background: #34485d;
+      border: 4px solid #252a32;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    #s7-ledge-left {
+      position: absolute;
+      left: 0;
+      top: 120px;
+      width: 140px;
+      height: 340px;
+      background: #252a32;
+    }
+
+    #s7-ledge-right {
+      position: absolute;
+      right: 0;
+      top: 120px;
+      width: 140px;
+      height: 340px;
+      background: #252a32;
+    }
+
+    #s7-depth-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.08em;
+      color: #b8b1a5;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .s7-tile {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      z-index: 5;
+    }
+
+    #s7-tile-left {
+      left: 145px;
+      top: 735px;
+    }
+
+    #s7-tile-mid-wrap {
+      position: absolute;
+      left: 420px;
+      top: 735px;
+      width: 240px;
+      height: 240px;
+      z-index: 6;
+    }
+
+    #s7-tile-right {
+      left: 695px;
+      top: 735px;
+    }
+
+    .s7-tile img,
+    #s7-tile-mid-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #s7-friend-wrap {
+      position: absolute;
+      left: 405px;
+      top: 500px;
+      width: 270px;
+      height: 304px;
+      z-index: 8;
+      transform-origin: center center;
+    }
+
+    #s7-friend-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #s7-target-pill {
+      position: absolute;
+      right: 150px;
+      top: 520px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: #d8754e;
+      color: #f7f4ed;
+      border: 4px solid #252a32;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      z-index: 14;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene7" data-width="1080" data-height="1920">
+    <div id="s7-camera" data-layout-allow-overflow>
+      <img id="s7-bg" src="assets/bg-drafting-light.svg" alt="" />
+
+      <div id="s7-abyss">
+        <div id="s7-ledge-left"></div>
+        <div id="s7-ledge-right"></div>
+        <div id="s7-depth-label">ICE CAVE CREVASSE</div>
+      </div>
+
+      <div id="s7-tile-left" class="s7-tile">
+        <img src="assets/ice-block-intact.svg" alt="Ice block" />
+      </div>
+
+      <div id="s7-tile-mid-wrap">
+        <img src="assets/ice-block-intact.svg" alt="Brittle ice tile" />
+        <img src="assets/crack-stage-1.svg" alt="" />
+      </div>
+
+      <div id="s7-tile-right" class="s7-tile">
+        <img src="assets/ice-block-intact.svg" alt="Ice block" />
+      </div>
+
+      <div id="s7-friend-wrap">
+        <img src="assets/char-friend-falling.svg" alt="Friend over brittle ice trap" />
+      </div>
+
+      <div id="s7-target-pill">TAG A FRIEND</div>
+    </div>
+
+    <div id="s7-header">
+      <div id="s7-kicker">YOUR TURN</div>
+      <div id="s7-headline">WHO'S <span class="accent">FIRST?</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const timing = window.TIMING || {};
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const scene = (timing.scenes || []).find((s) => s.id === "scene7") || {};
+      const sStart = Number(scene.start || 0);
+      const sDur = Number(scene.duration || 0);
+      const wTime = (idx) => {
+        const w = words[idx];
+        return w ? Math.max(0.02, Number(w.start) - sStart) : 0.02;
+      };
+
+      const tWhich = wTime(82); // "which"
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Lands cleanly on the exact camera/bridge/friend pose of Frame 0 for a seamless loop.
+      tl.set("#s7-camera", { scale: 1.04 }, 0);
+      tl.set("#s7-target-pill", { opacity: 0, scale: 0.85, y: 12 }, 0);
+      tl.set("#s7-friend-wrap", { y: -14 }, 0);
+
+      tl.fromTo(
+        "#s7-camera",
+        { scale: 1.04 },
+        { scale: 1.0, duration: Math.max(0.4, sDur - 0.3), ease: "power2.out" },
+        0.04
+      );
+      tl.fromTo(
+        "#s7-friend-wrap",
+        { y: -14 },
+        { y: 0, duration: 0.35, ease: "back.out(1.5)" },
+        0.06
+      );
+      tl.fromTo(
+        "#s7-target-pill",
+        { opacity: 0, scale: 0.85, y: 12 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.7)" },
+        tWhich
+      );
+      tl.to(
+        "#s7-target-pill",
+        { opacity: 0, duration: 0.16, ease: "power2.in" },
+        Math.max(tWhich + 0.5, sDur - 0.22)
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene7"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

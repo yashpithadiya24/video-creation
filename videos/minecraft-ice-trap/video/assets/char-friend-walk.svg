@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="300" height="360">
+  <!-- Original blocky cutout Friend walking happily -->
+  <!-- Back leg & arm -->
+  <rect x="116" y="248" width="38" height="84" rx="8" fill="#34485D" stroke="#252A32" stroke-width="4" transform="rotate(14 135 252)"/>
+  <rect x="174" y="148" width="32" height="88" rx="8" fill="#77AAA5" stroke="#252A32" stroke-width="4" transform="rotate(-18 190 154)"/>
+  <!-- Torso -->
+  <rect x="104" y="140" width="92" height="114" rx="10" fill="#77AAA5" stroke="#252A32" stroke-width="4"/>
+  <!-- Front leg & arm -->
+  <rect x="138" y="248" width="38" height="84" rx="8" fill="#34485D" stroke="#252A32" stroke-width="4" transform="rotate(-16 156 252)"/>
+  <rect x="90" y="148" width="32" height="88" rx="8" fill="#77AAA5" stroke="#252A32" stroke-width="4" transform="rotate(16 106 154)"/>
+  <!-- Head -->
+  <rect x="102" y="40" width="96" height="94" rx="12" fill="#F7F4ED" stroke="#252A32" stroke-width="4"/>
+  <path d="M102,68 L102,52 Q102,40 114,40 L186,40 Q198,40 198,52 L198,68 L168,68 L156,56 L124,68 Z" fill="#252A32"/>
+  <rect x="132" y="84" width="12" height="14" rx="3" fill="#252A32"/>
+  <rect x="168" y="84" width="12" height="14" rx="3" fill="#252A32"/>
+  <path d="M142,110 Q156,120 170,110" fill="none" stroke="#252A32" stroke-width="4" stroke-linecap="round"/>
+</svg>

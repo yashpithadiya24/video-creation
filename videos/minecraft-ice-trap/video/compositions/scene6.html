@@ -1,0 +1,276 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Anton";
+      src: url("assets/fonts/Anton-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #34485d;
+    }
+
+    #s6-camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 52%;
+    }
+
+    #s6-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    /* Headline inside safe area x 80..940, y 200..440 */
+    #s6-header {
+      position: absolute;
+      left: 90px;
+      top: 220px;
+      width: 840px;
+      z-index: 12;
+    }
+
+    #s6-kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: #77aaa5;
+      color: #252a32;
+      border: 3px solid #252a32;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    #s6-headline {
+      font-family: "Anton", sans-serif;
+      font-weight: 400;
+      font-size: 132px;
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      color: #f7f4ed;
+      text-transform: uppercase;
+    }
+
+    #s6-headline .accent {
+      color: #d8754e;
+    }
+
+    /* Dark abyss under bridge */
+    #s6-abyss {
+      position: absolute;
+      left: 90px;
+      top: 840px;
+      width: 900px;
+      height: 360px;
+      border-radius: 20px;
+      background: #252a32;
+      border: 4px solid #77aaa5;
+      z-index: 2;
+    }
+
+    #s6-status-row {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    #s6-status-pill {
+      padding: 10px 26px;
+      border-radius: 10px;
+      background: #77aaa5;
+      color: #252a32;
+      border: 3px solid #f7f4ed;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    /* 4 intact brittle ice tiles */
+    .s6-tile {
+      position: absolute;
+      top: 810px;
+      width: 210px;
+      height: 210px;
+      z-index: 5;
+    }
+
+    #s6-tile-1 { left: 115px; }
+    #s6-tile-2 { left: 325px; }
+    #s6-tile-3 { left: 535px; }
+    #s6-tile-4 { left: 745px; }
+
+    .s6-tile img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #s6-frostbite-wrap {
+      position: absolute;
+      left: 90px;
+      top: 525px;
+      width: 310px;
+      height: 365px;
+      z-index: 8;
+      transform-origin: center bottom;
+    }
+
+    #s6-frostbite-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #s6-ruins-badge {
+      position: absolute;
+      right: 150px;
+      top: 490px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      background: #d8754e;
+      color: #f7f4ed;
+      border: 4px solid #252a32;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      z-index: 14;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene6" data-width="1080" data-height="1920">
+    <div id="s6-camera" data-layout-allow-overflow>
+      <img id="s6-bg" src="assets/bg-cavern-dark.svg" alt="" />
+
+      <div id="s6-abyss">
+        <div id="s6-status-row">
+          <div id="s6-status-pill">0 CRACKS — STILL INTACT</div>
+        </div>
+      </div>
+
+      <div id="s6-tile-1" class="s6-tile"><img src="assets/ice-block-intact.svg" alt="Intact brittle ice" /></div>
+      <div id="s6-tile-2" class="s6-tile"><img src="assets/ice-block-intact.svg" alt="Intact brittle ice" /></div>
+      <div id="s6-tile-3" class="s6-tile"><img src="assets/ice-block-intact.svg" alt="Intact brittle ice" /></div>
+      <div id="s6-tile-4" class="s6-tile"><img src="assets/ice-block-intact.svg" alt="Intact brittle ice" /></div>
+
+      <div id="s6-frostbite-wrap">
+        <img src="assets/char-frostbite.svg" alt="Frostbite ice zombie" />
+      </div>
+
+      <div id="s6-ruins-badge">TRAP IMMUNE</div>
+    </div>
+
+    <div id="s6-header">
+      <div id="s6-kicker">NEW ICE ZOMBIE</div>
+      <div id="s6-headline">THE <span class="accent">FROSTBITE</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const timing = window.TIMING || {};
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const scene = (timing.scenes || []).find((s) => s.id === "scene6") || {};
+      const sStart = Number(scene.start || 0);
+      const sDur = Number(scene.duration || 0);
+      const wTime = (idx) => {
+        const w = words[idx];
+        return w ? Math.max(0.02, Number(w.start) - sStart) : 0.02;
+      };
+
+      const tRuins = wTime(67);     // "ruins"
+      const tFrostbite = wTime(70); // "frostbite"
+      const tWalks = wTime(75);     // "walks"
+      const tWithout = wTime(78);   // "without"
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set("#s6-camera", { scale: 1.0, x: 0, y: 0 }, 0);
+      tl.set("#s6-frostbite-wrap", { x: -340, y: 0, rotation: 0 }, 0);
+      tl.set("#s6-ruins-badge", { opacity: 0, scale: 0.75, rotation: -6 }, 0);
+      tl.set("#s6-status-pill", { opacity: 0, y: 16 }, 0);
+
+      // Beat 1 ("ruins"): punchy TRAP IMMUNE badge pop + camera snap.
+      tl.fromTo(
+        "#s6-ruins-badge",
+        { opacity: 0, scale: 0.75, rotation: -6 },
+        { opacity: 1, scale: 1, rotation: -3, duration: 0.28, ease: "back.out(2)" },
+        tRuins
+      );
+      tl.fromTo(
+        "#s6-camera",
+        { scale: 1.0 },
+        { scale: 1.03, duration: 0.25, ease: "power2.out" },
+        tRuins
+      );
+
+      // Beat 2 ("frostbite"): Frostbite enters onto tile 1 cleanly.
+      tl.fromTo(
+        "#s6-frostbite-wrap",
+        { x: -340, y: 0 },
+        { x: 40, y: 0, duration: 0.40, ease: "back.out(1.2)" },
+        tFrostbite
+      );
+
+      // Beat 3 ("walks straight across without breaking it"): steady march across all 4 tiles!
+      const walkEnd = Math.max(tWalks + 0.8, sDur - 0.15);
+      tl.fromTo(
+        "#s6-frostbite-wrap",
+        { x: 40 },
+        { x: 590, duration: walkEnd - tWalks, ease: "none" },
+        tWalks
+      );
+
+      // 3 crisp step-bobs along the walk
+      const stepSpan = (walkEnd - tWalks) / 3;
+      for (let i = 0; i < 3; i++) {
+        const st = tWalks + i * stepSpan;
+        tl.fromTo(
+          "#s6-frostbite-wrap",
+          { y: 0, rotation: 0 },
+          { y: -14, rotation: 2, duration: stepSpan * 0.45, ease: "power1.out" },
+          st
+        );
+        tl.to(
+          "#s6-frostbite-wrap",
+          { y: 0, rotation: 0, duration: stepSpan * 0.45, ease: "power1.in" },
+          st + stepSpan * 0.45
+        );
+      }
+
+      // Beat 4 ("without breaking it"): 0 CRACKS status badge reveals cleanly.
+      tl.fromTo(
+        "#s6-status-pill",
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.26, ease: "back.out(1.6)" },
+        tWithout
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene6"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

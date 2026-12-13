@@ -1,0 +1,271 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Anton";
+      src: url("assets/fonts/Anton-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f2e9d9;
+    }
+
+    #s5-camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 52%;
+    }
+
+    #s5-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    #s5-header {
+      position: absolute;
+      left: 90px;
+      top: 220px;
+      width: 840px;
+      z-index: 12;
+    }
+
+    #s5-kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: #34485d;
+      color: #f7f4ed;
+      border: 3px solid #252a32;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    #s5-headline {
+      font-family: "Anton", sans-serif;
+      font-weight: 400;
+      font-size: 132px;
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      color: #252a32;
+      text-transform: uppercase;
+    }
+
+    #s5-headline .accent {
+      color: #d8754e;
+    }
+
+    #s5-canyon {
+      position: absolute;
+      left: 90px;
+      top: 860px;
+      width: 900px;
+      height: 360px;
+      border-radius: 20px;
+      background: #34485d;
+      border: 4px solid #252a32;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    #s5-cliff-l {
+      position: absolute;
+      left: 0;
+      top: 80px;
+      width: 130px;
+      height: 280px;
+      background: #252a32;
+    }
+
+    #s5-cliff-r {
+      position: absolute;
+      right: 0;
+      top: 80px;
+      width: 130px;
+      height: 280px;
+      background: #252a32;
+    }
+
+    .s5-tile {
+      position: absolute;
+      top: 790px;
+      width: 185px;
+      height: 185px;
+      z-index: 5;
+      opacity: 0;
+    }
+
+    #s5-t1 { left: 190px; }
+    #s5-t2 { left: 365px; }
+    #s5-t3 { left: 540px; }
+    #s5-t4 { left: 715px; }
+
+    .s5-tile img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #s5-builder-wrap {
+      position: absolute;
+      left: 740px;
+      top: 560px;
+      width: 240px;
+      height: 288px;
+      z-index: 8;
+    }
+
+    #s5-builder-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #s5-friend-wrap {
+      position: absolute;
+      left: 85px;
+      top: 560px;
+      width: 240px;
+      height: 288px;
+      z-index: 8;
+    }
+
+    #s5-friend-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #s5-invite-pill {
+      position: absolute;
+      left: 545px;
+      top: 515px;
+      padding: 10px 22px;
+      border-radius: 10px;
+      background: #f7f4ed;
+      color: #252a32;
+      border: 4px solid #252a32;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      text-transform: uppercase;
+      z-index: 10;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene5" data-width="1080" data-height="1920">
+    <div id="s5-camera" data-layout-allow-overflow>
+      <img id="s5-bg" src="assets/bg-drafting-light.svg" alt="" />
+
+      <div id="s5-canyon">
+        <div id="s5-cliff-l"></div>
+        <div id="s5-cliff-r"></div>
+      </div>
+
+      <div id="s5-t1" class="s5-tile"><img src="assets/ice-block-intact.svg" alt="Bridge tile 1" /></div>
+      <div id="s5-t2" class="s5-tile"><img src="assets/ice-block-intact.svg" alt="Bridge tile 2" /></div>
+      <div id="s5-t3" class="s5-tile"><img src="assets/ice-block-intact.svg" alt="Bridge tile 3" /></div>
+      <div id="s5-t4" class="s5-tile"><img src="assets/ice-block-intact.svg" alt="Bridge tile 4" /></div>
+
+      <div id="s5-friend-wrap">
+        <img src="assets/char-friend-walk.svg" alt="Friend stepping onto bridge" />
+      </div>
+
+      <div id="s5-builder-wrap">
+        <img src="assets/char-builder.svg" alt="Builder waving invite" />
+      </div>
+
+      <div id="s5-invite-pill">CROSS HERE!</div>
+    </div>
+
+    <div id="s5-header">
+      <div id="s5-kicker">SETUP THE PRANK</div>
+      <div id="s5-headline">THE <span class="accent">BRIDGE</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const timing = window.TIMING || {};
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const scene = (timing.scenes || []).find((s) => s.id === "scene5") || {};
+      const sStart = Number(scene.start || 0);
+      const sDur = Number(scene.duration || 0);
+      const wTime = (idx) => {
+        const w = words[idx];
+        return w ? Math.max(0.02, Number(w.start) - sStart) : 0.02;
+      };
+
+      const tMake = wTime(55);   // "make"
+      const tBridge = wTime(57); // "bridge"
+      const tInvite = wTime(61); // "invite"
+      const tFriend = wTime(63); // "friend"
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set("#s5-camera", { scale: 1.0 }, 0);
+      ["#s5-t1", "#s5-t2", "#s5-t3", "#s5-t4"].forEach((sel) => {
+        tl.set(sel, { y: -60, opacity: 0 }, 0);
+      });
+      tl.set("#s5-friend-wrap", { x: -80, opacity: 0 }, 0);
+      tl.set("#s5-builder-wrap", { x: 40, opacity: 0.9 }, 0);
+      tl.set("#s5-invite-pill", { opacity: 0, y: 12 }, 0);
+
+      // Calm push
+      tl.fromTo(
+        "#s5-camera",
+        { scale: 1.0 },
+        { scale: 1.04, duration: Math.max(0.4, sDur - 0.1), ease: "none" },
+        0
+      );
+
+      // Builder settles in
+      tl.fromTo("#s5-builder-wrap", { x: 40, opacity: 0.9 }, { x: 0, opacity: 1, duration: 0.3 }, 0.05);
+
+      // 4 tiles snap across gap between "make" and "bridge"
+      const tileIds = ["#s5-t4", "#s5-t3", "#s5-t2", "#s5-t1"];
+      tileIds.forEach((sel, i) => {
+        const t = tMake + i * 0.11;
+        tl.fromTo(
+          sel,
+          { y: -60, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.20, ease: "back.out(1.4)" },
+          t
+        );
+      });
+
+      // Invite card callout on "invite"
+      tl.fromTo(
+        "#s5-invite-pill",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.22, ease: "back.out(1.6)" },
+        tInvite
+      );
+
+      // Friend steps onto the bridge on "friend"
+      tl.fromTo(
+        "#s5-friend-wrap",
+        { x: -80, opacity: 0 },
+        { x: 110, opacity: 1, duration: Math.max(0.35, sDur - tFriend - 0.05), ease: "power2.out" },
+        Math.max(tBridge + 0.15, tFriend - 0.15)
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene5"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

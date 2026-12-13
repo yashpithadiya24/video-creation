@@ -1,0 +1,168 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Safe area: x 80..940, y 200..1500. Captions sit near y 1380. */
+    #cap-band {
+      position: absolute;
+      left: 90px;
+      width: 840px;
+      top: 1320px;
+      height: 170px;
+      overflow: visible;
+    }
+
+    .cap-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 6px 22px;
+      text-align: center;
+      visibility: hidden;
+      opacity: 0;
+      overflow: visible;
+    }
+
+    .cap-word {
+      display: inline-block;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 74px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      paint-order: stroke fill;
+      transform-origin: center center;
+    }
+
+    .cap-group--light .cap-word {
+      color: #252a32;
+      -webkit-text-stroke: 12px #f7f4ed;
+    }
+
+    .cap-group--dark .cap-word {
+      color: #f7f4ed;
+      -webkit-text-stroke: 12px #252a32;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-band" aria-live="off"></div>
+  </div>
+
+  <script>
+    (function () {
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const timing = window.TIMING || {};
+      const totalDuration = Number(timing.totalDuration || 0);
+      const scenes = Array.isArray(timing.scenes) ? timing.scenes : [];
+      const band = document.getElementById("cap-band");
+
+      const sceneEndWordIndices = new Set(
+        scenes.map((s) => Number(s.wordEndIndex))
+      );
+      const darkScene = scenes.find((s) => s.id === "scene6");
+
+      // Build groups of 1 to 3 words, breaking at scene ends or >= 0.14s pauses.
+      const groups = [];
+      let current = [];
+      for (let i = 0; i < words.length; i++) {
+        current.push({ ...words[i], index: i });
+        const next = words[i + 1];
+        const gap = next ? next.start - words[i].end : 999;
+        if (
+          current.length >= 3 ||
+          sceneEndWordIndices.has(i) ||
+          gap >= 0.14 ||
+          !next
+        ) {
+          groups.push(current);
+          current = [];
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+
+      groups.forEach((group, gIdx) => {
+        const gStart = Math.max(0.05, Number(group[0].start));
+        const isDark =
+          darkScene &&
+          gStart >= Number(darkScene.start) &&
+          gStart < Number(darkScene.end);
+        const baseColor = isDark ? "#F7F4ED" : "#252A32";
+        const activeColor = "#D8754E";
+
+        const groupEl = document.createElement("div");
+        groupEl.id = `cap-group-${gIdx}`;
+        groupEl.className = `cap-group ${isDark ? "cap-group--dark" : "cap-group--light"}`;
+
+        const wordEls = group.map((w) => {
+          const span = document.createElement("span");
+          span.id = `cap-${w.id}`;
+          span.className = "cap-word";
+          span.textContent = w.text;
+          groupEl.appendChild(span);
+          return { el: span, word: w };
+        });
+
+        band.appendChild(groupEl);
+
+        const nextGroupStart =
+          gIdx + 1 < groups.length
+            ? Number(groups[gIdx + 1][0].start)
+            : totalDuration;
+        const gEnd = Math.min(
+          nextGroupStart,
+          Number(group[group.length - 1].end) + 0.18
+        );
+        const fadeOutStart = Math.max(gStart + 0.05, gEnd - 0.08);
+
+        tl.set(groupEl, { opacity: 0, visibility: "hidden" }, 0);
+        tl.set(groupEl, { visibility: "visible", opacity: 0 }, gStart);
+        tl.fromTo(
+          groupEl,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.06, ease: "power2.out" },
+          gStart
+        );
+
+        wordEls.forEach(({ el, word }) => {
+          const wStart = Number(word.start);
+          const wEnd = Math.max(wStart + 0.08, Number(word.end));
+          tl.set(el, { color: baseColor, scale: 1 }, 0);
+          tl.fromTo(
+            el,
+            { color: baseColor, scale: 1 },
+            { color: activeColor, scale: 1.07, duration: 0.06, ease: "power2.out" },
+            wStart
+          );
+          tl.to(
+            el,
+            { color: baseColor, scale: 1, duration: 0.07, ease: "power2.inOut" },
+            wEnd
+          );
+        });
+
+        tl.to(
+          groupEl,
+          { opacity: 0, duration: 0.08, ease: "power2.in" },
+          fadeOutStart
+        );
+        tl.set(groupEl, { opacity: 0, visibility: "hidden" }, gEnd);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

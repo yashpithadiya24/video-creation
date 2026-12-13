@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" width="320" height="360">
+  <!-- Original blocky cutout Friend tipping/falling (arms up) -->
+  <g transform="rotate(-14 160 180)">
+    <!-- Raised arms -->
+    <rect x="60" y="96" width="38" height="96" rx="8" fill="#77AAA5" stroke="#252A32" stroke-width="4" transform="rotate(-24 79 144)"/>
+    <rect x="222" y="96" width="38" height="96" rx="8" fill="#77AAA5" stroke="#252A32" stroke-width="4" transform="rotate(24 241 144)"/>
+    <!-- Legs kicking -->
+    <rect x="108" y="242" width="44" height="82" rx="8" fill="#34485D" stroke="#252A32" stroke-width="4" transform="rotate(14 130 280)"/>
+    <rect x="168" y="238" width="44" height="82" rx="8" fill="#34485D" stroke="#252A32" stroke-width="4" transform="rotate(-16 190 278)"/>
+    <!-- Blocky torso (teal tunic) -->
+    <rect x="102" y="138" width="116" height="114" rx="10" fill="#77AAA5" stroke="#252A32" stroke-width="4"/>
+    <rect x="116" y="152" width="88" height="24" rx="4" fill="#F7F4ED" opacity="0.45"/>
+    <!-- Blocky head -->
+    <rect x="108" y="40" width="104" height="96" rx="12" fill="#F7F4ED" stroke="#252A32" stroke-width="4"/>
+    <!-- Geometric hair cap -->
+    <path d="M108,68 L108,52 Q108,40 120,40 L200,40 Q212,40 212,52 L212,68 L178,68 L166,56 L132,68 Z" fill="#252A32"/>
+    <!-- Surprised eyes & O mouth -->
+    <rect x="130" y="84" width="14" height="16" rx="3" fill="#252A32"/>
+    <rect x="176" y="84" width="14" height="16" rx="3" fill="#252A32"/>
+    <rect x="150" y="108" width="20" height="16" rx="6" fill="#D8754E" stroke="#252A32" stroke-width="3"/>
+  </g>
+</svg>

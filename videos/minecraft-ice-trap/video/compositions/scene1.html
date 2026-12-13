@@ -1,0 +1,312 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Anton";
+      src: url("assets/fonts/Anton-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f2e9d9;
+    }
+
+    #s1-camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 48%;
+    }
+
+    #s1-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    /* Headline inside safe area x 80..940, y 200..440 */
+    #s1-header {
+      position: absolute;
+      left: 90px;
+      top: 220px;
+      width: 840px;
+      z-index: 12;
+    }
+
+    #s1-kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: #34485d;
+      color: #f7f4ed;
+      border: 3px solid #252a32;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    #s1-headline {
+      font-family: "Anton", sans-serif;
+      font-weight: 400;
+      font-size: 132px;
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      color: #252a32;
+      text-transform: uppercase;
+    }
+
+    #s1-headline .accent {
+      color: #d8754e;
+    }
+
+    /* Deep slate crevasse framing the bridge */
+    #s1-abyss {
+      position: absolute;
+      left: 110px;
+      top: 760px;
+      width: 860px;
+      height: 460px;
+      border-radius: 22px;
+      background: #34485d;
+      border: 4px solid #252a32;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    #s1-ledge-left {
+      position: absolute;
+      left: 0;
+      top: 120px;
+      width: 140px;
+      height: 340px;
+      background: #252a32;
+    }
+
+    #s1-ledge-right {
+      position: absolute;
+      right: 0;
+      top: 120px;
+      width: 140px;
+      height: 340px;
+      background: #252a32;
+    }
+
+    #s1-depth-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.08em;
+      color: #b8b1a5;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* 3 isometric ice tiles spanning the crevasse */
+    .s1-tile {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      z-index: 5;
+    }
+
+    #s1-tile-left {
+      left: 145px;
+      top: 735px;
+    }
+
+    #s1-tile-mid-wrap {
+      position: absolute;
+      left: 420px;
+      top: 735px;
+      width: 240px;
+      height: 240px;
+      z-index: 6;
+    }
+
+    #s1-tile-right {
+      left: 695px;
+      top: 735px;
+    }
+
+    .s1-tile img,
+    #s1-tile-mid-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #s1-crack1,
+    #s1-crack3 {
+      opacity: 0;
+    }
+
+    #s1-friend-wrap {
+      position: absolute;
+      left: 405px;
+      top: 500px;
+      width: 270px;
+      height: 304px;
+      z-index: 8;
+      transform-origin: center center;
+    }
+
+    #s1-friend-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #s1-badge {
+      position: absolute;
+      right: 150px;
+      top: 520px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: #d8754e;
+      color: #f7f4ed;
+      border: 4px solid #252a32;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      z-index: 14;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene1" data-width="1080" data-height="1920">
+    <div id="s1-camera" data-layout-allow-overflow>
+      <img id="s1-bg" src="assets/bg-drafting-light.svg" alt="" />
+
+      <div id="s1-abyss">
+        <div id="s1-ledge-left"></div>
+        <div id="s1-ledge-right"></div>
+        <div id="s1-depth-label">ICE CAVE CREVASSE</div>
+      </div>
+
+      <div id="s1-tile-left" class="s1-tile">
+        <img src="assets/ice-block-intact.svg" alt="Ice block" />
+      </div>
+
+      <div id="s1-tile-mid-wrap">
+        <img src="assets/ice-block-intact.svg" alt="Brittle ice tile" />
+        <img id="s1-crack1" src="assets/crack-stage-1.svg" alt="" />
+        <img id="s1-crack3" src="assets/crack-stage-3.svg" alt="" />
+      </div>
+
+      <div id="s1-tile-right" class="s1-tile">
+        <img src="assets/ice-block-intact.svg" alt="Ice block" />
+      </div>
+
+      <div id="s1-friend-wrap">
+        <img src="assets/char-friend-falling.svg" alt="Friend falling through brittle ice" />
+      </div>
+
+      <div id="s1-badge">BRITTLE ICE</div>
+    </div>
+
+    <div id="s1-header">
+      <div id="s1-kicker">DEEP FREEZE 26.4</div>
+      <div id="s1-headline">TRAP <span class="accent">FLOOR</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const timing = window.TIMING || {};
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const scene = (timing.scenes || []).find((s) => s.id === "scene1") || {};
+      const sStart = Number(scene.start || 0);
+      const sDur = Number(scene.duration || 0);
+      const wTime = (idx) => {
+        const w = words[idx];
+        return w ? Math.max(0.02, Number(w.start) - sStart) : 0.02;
+      };
+
+      const tFloor = wTime(4);    // "floor"
+      const tBetrays = wTime(6);  // "betrays"
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Frame 0: strong immediate visual + big headline, zero fade-in.
+      tl.set("#s1-camera", { scale: 1.0, x: 0, y: 0 }, 0);
+      tl.set("#s1-tile-mid-wrap", { y: 0, rotation: 0, opacity: 1 }, 0);
+      tl.set("#s1-crack1", { opacity: 1 }, 0);
+      tl.set("#s1-crack3", { opacity: 0 }, 0);
+      tl.set("#s1-friend-wrap", { y: 0, rotation: 0 }, 0);
+      tl.set("#s1-badge", { opacity: 0, scale: 0.85, y: 18 }, 0);
+
+      // Beat 1 ("floor"): center tile splits wider, friend wobbles.
+      tl.fromTo(
+        "#s1-crack3",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.08, ease: "power2.out" },
+        tFloor
+      );
+      tl.fromTo(
+        "#s1-tile-mid-wrap",
+        { y: 0 },
+        { y: 14, duration: 0.16, ease: "power2.out" },
+        tFloor
+      );
+      tl.fromTo(
+        "#s1-friend-wrap",
+        { y: 0, rotation: 0 },
+        { y: 16, rotation: -4, duration: 0.18, ease: "power2.out" },
+        tFloor
+      );
+
+      // Beat 2 ("betrays"): punchy tile collapse + friend drops + BRITTLE ICE tag pops.
+      tl.fromTo(
+        "#s1-camera",
+        { scale: 1.0, y: 0 },
+        {
+          scale: 1.06,
+          y: -14,
+          duration: Math.max(0.35, sDur - tBetrays - 0.12),
+          ease: "power2.out",
+        },
+        tBetrays
+      );
+      tl.fromTo(
+        "#s1-tile-mid-wrap",
+        { y: 14, rotation: 0, opacity: 1 },
+        { y: 245, rotation: 14, opacity: 0.2, duration: 0.36, ease: "power2.in" },
+        tBetrays
+      );
+      tl.fromTo(
+        "#s1-friend-wrap",
+        { y: 16, rotation: -4 },
+        { y: 220, rotation: -18, duration: 0.38, ease: "power2.in" },
+        tBetrays
+      );
+      tl.fromTo(
+        "#s1-badge",
+        { opacity: 0, scale: 0.85, y: 18 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.7)" },
+        tBetrays + 0.06
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene1"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

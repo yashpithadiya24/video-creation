@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220">
+  <!-- Stepped blocky flowing water stream -->
+  <path d="M396,52 L220,52 L220,92 L92,92 L92,138 L24,138 L24,186 L252,186 L252,146 L396,146 Z"
+        fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M380,68 L236,68 L236,108 L110,108 L110,148 L42,148"
+        fill="none" stroke="#F7F4ED" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <!-- Directional ripple bars -->
+  <line x1="330" y1="98" x2="280" y2="98" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
+  <line x1="205" y1="138" x2="155" y2="138" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
+  <line x1="120" y1="168" x2="72" y2="168" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
+</svg>
