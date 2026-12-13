@@ -17,6 +17,6 @@ if [ ! -x ".venv/bin/pip" ]; then
 fi
 
 .venv/bin/pip install --upgrade pip
-.venv/bin/pip install edge-tts==7.2.8
+.venv/bin/pip install edge-tts==7.4.2
 
 .venv/bin/python scripts/voice.py
