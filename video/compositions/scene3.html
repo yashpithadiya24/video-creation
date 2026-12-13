@@ -27,13 +27,18 @@
     #s3-headline {
       position: absolute;
       left: 120px;
-      top: 304px;
-      width: 760px;
+      top: 294px;
+      width: fit-content;
+      max-width: 750px;
+      padding: 14px 22px 16px;
+      border-radius: 14px;
+      background: rgba(247, 244, 237, 0.95);
+      border: 4px solid #252a32;
       z-index: 12;
       font-family: "Montserrat", "Inter", sans-serif;
       font-weight: 900;
-      font-size: 70px;
-      line-height: 1.02;
+      font-size: 62px;
+      line-height: 1.04;
       letter-spacing: -0.03em;
       color: #252a32;
       text-transform: uppercase;
@@ -41,21 +46,21 @@
     }
 
     #s3-headline .accent {
-      color: #d8754e;
+      color: #c45e38;
     }
 
     #s3-kicker {
       display: inline-block;
-      margin-bottom: 12px;
-      padding: 8px 16px;
+      margin-bottom: 10px;
+      padding: 7px 14px;
       border-radius: 8px;
       background: #34485d;
       color: #f7f4ed;
       border: 3px solid #252a32;
       font-family: "Inter", sans-serif;
       font-weight: 800;
-      font-size: 26px;
-      letter-spacing: 0.06em;
+      font-size: 28px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
@@ -129,7 +134,7 @@
   </style>
 
   <div id="root" data-composition-id="scene3" data-width="1080" data-height="1920">
-    <div id="s3-camera">
+    <div id="s3-camera" data-layout-allow-overflow>
       <img id="s3-bg" src="assets/chessboard-office.svg" alt="" />
 
       <div id="s3-pawn-left" class="pawn-slot">
@@ -237,12 +242,12 @@
         tWithout
       );
 
-      // Beat 4 ("no games"): editorial summary card pops into place cleanly.
+      // Beat 4 ("Without devs" -> "no games"): editorial summary card pops in early enough to read.
       tl.fromTo(
         "#s3-no-games-card",
         { opacity: 0, y: 20, scale: 0.92 },
         { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(1.6)" },
-        tNoGames
+        tWithout + 0.12
       );
 
       window.__timelines = window.__timelines || {};

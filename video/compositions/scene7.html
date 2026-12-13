@@ -79,13 +79,18 @@
     #s7-headline {
       position: absolute;
       left: 120px;
-      top: 304px;
-      width: 760px;
+      top: 294px;
+      width: fit-content;
+      max-width: 750px;
+      padding: 14px 22px 16px;
+      border-radius: 14px;
+      background: rgba(247, 244, 237, 0.95);
+      border: 4px solid #252a32;
       z-index: 12;
       font-family: "Montserrat", "Inter", sans-serif;
       font-weight: 900;
-      font-size: 70px;
-      line-height: 1.02;
+      font-size: 62px;
+      line-height: 1.04;
       letter-spacing: -0.03em;
       color: #252a32;
       text-transform: uppercase;
@@ -93,25 +98,25 @@
     }
 
     #s7-headline .teal {
-      color: #77aaa5;
+      color: #4b7d78;
     }
 
     #s7-headline .orange {
-      color: #d8754e;
+      color: #c45e38;
     }
 
     #s7-kicker {
       display: inline-block;
-      margin-bottom: 12px;
-      padding: 8px 16px;
+      margin-bottom: 10px;
+      padding: 7px 14px;
       border-radius: 8px;
       background: #34485d;
       color: #f7f4ed;
       border: 3px solid #252a32;
       font-family: "Inter", sans-serif;
       font-weight: 800;
-      font-size: 26px;
-      letter-spacing: 0.06em;
+      font-size: 28px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
@@ -119,13 +124,18 @@
     #s7-loop-headline {
       position: absolute;
       left: 120px;
-      top: 304px;
-      width: 760px;
+      top: 294px;
+      width: fit-content;
+      max-width: 750px;
+      padding: 14px 22px 16px;
+      border-radius: 14px;
+      background: rgba(247, 244, 237, 0.95);
+      border: 4px solid #252a32;
       z-index: 13;
       font-family: "Montserrat", "Inter", sans-serif;
       font-weight: 900;
-      font-size: 70px;
-      line-height: 1.02;
+      font-size: 62px;
+      line-height: 1.04;
       letter-spacing: -0.03em;
       color: #252a32;
       text-transform: uppercase;
@@ -134,27 +144,27 @@
     }
 
     #s7-loop-headline .accent {
-      color: #d8754e;
+      color: #c45e38;
     }
 
     #s7-loop-kicker {
       display: inline-block;
-      margin-bottom: 12px;
-      padding: 8px 16px;
+      margin-bottom: 10px;
+      padding: 7px 14px;
       border-radius: 8px;
       background: #34485d;
       color: #f7f4ed;
       border: 3px solid #252a32;
       font-family: "Inter", sans-serif;
       font-weight: 800;
-      font-size: 26px;
-      letter-spacing: 0.06em;
+      font-size: 28px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
   </style>
 
   <div id="root" data-composition-id="scene7" data-width="1080" data-height="1920">
-    <div id="s7-camera">
+    <div id="s7-camera" data-layout-allow-overflow>
       <img id="s7-bg" src="assets/chessboard-office.svg" alt="" />
       <div id="s7-desk-ledge"></div>
 
@@ -176,7 +186,7 @@
       <div><span class="teal">BRAVE</span> OR <span class="orange">WRONG?</span></div>
     </div>
 
-    <div id="s7-loop-headline">
+    <div id="s7-loop-headline" data-layout-ignore>
       <div id="s7-loop-kicker">SECRET CODE</div>
       <div>IT <span class="accent">TALKS BACK</span></div>
     </div>
@@ -200,7 +210,8 @@
       const tBrave = wTime(89, 0.82);   // "brave"
       const tWrong = wTime(91, 1.69);   // "wrong"
       const tSecret = wTime(95, 2.51);  // "secret"
-      const loopAt = Math.max(tSecret + 0.35, sDur - 0.32);
+      const swapOut = Math.max(tSecret + 0.30, sDur - 0.34);
+      const swapIn = swapOut + 0.16;
 
       const tl = gsap.timeline({ paused: true });
 
@@ -229,19 +240,20 @@
       );
       tl.to("#s7-keys-wrap", { scale: 1, y: 0, duration: 0.18, ease: "power2.out" }, tWrong + 0.10);
 
-      // Final settle: return camera, speaker, keys, pawn, and title to exact Scene 1 Frame 0 state.
+      // Final settle: return camera, speaker, and swap cleanly without overlap.
       tl.to(
         "#s7-camera",
         { scale: 1.03, x: 0, y: 0, duration: Math.max(0.4, sDur - tSecret - 0.06), ease: "power2.inOut" },
         tSecret
       );
       tl.to("#s7-speaker-wrap", { scale: 1, y: 0, duration: 0.3, ease: "power2.inOut" }, tSecret);
-      tl.to("#s7-headline", { opacity: 0, duration: 0.24, ease: "power2.in" }, loopAt);
+      tl.to("#s7-headline", { opacity: 0, duration: 0.14, ease: "power2.in" }, swapOut);
+      tl.set("#s7-headline", { opacity: 0 }, swapIn);
       tl.fromTo(
         "#s7-loop-headline",
         { opacity: 0 },
-        { opacity: 1, duration: 0.24, ease: "power2.out" },
-        loopAt + 0.04
+        { opacity: 1, duration: 0.14, ease: "power2.out" },
+        swapIn
       );
 
       window.__timelines = window.__timelines || {};
