@@ -32,9 +32,9 @@
 
     #s2-header {
       position: absolute;
-      left: 90px;
-      top: 220px;
-      width: 840px;
+      left: 120px;
+      top: 290px;
+      width: 760px;
       z-index: 12;
     }
 
@@ -56,26 +56,30 @@
     #s2-headline {
       font-family: "Anton", sans-serif;
       font-weight: 400;
-      font-size: 122px;
-      line-height: 0.96;
+      font-size: 112px;
+      line-height: 1.02;
       letter-spacing: 0.01em;
       color: #252a32;
       text-transform: uppercase;
     }
 
     #s2-headline .accent {
+      display: inline-block;
+      padding: 2px 16px 6px;
+      border-radius: 10px;
+      background: #252a32;
       color: #d8754e;
     }
 
     .s2-card {
       position: absolute;
-      top: 520px;
-      width: 410px;
-      height: 620px;
+      top: 530px;
+      width: 365px;
+      height: 610px;
       border-radius: 20px;
       background: #f7f4ed;
       border: 4px solid #252a32;
-      padding: 28px 24px;
+      padding: 28px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -84,17 +88,18 @@
     }
 
     #s2-card-left {
-      left: 90px;
+      left: 120px;
     }
 
     #s2-card-right {
-      left: 530px;
+      left: 515px;
+      opacity: 0;
     }
 
     .s2-card-title {
       font-family: "Inter", sans-serif;
       font-weight: 700;
-      font-size: 36px;
+      font-size: 34px;
       letter-spacing: 0.03em;
       color: #252a32;
       text-transform: uppercase;
@@ -103,10 +108,11 @@
 
     .s2-block-box {
       position: relative;
-      width: 280px;
-      height: 280px;
+      width: 260px;
+      height: 260px;
     }
 
+    .s2-block-box svg,
     .s2-block-box img {
       position: absolute;
       inset: 0;
@@ -137,16 +143,16 @@
 
     #s2-tag-trap {
       background: #d8754e;
-      color: #f7f4ed;
+      color: #252a32;
       opacity: 0;
     }
 
     #s2-vs-badge {
       position: absolute;
-      left: 472px;
-      top: 790px;
-      width: 84px;
-      height: 84px;
+      left: 460px;
+      top: 795px;
+      width: 80px;
+      height: 80px;
       border-radius: 50%;
       background: #34485d;
       color: #f7f4ed;
@@ -158,6 +164,7 @@
       font-weight: 700;
       font-size: 32px;
       z-index: 8;
+      opacity: 0;
     }
   </style>
 
@@ -168,7 +175,16 @@
       <div id="s2-card-left" class="s2-card">
         <div class="s2-card-title">NORMAL ICE</div>
         <div class="s2-block-box">
-          <img src="assets/ice-block-intact.svg" alt="Normal ice block" />
+          <svg viewBox="0 0 320 320" aria-hidden="true">
+            <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
+            <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
+            <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
+            <line x1="92" y1="84" x2="136" y2="64" stroke="#F7F4ED" stroke-width="6" stroke-linecap="round"/>
+            <line x1="176" y1="118" x2="220" y2="98" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
+          </svg>
         </div>
         <div id="s2-tag-sturdy" class="s2-tag">STURDY</div>
       </div>
@@ -176,7 +192,16 @@
       <div id="s2-card-right" class="s2-card">
         <div class="s2-card-title">BRITTLE ICE</div>
         <div class="s2-block-box">
-          <img src="assets/ice-block-intact.svg" alt="Brittle ice block" />
+          <svg viewBox="0 0 320 320" aria-hidden="true">
+            <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
+            <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
+            <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
+            <line x1="92" y1="84" x2="136" y2="64" stroke="#F7F4ED" stroke-width="6" stroke-linecap="round"/>
+            <line x1="176" y1="118" x2="220" y2="98" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
+          </svg>
           <img id="s2-brittle-crack" src="assets/crack-stage-1.svg" alt="" />
         </div>
         <div id="s2-tag-trap" class="s2-tag">TRAP</div>
@@ -210,11 +235,7 @@
       const tl = gsap.timeline({ paused: true });
 
       tl.set("#s2-camera", { scale: 1.0 }, 0);
-      tl.set("#s2-card-left", { x: -40, opacity: 0.9 }, 0);
-      tl.set("#s2-card-right", { x: 80, opacity: 0 }, 0);
-      tl.set("#s2-vs-badge", { scale: 0.7, opacity: 0 }, 0);
-      tl.set("#s2-brittle-crack", { opacity: 0 }, 0);
-      tl.set("#s2-tag-trap", { opacity: 0, scale: 0.85 }, 0);
+      tl.set("#s2-card-left", { x: -30, opacity: 0.9 }, 0);
 
       // Calm push across whole scene (100% -> 105%)
       tl.fromTo(
@@ -227,7 +248,7 @@
       // Left card settles
       tl.fromTo(
         "#s2-card-left",
-        { x: -40, opacity: 0.9 },
+        { x: -30, opacity: 0.9 },
         { x: 0, opacity: 1, duration: 0.35, ease: "power2.out" },
         0.04
       );
@@ -235,7 +256,7 @@
       // Beat 1 ("brittle"): right card slides in cleanly
       tl.fromTo(
         "#s2-card-right",
-        { x: 80, opacity: 0 },
+        { x: 70, opacity: 0 },
         { x: 0, opacity: 1, duration: 0.32, ease: "power2.out" },
         tBrittle
       );
@@ -250,7 +271,7 @@
       tl.fromTo(
         "#s2-brittle-crack",
         { opacity: 0 },
-        { opacity: 0.65, duration: 0.25, ease: "power2.out" },
+        { opacity: 0.7, duration: 0.25, ease: "power2.out" },
         tNormal
       );
       tl.fromTo(

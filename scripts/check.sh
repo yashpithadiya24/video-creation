@@ -13,6 +13,7 @@ DATA_DIR="${BASE_DIR}/data"
 REPORTS_DIR="${BASE_DIR}/reports"
 FRAMES_DIR="${REPORTS_DIR}/frames"
 RENDERS_DIR="${BASE_DIR}/renders"
+HF="./node_modules/.bin/hyperframes"
 
 mkdir -p "$REPORTS_DIR" "$FRAMES_DIR" "$RENDERS_DIR"
 
@@ -22,7 +23,12 @@ run_checks() {
   python3 scripts/sync_video_data.py "$VIDEO_NAME"
 
   echo ""
-  echo "=== 2. Ensure FFmpeg and HyperFrames browser ==="
+  echo "=== 2. Ensure HyperFrames, FFmpeg, and browser ==="
+  if [ ! -x "$HF" ]; then
+    echo "Installing npm dependencies (hyperframes)..."
+    npm install
+  fi
+
   if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
     if [ "$(id -u)" -eq 0 ]; then
       apt-get update && apt-get install -y ffmpeg
@@ -33,10 +39,12 @@ run_checks() {
     echo "ffmpeg and ffprobe already installed."
   fi
 
-  BROWSER_PATH="$(npx hyperframes browser path 2>/dev/null || true)"
+  echo "Checking HyperFrames browser..."
+  BROWSER_PATH="$("$HF" browser path 2>/dev/null || true)"
   if [ -z "$BROWSER_PATH" ] || [ ! -x "$BROWSER_PATH" ]; then
-    npx hyperframes browser ensure
-    BROWSER_PATH="$(npx hyperframes browser path 2>/dev/null || true)"
+    echo "Installing HyperFrames browser..."
+    "$HF" browser ensure
+    BROWSER_PATH="$("$HF" browser path 2>/dev/null || true)"
   else
     echo "HyperFrames browser already installed at: $BROWSER_PATH"
   fi
@@ -52,14 +60,14 @@ run_checks() {
 
   echo ""
   echo "=== 3. HyperFrames lint ==="
-  npx hyperframes lint "$VIDEO_DIR"
+  "$HF" lint "$VIDEO_DIR"
 
   echo ""
   echo "=== 4. HyperFrames check ==="
-  if npx hyperframes check --help 2>&1 | grep -q -- "--no-browser-gpu"; then
-    npx hyperframes check "$VIDEO_DIR" --safe-zone shorts --no-browser-gpu
+  if "$HF" check --help 2>&1 | grep -q -- "--no-browser-gpu"; then
+    "$HF" check "$VIDEO_DIR" --safe-zone shorts --no-browser-gpu
   else
-    npx hyperframes check "$VIDEO_DIR" --safe-zone shorts
+    "$HF" check "$VIDEO_DIR" --safe-zone shorts
   fi
 
   echo ""
@@ -94,11 +102,11 @@ PY
   echo "Snapshot times (--at): $SNAPSHOT_AT"
   rm -rf "$FRAMES_DIR"
   mkdir -p "$FRAMES_DIR"
-  npx hyperframes snapshot "$VIDEO_DIR" --output "$FRAMES_DIR" --at "$SNAPSHOT_AT"
+  "$HF" snapshot "$VIDEO_DIR" --output "$FRAMES_DIR" --at "$SNAPSHOT_AT"
 
   echo ""
   echo "=== 6. HyperFrames test render (0-3s draft) ==="
-  npx hyperframes render "$VIDEO_DIR" --start 0 --end 3 --quality draft --workers 1 --output "${RENDERS_DIR}/test.mp4"
+  "$HF" render "$VIDEO_DIR" --start 0 --end 3 --quality draft --workers 1 --output "${RENDERS_DIR}/test.mp4"
 
   echo ""
   echo "=== Done ==="

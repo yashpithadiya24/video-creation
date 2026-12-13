@@ -7,11 +7,11 @@
       pointer-events: none;
     }
 
-    /* Safe area: x 80..940, y 200..1500. Captions sit near y 1380. */
+    /* Captions sit near y 1380 per STYLE.md, width inside x 120..880 */
     #cap-band {
       position: absolute;
-      left: 90px;
-      width: 840px;
+      left: 120px;
+      width: 760px;
       top: 1320px;
       height: 170px;
       overflow: visible;
@@ -56,7 +56,7 @@
   </style>
 
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
-    <div id="cap-band" aria-live="off"></div>
+    <div id="cap-band" aria-live="off" data-layout-allow-safe-zone></div>
   </div>
 
   <script>

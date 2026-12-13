@@ -32,9 +32,9 @@
 
     #s5-header {
       position: absolute;
-      left: 90px;
-      top: 220px;
-      width: 840px;
+      left: 120px;
+      top: 290px;
+      width: 760px;
       z-index: 12;
     }
 
@@ -56,22 +56,26 @@
     #s5-headline {
       font-family: "Anton", sans-serif;
       font-weight: 400;
-      font-size: 132px;
-      line-height: 0.96;
+      font-size: 124px;
+      line-height: 1.02;
       letter-spacing: 0.01em;
       color: #252a32;
       text-transform: uppercase;
     }
 
     #s5-headline .accent {
+      display: inline-block;
+      padding: 2px 16px 6px;
+      border-radius: 10px;
+      background: #252a32;
       color: #d8754e;
     }
 
     #s5-canyon {
       position: absolute;
-      left: 90px;
+      left: 110px;
       top: 860px;
-      width: 900px;
+      width: 860px;
       height: 360px;
       border-radius: 20px;
       background: #34485d;
@@ -107,12 +111,12 @@
       opacity: 0;
     }
 
-    #s5-t1 { left: 190px; }
+    #s5-t1 { left: 195px; }
     #s5-t2 { left: 365px; }
-    #s5-t3 { left: 540px; }
-    #s5-t4 { left: 715px; }
+    #s5-t3 { left: 535px; }
+    #s5-t4 { left: 705px; }
 
-    .s5-tile img {
+    .s5-tile svg {
       width: 100%;
       height: 100%;
       display: block;
@@ -120,7 +124,7 @@
 
     #s5-builder-wrap {
       position: absolute;
-      left: 740px;
+      left: 725px;
       top: 560px;
       width: 240px;
       height: 288px;
@@ -135,7 +139,7 @@
 
     #s5-friend-wrap {
       position: absolute;
-      left: 85px;
+      left: 90px;
       top: 560px;
       width: 240px;
       height: 288px;
@@ -150,8 +154,8 @@
 
     #s5-invite-pill {
       position: absolute;
-      left: 545px;
-      top: 515px;
+      left: 485px;
+      top: 525px;
       padding: 10px 22px;
       border-radius: 10px;
       background: #f7f4ed;
@@ -175,10 +179,46 @@
         <div id="s5-cliff-r"></div>
       </div>
 
-      <div id="s5-t1" class="s5-tile"><img src="assets/ice-block-intact.svg" alt="Bridge tile 1" /></div>
-      <div id="s5-t2" class="s5-tile"><img src="assets/ice-block-intact.svg" alt="Bridge tile 2" /></div>
-      <div id="s5-t3" class="s5-tile"><img src="assets/ice-block-intact.svg" alt="Bridge tile 3" /></div>
-      <div id="s5-t4" class="s5-tile"><img src="assets/ice-block-intact.svg" alt="Bridge tile 4" /></div>
+      <div id="s5-t1" class="s5-tile">
+        <svg viewBox="0 0 320 320" aria-hidden="true">
+          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
+          <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
+        </svg>
+      </div>
+      <div id="s5-t2" class="s5-tile">
+        <svg viewBox="0 0 320 320" aria-hidden="true">
+          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
+          <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
+        </svg>
+      </div>
+      <div id="s5-t3" class="s5-tile">
+        <svg viewBox="0 0 320 320" aria-hidden="true">
+          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
+          <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
+        </svg>
+      </div>
+      <div id="s5-t4" class="s5-tile">
+        <svg viewBox="0 0 320 320" aria-hidden="true">
+          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
+          <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
+        </svg>
+      </div>
 
       <div id="s5-friend-wrap">
         <img src="assets/char-friend-walk.svg" alt="Friend stepping onto bridge" />
@@ -210,19 +250,13 @@
       };
 
       const tMake = wTime(55);   // "make"
-      const tBridge = wTime(57); // "bridge"
       const tInvite = wTime(61); // "invite"
-      const tFriend = wTime(63); // "friend"
 
       const tl = gsap.timeline({ paused: true });
 
       tl.set("#s5-camera", { scale: 1.0 }, 0);
-      ["#s5-t1", "#s5-t2", "#s5-t3", "#s5-t4"].forEach((sel) => {
-        tl.set(sel, { y: -60, opacity: 0 }, 0);
-      });
-      tl.set("#s5-friend-wrap", { x: -80, opacity: 0 }, 0);
-      tl.set("#s5-builder-wrap", { x: 40, opacity: 0.9 }, 0);
-      tl.set("#s5-invite-pill", { opacity: 0, y: 12 }, 0);
+      tl.set("#s5-friend-wrap", { x: 0, opacity: 1 }, 0);
+      tl.set("#s5-builder-wrap", { x: 30, opacity: 0.92 }, 0);
 
       // Calm push
       tl.fromTo(
@@ -233,7 +267,7 @@
       );
 
       // Builder settles in
-      tl.fromTo("#s5-builder-wrap", { x: 40, opacity: 0.9 }, { x: 0, opacity: 1, duration: 0.3 }, 0.05);
+      tl.fromTo("#s5-builder-wrap", { x: 30, opacity: 0.92 }, { x: 0, opacity: 1, duration: 0.28 }, 0.04);
 
       // 4 tiles snap across gap between "make" and "bridge"
       const tileIds = ["#s5-t4", "#s5-t3", "#s5-t2", "#s5-t1"];
@@ -247,20 +281,18 @@
         );
       });
 
-      // Invite card callout on "invite"
+      // Invite card callout + Friend walks onto Tile 1
       tl.fromTo(
         "#s5-invite-pill",
         { opacity: 0, y: 12 },
         { opacity: 1, y: 0, duration: 0.22, ease: "back.out(1.6)" },
         tInvite
       );
-
-      // Friend steps onto the bridge on "friend"
       tl.fromTo(
         "#s5-friend-wrap",
-        { x: -80, opacity: 0 },
-        { x: 110, opacity: 1, duration: Math.max(0.35, sDur - tFriend - 0.05), ease: "power2.out" },
-        Math.max(tBridge + 0.15, tFriend - 0.15)
+        { x: 0 },
+        { x: 110, duration: Math.max(0.35, sDur - tInvite - 0.05), ease: "power2.out" },
+        tInvite
       );
 
       window.__timelines = window.__timelines || {};
