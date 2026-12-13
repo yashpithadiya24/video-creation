@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [ $# -lt 1 ]; then
+  echo "Usage: bash scripts/voice.sh <video-name>"
+  exit 1
+fi
+
+VIDEO_NAME="$1"
+
 if ! python3 -c "import ensurepip" >/dev/null 2>&1; then
   if [ "$(id -u)" -eq 0 ]; then
     apt-get update
@@ -19,4 +26,4 @@ fi
 .venv/bin/pip install --upgrade pip
 .venv/bin/pip install edge-tts==7.4.2
 
-.venv/bin/python scripts/voice.py
+.venv/bin/python scripts/voice.py "$VIDEO_NAME"

@@ -1,5 +1,6 @@
-"""Generate voiceover audio, word timings, scene timings, and pace report."""
+"""Generate voiceover audio, word timings, scene timings, and pace report for a named video."""
 
+import argparse
 import asyncio
 import difflib
 import json
@@ -24,63 +25,6 @@ FPS = 30
 TICKS_PER_SECOND = 10_000_000.0
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT_PATH = ROOT / "data" / "script.txt"
-AUDIO_PATH = ROOT / "assets" / "voice.mp3"
-WORDS_PATH = ROOT / "data" / "words.json"
-TIMING_JSON_PATH = ROOT / "data" / "timing.json"
-TIMING_JS_PATH = ROOT / "data" / "timing.js"
-REPORT_PATH = ROOT / "reports" / "voice.txt"
-
-# Scene definitions aligned to sentences in data/script.txt and data/brief.md.
-SCENES = [
-    {
-        "id": "scene1",
-        "title": "IT TALKS BACK",
-        "text": "This secret code makes Rayman call out Ubisoft.",
-    },
-    {
-        "id": "scene2",
-        "title": "18 ARROWS",
-        "text": (
-            "Turn on screen narration. Pause a level. Enter eighteen arrows. "
-            "Suddenly, the narrator stops talking about the game."
-        ),
-    },
-    {
-        "id": "scene3",
-        "title": "JUST PAWNS?",
-        "text": (
-            "It asks if developers are just pawns to throw away. "
-            "Without devs, it says, there are no games."
-        ),
-    },
-    {
-        "id": "scene4",
-        "title": "ENTER AI",
-        "text": (
-            "And AI will never match their love for games. "
-            "Meanwhile, Ubisoft has been pushing hard into AI."
-        ),
-    },
-    {
-        "id": "scene5",
-        "title": "THEY'RE LEAVING",
-        "text": (
-            "At the end, the voice says they are already leaving. "
-            "It sounds like someone quitting, inside a cartoon game."
-        ),
-    },
-    {
-        "id": "scene6",
-        "title": "PATCH INCOMING?",
-        "text": "Ubisoft could patch it out soon.",
-    },
-    {
-        "id": "scene7",
-        "title": "BRAVE OR WRONG?",
-        "text": "So, was it brave or wrong to hide this secret code?",
-    },
-]
 
 _BITRATES_MPEG1_L3 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0]
 _BITRATES_MPEG2_L3 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0]
@@ -328,14 +272,15 @@ def align_segments(
 
 
 def build_scene_timings(
+    scenes_config: list[dict],
     words: list[dict],
     total_duration: float,
 ) -> list[dict]:
     """Build contiguous scene start/end timings from aligned word boundaries."""
-    ranges = align_segments([scene["text"] for scene in SCENES], words)
+    ranges = align_segments([scene["text"] for scene in scenes_config], words)
 
     raw_scenes = []
-    for scene, (w_start, w_end) in zip(SCENES, ranges):
+    for scene, (w_start, w_end) in zip(scenes_config, ranges):
         speech_start = words[w_start]["start"]
         speech_end = words[w_end]["end"]
         raw_scenes.append(
@@ -367,6 +312,7 @@ def build_scene_timings(
 
 
 def write_report(
+    report_path: Path,
     lines: list[str],
     words: list[dict],
     scenes: list[dict],
@@ -421,21 +367,36 @@ def write_report(
     else:
         report_lines.append("None")
 
-    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_PATH.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
 
 
-async def main() -> None:
-    if not SCRIPT_PATH.exists():
-        raise FileNotFoundError(f"Missing script file: {SCRIPT_PATH}")
+async def run_voice(video_name: str) -> None:
+    video_dir = ROOT / "videos" / video_name
+    script_path = video_dir / "script.txt"
+    scenes_path = video_dir / "data" / "scenes.json"
+    audio_path = video_dir / "video" / "assets" / "voice.mp3"
+    words_path = video_dir / "data" / "words.json"
+    timing_json_path = video_dir / "data" / "timing.json"
+    timing_js_path = video_dir / "data" / "timing.js"
+    report_path = video_dir / "reports" / "voice.txt"
+
+    if not script_path.exists():
+        raise FileNotFoundError(f"Missing script file: {script_path}")
+    if not scenes_path.exists():
+        raise FileNotFoundError(f"Missing scenes file: {scenes_path}")
+
+    scenes_config = json.loads(scenes_path.read_text(encoding="utf-8"))
+    if not scenes_config:
+        raise RuntimeError(f"Scenes list is empty: {scenes_path}")
 
     lines = [
         line.strip()
-        for line in SCRIPT_PATH.read_text(encoding="utf-8").splitlines()
+        for line in script_path.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
     if not lines:
-        raise RuntimeError(f"Script is empty: {SCRIPT_PATH}")
+        raise RuntimeError(f"Script is empty: {script_path}")
 
     full_text = " ".join(lines)
     raw_audio, words = await synthesize(full_text)
@@ -445,8 +406,8 @@ async def main() -> None:
     if raw_first_start > MAX_FIRST_WORD_START:
         trim_target = max(0.0, raw_first_start - TARGET_FIRST_WORD_START)
 
-    AUDIO_PATH.parent.mkdir(parents=True, exist_ok=True)
-    trim_applied = trim_leading_audio(raw_audio, trim_target, AUDIO_PATH)
+    audio_path.parent.mkdir(parents=True, exist_ok=True)
+    trim_applied = trim_leading_audio(raw_audio, trim_target, audio_path)
 
     if trim_applied > 0.0:
         for w in words:
@@ -458,11 +419,11 @@ async def main() -> None:
             f"First word starts at {words[0]['start']:.4f}s, exceeding {MAX_FIRST_WORD_START:.2f}s"
         )
 
-    total_duration = get_audio_duration(AUDIO_PATH, words[-1]["end"])
-    scenes = build_scene_timings(words, total_duration)
+    total_duration = get_audio_duration(audio_path, words[-1]["end"])
+    scenes = build_scene_timings(scenes_config, words, total_duration)
 
-    WORDS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    WORDS_PATH.write_text(json.dumps(words, indent=2) + "\n", encoding="utf-8")
+    words_path.parent.mkdir(parents=True, exist_ok=True)
+    words_path.write_text(json.dumps(words, indent=2) + "\n", encoding="utf-8")
 
     timing_data = {
         "voice": VOICE,
@@ -475,15 +436,22 @@ async def main() -> None:
     }
 
     timing_json_str = json.dumps(timing_data, indent=2) + "\n"
-    TIMING_JSON_PATH.write_text(timing_json_str, encoding="utf-8")
-    TIMING_JS_PATH.write_text(
+    timing_json_path.write_text(timing_json_str, encoding="utf-8")
+    timing_js_path.write_text(
         f"window.TIMING = {timing_json_str.rstrip()};\n",
         encoding="utf-8",
     )
 
-    write_report(lines, words, scenes, total_duration, raw_first_start, trim_applied)
-    print(f"Saved {AUDIO_PATH}, {WORDS_PATH}, {TIMING_JSON_PATH}, {TIMING_JS_PATH}, {REPORT_PATH}")
+    write_report(report_path, lines, words, scenes, total_duration, raw_first_start, trim_applied)
+    print(f"Saved {audio_path}, {words_path}, {timing_json_path}, {timing_js_path}, {report_path}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate voiceover and timings for a video.")
+    parser.add_argument("name", help="Video folder name under videos/")
+    args = parser.parse_args()
+    asyncio.run(run_voice(args.name))
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()
