@@ -1,0 +1,190 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f2e9d9;
+    }
+
+    #s6-camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 50%;
+    }
+
+    #s6-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      display: block;
+    }
+
+    #s6-headline {
+      position: absolute;
+      left: 120px;
+      top: 304px;
+      width: 760px;
+      z-index: 12;
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 80px;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #252a32;
+      text-transform: uppercase;
+    }
+
+    #s6-headline .accent {
+      color: #d8754e;
+    }
+
+    #s6-kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #34485d;
+      color: #f7f4ed;
+      border: 3px solid #252a32;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    #s6-code-trace {
+      position: absolute;
+      left: 195px;
+      top: 760px;
+      width: 490px;
+      padding: 18px 24px;
+      border-radius: 12px;
+      background: #f7f4ed;
+      border: 4px dashed #252a32;
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 34px;
+      text-align: center;
+      color: #34485d;
+      z-index: 5;
+    }
+
+    #s6-search-group {
+      position: absolute;
+      left: 250px;
+      top: 470px;
+      width: 560px;
+      height: 520px;
+      z-index: 8;
+    }
+
+    #s6-eraser-wrap {
+      position: absolute;
+      left: 40px;
+      top: 155px;
+      width: 340px;
+      height: 340px;
+      z-index: 7;
+    }
+
+    #s6-hand-wrap {
+      position: absolute;
+      left: 160px;
+      top: 0;
+      width: 390px;
+      height: 390px;
+      z-index: 9;
+    }
+
+    #s6-search-group img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene6" data-width="1080" data-height="1920">
+    <div id="s6-camera">
+      <img id="s6-bg" src="assets/chessboard-office.svg" alt="" />
+
+      <div id="s6-code-trace">SECRET CODE TRACE</div>
+
+      <div id="s6-search-group">
+        <div id="s6-eraser-wrap">
+          <img src="assets/giant-eraser.svg" alt="Giant eraser" />
+        </div>
+        <div id="s6-hand-wrap">
+          <img src="assets/boss-hand.svg" alt="Giant boss hand searching with eraser" />
+        </div>
+      </div>
+    </div>
+
+    <div id="s6-headline">
+      <div id="s6-kicker">EMPTY BOARD</div>
+      <div>PATCH <span class="accent">INCOMING?</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const timing = window.TIMING || {};
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const scene = (timing.scenes || []).find((s) => s.id === "scene6") || {
+        start: 28.3062,
+        duration: 2.1126,
+      };
+      const sStart = Number(scene.start || 28.3062);
+      const sDur = Number(scene.duration || 2.1126);
+      const wTime = (idx, fallback) => {
+        const w = words[idx];
+        return w ? Math.max(0.02, Number(w.start) - sStart) : fallback;
+      };
+
+      const tPatch = wTime(82, 0.99); // "patch"
+      const tSoon = wTime(85, 1.54);  // "soon"
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set("#s6-camera", { scale: 1.03, x: 0, y: 0 }, 0);
+      tl.set("#s6-search-group", { x: 180, y: -40, rotation: 6 }, 0);
+      tl.set("#s6-code-trace", { opacity: 1, clipPath: "inset(0 0% 0 0)" }, 0);
+
+      // Search scan across the empty board
+      tl.fromTo(
+        "#s6-search-group",
+        { x: 180, y: -40, rotation: 6 },
+        { x: 40, y: 20, rotation: 0, duration: Math.max(0.45, tPatch - 0.1), ease: "power2.out" },
+        0.04
+      );
+
+      // Beat ("patch it out"): giant eraser sweeps across and wipes the code trace clean.
+      tl.to(
+        "#s6-search-group",
+        { x: -160, y: 36, rotation: -8, duration: 0.55, ease: "power2.inOut" },
+        tPatch
+      );
+      tl.fromTo(
+        "#s6-code-trace",
+        { clipPath: "inset(0 0% 0 0)", opacity: 1 },
+        { clipPath: "inset(0 100% 0 0)", opacity: 0.15, duration: 0.5, ease: "power2.inOut" },
+        tPatch + 0.05
+      );
+      tl.to(
+        "#s6-search-group",
+        { x: -60, y: 0, rotation: -2, duration: Math.max(0.25, sDur - tSoon - 0.05), ease: "power2.out" },
+        tSoon
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene6"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

@@ -64,7 +64,7 @@ def update_index_timings(timing: dict, words: list[dict]) -> None:
             html,
         )
 
-    # Sync mounted scene hosts
+    # Sync all mounted scene hosts
     for sid, sdata in scenes.items():
         html = re.sub(
             rf'(<div[^>]*id="{sid}"[^>]*data-start=")[^"]*("[^>]*data-duration=")[^"]*(")',
@@ -72,12 +72,21 @@ def update_index_timings(timing: dict, words: list[dict]) -> None:
             html,
         )
 
-    # Sync word-anchored SFX cues if present
+    # Sync all word-anchored SFX cues
     sfx_cues = {
         "sfx-s1-keys": float(words[1]["start"]),      # "secret"
         "sfx-s1-speaker": float(words[4]["start"]),   # "Rayman"
+        "sfx-s2-tick1": float(words[15]["start"]),    # "Enter"
+        "sfx-s2-tick2": float(words[16]["start"]),    # "eighteen"
+        "sfx-s2-tick3": float(words[17]["start"]),    # "arrows"
+        "sfx-s2-chime": float(words[18]["start"]),    # "Suddenly"
+        "sfx-s3-flick": float(words[34]["start"]),    # "throw"
+        "sfx-s4-belt1": float(words[45]["start"]),    # "AI"
+        "sfx-s4-belt2": float(words[53]["start"]),    # "Meanwhile"
         "sfx-s5-slide": float(words[64]["start"]),    # "the" (voice)
         "sfx-s5-stamp": float(words[75]["start"]),    # "quitting"
+        "sfx-s6-wipe": float(words[82]["start"]),     # "patch"
+        "sfx-s7-chime": float(words[89]["start"]),    # "brave"
     }
     for sfx_id, t_start in sfx_cues.items():
         html = re.sub(

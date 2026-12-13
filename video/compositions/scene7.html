@@ -1,0 +1,250 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f2e9d9;
+    }
+
+    #s7-camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 44%;
+    }
+
+    #s7-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Exact desk & prop coordinates matching Scene 1 Frame 0 for seamless loop */
+    #s7-desk-ledge {
+      position: absolute;
+      left: 110px;
+      top: 896px;
+      width: 820px;
+      height: 44px;
+      background: #34485d;
+      border: 4px solid #252a32;
+      border-radius: 12px;
+      z-index: 2;
+    }
+
+    #s7-speaker-wrap {
+      position: absolute;
+      left: 190px;
+      top: 525px;
+      width: 390px;
+      height: 390px;
+      z-index: 5;
+      transform-origin: center 75%;
+    }
+
+    #s7-keys-wrap {
+      position: absolute;
+      left: 515px;
+      top: 610px;
+      width: 345px;
+      height: 345px;
+      z-index: 6;
+      transform-origin: center center;
+    }
+
+    #s7-pawn-wrap {
+      position: absolute;
+      left: 118px;
+      top: 685px;
+      width: 225px;
+      height: 225px;
+      z-index: 7;
+      transform-origin: center bottom;
+    }
+
+    #s7-speaker-wrap img,
+    #s7-keys-wrap img,
+    #s7-pawn-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    #s7-headline {
+      position: absolute;
+      left: 120px;
+      top: 304px;
+      width: 760px;
+      z-index: 12;
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 82px;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #252a32;
+      text-transform: uppercase;
+    }
+
+    #s7-headline .teal {
+      color: #77aaa5;
+    }
+
+    #s7-headline .orange {
+      color: #d8754e;
+    }
+
+    #s7-kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #34485d;
+      color: #f7f4ed;
+      border: 3px solid #252a32;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Loop-handoff headline matching Scene 1 Frame 0 exactly */
+    #s7-loop-headline {
+      position: absolute;
+      left: 120px;
+      top: 304px;
+      width: 760px;
+      z-index: 13;
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 84px;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #252a32;
+      text-transform: uppercase;
+      opacity: 0;
+    }
+
+    #s7-loop-headline .accent {
+      color: #d8754e;
+    }
+
+    #s7-loop-kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #34485d;
+      color: #f7f4ed;
+      border: 3px solid #252a32;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene7" data-width="1080" data-height="1920">
+    <div id="s7-camera">
+      <img id="s7-bg" src="assets/chessboard-office.svg" alt="" />
+      <div id="s7-desk-ledge"></div>
+
+      <div id="s7-speaker-wrap">
+        <img src="assets/desk-speaker.svg" alt="Desk speaker" />
+      </div>
+
+      <div id="s7-keys-wrap">
+        <img src="assets/arrow-keys.svg" alt="Arrow keys" />
+      </div>
+
+      <div id="s7-pawn-wrap">
+        <img src="assets/pawn-worried.svg" alt="Worried developer pawn" />
+      </div>
+    </div>
+
+    <div id="s7-headline">
+      <div id="s7-kicker">YOUR CALL</div>
+      <div><span class="teal">BRAVE</span> OR <span class="orange">WRONG?</span></div>
+    </div>
+
+    <div id="s7-loop-headline">
+      <div id="s7-loop-kicker">SECRET CODE</div>
+      <div>IT <span class="accent">TALKS BACK</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const timing = window.TIMING || {};
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const scene = (timing.scenes || []).find((s) => s.id === "scene7") || {
+        start: 30.4188,
+        duration: 3.5892,
+      };
+      const sStart = Number(scene.start || 30.4188);
+      const sDur = Number(scene.duration || 3.5892);
+      const wTime = (idx, fallback) => {
+        const w = words[idx];
+        return w ? Math.max(0.02, Number(w.start) - sStart) : fallback;
+      };
+
+      const tBrave = wTime(89, 0.82);   // "brave"
+      const tWrong = wTime(91, 1.69);   // "wrong"
+      const tSecret = wTime(95, 2.51);  // "secret"
+      const loopAt = Math.max(tSecret + 0.35, sDur - 0.32);
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set("#s7-camera", { scale: 1.07, x: 10, y: -8 }, 0);
+      tl.set("#s7-speaker-wrap", { scale: 1.04, y: 0 }, 0);
+      tl.set("#s7-keys-wrap", { scale: 1.02, y: 0 }, 0);
+      tl.set("#s7-pawn-wrap", { scale: 1, x: 0, y: 0 }, 0);
+      tl.set("#s7-headline", { opacity: 1 }, 0);
+      tl.set("#s7-loop-headline", { opacity: 0 }, 0);
+
+      // Beat 1 ("brave"): speaker pulses up cleanly.
+      tl.fromTo(
+        "#s7-speaker-wrap",
+        { scale: 1.04 },
+        { scale: 1.12, duration: 0.16, ease: "back.out(1.8)" },
+        tBrave
+      );
+      tl.to("#s7-speaker-wrap", { scale: 1.02, duration: 0.22, ease: "power2.out" }, tBrave + 0.16);
+
+      // Beat 2 ("wrong"): arrow keys tap down firmly.
+      tl.fromTo(
+        "#s7-keys-wrap",
+        { scale: 1.02, y: 0 },
+        { scale: 0.94, y: 10, duration: 0.10, ease: "power2.in" },
+        tWrong
+      );
+      tl.to("#s7-keys-wrap", { scale: 1, y: 0, duration: 0.18, ease: "power2.out" }, tWrong + 0.10);
+
+      // Final settle: return camera, speaker, keys, pawn, and title to exact Scene 1 Frame 0 state.
+      tl.to(
+        "#s7-camera",
+        { scale: 1.03, x: 0, y: 0, duration: Math.max(0.4, sDur - tSecret - 0.06), ease: "power2.inOut" },
+        tSecret
+      );
+      tl.to("#s7-speaker-wrap", { scale: 1, y: 0, duration: 0.3, ease: "power2.inOut" }, tSecret);
+      tl.to("#s7-headline", { opacity: 0, duration: 0.24, ease: "power2.in" }, loopAt);
+      tl.fromTo(
+        "#s7-loop-headline",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.24, ease: "power2.out" },
+        loopAt + 0.04
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene7"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

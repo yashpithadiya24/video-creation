@@ -1,0 +1,282 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f2e9d9;
+    }
+
+    #s4-camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 48%;
+    }
+
+    #s4-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      display: block;
+    }
+
+    #s4-headline {
+      position: absolute;
+      left: 120px;
+      top: 304px;
+      width: 760px;
+      z-index: 12;
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 84px;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #252a32;
+      text-transform: uppercase;
+    }
+
+    #s4-headline .accent {
+      color: #77aaa5;
+    }
+
+    #s4-kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #34485d;
+      color: #f7f4ed;
+      border: 3px solid #252a32;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Conveyor belt across chessboard midground */
+    #s4-belt {
+      position: absolute;
+      left: -40px;
+      top: 860px;
+      width: 1160px;
+      height: 76px;
+      background: #34485d;
+      border-top: 5px solid #252a32;
+      border-bottom: 5px solid #252a32;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    #s4-belt-track {
+      position: absolute;
+      left: -180px;
+      top: 16px;
+      width: 1600px;
+      height: 36px;
+      display: flex;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .belt-slat {
+      width: 46px;
+      height: 16px;
+      border-radius: 6px;
+      background: #b8b1a5;
+      border: 2.5px solid #252a32;
+      flex: 0 0 auto;
+    }
+
+    .robot-slot {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      z-index: 6;
+    }
+
+    #s4-robot-1 {
+      left: 60px;
+      top: 635px;
+    }
+
+    #s4-robot-2 {
+      left: 330px;
+      top: 635px;
+    }
+
+    #s4-robot-3 {
+      left: 600px;
+      top: 635px;
+    }
+
+    #s4-dev-badge {
+      position: absolute;
+      left: 140px;
+      top: 510px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: #d8754e;
+      color: #f7f4ed;
+      border: 4px solid #252a32;
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      z-index: 10;
+      opacity: 0;
+    }
+
+    #s4-push-badge {
+      position: absolute;
+      left: 470px;
+      top: 510px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: #34485d;
+      color: #f7f4ed;
+      border: 4px solid #252a32;
+      font-family: "Montserrat", "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      z-index: 10;
+      opacity: 0;
+    }
+
+    #s4-camera img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    #s4-bg {
+      object-fit: cover;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4" data-width="1080" data-height="1920">
+    <div id="s4-camera">
+      <img id="s4-bg" src="assets/chessboard-office.svg" alt="" />
+
+      <div id="s4-belt">
+        <div id="s4-belt-track">
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+          <div class="belt-slat"></div>
+        </div>
+      </div>
+
+      <div id="s4-robot-1" class="robot-slot">
+        <img src="assets/grey-robot-pawn.svg" alt="Grey robot pawn 1" />
+      </div>
+
+      <div id="s4-robot-2" class="robot-slot">
+        <img src="assets/grey-robot-pawn.svg" alt="Grey robot pawn 2" />
+      </div>
+
+      <div id="s4-robot-3" class="robot-slot">
+        <img src="assets/grey-robot-pawn.svg" alt="Grey robot pawn 3" />
+      </div>
+
+      <div id="s4-dev-badge">NO HEART FOR GAMES</div>
+      <div id="s4-push-badge">AI PUSH</div>
+    </div>
+
+    <div id="s4-headline">
+      <div id="s4-kicker">REPLACEMENT LINE</div>
+      <div>ENTER <span class="accent">AI</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const timing = window.TIMING || {};
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const scene = (timing.scenes || []).find((s) => s.id === "scene4") || {
+        start: 16.1688,
+        duration: 6.0875,
+      };
+      const sStart = Number(scene.start || 16.1688);
+      const sDur = Number(scene.duration || 6.0875);
+      const wTime = (idx, fallback) => {
+        const w = words[idx];
+        return w ? Math.max(0.02, Number(w.start) - sStart) : fallback;
+      };
+
+      const tAI = wTime(45, 0.42);        // "AI"
+      const tLove = wTime(50, 1.62);      // "love"
+      const tMeanwhile = wTime(53, 2.83); // "Meanwhile"
+      const tPush = wTime(57, 4.61);      // "pushing"
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set("#s4-camera", { scale: 1.03, x: 0, y: 0 }, 0);
+      tl.set("#s4-belt-track", { x: 0 }, 0);
+      tl.set("#s4-robot-1", { x: -240, y: 0 }, 0);
+      tl.set("#s4-robot-2", { x: -220, y: 0 }, 0);
+      tl.set("#s4-robot-3", { x: -200, y: 0 }, 0);
+      tl.set("#s4-dev-badge", { opacity: 0, y: 16 }, 0);
+      tl.set("#s4-push-badge", { opacity: 0, y: 16, scale: 0.9 }, 0);
+
+      // Finite steady conveyor belt roll across the full scene.
+      tl.fromTo(
+        "#s4-belt-track",
+        { x: 0 },
+        { x: 220, duration: sDur, ease: "none" },
+        0
+      );
+
+      // Beat 1 ("AI"): robot pawns roll into frame along the belt.
+      tl.fromTo("#s4-robot-1", { x: -240 }, { x: 0, duration: 1.35, ease: "power2.out" }, tAI);
+      tl.fromTo("#s4-robot-2", { x: -220 }, { x: 20, duration: 1.35, ease: "power2.out" }, tAI);
+      tl.fromTo("#s4-robot-3", { x: -200 }, { x: 40, duration: 1.35, ease: "power2.out" }, tAI);
+
+      // Beat 2 ("love for games"): badge notes lack of heart.
+      tl.fromTo(
+        "#s4-dev-badge",
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" },
+        tLove
+      );
+
+      // Beat 3 ("Meanwhile"): second steady march along the belt.
+      tl.to("#s4-robot-1", { x: 110, duration: 1.8, ease: "power1.inOut" }, tMeanwhile);
+      tl.to("#s4-robot-2", { x: 130, duration: 1.8, ease: "power1.inOut" }, tMeanwhile);
+      tl.to("#s4-robot-3", { x: 150, duration: 1.8, ease: "power1.inOut" }, tMeanwhile);
+
+      // Beat 4 ("pushing hard into AI"): push badge + crisp camera zoom-in.
+      tl.fromTo(
+        "#s4-push-badge",
+        { opacity: 0, y: 16, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(1.7)" },
+        tPush
+      );
+      tl.to(
+        "#s4-camera",
+        { scale: 1.09, duration: Math.max(0.4, sDur - tPush - 0.1), ease: "power2.out" },
+        tPush
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene4"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>
