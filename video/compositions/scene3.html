@@ -32,11 +32,12 @@
       z-index: 12;
       font-family: "Montserrat", "Inter", sans-serif;
       font-weight: 900;
-      font-size: 84px;
-      line-height: 0.98;
+      font-size: 70px;
+      line-height: 1.02;
       letter-spacing: -0.03em;
       color: #252a32;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     #s3-headline .accent {
@@ -80,6 +81,7 @@
       left: 590px;
       top: 720px;
       z-index: 5;
+      background: url("assets/pawn-worried.svg") center / contain no-repeat;
     }
 
     #s3-hand-wrap {
@@ -90,6 +92,7 @@
       height: 440px;
       z-index: 9;
       transform-origin: 82% 18%;
+      opacity: 0;
     }
 
     #s3-no-games-card {
@@ -137,9 +140,7 @@
         <img src="assets/pawn-calm.svg" alt="Developer pawn on chessboard" />
       </div>
 
-      <div id="s3-pawn-right" class="pawn-slot">
-        <img src="assets/pawn-worried.svg" alt="Worried developer pawn" />
-      </div>
+      <div id="s3-pawn-right" class="pawn-slot" aria-label="Worried developer pawn"></div>
 
       <div id="s3-hand-wrap">
         <img src="assets/boss-hand.svg" alt="Giant boss hand" />
@@ -175,15 +176,17 @@
       const tWithout = wTime(36, 3.19);   // "Without"
       const tNoGames = wTime(42, 5.21);   // "no"
 
+      // Immediate initial setup before timeline so frame 0 renders clean
+      gsap.set("#s3-camera", { scale: 1.15, x: 0, y: -40 });
+      gsap.set("#s3-hand-wrap", { x: 380, y: -220, rotation: 10, opacity: 0 });
+      gsap.set("#s3-no-games-card", { opacity: 0, y: 20, scale: 0.92 });
+
       const tl = gsap.timeline({ paused: true });
 
       // Start zoomed slightly toward the pawns, pulling back to reveal the chessboard office.
-      tl.set("#s3-camera", { scale: 1.15, x: 0, y: -40 }, 0);
       tl.set("#s3-pawn-left", { x: 0, y: 0 }, 0);
       tl.set("#s3-pawn-center", { x: 0, y: 0, rotation: 0, opacity: 1 }, 0);
       tl.set("#s3-pawn-right", { x: 0, y: 0 }, 0);
-      tl.set("#s3-hand-wrap", { x: 380, y: -220, rotation: 10, opacity: 0 }, 0);
-      tl.set("#s3-no-games-card", { opacity: 0, y: 20, scale: 0.92 }, 0);
 
       // Reveal pull-out onto the chessboard floor
       tl.fromTo(

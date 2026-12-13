@@ -32,11 +32,12 @@
       z-index: 12;
       font-family: "Montserrat", "Inter", sans-serif;
       font-weight: 900;
-      font-size: 84px;
-      line-height: 0.98;
+      font-size: 70px;
+      line-height: 1.02;
       letter-spacing: -0.03em;
       color: #252a32;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     #s4-headline .accent {
@@ -107,11 +108,13 @@
     #s4-robot-2 {
       left: 330px;
       top: 635px;
+      background: url("assets/grey-robot-pawn.svg") center / contain no-repeat;
     }
 
     #s4-robot-3 {
       left: 600px;
       top: 635px;
+      background: url("assets/grey-robot-pawn.svg") center / contain no-repeat;
     }
 
     #s4-dev-badge {
@@ -187,13 +190,9 @@
         <img src="assets/grey-robot-pawn.svg" alt="Grey robot pawn 1" />
       </div>
 
-      <div id="s4-robot-2" class="robot-slot">
-        <img src="assets/grey-robot-pawn.svg" alt="Grey robot pawn 2" />
-      </div>
+      <div id="s4-robot-2" class="robot-slot" aria-label="Grey robot pawn 2"></div>
 
-      <div id="s4-robot-3" class="robot-slot">
-        <img src="assets/grey-robot-pawn.svg" alt="Grey robot pawn 3" />
-      </div>
+      <div id="s4-robot-3" class="robot-slot" aria-label="Grey robot pawn 3"></div>
 
       <div id="s4-dev-badge">NO HEART FOR GAMES</div>
       <div id="s4-push-badge">AI PUSH</div>

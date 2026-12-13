@@ -40,11 +40,12 @@
       z-index: 12;
       font-family: "Montserrat", "Inter", sans-serif;
       font-weight: 900;
-      font-size: 80px;
-      line-height: 0.98;
+      font-size: 70px;
+      line-height: 1.02;
       letter-spacing: -0.03em;
       color: #252a32;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     #s5-headline .accent {
@@ -91,6 +92,7 @@
       width: 225px;
       height: 225px;
       z-index: 3;
+      background: url("assets/pawn-walking-box.svg") center / contain no-repeat;
     }
 
     #s5-walker-front {
@@ -130,9 +132,7 @@
       <div id="s5-camera">
         <img id="s5-bg" src="assets/chessboard-office.svg" alt="" />
 
-        <div id="s5-walker-back">
-          <img src="assets/pawn-walking-box.svg" alt="Developer pawn leaving with box" />
-        </div>
+        <div id="s5-walker-back" aria-label="Developer pawn leaving with box"></div>
 
         <div id="s5-box-left">
           <img src="assets/box.svg" alt="Packed office box" />

@@ -22,8 +22,18 @@ run_checks() {
   BROWSER_PATH="$(npx hyperframes browser path 2>/dev/null || true)"
   if [ -z "$BROWSER_PATH" ] || [ ! -x "$BROWSER_PATH" ]; then
     npx hyperframes browser ensure
+    BROWSER_PATH="$(npx hyperframes browser path 2>/dev/null || true)"
   else
     echo "HyperFrames browser already installed at: $BROWSER_PATH"
+  fi
+
+  if [ -n "$BROWSER_PATH" ] && ldd "$BROWSER_PATH" 2>/dev/null | grep -q "not found"; then
+    echo "Installing missing Chrome shared libraries..."
+    if [ "$(id -u)" -eq 0 ]; then
+      apt-get update && apt-get install -y libnspr4 libnss3 libpango-1.0-0 libcairo2 libexpat1
+    else
+      sudo apt-get update && sudo apt-get install -y libnspr4 libnss3 libpango-1.0-0 libcairo2 libexpat1
+    fi
   fi
 
   echo ""
