@@ -4,210 +4,47 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #161b24;
+      background: #101624;
     }
 
-    #s4-bg {
+    #s4-bg3d {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
       display: block;
-      z-index: 0;
+      z-index: 1;
     }
 
-    .s4-shot {
+    #s4-builder-host {
       position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      z-index: 2;
-    }
-
-    #s4-shot-b {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    #s4-cam-a,
-    #s4-cam-b {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      transform-origin: 50% 45%;
-    }
-
-    /* Beveled stone workshop floor above caption zone y=1140 */
-    #s4-floor-a {
-      position: absolute;
-      left: 90px;
-      top: 830px;
-      width: 900px;
-      height: 165px;
-      z-index: 3;
-    }
-
-    #s4-builder-a {
-      position: absolute;
-      left: 175px;
-      top: 505px;
-      width: 255px;
-      height: 345px;
+      left: 0;
+      top: 0;
+      width: 260px;
+      height: 330px;
       z-index: 6;
-    }
-
-    #s4-blue-a {
-      position: absolute;
-      left: 515px;
-      top: 570px;
-      width: 290px;
-      height: 290px;
-      z-index: 7;
-    }
-
-    /* Shot B/C: Close-up stone channel where water meets side of Blue Ice */
-    #s4-trough-b {
-      position: absolute;
-      left: 90px;
-      top: 785px;
-      width: 900px;
-      height: 185px;
-      z-index: 4;
-    }
-
-    #s4-blue-b {
-      position: absolute;
-      left: 145px;
-      top: 550px;
-      width: 290px;
-      height: 290px;
-      z-index: 7;
-    }
-
-    /* Left edge x=24 of water-stream.svg reaches ~387px right up against #s4-blue-b side */
-    #s4-water-mask {
-      position: absolute;
-      left: 355px;
-      top: 615px;
-      width: 560px;
-      height: 260px;
-      overflow: hidden;
-      z-index: 5;
-    }
-
-    #s4-water-mask img {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    #s4-brittle-result {
-      position: absolute;
-      left: 405px;
-      top: 560px;
-      width: 280px;
-      height: 280px;
-      z-index: 8;
-      opacity: 0;
-    }
-
-    #s4-brittle-result svg,
-    #s4-brittle-result img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
+      pointer-events: none;
     }
 
     #s4-frost-flash {
       position: absolute;
-      left: 365px;
-      top: 515px;
-      width: 360px;
-      height: 360px;
-      z-index: 10;
+      left: 370px;
+      top: 685px;
+      width: 340px;
+      height: 340px;
+      z-index: 9;
       opacity: 0;
       pointer-events: none;
     }
   </style>
 
-  <div id="root" data-composition-id="scene4" data-width="1080" data-height="1920">
-    <!-- Single background media node -->
-    <img id="s4-bg" src="assets/env-ice-cavern.svg" alt="" />
+  <div id="root" data-composition-id="scene4" data-width="1080" data-height="1920" data-duration="6.6125">
+    <canvas id="s4-bg3d" width="1080" height="1920" data-layout-allow-overflow></canvas>
+    <div id="s4-builder-host" data-layout-allow-overflow></div>
 
-    <!-- Shot 4A: Builder placing Blue Ice -->
-    <div id="s4-shot-a" class="s4-shot">
-      <div id="s4-cam-a" data-layout-allow-overflow>
-        <svg id="s4-floor-a" viewBox="0 0 900 165" aria-hidden="true">
-          <polygon points="35,0 865,0 900,36 0,36" fill="#6495D6" stroke="#1A1A1A" stroke-width="5"/>
-          <rect x="0" y="36" width="900" height="129" rx="12" fill="#1F3566" stroke="#1A1A1A" stroke-width="5"/>
-          <line x1="80" y1="82" x2="290" y2="82" stroke="#3B4D7A" stroke-width="6" stroke-linecap="round"/>
-          <line x1="600" y1="112" x2="810" y2="112" stroke="#3B4D7A" stroke-width="6" stroke-linecap="round"/>
-        </svg>
-
-        <svg id="s4-builder-a" viewBox="0 0 260 350" aria-label="Builder placing blue ice">
-          <line x1="108" y1="245" x2="96" y2="330" stroke="#1A1A1A" stroke-width="11" stroke-linecap="round"/>
-          <line x1="152" y1="245" x2="164" y2="330" stroke="#1A1A1A" stroke-width="11" stroke-linecap="round"/>
-          <path d="M170,175 Q225,170 250,152" fill="none" stroke="#1A1A1A" stroke-width="11" stroke-linecap="round"/>
-          <path d="M90,175 Q58,200 64,225" fill="none" stroke="#1A1A1A" stroke-width="11" stroke-linecap="round"/>
-          <rect x="86" y="150" width="88" height="102" rx="22" fill="#E8A84C" stroke="#1A1A1A" stroke-width="7"/>
-          <circle cx="130" cy="94" r="52" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
-          <path d="M74,78 Q130,24 186,78 Z" fill="#D4A843" stroke="#1A1A1A" stroke-width="6"/>
-          <rect x="66" y="72" width="128" height="15" rx="7" fill="#E8A84C" stroke="#1A1A1A" stroke-width="5"/>
-          <ellipse cx="114" cy="98" rx="8" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="117" cy="98" r="4" fill="#1A1A1A"/>
-          <ellipse cx="148" cy="98" rx="8" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="151" cy="98" r="4" fill="#1A1A1A"/>
-          <path d="M114,122 Q132,134 150,120" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-
-        <svg id="s4-blue-a" viewBox="0 0 320 320" aria-label="Blue ice block">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#6495D6" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#2B3B75" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#1F3566" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,52 252,96 160,140 68,96" fill="#8DB4E2" opacity="0.55"/>
-        </svg>
-      </div>
-    </div>
-
-    <!-- Shot 4B & 4C: Water meets Blue Ice side -> turns into Brittle Ice -->
-    <div id="s4-shot-b" class="s4-shot">
-      <div id="s4-cam-b" data-layout-allow-overflow>
-        <svg id="s4-trough-b" viewBox="0 0 900 185" aria-hidden="true">
-          <polygon points="30,0 870,0 900,38 0,38" fill="#6495D6" stroke="#1A1A1A" stroke-width="5"/>
-          <rect x="0" y="38" width="900" height="147" rx="14" fill="#1A2648" stroke="#1A1A1A" stroke-width="5"/>
-          <line x1="90" y1="88" x2="310" y2="88" stroke="#2B3B75" stroke-width="6" stroke-linecap="round"/>
-          <line x1="590" y1="120" x2="810" y2="120" stroke="#2B3B75" stroke-width="6" stroke-linecap="round"/>
-        </svg>
-
-        <svg id="s4-blue-b" viewBox="0 0 320 320" aria-label="Blue ice block">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#6495D6" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#2B3B75" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#1F3566" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,52 252,96 160,140 68,96" fill="#8DB4E2" opacity="0.55"/>
-        </svg>
-
-        <div id="s4-water-mask">
-          <img src="assets/water-stream.svg" alt="Flowing water stream" />
-        </div>
-
-        <div id="s4-brittle-result">
-          <svg viewBox="0 0 320 320" aria-label="Converted brittle ice">
-            <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.45"/>
-          </svg>
-          <img src="assets/crack-stage-1.svg" alt="" />
-        </div>
-
-        <svg id="s4-frost-flash" viewBox="0 0 360 360" aria-hidden="true">
-          <path d="M180,20 L205,145 L330,170 L205,195 L180,320 L155,195 L30,170 L155,145 Z" fill="#FFFFFF" opacity="0.85"/>
-        </svg>
-      </div>
-    </div>
+    <svg id="s4-frost-flash" viewBox="0 0 360 360" aria-hidden="true">
+      <path d="M180,20 L205,145 L330,170 L205,195 L180,320 L155,195 L30,170 L155,145 Z" fill="#FFFFFF" opacity="0.9"/>
+    </svg>
   </div>
 
   <script>
@@ -226,55 +63,140 @@
       const tWater = wTime(40);  // "water" (~2.23s)
       const tBlue = wTime(46);   // "blue" (~3.62s)
       const tTurns = wTime(50);  // "turns" (~5.19s)
-      const tDissolve = Math.max(1.6, tWater - 0.30);
+      const tCutB = Math.max(1.75, tWater - 0.25);
+
+      const builderHost = document.getElementById("s4-builder-host");
+      window.MC2D.mount(builderHost, "builder", "s4b");
+
+      const canvas = document.getElementById("s4-bg3d");
+      const ctx = canvas.getContext("2d");
+
+      const blocksA = [];
+      for (let x = -3; x <= 3; x++) {
+        for (let z = 4; z <= 8; z++) {
+          blocksA.push({ x, y: -0.6, z, type: "grass" });
+        }
+      }
+      blocksA.push({ x: -2.6, y: 0.4, z: 7.4, type: "spruce_log" });
+      blocksA.push({ x: -2.6, y: 1.4, z: 7.4, type: "spruce_leaves" });
+      blocksA.push({ x: -2.6, y: 2.4, z: 7.4, type: "spruce_leaves" });
+      blocksA.push({ x: 0.1, y: 0.4, z: 5.5, sx: 2.8, sy: 0.5, sz: 1.2, type: "stone" });
+
+      const blocksB = [];
+      for (let x = -2.2; x <= 2.6; x += 0.95) {
+        blocksB.push({ x, y: -0.4, z: 5.2, type: "deepslate" });
+        blocksB.push({ x, y: 0.5, z: 6.2, type: "stone" });
+        blocksB.push({ x, y: 0.4, z: 4.2, sx: 0.95, sy: 0.65, sz: 0.6, type: "stone" });
+      }
+      blocksB.push({ x: -0.95, y: 0.55, z: 5.2, type: "blue_ice", highlight: true });
+
+      function easeOut3(u) { return 1 - Math.pow(1 - u, 3); }
+
+      function renderAt(t) {
+        const M = window.MC3D;
+        if (t < tCutB) {
+          const u = M.clamp(t / tCutB, 0, 1);
+          const cam = {
+            x: M.lerp(-0.7, 0.35, u),
+            y: 1.65,
+            z: M.lerp(0.1, 0.85, u),
+            yaw: M.lerp(0.10, -0.06, u),
+            pitch: -0.15,
+            fov: 1050,
+            cx: 540,
+            cy: 840,
+          };
+
+          M.drawSky(ctx, "sunset_cliff", t);
+          const frameBlocks = blocksA.slice();
+          const dropU = M.clamp((t - tBuild + 0.15) / 0.35, 0, 1);
+          const iceY = M.lerp(2.1, 1.15, easeOut3(dropU));
+          frameBlocks.push({ x: 0.7, y: iceY, z: 5.3, type: "blue_ice", highlight: true });
+
+          M.renderBlocks(ctx, cam, frameBlocks, "#24355E", 8, 16);
+          M.drawParticles(ctx, cam, t, "ember", 18, 404);
+          M.drawChasmVignette(ctx);
+
+          builderHost.style.opacity = "1";
+          M.placeOverlayChar(builderHost, -0.85, -0.10, 5.2, cam, 1.0, 0, 0, 0, 260, 330);
+        } else {
+          builderHost.style.opacity = "0";
+          const u = M.clamp((t - tCutB) / Math.max(0.4, tTurns - tCutB), 0, 1);
+          let camX = M.lerp(0.5, 0.05, u);
+          let camY = M.lerp(2.65, 2.35, u);
+          let camZ = M.lerp(0.4, 1.15, u);
+          let pitch = M.lerp(-0.42, -0.40, u);
+
+          if (t >= tTurns) {
+            const uz = easeOut3(M.clamp((t - tTurns) / 0.30, 0, 1));
+            camZ += 1.20 * uz;
+            camY -= 0.35 * uz;
+            camX -= 0.05 * uz;
+            pitch -= 0.04 * uz;
+          }
+
+          const cam = { x: camX, y: camY, z: camZ, yaw: 0.04, pitch, fov: 1080, cx: 540, cy: 820 };
+
+          M.drawSky(ctx, "sunset_cliff", t);
+          const frameBlocks = blocksB.slice();
+
+          const flowU = M.clamp((t - tWater) / Math.max(0.5, tBlue - tWater), 0, 1);
+          const headX = M.lerp(2.55, 0.05, easeOut3(flowU));
+          const waveBob = Math.sin(t * 14) * 0.04;
+
+          for (let wx = 2.45; wx >= headX; wx -= 0.65) {
+            const isContactBlock = wx < 0.55;
+            if (isContactBlock && t >= tTurns) {
+              frameBlocks.push({
+                x: 0.05,
+                y: 0.55,
+                z: 5.2,
+                type: "brittle",
+                crack: 1,
+                highlight: true,
+              });
+            } else {
+              frameBlocks.push({
+                x: wx,
+                y: 0.42 + waveBob * (wx % 1),
+                z: 5.2,
+                sx: 0.85,
+                sy: 0.72,
+                sz: 0.92,
+                type: "water",
+                alpha: 0.92,
+              });
+            }
+          }
+
+          M.renderBlocks(ctx, cam, frameBlocks, "#24355E", 8, 16);
+          M.drawParticles(ctx, cam, t, "frost", 18, 408);
+          M.drawChasmVignette(ctx);
+        }
+      }
 
       const tl = gsap.timeline({ paused: true });
+      const proxy = { p: 0 };
+      tl.to(proxy, {
+        p: 1,
+        duration: sDur,
+        ease: "none",
+        onUpdate: function () { renderAt(tl.time()); },
+      }, 0);
 
-      tl.set("#s4-shot-a", { opacity: 1, visibility: "visible" }, 0);
-      tl.set("#s4-shot-b", { opacity: 0, visibility: "hidden" }, 0);
-      tl.set("#s4-blue-a", { y: -110, opacity: 0.9 }, 0);
-      tl.set("#s4-water-mask", { clipPath: "inset(0 0 0 100%)" }, 0);
-
-      tl.fromTo("#s4-cam-a", { scale: 1.0 }, { scale: 1.07, duration: tDissolve + 0.35, ease: "none" }, 0);
-      tl.to("#s4-blue-a", { y: 0, opacity: 1, duration: 0.30, ease: "back.out(1.4)" }, tBuild);
-
-      // 0.35s cross-dissolve into Shot 4B
-      tl.set("#s4-shot-b", { visibility: "visible" }, tDissolve);
-      tl.to("#s4-shot-a", { opacity: 0, duration: 0.35, ease: "power1.inOut" }, tDissolve);
-      tl.to("#s4-shot-b", { opacity: 1, duration: 0.35, ease: "power1.inOut" }, tDissolve);
-      tl.set("#s4-shot-a", { visibility: "hidden" }, tDissolve + 0.35);
-
-      // Shot 4B: Water surges right up against Blue Ice by tBlue
-      tl.fromTo(
-        "#s4-cam-b",
-        { scale: 1.0 },
-        { scale: 1.06, duration: Math.max(0.4, tTurns - tDissolve), ease: "none" },
-        tDissolve
-      );
-      tl.fromTo(
-        "#s4-water-mask",
-        { clipPath: "inset(0 0 0 100%)" },
-        { clipPath: "inset(0 0 0 0%)", duration: Math.max(0.6, tBlue - tWater), ease: "power2.out" },
-        tWater
-      );
-
-      // Shot 4C: Snap-zoom + frost flash as water freezes into Brittle Ice
-      tl.to("#s4-cam-b", { scale: 1.24, y: -25, duration: 0.28, ease: "power3.out" }, tTurns);
-      tl.to("#s4-cam-b", { scale: 1.28, duration: Math.max(0.2, sDur - tTurns - 0.28), ease: "none" }, tTurns + 0.28);
       tl.fromTo(
         "#s4-frost-flash",
-        { opacity: 0, scale: 0.4, rotation: -15 },
-        { opacity: 1, scale: 1.2, rotation: 20, duration: 0.20, ease: "power2.out" },
+        { opacity: 0, scale: 0.35, rotation: -15 },
+        { opacity: 1, scale: 1.25, rotation: 25, duration: 0.18, ease: "power2.out" },
         tTurns
       );
-      tl.to("#s4-frost-flash", { opacity: 0, duration: 0.22 }, tTurns + 0.20);
-      tl.fromTo(
-        "#s4-brittle-result",
-        { opacity: 0, scale: 0.72 },
-        { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" },
-        tTurns + 0.06
-      );
+      tl.to("#s4-frost-flash", { opacity: 0, duration: 0.24 }, tTurns + 0.18);
 
+      window.addEventListener("hf-seek", (e) => {
+        if (e && e.detail && typeof e.detail.time === "number") renderAt(e.detail.time);
+      });
+
+      renderAt(0);
       window.__timelines = window.__timelines || {};
       window.__timelines["scene4"] = tl;
       tl.seek(0);

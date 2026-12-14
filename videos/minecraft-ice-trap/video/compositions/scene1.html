@@ -4,233 +4,54 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #161b24;
+      background: #090d18;
     }
 
-    #s1-camera {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      transform-origin: 50% 42%;
-    }
-
-    #s1-bg {
+    #s1-bg3d {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
       display: block;
+      z-index: 1;
     }
 
-    /* Stone bridge ledges */
-    .s1-ledge {
+    .s1-char {
       position: absolute;
-      top: 845px;
-      width: 240px;
-      height: 440px;
-      background: #243b6b;
-      border-top: 6px solid #6495d6;
-      z-index: 3;
-    }
-    #s1-ledge-l { left: 0; border-right: 6px solid #1a1a1a; }
-    #s1-ledge-r { right: 0; border-left: 6px solid #1a1a1a; }
-
-    /* Ice bridge tiles */
-    .s1-tile {
-      position: absolute;
-      top: 760px;
-      width: 230px;
-      height: 230px;
-      z-index: 5;
-    }
-    #s1-tile-l { left: 195px; }
-    #s1-tile-r { left: 655px; }
-
-    #s1-tile-mid {
-      position: absolute;
-      left: 425px;
-      top: 760px;
-      width: 230px;
-      height: 230px;
+      left: 0;
+      top: 0;
+      width: 260px;
+      height: 330px;
       z-index: 6;
-      transform-origin: center center;
-    }
-
-    .s1-tile svg,
-    #s1-tile-mid svg,
-    #s1-tile-mid img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    #s1-crack1,
-    #s1-crack3 {
-      opacity: 0;
-    }
-
-    /* Shatter shards */
-    #s1-shards {
-      position: absolute;
-      left: 360px;
-      top: 760px;
-      width: 360px;
-      height: 260px;
-      z-index: 9;
-      opacity: 0;
       pointer-events: none;
     }
 
-    /* Expressive Builder peeking on right ledge */
-    #s1-builder {
-      position: absolute;
-      left: 785px;
-      top: 610px;
-      width: 190px;
-      height: 260px;
-      z-index: 7;
-    }
-
-    /* Expressive Friend standing on center brittle ice */
-    #s1-friend {
-      position: absolute;
-      left: 415px;
-      top: 525px;
-      width: 250px;
-      height: 310px;
-      z-index: 8;
-      transform-origin: center center;
-    }
-
-    /* Anime/cartoon speed-lines overlay on shatter */
     #s1-speedlines {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
-      z-index: 14;
+      z-index: 10;
       opacity: 0;
       pointer-events: none;
     }
   </style>
 
-  <div id="root" data-composition-id="scene1" data-width="1080" data-height="1920">
-    <div id="s1-camera" data-layout-allow-overflow>
-      <img id="s1-bg" src="assets/env-ice-cavern.svg" alt="" />
+  <div id="root" data-composition-id="scene1" data-width="1080" data-height="1920" data-duration="3.0688">
+    <canvas id="s1-bg3d" width="1080" height="1920" data-layout-allow-overflow></canvas>
+    <div id="s1-builder-host" class="s1-char" data-layout-allow-overflow></div>
+    <div id="s1-friend-host" class="s1-char" data-layout-allow-overflow></div>
 
-      <div id="s1-ledge-l" class="s1-ledge"></div>
-      <div id="s1-ledge-r" class="s1-ledge"></div>
-
-      <!-- Smug Builder peeking from right -->
-      <svg id="s1-builder" viewBox="0 0 200 280" aria-label="Builder peeking">
-        <line x1="88" y1="185" x2="78" y2="258" stroke="#1A1A1A" stroke-width="9" stroke-linecap="round"/>
-        <line x1="122" y1="185" x2="132" y2="258" stroke="#1A1A1A" stroke-width="9" stroke-linecap="round"/>
-        <path d="M72,140 Q62,102 42,95" fill="none" stroke="#1A1A1A" stroke-width="9" stroke-linecap="round"/>
-        <rect x="74" y="114" width="60" height="78" rx="18" fill="#E8A84C" stroke="#1A1A1A" stroke-width="6"/>
-        <circle cx="104" cy="76" r="40" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="6"/>
-        <!-- Hard hat -->
-        <path d="M62,62 Q104,22 146,62 Z" fill="#D4A843" stroke="#1A1A1A" stroke-width="5"/>
-        <rect x="56" y="58" width="96" height="12" rx="6" fill="#E8A84C" stroke="#1A1A1A" stroke-width="4"/>
-        <!-- Smug eyes & grin -->
-        <ellipse cx="90" cy="80" rx="7" ry="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
-        <circle cx="88" cy="80" r="3" fill="#1A1A1A"/>
-        <ellipse cx="114" cy="80" rx="7" ry="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
-        <circle cx="112" cy="80" r="3" fill="#1A1A1A"/>
-        <path d="M90,96 Q102,106 116,94" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
-      </svg>
-
-      <!-- Bridge tiles -->
-      <div id="s1-tile-l" class="s1-tile">
-        <svg viewBox="0 0 320 320" aria-hidden="true">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.34"/>
-          <line x1="92" y1="84" x2="136" y2="64" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-        </svg>
-      </div>
-
-      <div id="s1-tile-mid">
-        <svg viewBox="0 0 320 320" aria-hidden="true">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
-          <line x1="92" y1="84" x2="136" y2="64" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-          <line x1="178" y1="114" x2="220" y2="96" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-        <img id="s1-crack1" src="assets/crack-stage-1.svg" alt="" />
-        <img id="s1-crack3" src="assets/crack-stage-3.svg" alt="" />
-      </div>
-
-      <div id="s1-tile-r" class="s1-tile">
-        <svg viewBox="0 0 320 320" aria-hidden="true">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.34"/>
-          <line x1="92" y1="84" x2="136" y2="64" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-        </svg>
-      </div>
-
-      <!-- Ice shards burst -->
-      <svg id="s1-shards" viewBox="0 0 360 260" aria-hidden="true">
-        <polygon points="65,110 95,85 110,120" fill="#8DB4E2" stroke="#1A1A1A" stroke-width="4"/>
-        <polygon points="245,95 285,78 272,118" fill="#77AAA5" stroke="#1A1A1A" stroke-width="4"/>
-        <polygon points="145,165 180,145 175,188" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-        <polygon points="215,170 250,155 240,198" fill="#6495D6" stroke="#1A1A1A" stroke-width="4"/>
-        <polygon points="105,185 130,170 120,210" fill="#77AAA5" stroke="#1A1A1A" stroke-width="4"/>
-      </svg>
-
-      <!-- Expressive 2D stick-style Friend -->
-      <svg id="s1-friend" viewBox="0 0 260 320" aria-label="Friend on brittle ice">
-        <!-- Legs -->
-        <line id="s1-leg-l" x1="108" y1="215" x2="94" y2="288" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <line id="s1-leg-r" x1="152" y1="215" x2="166" y2="288" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <!-- Arms -->
-        <path id="s1-arm-l" d="M90,148 Q56,172 52,198" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <path id="s1-arm-r" d="M170,148 Q204,172 208,198" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <!-- Torso -->
-        <rect x="88" y="130" width="84" height="92" rx="22" fill="#189A82" stroke="#1A1A1A" stroke-width="7"/>
-        <path d="M114,132 L130,158 L146,132" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="4"/>
-        <!-- Head -->
-        <circle cx="130" cy="78" r="52" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
-        <!-- Hair swoosh -->
-        <path d="M84,56 Q106,18 156,28 Q176,34 178,56 Q146,42 126,52 Q104,42 84,56 Z" fill="#5A3E2B" stroke="#1A1A1A" stroke-width="5"/>
-        <!-- Normal vs wide eyes -->
-        <g id="s1-eyes-calm">
-          <ellipse cx="112" cy="80" rx="8" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="112" cy="80" r="4" fill="#1A1A1A"/>
-          <ellipse cx="148" cy="80" rx="8" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="148" cy="80" r="4" fill="#1A1A1A"/>
-          <path d="M116,102 Q130,112 144,102" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
-        </g>
-        <g id="s1-eyes-panic" opacity="0">
-          <circle cx="110" cy="80" r="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="110" cy="82" r="5" fill="#1A1A1A"/>
-          <circle cx="150" cy="80" r="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="150" cy="82" r="5" fill="#1A1A1A"/>
-          <ellipse cx="130" cy="108" rx="11" ry="13" fill="#E07B4F" stroke="#1A1A1A" stroke-width="4"/>
-          <!-- Sweat drop -->
-          <path d="M170,54 Q182,70 170,78 Q158,70 170,54 Z" fill="#8DB4E2" stroke="#1A1A1A" stroke-width="3"/>
-        </g>
-      </svg>
-
-      <!-- Speed lines -->
-      <svg id="s1-speedlines" viewBox="0 0 1080 1920" aria-hidden="true">
-        <g stroke="#FFFFFF" stroke-width="5" opacity="0.65">
-          <line x1="120" y1="220" x2="360" y2="560"/>
-          <line x1="960" y1="220" x2="720" y2="560"/>
-          <line x1="60" y1="680" x2="290" y2="780"/>
-          <line x1="1020" y1="680" x2="790" y2="780"/>
-          <line x1="140" y1="1450" x2="370" y2="1120"/>
-          <line x1="940" y1="1450" x2="710" y2="1120"/>
-        </g>
-      </svg>
-    </div>
+    <svg id="s1-speedlines" viewBox="0 0 1080 1920" aria-hidden="true">
+      <g stroke="#FFFFFF" stroke-width="5" opacity="0.65">
+        <line x1="90" y1="200" x2="360" y2="560"/>
+        <line x1="990" y1="200" x2="720" y2="560"/>
+        <line x1="50" y1="700" x2="290" y2="790"/>
+        <line x1="1030" y1="700" x2="790" y2="790"/>
+        <line x1="120" y1="1500" x2="370" y2="1120"/>
+        <line x1="960" y1="1500" x2="710" y2="1120"/>
+      </g>
+    </svg>
   </div>
 
   <script>
@@ -249,74 +70,149 @@
       const tFloor = wTime(4);    // "floor" (~1.2375s)
       const tBetrays = wTime(6);  // "betrays" (~1.7875s)
 
+      const friendHost = document.getElementById("s1-friend-host");
+      const builderHost = document.getElementById("s1-builder-host");
+      window.MC2D.mount(friendHost, "friend", "s1f");
+      window.MC2D.mount(builderHost, "builder", "s1b");
+
+      const canvas = document.getElementById("s1-bg3d");
+      const ctx = canvas.getContext("2d");
+
+      const staticBlocks = [];
+      for (let z = 3; z <= 9; z++) {
+        for (let y = -3; y <= 0; y++) {
+          staticBlocks.push({ x: -2.4, y, z, type: y === 0 ? "stone" : "deepslate" });
+          staticBlocks.push({ x: -3.4, y, z, type: "deepslate" });
+          staticBlocks.push({ x: 2.4, y, z, type: y === 0 ? "stone" : "deepslate" });
+          staticBlocks.push({ x: 3.4, y, z, type: "deepslate" });
+        }
+      }
+      staticBlocks.push({ x: -2.4, y: 1, z: 6.5, type: "deepslate" });
+      staticBlocks.push({ x: -2.4, y: 2, z: 6.5, type: "glowstone", highlight: true });
+      staticBlocks.push({ x: 2.4, y: 1, z: 6.5, type: "deepslate" });
+      staticBlocks.push({ x: 2.4, y: 2, z: 6.5, type: "glowstone", highlight: true });
+      staticBlocks.push({ x: -1.8, y: 3.6, z: 7.5, sx: 0.7, sy: 1.5, sz: 0.7, type: "ice" });
+      staticBlocks.push({ x: 0.4, y: 4.0, z: 8.2, sx: 0.8, sy: 1.8, sz: 0.8, type: "ice" });
+      staticBlocks.push({ x: 2.0, y: 3.5, z: 7.2, sx: 0.7, sy: 1.4, sz: 0.7, type: "ice" });
+      staticBlocks.push({ x: -1.1, y: 0, z: 5.5, type: "brittle", highlight: true });
+      staticBlocks.push({ x: 1.1, y: 0, z: 5.5, type: "brittle", highlight: true });
+
+      const shardSeeds = [
+        { vx: -1.2, vy: 0.8, vz: -0.3, vr: -5.2 },
+        { vx: 1.3, vy: 0.6, vz: -0.2, vr: 4.8 },
+        { vx: -0.6, vy: 1.1, vz: 0.4, vr: 6.1 },
+        { vx: 0.7, vy: 0.9, vz: 0.3, vr: -4.4 },
+        { vx: 0.1, vy: 0.4, vz: -0.5, vr: 3.9 },
+      ];
+
+      function easeOut3(u) { return 1 - Math.pow(1 - u, 3); }
+      function easeIn2(u) { return u * u; }
+
+      function renderAt(t) {
+        const M = window.MC3D;
+        let camZ = 0.25 + t * 0.25;
+        let camY = 1.45;
+        let camX = Math.sin(t * 1.4) * 0.12;
+        let pitch = -0.15;
+        let yaw = 0.05 - t * 0.02;
+        let roll = 0;
+
+        if (t >= tZoom) {
+          const u = M.clamp((t - tZoom) / 0.36, 0, 1);
+          const e = easeOut3(u);
+          camZ = M.lerp(0.41, 2.15, e);
+          camY = M.lerp(1.45, 1.22, e);
+          pitch = M.lerp(-0.15, -0.10, e);
+          yaw = M.lerp(0.037, -0.02, e);
+        }
+
+        if (t >= tBetrays && t < tBetrays + 0.34) {
+          const st = t - tBetrays;
+          camX += Math.sin(st * 65) * 0.14 * (1 - st / 0.34);
+          camY += Math.cos(st * 55) * 0.10 * (1 - st / 0.34);
+          roll = Math.sin(st * 70) * 0.03 * (1 - st / 0.34);
+        }
+
+        const cam = { x: camX, y: camY, z: camZ, yaw, pitch, roll, fov: 1080, cx: 540, cy: 820 };
+
+        M.drawSky(ctx, "cavern", t);
+        M.drawTorchLight(ctx, cam, -2.4, 2.3, 6.5, t);
+        M.drawTorchLight(ctx, cam, 2.4, 2.3, 6.5, t);
+
+        const frameBlocks = staticBlocks.slice();
+
+        if (t < tBetrays) {
+          const sag = t >= tFloor ? M.clamp((t - tFloor) / 0.12, 0, 1) * 0.10 : 0;
+          frameBlocks.push({
+            x: 0,
+            y: -sag,
+            z: 5.5,
+            type: "brittle",
+            crack: t >= tFloor ? 1 : 0,
+            highlight: true,
+          });
+        } else {
+          const dt = t - tBetrays;
+          for (let i = 0; i < shardSeeds.length; i++) {
+            const s = shardSeeds[i];
+            frameBlocks.push({
+              x: s.vx * dt,
+              y: 0.1 + s.vy * dt - 4.8 * dt * dt,
+              z: 5.5 + s.vz * dt,
+              sx: 0.34,
+              sy: 0.34,
+              sz: 0.34,
+              rotY: s.vr * dt,
+              rotZ: s.vr * 0.7 * dt,
+              type: "brittle",
+              crack: 3,
+              alpha: M.clamp(1 - dt * 1.1, 0.15, 1),
+            });
+          }
+        }
+
+        M.renderBlocks(ctx, cam, frameBlocks, "#0B1020", 7.5, 15);
+        M.drawParticles(ctx, cam, t, "frost", 24, 101);
+        M.drawTorchLight(ctx, cam, -2.4, 2.3, 6.5, t, "rgba(255,215,120,0.32)");
+        M.drawTorchLight(ctx, cam, 2.4, 2.3, 6.5, t, "rgba(255,215,120,0.32)");
+        M.drawChasmVignette(ctx);
+
+        M.placeOverlayChar(builderHost, 2.35, 0.50, 5.5, cam, 0.96, 0, 0, 0, 260, 330);
+
+        let friendY = 0.50 + Math.sin(t * 7) * 0.03;
+        let friendRot = 0;
+        if (t >= tFloor && t < tBetrays) {
+          friendY -= 0.10;
+          friendRot = -4;
+        } else if (t >= tBetrays) {
+          const dt = t - tBetrays;
+          friendY = 0.40 - 3.0 * easeIn2(M.clamp(dt / 0.55, 0, 1));
+          friendRot = -24 * M.clamp(dt / 0.4, 0, 1);
+        }
+        M.placeOverlayChar(friendHost, 0.0, friendY, 5.5, cam, 1.0, 0, 0, friendRot, 260, 330);
+      }
+
       const tl = gsap.timeline({ paused: true });
+      const proxy = { p: 0 };
+      tl.to(proxy, {
+        p: 1,
+        duration: sDur,
+        ease: "none",
+        onUpdate: function () { renderAt(tl.time()); },
+      }, 0);
 
-      // Frame 0 already live (no fade-in)
-      tl.set("#s1-camera", { scale: 1.0, x: 0, y: 0 }, 0);
-      tl.set("#s1-friend", { y: 0, rotation: 0 }, 0);
-      tl.set("#s1-tile-mid", { y: 0, rotation: 0, opacity: 1 }, 0);
-      tl.set("#s1-crack1", { opacity: 0 }, 0);
-      tl.set("#s1-crack3", { opacity: 0 }, 0);
+      tl.fromTo("#s1f-face-calm", { opacity: 1 }, { opacity: 0, duration: 0.04 }, tZoom + 0.22);
+      tl.fromTo("#s1f-face-panic", { opacity: 0 }, { opacity: 1, duration: 0.04 }, tZoom + 0.22);
+      tl.fromTo("#s1f-arm-l", { attr: { d: "M88,154 Q52,174 48,205" } }, { attr: { d: "M88,154 Q46,112 42,74" }, duration: 0.18 }, tBetrays);
+      tl.fromTo("#s1f-arm-r", { attr: { d: "M172,154 Q208,174 212,205" } }, { attr: { d: "M172,154 Q214,112 218,74" }, duration: 0.18 }, tBetrays);
+      tl.to("#s1-speedlines", { opacity: 0.9, duration: 0.06 }, tBetrays);
+      tl.to("#s1-speedlines", { opacity: 0, duration: 0.28 }, tBetrays + 0.18);
 
-      // Gentle live motion 0.0 -> 0.65s
-      tl.to("#s1-friend", { y: -8, duration: 0.30, ease: "power1.out" }, 0.05);
-      tl.to("#s1-friend", { y: 0, duration: 0.30, ease: "power1.in" }, 0.35);
+      window.addEventListener("hf-seek", (e) => {
+        if (e && e.detail && typeof e.detail.time === "number") renderAt(e.detail.time);
+      });
 
-      // Ref-style fast ~0.35s whip-zoom into Friend + brittle tile around 0.65s
-      tl.fromTo(
-        "#s1-camera",
-        { scale: 1.0, x: 0, y: 0 },
-        { scale: 1.42, x: 0, y: -25, duration: 0.35, ease: "power3.out" },
-        tZoom
-      );
-
-      // Eyes widen in panic on zoom arrival
-      tl.fromTo("#s1-eyes-calm", { opacity: 1 }, { opacity: 0, duration: 0.04 }, tZoom + 0.25);
-      tl.fromTo("#s1-eyes-panic", { opacity: 0 }, { opacity: 1, duration: 0.04 }, tZoom + 0.25);
-
-      // "floor": hairline crack snaps + tile sags
-      tl.to("#s1-crack1", { opacity: 1, duration: 0.06 }, tFloor);
-      tl.to("#s1-tile-mid", { y: 16, duration: 0.14, ease: "power2.out" }, tFloor);
-      tl.to("#s1-friend", { y: 18, rotation: -5, duration: 0.14, ease: "power2.out" }, tFloor);
-
-      // "betrays": full shatter + fall + 0.30s impact camera shake
-      tl.to("#s1-crack3", { opacity: 1, duration: 0.05 }, tBetrays);
-      tl.to("#s1-speedlines", { opacity: 0.9, duration: 0.08 }, tBetrays);
-      tl.to("#s1-speedlines", { opacity: 0, duration: 0.30 }, tBetrays + 0.18);
-      tl.fromTo(
-        "#s1-shards",
-        { opacity: 0, scale: 0.7, y: 0 },
-        { opacity: 1, scale: 1.25, y: 100, duration: 0.34, ease: "power2.out" },
-        tBetrays
-      );
-      tl.to("#s1-shards", { opacity: 0, duration: 0.15 }, tBetrays + 0.34);
-
-      tl.to(
-        "#s1-tile-mid",
-        { y: 245, rotation: 18, opacity: 0.15, duration: 0.40, ease: "power2.in" },
-        tBetrays + 0.04
-      );
-      tl.to(
-        "#s1-friend",
-        { y: 235, rotation: -22, duration: 0.42, ease: "power2.in" },
-        tBetrays + 0.04
-      );
-
-      // 0.30s camera impact shake
-      tl.to("#s1-camera", { x: -16, y: -12, duration: 0.06 }, tBetrays);
-      tl.to("#s1-camera", { x: 16, y: -38, duration: 0.06 }, tBetrays + 0.06);
-      tl.to("#s1-camera", { x: -10, y: -20, duration: 0.06 }, tBetrays + 0.12);
-      tl.to("#s1-camera", { x: 8, y: -30, duration: 0.06 }, tBetrays + 0.18);
-      tl.to("#s1-camera", { x: 0, y: -25, duration: 0.08 }, tBetrays + 0.24);
-
-      // Whip-zoom out into Scene 2
-      const whipAt = Math.max(tBetrays + 0.45, sDur - 0.22);
-      tl.to(
-        "#s1-camera",
-        { scale: 1.95, x: -180, duration: Math.max(0.14, sDur - whipAt), ease: "power3.in" },
-        whipAt
-      );
-
+      renderAt(0);
       window.__timelines = window.__timelines || {};
       window.__timelines["scene1"] = tl;
       tl.seek(0);

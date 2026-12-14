@@ -4,235 +4,46 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #111626;
+      background: #0b0e18;
     }
 
-    #s6-bg {
+    #s6-bg3d {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
       display: block;
-      z-index: 0;
+      z-index: 1;
     }
 
-    .s6-shot {
+    .s6-char {
       position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      z-index: 2;
-    }
-
-    #s6-shot-b,
-    #s6-shot-c {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    #s6-cam-a,
-    #s6-cam-b,
-    #s6-cam-c {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      transform-origin: 50% 45%;
-    }
-
-    /* Shot 6A: Grounded cavern ledge + Builder shock closeup */
-    #s6-floor-a {
-      position: absolute;
-      left: 120px;
-      top: 840px;
-      width: 840px;
-      height: 155px;
-      z-index: 3;
-    }
-
-    #s6-builder-shock {
-      position: absolute;
-      left: 340px;
-      top: 390px;
-      width: 400px;
-      height: 495px;
+      left: 0;
+      top: 0;
+      width: 260px;
+      height: 330px;
       z-index: 6;
+      pointer-events: none;
     }
 
-    /* Shot 6B: Frostbite hero close-up */
-    #s6-frostbite-hero {
-      position: absolute;
-      left: 290px;
-      top: 390px;
-      width: 500px;
-      height: 580px;
-      z-index: 7;
+    #s6-frostbite-hero-host,
+    #s6-frostbite-walk-host {
+      width: 280px;
+      height: 350px;
+      opacity: 0;
     }
 
-    /* Shot 6C: Side-tracking bridge march */
-    .s6-cliff {
-      position: absolute;
-      top: 845px;
-      width: 180px;
-      height: 450px;
-      background: #1f3566;
-      border-top: 6px solid #6495d6;
-      z-index: 3;
-    }
-    #s6-cliff-l { left: 0; border-right: 6px solid #1a1a1a; }
-    #s6-cliff-r { right: 0; border-left: 6px solid #1a1a1a; }
-
-    .s6-tile {
-      position: absolute;
-      top: 785px;
-      width: 195px;
-      height: 195px;
-      z-index: 5;
-    }
-    #s6-t1 { left: 155px; }
-    #s6-t2 { left: 345px; }
-    #s6-t3 { left: 535px; }
-    #s6-t4 { left: 725px; }
-
-    .s6-tile svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    #s6-frostbite-walk {
-      position: absolute;
-      left: 85px;
-      top: 495px;
-      width: 265px;
-      height: 325px;
-      z-index: 8;
-    }
-
-    #s6-builder-watch {
-      position: absolute;
-      left: 845px;
-      top: 575px;
-      width: 205px;
-      height: 270px;
-      z-index: 7;
+    #s6-builder-watch-host {
+      opacity: 0;
     }
   </style>
 
-  <div id="root" data-composition-id="scene6" data-width="1080" data-height="1920">
-    <!-- Single background media node -->
-    <img id="s6-bg" src="assets/env-ice-cavern.svg" alt="" />
-
-    <!-- Shot 6A: Builder shock reaction -->
-    <div id="s6-shot-a" class="s6-shot">
-      <div id="s6-cam-a" data-layout-allow-overflow>
-        <svg id="s6-floor-a" viewBox="0 0 840 155" aria-hidden="true">
-          <polygon points="35,0 805,0 840,35 0,35" fill="#6495D6" stroke="#1A1A1A" stroke-width="5"/>
-          <rect x="0" y="35" width="840" height="120" rx="12" fill="#1F3566" stroke="#1A1A1A" stroke-width="5"/>
-        </svg>
-
-        <svg id="s6-builder-shock" viewBox="0 0 300 380" aria-label="Shocked builder">
-          <line x1="122" y1="285" x2="108" y2="365" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round"/>
-          <line x1="178" y1="285" x2="192" y2="365" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round"/>
-          <rect x="92" y="175" width="116" height="122" rx="28" fill="#E8A84C" stroke="#1A1A1A" stroke-width="8"/>
-          <path d="M92,202 Q42,174 47,132" fill="none" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round"/>
-          <path d="M208,202 Q258,174 253,132" fill="none" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round"/>
-          <circle id="s6-head-a" cx="150" cy="108" r="68" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="8"/>
-          <path d="M74,84 Q150,18 226,84 Z" fill="#D4A843" stroke="#1A1A1A" stroke-width="7"/>
-          <rect x="64" y="76" width="172" height="18" rx="8" fill="#E8A84C" stroke="#1A1A1A" stroke-width="6"/>
-          <circle cx="126" cy="114" r="18" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="5"/>
-          <circle cx="126" cy="116" r="6" fill="#1A1A1A"/>
-          <circle cx="174" cy="114" r="18" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="5"/>
-          <circle cx="174" cy="116" r="6" fill="#1A1A1A"/>
-          <ellipse cx="150" cy="148" rx="16" ry="18" fill="#E07B4F" stroke="#1A1A1A" stroke-width="5"/>
-          <path id="s6-sweat-a" d="M212,74 Q226,94 212,104 Q198,94 212,74 Z" fill="#8DB4E2" stroke="#1A1A1A" stroke-width="4" opacity="0"/>
-        </svg>
-      </div>
-    </div>
-
-    <!-- Shot 6B: Frostbite hero reveal -->
-    <div id="s6-shot-b" class="s6-shot">
-      <div id="s6-cam-b" data-layout-allow-overflow>
-        <svg id="s6-frostbite-hero" viewBox="0 0 340 400" aria-label="Frostbite ice zombie">
-          <ellipse cx="170" cy="360" rx="125" ry="26" fill="#8DB4E2" opacity="0.35"/>
-          <polygon points="105,175 235,175 242,320 205,302 180,324 148,304 118,324 98,306" fill="#2B3B75" stroke="#1A1A1A" stroke-width="7" stroke-linejoin="round"/>
-          <polygon points="130,190 210,190 198,255 144,242" fill="#77AAA5" opacity="0.85"/>
-          <path d="M105,195 L42,175" fill="none" stroke="#1A1A1A" stroke-width="14" stroke-linecap="round"/>
-          <path d="M235,195 L298,175" fill="none" stroke="#1A1A1A" stroke-width="14" stroke-linecap="round"/>
-          <circle cx="170" cy="108" r="64" fill="#77AAA5" stroke="#1A1A1A" stroke-width="7"/>
-          <polygon points="102,92 102,48 140,22 170,52 204,18 238,48 238,92 204,74 170,90 136,74" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
-          <rect x="132" y="102" width="24" height="16" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <rect x="184" y="102" width="24" height="16" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <path d="M142,140 Q170,130 198,140" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </div>
-
-    <!-- Shot 6C: Frostbite walks straight across unbroken brittle ice -->
-    <div id="s6-shot-c" class="s6-shot">
-      <div id="s6-cam-c" data-layout-allow-overflow>
-        <div id="s6-cliff-l" class="s6-cliff"></div>
-        <div id="s6-cliff-r" class="s6-cliff"></div>
-
-        <div id="s6-t1" class="s6-tile">
-          <svg viewBox="0 0 320 320" aria-hidden="true">
-            <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
-          </svg>
-        </div>
-        <div id="s6-t2" class="s6-tile">
-          <svg viewBox="0 0 320 320" aria-hidden="true">
-            <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
-          </svg>
-        </div>
-        <div id="s6-t3" class="s6-tile">
-          <svg viewBox="0 0 320 320" aria-hidden="true">
-            <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
-          </svg>
-        </div>
-        <div id="s6-t4" class="s6-tile">
-          <svg viewBox="0 0 320 320" aria-hidden="true">
-            <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
-          </svg>
-        </div>
-
-        <svg id="s6-builder-watch" viewBox="0 0 240 310" aria-label="Stunned builder">
-          <line x1="100" y1="210" x2="90" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-          <line x1="142" y1="210" x2="152" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-          <rect x="80" y="128" width="80" height="88" rx="20" fill="#E8A84C" stroke="#1A1A1A" stroke-width="7"/>
-          <circle cx="120" cy="76" r="48" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
-          <path d="M68,62 Q120,12 172,62 Z" fill="#D4A843" stroke="#1A1A1A" stroke-width="5"/>
-          <rect x="62" y="58" width="116" height="14" rx="7" fill="#E8A84C" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="102" cy="78" r="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="100" cy="78" r="4" fill="#1A1A1A"/>
-          <circle cx="134" cy="78" r="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="132" cy="78" r="4" fill="#1A1A1A"/>
-          <ellipse cx="118" cy="102" rx="9" ry="11" fill="#E07B4F" stroke="#1A1A1A" stroke-width="4"/>
-        </svg>
-
-        <svg id="s6-frostbite-walk" viewBox="0 0 340 400" aria-label="Frostbite walking unbroken across ice">
-          <line x1="145" y1="295" x2="130" y2="375" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round"/>
-          <line x1="195" y1="295" x2="215" y2="375" stroke="#1A1A1A" stroke-width="12" stroke-linecap="round"/>
-          <polygon points="115,175 225,175 232,300 198,284 175,304 148,286 122,304 108,288" fill="#2B3B75" stroke="#1A1A1A" stroke-width="7" stroke-linejoin="round"/>
-          <path d="M225,190 L292,178" fill="none" stroke="#1A1A1A" stroke-width="13" stroke-linecap="round"/>
-          <circle cx="170" cy="108" r="58" fill="#77AAA5" stroke="#1A1A1A" stroke-width="7"/>
-          <polygon points="108,92 108,52 144,26 170,56 202,22 232,52 232,92 200,76 170,92 138,76" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
-          <rect x="164" y="100" width="22" height="14" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
-          <rect x="198" y="100" width="22" height="14" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
-        </svg>
-      </div>
-    </div>
+  <div id="root" data-composition-id="scene6" data-width="1080" data-height="1920" data-duration="6.4876">
+    <canvas id="s6-bg3d" width="1080" height="1920" data-layout-allow-overflow></canvas>
+    <div id="s6-builder-shock-host" class="s6-char" data-layout-allow-overflow></div>
+    <div id="s6-frostbite-hero-host" class="s6-char" data-layout-allow-overflow></div>
+    <div id="s6-builder-watch-host" class="s6-char" data-layout-allow-overflow></div>
+    <div id="s6-frostbite-walk-host" class="s6-char" data-layout-allow-overflow></div>
   </div>
 
   <script>
@@ -250,64 +61,168 @@
       const tRuins = wTime(67);     // "ruins" (~0.83s)
       const tFrostbite = wTime(70); // "frostbite" (~2.23s)
       const tWalks = wTime(75);     // "walks" (~4.36s)
-      const tDissolveB = Math.max(1.5, tFrostbite - 0.35);
+      const tCutB = Math.max(1.55, tFrostbite - 0.30);
+      const tCutC = Math.max(tCutB + 0.9, tWalks - 0.25);
 
-      const tl = gsap.timeline({ paused: true });
+      const bShock = document.getElementById("s6-builder-shock-host");
+      const fHero = document.getElementById("s6-frostbite-hero-host");
+      const bWatch = document.getElementById("s6-builder-watch-host");
+      const fWalk = document.getElementById("s6-frostbite-walk-host");
 
-      tl.set("#s6-shot-a", { opacity: 1, visibility: "visible" }, 0);
-      tl.set("#s6-shot-b", { opacity: 0, visibility: "hidden" }, 0);
-      tl.set("#s6-shot-c", { opacity: 0, visibility: "hidden" }, 0);
-      tl.set("#s6-head-a", { fill: "#F5F5F5" }, 0);
+      window.MC2D.mount(bShock, "builder", "s6bs");
+      window.MC2D.mount(fHero, "frostbite", "s6fh");
+      window.MC2D.mount(bWatch, "builder", "s6bw");
+      window.MC2D.mount(fWalk, "frostbite", "s6fw");
 
-      tl.fromTo("#s6-cam-a", { scale: 1.0 }, { scale: 1.12, duration: tDissolveB + 0.25, ease: "none" }, 0);
-      tl.to("#s6-head-a", { fill: "#6D2B8C", duration: 0.22 }, tRuins);
-      tl.fromTo("#s6-sweat-a", { opacity: 0 }, { opacity: 1, duration: 0.14 }, tRuins);
-      tl.to("#s6-cam-a", { x: -16, duration: 0.06 }, tRuins);
-      tl.to("#s6-cam-a", { x: 16, duration: 0.06 }, tRuins + 0.06);
-      tl.to("#s6-cam-a", { x: -10, duration: 0.06 }, tRuins + 0.12);
-      tl.to("#s6-cam-a", { x: 0, duration: 0.08 }, tRuins + 0.18);
+      const canvas = document.getElementById("s6-bg3d");
+      const ctx = canvas.getContext("2d");
 
-      // 0.35s cross-dissolve to Shot 6B: Frostbite hero reveal
-      tl.set("#s6-shot-b", { visibility: "visible" }, tDissolveB);
-      tl.to("#s6-shot-a", { opacity: 0, duration: 0.35, ease: "power1.inOut" }, tDissolveB);
-      tl.to("#s6-shot-b", { opacity: 1, duration: 0.35, ease: "power1.inOut" }, tDissolveB);
-      tl.set("#s6-shot-a", { visibility: "hidden" }, tDissolveB + 0.35);
+      const blocksA = [];
+      for (let x = -2.5; x <= 2.5; x += 1) {
+        for (let z = 3.8; z <= 6.8; z += 1) {
+          blocksA.push({ x, y: -0.6, z, type: "deepslate" });
+        }
+      }
+      blocksA.push({ x: -1.8, y: 0.4, z: 5.5, type: "glowstone", highlight: true });
+      blocksA.push({ x: 1.8, y: 0.4, z: 5.5, type: "glowstone", highlight: true });
 
-      tl.fromTo(
-        "#s6-cam-b",
-        { scale: 1.0 },
-        { scale: 1.15, duration: Math.max(0.4, tWalks - tDissolveB), ease: "none" },
-        tDissolveB
-      );
-      tl.fromTo(
-        "#s6-frostbite-hero",
-        { y: 40, scale: 0.92 },
-        { y: 0, scale: 1.0, duration: 0.45, ease: "power2.out" },
-        tDissolveB + 0.10
-      );
+      const blocksB = [];
+      for (let x = -2.5; x <= 2.5; x += 1) {
+        for (let z = 3.8; z <= 6.8; z += 1) {
+          blocksB.push({ x, y: -0.6, z, type: "blue_ice" });
+        }
+      }
+      blocksB.push({ x: -1.7, y: 0.6, z: 5.6, sx: 0.7, sy: 1.7, sz: 0.7, type: "ice" });
+      blocksB.push({ x: 1.7, y: 0.8, z: 5.8, sx: 0.8, sy: 2.0, sz: 0.8, type: "ice" });
 
-      // Hard cut to Shot 6C: Frostbite casually walks across all 4 tiles unbroken
-      const cutC = Math.max(tDissolveB + 0.8, tWalks - 0.18);
-      tl.set("#s6-shot-b", { opacity: 0, visibility: "hidden" }, cutC);
-      tl.set("#s6-shot-c", { opacity: 1, visibility: "visible" }, cutC);
-      tl.set("#s6-frostbite-walk", { x: -60, y: 0 }, cutC);
+      const blocksC = [];
+      for (let z = 4; z <= 8; z++) {
+        for (let y = -3; y <= 0; y++) {
+          blocksC.push({ x: -2.7, y, z, type: y === 0 ? "stone" : "deepslate" });
+          blocksC.push({ x: 2.7, y, z, type: y === 0 ? "stone" : "deepslate" });
+        }
+      }
+      blocksC.push({ x: -2.7, y: 1.5, z: 6.5, type: "glowstone", highlight: true });
+      blocksC.push({ x: 2.7, y: 1.5, z: 6.5, type: "glowstone", highlight: true });
 
-      const walkEnd = Math.max(tWalks + 0.8, sDur - 0.12);
-      tl.fromTo(
-        "#s6-cam-c",
-        { scale: 1.0, x: 25 },
-        { scale: 1.08, x: -20, duration: Math.max(0.4, sDur - cutC), ease: "none" },
-        cutC
-      );
-      tl.to("#s6-frostbite-walk", { x: 540, duration: walkEnd - cutC, ease: "none" }, cutC);
+      function renderAt(t) {
+        const M = window.MC3D;
+        if (t < tCutB) {
+          const u = M.clamp(t / tCutB, 0, 1);
+          let camX = 0;
+          let camY = M.lerp(1.45, 1.30, u);
+          let camZ = M.lerp(0.1, 1.35, u);
+          let roll = 0;
+          if (t >= tRuins && t < tRuins + 0.34) {
+            const st = t - tRuins;
+            camX = Math.sin(st * 65) * 0.14 * (1 - st / 0.34);
+            roll = Math.cos(st * 60) * 0.03 * (1 - st / 0.34);
+          }
+          const cam = { x: camX, y: camY, z: camZ, yaw: 0, pitch: -0.10, roll, fov: 1080, cx: 540, cy: 840 };
 
-      const stepSpan = (walkEnd - cutC) / 3;
-      for (let i = 0; i < 3; i++) {
-        const st = cutC + i * stepSpan;
-        tl.to("#s6-frostbite-walk", { y: -16, duration: stepSpan * 0.45, ease: "power1.out" }, st);
-        tl.to("#s6-frostbite-walk", { y: 0, duration: stepSpan * 0.45, ease: "power1.in" }, st + stepSpan * 0.45);
+          M.drawSky(ctx, "storm_twilight", t);
+          M.drawTorchLight(ctx, cam, -1.8, 0.9, 5.5, t);
+          M.drawTorchLight(ctx, cam, 1.8, 0.9, 5.5, t);
+          M.renderBlocks(ctx, cam, blocksA, "#161B2E", 7, 15);
+          M.drawParticles(ctx, cam, t, "ember", 16, 601);
+          M.drawChasmVignette(ctx);
+
+          bShock.style.opacity = "1";
+          fHero.style.opacity = "0";
+          bWatch.style.opacity = "0";
+          fWalk.style.opacity = "0";
+          M.placeOverlayChar(bShock, 0, -0.10, 4.7, cam, 1.15, 0, 0, 0, 260, 330);
+        } else if (t < tCutC) {
+          const u = M.clamp((t - tCutB) / (tCutC - tCutB), 0, 1);
+          const cam = {
+            x: M.lerp(-0.25, 0.1, u),
+            y: M.lerp(0.85, 1.15, u),
+            z: M.lerp(0.2, 1.25, u),
+            yaw: M.lerp(0.06, -0.03, u),
+            pitch: M.lerp(-0.02, -0.08, u),
+            fov: 1080,
+            cx: 540,
+            cy: 840,
+          };
+
+          M.drawSky(ctx, "cavern", t);
+          M.drawTorchLight(ctx, cam, 0, 0.5, 4.8, t, "rgba(125,220,235,0.65)");
+          M.renderBlocks(ctx, cam, blocksB, "#0A1022", 7, 15);
+          M.drawParticles(ctx, cam, t, "frost", 30, 602);
+          M.drawChasmVignette(ctx);
+
+          bShock.style.opacity = "0";
+          fHero.style.opacity = "1";
+          bWatch.style.opacity = "0";
+          fWalk.style.opacity = "0";
+          M.placeOverlayChar(fHero, 0, -0.10, 4.7, cam, 1.18, 0, 0, 0, 280, 350);
+        } else {
+          const u = M.clamp((t - tCutC) / Math.max(0.4, sDur - tCutC), 0, 1);
+          const cam = {
+            x: M.lerp(-0.85, 0.75, u),
+            y: 1.55,
+            z: M.lerp(0.2, 0.9, u),
+            yaw: M.lerp(0.10, -0.08, u),
+            pitch: -0.13,
+            fov: 1050,
+            cx: 540,
+            cy: 840,
+          };
+
+          M.drawSky(ctx, "cavern", t);
+          M.drawTorchLight(ctx, cam, -2.7, 2.0, 6.5, t);
+          M.drawTorchLight(ctx, cam, 2.7, 2.0, 6.5, t);
+
+          const frameBlocks = blocksC.slice();
+          const fX = M.lerp(-1.75, 1.65, u);
+          const tileXs = [-1.5, -0.5, 0.5, 1.5];
+          for (let i = 0; i < tileXs.length; i++) {
+            const active = Math.abs(fX - tileXs[i]) < 0.55;
+            frameBlocks.push({
+              x: tileXs[i],
+              y: 0,
+              z: 5.8,
+              type: "brittle",
+              crack: 0,
+              highlight: active,
+            });
+          }
+
+          M.renderBlocks(ctx, cam, frameBlocks, "#0B1020", 8, 16);
+          M.drawParticles(ctx, cam, t, "frost", 24, 603);
+          M.drawChasmVignette(ctx);
+
+          bShock.style.opacity = "0";
+          fHero.style.opacity = "0";
+          bWatch.style.opacity = "1";
+          fWalk.style.opacity = "1";
+
+          M.placeOverlayChar(bWatch, 2.55, 0.50, 5.8, cam, 0.95, 0, 0, 0, 260, 330);
+          const stepY = 0.50 + Math.abs(Math.sin(u * Math.PI * 4)) * 0.08;
+          M.placeOverlayChar(fWalk, fX, stepY, 5.8, cam, 0.98, 0, 0, 0, 280, 350);
+        }
       }
 
+      const tl = gsap.timeline({ paused: true });
+      const proxy = { p: 0 };
+      tl.to(proxy, {
+        p: 1,
+        duration: sDur,
+        ease: "none",
+        onUpdate: function () { renderAt(tl.time()); },
+      }, 0);
+
+      tl.fromTo("#s6bs-face-smug", { opacity: 1 }, { opacity: 0, duration: 0.04 }, 0.04);
+      tl.fromTo("#s6bs-face-shock", { opacity: 0 }, { opacity: 1, duration: 0.04 }, 0.04);
+      tl.to("#s6bs-head", { fill: "#6D2B8C", duration: 0.22 }, tRuins);
+      tl.fromTo("#s6bw-face-smug", { opacity: 1 }, { opacity: 0, duration: 0.04 }, tCutC);
+      tl.fromTo("#s6bw-face-shock", { opacity: 0 }, { opacity: 1, duration: 0.04 }, tCutC);
+
+      window.addEventListener("hf-seek", (e) => {
+        if (e && e.detail && typeof e.detail.time === "number") renderAt(e.detail.time);
+      });
+
+      renderAt(0);
       window.__timelines = window.__timelines || {};
       window.__timelines["scene6"] = tl;
       tl.seek(0);

@@ -4,95 +4,35 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #161b24;
+      background: #090d18;
     }
 
-    #s3-camera {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      transform-origin: 50% 44%;
-    }
-
-    #s3-bg {
+    #s3-bg3d {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
       display: block;
+      z-index: 1;
     }
 
-    .s3-ledge {
+    #s3-friend-host {
       position: absolute;
-      top: 840px;
-      width: 280px;
-      height: 460px;
-      background: #243b6b;
-      border-top: 6px solid #6495d6;
-      z-index: 3;
-    }
-    #s3-ledge-l { left: 0; border-right: 6px solid #1a1a1a; }
-    #s3-ledge-r { right: 0; border-left: 6px solid #1a1a1a; }
-
-    #s3-tile-wrap {
-      position: absolute;
-      left: 360px;
-      top: 720px;
-      width: 360px;
-      height: 360px;
+      left: 0;
+      top: 0;
+      width: 260px;
+      height: 330px;
       z-index: 6;
-      transform-origin: center center;
-    }
-
-    #s3-tile-wrap svg,
-    #s3-tile-wrap img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    #s3-crack1,
-    #s3-crack2,
-    #s3-crack3 {
-      opacity: 0;
-    }
-
-    #s3-friend {
-      position: absolute;
-      left: 415px;
-      top: 470px;
-      width: 250px;
-      height: 310px;
-      z-index: 8;
-      transform-origin: center bottom;
-    }
-
-    #s3-face-sweat {
-      opacity: 0;
-    }
-
-    /* Graphic SVG crack-stage badges (non-text vector shapes) */
-    .s3-pop-num {
-      position: absolute;
-      left: 655px;
-      top: 630px;
-      width: 104px;
-      height: 104px;
-      z-index: 12;
-      opacity: 0;
       pointer-events: none;
     }
 
-    #s3-shards {
+    .s3-pop-num {
       position: absolute;
-      left: 350px;
-      top: 740px;
-      width: 380px;
-      height: 280px;
-      z-index: 10;
+      left: 695px;
+      top: 580px;
+      width: 104px;
+      height: 104px;
+      z-index: 9;
       opacity: 0;
       pointer-events: none;
     }
@@ -102,85 +42,37 @@
       inset: 0;
       width: 1080px;
       height: 1920px;
-      z-index: 14;
+      z-index: 10;
       opacity: 0;
       pointer-events: none;
     }
   </style>
 
-  <div id="root" data-composition-id="scene3" data-width="1080" data-height="1920">
-    <div id="s3-camera" data-layout-allow-overflow>
-      <img id="s3-bg" src="assets/env-ice-cavern.svg" alt="" />
-      <div id="s3-ledge-l" class="s3-ledge"></div>
-      <div id="s3-ledge-r" class="s3-ledge"></div>
+  <div id="root" data-composition-id="scene3" data-width="1080" data-height="1920" data-duration="3.975">
+    <canvas id="s3-bg3d" width="1080" height="1920" data-layout-allow-overflow></canvas>
+    <div id="s3-friend-host" data-layout-allow-overflow></div>
 
-      <div id="s3-tile-wrap">
-        <svg viewBox="0 0 320 320" aria-label="Brittle ice block">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
-        </svg>
-        <img id="s3-crack1" src="assets/crack-stage-1.svg" alt="" />
-        <img id="s3-crack2" src="assets/crack-stage-2.svg" alt="" />
-        <img id="s3-crack3" src="assets/crack-stage-3.svg" alt="" />
-      </div>
+    <svg id="s3-pop-1" class="s3-pop-num" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="44" fill="#E8A84C" stroke="#1A1A1A" stroke-width="6"/>
+      <path d="M40,34 L54,26 L54,74" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <svg id="s3-pop-2" class="s3-pop-num" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="44" fill="#E8A84C" stroke="#1A1A1A" stroke-width="6"/>
+      <path d="M34,36 Q50,20 65,36 Q68,48 34,72 L66,72" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <svg id="s3-pop-3" class="s3-pop-num" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="44" fill="#E07B4F" stroke="#1A1A1A" stroke-width="6"/>
+      <path d="M35,32 Q66,24 62,46 Q58,50 44,50 Q66,50 64,66 Q60,78 34,72" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
 
-      <svg id="s3-friend" viewBox="0 0 260 320" aria-label="Friend standing on brittle ice">
-        <line x1="108" y1="215" x2="98" y2="290" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <line x1="152" y1="215" x2="162" y2="290" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <path d="M90,148 Q56,170 52,196" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <path d="M170,148 Q204,170 208,196" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <rect x="88" y="130" width="84" height="92" rx="22" fill="#189A82" stroke="#1A1A1A" stroke-width="7"/>
-        <circle cx="130" cy="78" r="52" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
-        <path d="M84,56 Q106,18 156,28 Q176,34 178,56 Q146,42 126,52 Q104,42 84,56 Z" fill="#5A3E2B" stroke="#1A1A1A" stroke-width="5"/>
-        <g id="s3-face-calm">
-          <ellipse cx="112" cy="80" rx="8" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="112" cy="80" r="4" fill="#1A1A1A"/>
-          <ellipse cx="148" cy="80" rx="8" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="148" cy="80" r="4" fill="#1A1A1A"/>
-          <path d="M116,102 Q130,110 144,102" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
-        </g>
-        <g id="s3-face-sweat">
-          <circle cx="110" cy="80" r="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="110" cy="82" r="5" fill="#1A1A1A"/>
-          <circle cx="150" cy="80" r="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="150" cy="82" r="5" fill="#1A1A1A"/>
-          <ellipse cx="130" cy="108" rx="12" ry="13" fill="#E07B4F" stroke="#1A1A1A" stroke-width="4"/>
-          <path d="M172,54 Q184,70 172,78 Q160,70 172,54 Z" fill="#8DB4E2" stroke="#1A1A1A" stroke-width="3"/>
-        </g>
-      </svg>
-
-      <!-- Crack count icons: 1, 2, 3 bars/tally in vector badge -->
-      <svg id="s3-pop-1" class="s3-pop-num" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="44" fill="#E8A84C" stroke="#1A1A1A" stroke-width="6"/>
-        <path d="M40,34 L54,26 L54,74" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <svg id="s3-pop-2" class="s3-pop-num" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="44" fill="#E8A84C" stroke="#1A1A1A" stroke-width="6"/>
-        <path d="M34,36 Q50,20 65,36 Q68,48 34,72 L66,72" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <svg id="s3-pop-3" class="s3-pop-num" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="44" fill="#E07B4F" stroke="#1A1A1A" stroke-width="6"/>
-        <path d="M35,32 Q66,24 62,46 Q58,50 44,50 Q66,50 64,66 Q60,78 34,72" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-
-      <svg id="s3-shards" viewBox="0 0 380 280" aria-hidden="true">
-        <polygon points="75,110 108,85 122,124" fill="#8DB4E2" stroke="#1A1A1A" stroke-width="4"/>
-        <polygon points="255,95 296,78 282,122" fill="#77AAA5" stroke="#1A1A1A" stroke-width="4"/>
-        <polygon points="155,165 190,145 185,190" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-        <polygon points="225,175 262,158 250,202" fill="#6495D6" stroke="#1A1A1A" stroke-width="4"/>
-      </svg>
-
-      <svg id="s3-speedlines" viewBox="0 0 1080 1920" aria-hidden="true">
-        <g stroke="#FFFFFF" stroke-width="5" opacity="0.65">
-          <line x1="120" y1="220" x2="360" y2="560"/>
-          <line x1="960" y1="220" x2="720" y2="560"/>
-          <line x1="60" y1="680" x2="290" y2="780"/>
-          <line x1="1020" y1="680" x2="790" y2="780"/>
-        </g>
-      </svg>
-    </div>
+    <svg id="s3-speedlines" viewBox="0 0 1080 1920" aria-hidden="true">
+      <g stroke="#FFFFFF" stroke-width="5" opacity="0.65">
+        <line x1="100" y1="220" x2="360" y2="560"/>
+        <line x1="980" y1="220" x2="720" y2="560"/>
+        <line x1="50" y1="700" x2="290" y2="790"/>
+        <line x1="1030" y1="700" x2="790" y2="790"/>
+      </g>
+    </svg>
   </div>
 
   <script>
@@ -189,6 +81,7 @@
       const words = Array.isArray(window.WORDS) ? window.WORDS : [];
       const scene = (timing.scenes || []).find((s) => s.id === "scene3") || {};
       const sStart = Number(scene.start || 0);
+      const sDur = Number(scene.duration || 3.975);
       const wTime = (idx) => {
         const w = words[idx];
         return w ? Math.max(0.02, Number(w.start) - sStart) : 0.02;
@@ -200,73 +93,148 @@
       const tCrack3 = wTime(29); // "cracks"
       const tFall = wTime(32);   // "fall"
 
+      const friendHost = document.getElementById("s3-friend-host");
+      window.MC2D.mount(friendHost, "friend", "s3f");
+
+      const canvas = document.getElementById("s3-bg3d");
+      const ctx = canvas.getContext("2d");
+
+      const staticBlocks = [];
+      for (let z = 3; z <= 8; z++) {
+        for (let y = -3; y <= 1; y++) {
+          staticBlocks.push({ x: -2.3, y, z, type: "deepslate" });
+          staticBlocks.push({ x: 2.3, y, z, type: "deepslate" });
+        }
+      }
+      staticBlocks.push({ x: -2.2, y: 1.8, z: 6.5, type: "glowstone", highlight: true });
+      staticBlocks.push({ x: 2.2, y: 1.8, z: 6.5, type: "glowstone", highlight: true });
+      staticBlocks.push({ x: -1.1, y: -2.4, z: 6.8, sx: 0.7, sy: 1.4, sz: 0.7, type: "ice" });
+      staticBlocks.push({ x: 1.1, y: -2.6, z: 7.2, sx: 0.8, sy: 1.3, sz: 0.8, type: "ice" });
+
+      const shardSeeds = [
+        { vx: -1.4, vy: 0.9, vz: -0.4, vr: -5.5 },
+        { vx: 1.4, vy: 0.7, vz: -0.2, vr: 5.1 },
+        { vx: -0.6, vy: 1.2, vz: 0.4, vr: 6.2 },
+        { vx: 0.8, vy: 1.0, vz: 0.3, vr: -4.8 },
+        { vx: 0.0, vy: 0.5, vz: -0.6, vr: 4.1 },
+      ];
+
+      function renderAt(t) {
+        const M = window.MC3D;
+        let camZ = 0.0 + t * 0.12;
+        let camY = 0.95;
+        let camX = 0;
+        let roll = 0;
+
+        if (t >= tCrack1) camZ += 0.45 * M.clamp((t - tCrack1) / 0.16, 0, 1);
+        if (t >= tCrack2) {
+          const u2 = M.clamp((t - tCrack2) / 0.16, 0, 1);
+          camZ += 0.48 * u2;
+          roll = -0.025 * u2;
+        }
+        if (t >= tCrack3) {
+          const u3 = M.clamp((t - tCrack3) / 0.16, 0, 1);
+          camZ += 0.45 * u3;
+          roll = 0.03 * u3;
+        }
+        if (t >= tFall && t < tFall + 0.32) {
+          const st = t - tFall;
+          camX = Math.sin(st * 68) * 0.15 * (1 - st / 0.32);
+          camY += Math.cos(st * 58) * 0.11 * (1 - st / 0.32);
+        }
+
+        const cam = { x: camX, y: camY, z: camZ, yaw: 0.02, pitch: -0.04, roll, fov: 1080, cx: 540, cy: 840 };
+
+        M.drawSky(ctx, "cavern", t);
+        M.drawTorchLight(ctx, cam, -2.2, 2.2, 6.5, t);
+        M.drawTorchLight(ctx, cam, 2.2, 2.2, 6.5, t);
+
+        const blocks = staticBlocks.slice();
+        let sag = 0;
+        let crackLvl = 0;
+        if (t >= tCrack1) { sag = 0.06; crackLvl = 1; }
+        if (t >= tCrack2) { sag = 0.13; crackLvl = 2; }
+        if (t >= tCrack3) { sag = 0.20; crackLvl = 3; }
+
+        if (t < tFall) {
+          blocks.push({
+            x: 0,
+            y: -sag,
+            z: 4.8,
+            sx: 1.35,
+            sy: 1.1,
+            sz: 1.35,
+            type: "brittle",
+            crack: crackLvl,
+            highlight: true,
+          });
+        } else {
+          const dt = t - tFall;
+          for (let i = 0; i < shardSeeds.length; i++) {
+            const s = shardSeeds[i];
+            blocks.push({
+              x: s.vx * dt,
+              y: -sag + s.vy * dt - 5.2 * dt * dt,
+              z: 4.8 + s.vz * dt,
+              sx: 0.38,
+              sy: 0.38,
+              sz: 0.38,
+              rotY: s.vr * dt,
+              rotZ: s.vr * 0.6 * dt,
+              type: "brittle",
+              crack: 3,
+              alpha: M.clamp(1 - dt * 1.1, 0.15, 1),
+            });
+          }
+        }
+
+        M.renderBlocks(ctx, cam, blocks, "#0A0F1F", 7.5, 14);
+        M.drawParticles(ctx, cam, t, "frost", 24, 303);
+        M.drawChasmVignette(ctx);
+
+        let wy = 0.55;
+        let rot = 0;
+        if (t < tStand + 0.25) {
+          const u = M.clamp((t - tStand) / 0.25, 0, 1);
+          wy = M.lerp(1.25, 0.55, 1 - Math.pow(1 - u, 2));
+        } else if (t < tFall) {
+          wy = 0.55 - sag;
+          if (t >= tCrack2) rot = -4;
+          if (t >= tCrack3) rot = 5;
+        } else {
+          const dt = t - tFall;
+          wy = 0.35 - 4.2 * dt * dt;
+          rot = -20 * M.clamp(dt / 0.35, 0, 1);
+        }
+        M.placeOverlayChar(friendHost, 0, wy, 4.8, cam, 1.0, 0, 0, rot, 260, 330);
+      }
+
       const tl = gsap.timeline({ paused: true });
+      const proxy = { p: 0 };
+      tl.to(proxy, {
+        p: 1,
+        duration: sDur,
+        ease: "none",
+        onUpdate: function () { renderAt(tl.time()); },
+      }, 0);
 
-      tl.set("#s3-camera", { scale: 1.0, x: 0, y: 0 }, 0);
-      tl.set("#s3-friend", { y: -55, rotation: 0 }, 0);
-      tl.set("#s3-tile-wrap", { y: 0, rotation: 0, opacity: 1 }, 0);
-
-      // Step onto block
-      tl.to("#s3-friend", { y: 0, duration: 0.25, ease: "power2.out" }, tStand);
-      tl.to("#s3-camera", { scale: 1.06, duration: 0.85, ease: "none" }, 0);
-
-      // Crack 1 + punch-in 1.16
-      tl.to("#s3-crack1", { opacity: 1, duration: 0.05 }, tCrack1);
-      tl.to("#s3-tile-wrap", { y: 8, duration: 0.10, ease: "power2.out" }, tCrack1);
-      tl.to("#s3-camera", { scale: 1.16, y: -25, duration: 0.18, ease: "power3.out" }, tCrack1);
-      tl.fromTo(
-        "#s3-pop-1",
-        { opacity: 0, scale: 0.5 },
-        { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)" },
-        tCrack1
-      );
-
-      // Crack 2 + punch-in 1.30 + sweat face
-      tl.fromTo("#s3-face-calm", { opacity: 1 }, { opacity: 0, duration: 0.04 }, tCrack2);
-      tl.fromTo("#s3-face-sweat", { opacity: 0 }, { opacity: 1, duration: 0.04 }, tCrack2);
+      tl.fromTo("#s3-pop-1", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)" }, tCrack1);
       tl.to("#s3-pop-1", { opacity: 0, duration: 0.04 }, tCrack2);
-      tl.fromTo(
-        "#s3-pop-2",
-        { opacity: 0, scale: 0.5 },
-        { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)" },
-        tCrack2
-      );
-      tl.to("#s3-crack2", { opacity: 1, duration: 0.05 }, tCrack2);
-      tl.to("#s3-tile-wrap", { y: 16, duration: 0.10, ease: "power2.out" }, tCrack2);
-      tl.to("#s3-friend", { y: 14, rotation: -4, duration: 0.12 }, tCrack2);
-      tl.to("#s3-camera", { scale: 1.30, y: -45, duration: 0.18, ease: "power3.out" }, tCrack2);
-
-      // Crack 3 + punch-in 1.46
+      tl.fromTo("#s3f-face-calm", { opacity: 1 }, { opacity: 0, duration: 0.04 }, tCrack2);
+      tl.fromTo("#s3f-face-panic", { opacity: 0 }, { opacity: 1, duration: 0.04 }, tCrack2);
+      tl.fromTo("#s3-pop-2", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)" }, tCrack2);
       tl.to("#s3-pop-2", { opacity: 0, duration: 0.04 }, tCrack3);
-      tl.fromTo(
-        "#s3-pop-3",
-        { opacity: 0, scale: 0.5 },
-        { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)" },
-        tCrack3
-      );
-      tl.to("#s3-crack3", { opacity: 1, duration: 0.05 }, tCrack3);
-      tl.to("#s3-tile-wrap", { y: 24, duration: 0.10, ease: "power2.out" }, tCrack3);
-      tl.to("#s3-friend", { y: 22, rotation: 5, duration: 0.12 }, tCrack3);
-      tl.to("#s3-camera", { scale: 1.46, y: -65, duration: 0.20, ease: "power3.out" }, tCrack3);
-      tl.to("#s3-pop-3", { opacity: 0, duration: 0.15 }, Math.max(tCrack3 + 0.18, tFall - 0.12));
+      tl.fromTo("#s3-pop-3", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)" }, tCrack3);
+      tl.to("#s3-pop-3", { opacity: 0, duration: 0.12 }, Math.max(tCrack3 + 0.16, tFall - 0.12));
 
-      // Fall + shatter + 0.30s shake
-      tl.to("#s3-speedlines", { opacity: 0.9, duration: 0.08 }, tFall);
+      tl.to("#s3-speedlines", { opacity: 0.9, duration: 0.06 }, tFall);
       tl.to("#s3-speedlines", { opacity: 0, duration: 0.28 }, tFall + 0.16);
-      tl.fromTo(
-        "#s3-shards",
-        { opacity: 0, scale: 0.75, y: 0 },
-        { opacity: 1, scale: 1.25, y: 120, duration: 0.32, ease: "power2.out" },
-        tFall
-      );
-      tl.to("#s3-tile-wrap", { y: 280, rotation: 14, opacity: 0.15, duration: 0.36, ease: "power2.in" }, tFall);
-      tl.to("#s3-friend", { y: 310, rotation: -18, duration: 0.38, ease: "power2.in" }, tFall);
 
-      tl.to("#s3-camera", { x: -16, y: -50, duration: 0.06 }, tFall);
-      tl.to("#s3-camera", { x: 16, y: -78, duration: 0.06 }, tFall + 0.06);
-      tl.to("#s3-camera", { x: -10, y: -60, duration: 0.06 }, tFall + 0.12);
-      tl.to("#s3-camera", { x: 0, y: -65, duration: 0.08 }, tFall + 0.18);
+      window.addEventListener("hf-seek", (e) => {
+        if (e && e.detail && typeof e.detail.time === "number") renderAt(e.detail.time);
+      });
 
+      renderAt(0);
       window.__timelines = window.__timelines || {};
       window.__timelines["scene3"] = tl;
       tl.seek(0);

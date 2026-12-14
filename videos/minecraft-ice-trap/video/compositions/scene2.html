@@ -4,224 +4,68 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #161b24;
+      background: #0f1526;
     }
 
-    #s2-bg {
+    #s2-bg3d {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
       display: block;
-      z-index: 0;
+      z-index: 1;
     }
 
-    .s2-shot {
+    .s2-char {
       position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      z-index: 2;
-    }
-
-    #s2-shot-b {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    #s2-cam-a,
-    #s2-cam-b {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      transform-origin: 50% 45%;
-    }
-
-    /* Beveled stone pedestals above caption zone y=1140 */
-    #s2-pedestal-a {
-      position: absolute;
-      left: 160px;
-      top: 840px;
-      width: 760px;
-      height: 160px;
-      z-index: 3;
-    }
-
-    #s2-block-a {
-      position: absolute;
-      left: 410px;
-      top: 560px;
-      width: 340px;
-      height: 340px;
+      left: 0;
+      top: 0;
+      width: 260px;
+      height: 330px;
       z-index: 6;
-    }
-
-    #s2-friend-a {
-      position: absolute;
-      left: 175px;
-      top: 540px;
-      width: 240px;
-      height: 310px;
-      z-index: 7;
-    }
-
-    #s2-sparkle-a {
-      position: absolute;
-      left: 650px;
-      top: 525px;
-      width: 90px;
-      height: 90px;
-      z-index: 9;
-    }
-
-    /* Shot B: twin blocks on beveled stone bridge shelf */
-    #s2-shelf-b {
-      position: absolute;
-      left: 90px;
-      top: 830px;
-      width: 900px;
-      height: 160px;
-      z-index: 3;
-    }
-
-    .s2-twin-block {
-      position: absolute;
-      top: 550px;
-      width: 315px;
-      height: 315px;
-      z-index: 6;
-    }
-    #s2-twin-l { left: 130px; }
-    #s2-twin-r { left: 635px; }
-
-    .s2-twin-block svg,
-    .s2-twin-block img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    #s2-crack-reveal {
-      opacity: 0;
+      pointer-events: none;
     }
 
     #s2-friend-b {
-      position: absolute;
-      left: 425px;
-      top: 505px;
-      width: 230px;
-      height: 295px;
-      z-index: 5;
+      opacity: 0;
     }
 
-    #s2-alert-pop {
+    #s2-sparkle {
       position: absolute;
-      left: 492px;
-      top: 385px;
+      left: 580px;
+      top: 520px;
+      width: 90px;
+      height: 90px;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    #s2-alert {
+      position: absolute;
+      left: 490px;
+      top: 410px;
       width: 96px;
       height: 96px;
-      z-index: 10;
+      z-index: 9;
       opacity: 0;
+      pointer-events: none;
     }
   </style>
 
-  <div id="root" data-composition-id="scene2" data-width="1080" data-height="1920">
-    <!-- Single background media node to avoid duplicate discovery -->
-    <img id="s2-bg" src="assets/env-ice-cavern.svg" alt="" />
+  <div id="root" data-composition-id="scene2" data-width="1080" data-height="1920" data-duration="3.4624">
+    <canvas id="s2-bg3d" width="1080" height="1920" data-layout-allow-overflow></canvas>
+    <div id="s2-friend-a" class="s2-char" data-layout-allow-overflow></div>
+    <div id="s2-friend-b" class="s2-char" data-layout-allow-overflow></div>
 
-    <!-- Shot 2A: Normal ice closeup -->
-    <div id="s2-shot-a" class="s2-shot">
-      <div id="s2-cam-a" data-layout-allow-overflow>
-        <svg id="s2-pedestal-a" viewBox="0 0 760 160" aria-hidden="true">
-          <polygon points="30,0 730,0 760,35 0,35" fill="#6495D6" stroke="#1A1A1A" stroke-width="5"/>
-          <rect x="0" y="35" width="760" height="125" rx="12" fill="#1F3566" stroke="#1A1A1A" stroke-width="5"/>
-          <line x1="80" y1="75" x2="210" y2="75" stroke="#3B4D7A" stroke-width="6" stroke-linecap="round"/>
-          <line x1="520" y1="105" x2="680" y2="105" stroke="#3B4D7A" stroke-width="6" stroke-linecap="round"/>
-        </svg>
+    <svg id="s2-sparkle" viewBox="0 0 90 90" aria-hidden="true">
+      <path d="M45,5 L54,36 L85,45 L54,54 L45,85 L36,54 L5,45 L36,36 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3.5"/>
+    </svg>
 
-        <svg id="s2-friend-a" viewBox="0 0 240 310" aria-label="Friend admiring ice">
-          <line x1="96" y1="210" x2="86" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-          <line x1="142" y1="210" x2="152" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-          <path d="M156,144 Q198,136 218,122" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-          <path d="M84,148 Q56,178 62,202" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-          <rect x="80" y="128" width="80" height="88" rx="20" fill="#189A82" stroke="#1A1A1A" stroke-width="7"/>
-          <circle cx="120" cy="76" r="48" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
-          <path d="M78,56 Q100,20 148,28 Q166,34 166,56 Q136,42 118,52 Q98,42 78,56 Z" fill="#5A3E2B" stroke="#1A1A1A" stroke-width="5"/>
-          <ellipse cx="106" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="109" cy="78" r="3.5" fill="#1A1A1A"/>
-          <ellipse cx="138" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="141" cy="78" r="3.5" fill="#1A1A1A"/>
-          <path d="M108,98 Q124,108 138,98" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-
-        <svg id="s2-block-a" viewBox="0 0 320 320" aria-label="Gleaming ice block">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.45"/>
-          <line x1="92" y1="84" x2="146" y2="58" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-          <line x1="176" y1="118" x2="225" y2="96" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-        </svg>
-
-        <svg id="s2-sparkle-a" viewBox="0 0 90 90" aria-hidden="true">
-          <path d="M45,5 L54,36 L85,45 L54,54 L45,85 L36,54 L5,45 L36,36 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
-        </svg>
-      </div>
-    </div>
-
-    <!-- Shot 2B: Side-by-side twin comparison -->
-    <div id="s2-shot-b" class="s2-shot">
-      <div id="s2-cam-b" data-layout-allow-overflow>
-        <svg id="s2-shelf-b" viewBox="0 0 900 160" aria-hidden="true">
-          <polygon points="30,0 870,0 900,35 0,35" fill="#6495D6" stroke="#1A1A1A" stroke-width="5"/>
-          <rect x="0" y="35" width="900" height="125" rx="12" fill="#1F3566" stroke="#1A1A1A" stroke-width="5"/>
-          <line x1="90" y1="75" x2="290" y2="75" stroke="#3B4D7A" stroke-width="6" stroke-linecap="round"/>
-          <line x1="600" y1="105" x2="810" y2="105" stroke="#3B4D7A" stroke-width="6" stroke-linecap="round"/>
-        </svg>
-
-        <!-- Friend peeking between twin blocks -->
-        <svg id="s2-friend-b" viewBox="0 0 240 310" aria-label="Friend comparing blocks">
-          <rect x="80" y="130" width="80" height="100" rx="20" fill="#189A82" stroke="#1A1A1A" stroke-width="7"/>
-          <circle cx="120" cy="78" r="48" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
-          <path d="M78,56 Q100,20 148,28 Q166,34 166,56 Q136,42 118,52 Q98,42 78,56 Z" fill="#5A3E2B" stroke="#1A1A1A" stroke-width="5"/>
-          <circle cx="102" cy="80" r="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="105" cy="80" r="4" fill="#1A1A1A"/>
-          <circle cx="138" cy="80" r="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-          <circle cx="141" cy="80" r="4" fill="#1A1A1A"/>
-          <line x1="108" y1="104" x2="132" y2="104" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-
-        <div id="s2-twin-l" class="s2-twin-block">
-          <svg viewBox="0 0 320 320" aria-label="Normal ice">
-            <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
-            <line x1="92" y1="84" x2="136" y2="64" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <div id="s2-twin-r" class="s2-twin-block">
-          <svg viewBox="0 0 320 320" aria-label="Brittle ice">
-            <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-            <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
-            <line x1="92" y1="84" x2="136" y2="64" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-          </svg>
-          <img id="s2-crack-reveal" src="assets/crack-stage-1.svg" alt="" />
-        </div>
-
-        <svg id="s2-alert-pop" viewBox="0 0 96 96" aria-hidden="true">
-          <circle cx="48" cy="48" r="42" fill="#E8A84C" stroke="#1A1A1A" stroke-width="6"/>
-          <rect x="42" y="20" width="12" height="36" rx="5" fill="#1A1A1A"/>
-          <circle cx="48" cy="70" r="7" fill="#1A1A1A"/>
-        </svg>
-      </div>
-    </div>
+    <svg id="s2-alert" viewBox="0 0 96 96" aria-hidden="true">
+      <circle cx="48" cy="48" r="42" fill="#E8A84C" stroke="#1A1A1A" stroke-width="6"/>
+      <rect x="42" y="20" width="12" height="36" rx="5" fill="#1A1A1A"/>
+      <circle cx="48" cy="70" r="7" fill="#1A1A1A"/>
+    </svg>
   </div>
 
   <script>
@@ -239,46 +83,131 @@
       const tCut = wTime(16);    // "looks" (~1.806s)
       const tNormal = wTime(20); // "normal" (~2.556s)
 
-      const tl = gsap.timeline({ paused: true });
+      const fa = document.getElementById("s2-friend-a");
+      const fb = document.getElementById("s2-friend-b");
+      window.MC2D.mount(fa, "friend", "s2a");
+      window.MC2D.mount(fb, "friend", "s2b");
 
-      tl.set("#s2-shot-a", { opacity: 1, visibility: "visible" }, 0);
-      tl.set("#s2-shot-b", { opacity: 0, visibility: "hidden" }, 0);
+      const canvas = document.getElementById("s2-bg3d");
+      const ctx = canvas.getContext("2d");
+
+      // Shot 2A: Sunlit Snowy Taiga clearing + Spruce trees + Normal Ice block
+      const blocksA = [];
+      for (let x = -3; x <= 3; x++) {
+        for (let z = 4; z <= 9; z++) {
+          blocksA.push({ x, y: -0.5, z, type: "snow" });
+        }
+      }
+      blocksA.push({ x: 0.7, y: 0.5, z: 5.3, type: "ice", highlight: true });
+      blocksA.push({ x: -2.5, y: 0.5, z: 7.4, type: "spruce_log" });
+      blocksA.push({ x: -2.5, y: 1.5, z: 7.4, type: "spruce_log" });
+      for (let dx = -1; dx <= 1; dx++) {
+        for (let dz = -1; dz <= 1; dz++) {
+          blocksA.push({ x: -2.5 + dx, y: 2.3, z: 7.4 + dz, type: "spruce_leaves" });
+        }
+      }
+      blocksA.push({ x: -2.5, y: 3.3, z: 7.4, type: "spruce_leaves" });
+      blocksA.push({ x: 2.6, y: 0.5, z: 8.2, type: "spruce_log" });
+      blocksA.push({ x: 2.6, y: 1.5, z: 8.2, type: "spruce_leaves" });
+      blocksA.push({ x: 2.6, y: 2.5, z: 8.2, type: "spruce_leaves" });
+
+      // Shot 2B: Torchlit underground stone vault with twin pedestals
+      const blocksB = [];
+      for (let x = -3; x <= 3; x++) {
+        for (let z = 4; z <= 8; z++) {
+          blocksB.push({ x, y: -0.8, z, type: "deepslate" });
+        }
+      }
+      blocksB.push({ x: -1.15, y: 0.2, z: 5.5, type: "stone" });
+      blocksB.push({ x: 1.15, y: 0.2, z: 5.5, type: "stone" });
+      blocksB.push({ x: -1.15, y: 1.2, z: 5.5, type: "ice", highlight: true });
+      blocksB.push({ x: -2.6, y: 1.2, z: 7.0, type: "glowstone", highlight: true });
+      blocksB.push({ x: 2.6, y: 1.2, z: 7.0, type: "glowstone", highlight: true });
+
+      function renderAt(t) {
+        const M = window.MC3D;
+        if (t < tCut) {
+          const u = M.clamp(t / tCut, 0, 1);
+          const yaw = M.lerp(-0.18, 0.14, u);
+          const camX = M.lerp(-0.9, 0.75, u);
+          const camZ = M.lerp(0.2, 0.95, u);
+          const cam = { x: camX, y: 1.55, z: camZ, yaw, pitch: -0.14, fov: 1050, cx: 540, cy: 840 };
+
+          M.drawSky(ctx, "day_taiga", t);
+          M.renderBlocks(ctx, cam, blocksA, "#4B86C9", 8.5, 16);
+          M.drawParticles(ctx, cam, t, "snow", 32, 202);
+          M.drawChasmVignette(ctx);
+
+          fa.style.opacity = "1";
+          fb.style.opacity = "0";
+          M.placeOverlayChar(fa, -0.75, 0.0, 5.3, cam, 1.0, 0, 0, 0, 260, 330);
+        } else {
+          const u = M.clamp((t - tCut) / Math.max(0.4, sDur - tCut), 0, 1);
+          const cam = {
+            x: 0,
+            y: M.lerp(1.65, 1.45, u),
+            z: M.lerp(-0.2, 1.1, u),
+            yaw: 0,
+            pitch: -0.11,
+            fov: 1080,
+            cx: 540,
+            cy: 840,
+          };
+
+          M.drawSky(ctx, "cavern", t);
+          M.drawTorchLight(ctx, cam, -2.6, 1.7, 7.0, t);
+          M.drawTorchLight(ctx, cam, 2.6, 1.7, 7.0, t);
+
+          const curBlocksB = blocksB.slice();
+          curBlocksB.push({
+            x: 1.15,
+            y: 1.2,
+            z: 5.5,
+            type: "brittle",
+            crack: t >= tNormal ? 1 : 0,
+            highlight: true,
+          });
+          M.renderBlocks(ctx, cam, curBlocksB, "#0E1426", 7.5, 15);
+          M.drawParticles(ctx, cam, t, "frost", 20, 204);
+          M.drawChasmVignette(ctx);
+
+          fa.style.opacity = "0";
+          fb.style.opacity = "1";
+          M.placeOverlayChar(fb, 0, -0.30, 5.9, cam, 0.96, 0, 0, 0, 260, 330);
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const proxy = { p: 0 };
+      tl.to(proxy, {
+        p: 1,
+        duration: sDur,
+        ease: "none",
+        onUpdate: function () { renderAt(tl.time()); },
+      }, 0);
+
       tl.fromTo(
-        "#s2-cam-a",
-        { scale: 1.15, x: 90 },
-        { scale: 1.0, x: 0, duration: 0.25, ease: "power3.out" },
-        0
-      );
-      tl.to(
-        "#s2-cam-a",
-        { scale: 1.07, duration: Math.max(0.3, tCut - 0.25), ease: "none" },
+        "#s2-sparkle",
+        { scale: 0.4, rotation: -20, opacity: 0.6 },
+        { scale: 1.15, rotation: 30, opacity: 1, duration: 0.65, ease: "power2.out" },
         0.25
       );
-      tl.fromTo(
-        "#s2-sparkle-a",
-        { scale: 0.4, rotation: -20, opacity: 0.6 },
-        { scale: 1.1, rotation: 25, opacity: 1, duration: 0.7, ease: "power2.out" },
-        0.3
-      );
+      tl.set("#s2-sparkle", { opacity: 0 }, tCut);
 
-      // Hard cut to Shot 2B
-      tl.set("#s2-shot-a", { opacity: 0, visibility: "hidden" }, tCut);
-      tl.set("#s2-shot-b", { opacity: 1, visibility: "visible" }, tCut);
+      tl.fromTo("#s2b-face-calm", { opacity: 1 }, { opacity: 0, duration: 0.04 }, tNormal);
+      tl.fromTo("#s2b-face-panic", { opacity: 0 }, { opacity: 1, duration: 0.04 }, tNormal);
       tl.fromTo(
-        "#s2-cam-b",
-        { scale: 1.0 },
-        { scale: 1.08, duration: Math.max(0.3, sDur - tCut), ease: "none" },
-        tCut
-      );
-
-      tl.to("#s2-crack-reveal", { opacity: 0.85, duration: 0.16, ease: "power2.out" }, tNormal);
-      tl.fromTo(
-        "#s2-alert-pop",
-        { opacity: 0, scale: 0.5, y: 18 },
+        "#s2-alert",
+        { opacity: 0, scale: 0.45, y: 18 },
         { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: "back.out(2)" },
         tNormal
       );
 
+      window.addEventListener("hf-seek", (e) => {
+        if (e && e.detail && typeof e.detail.time === "number") renderAt(e.detail.time);
+      });
+
+      renderAt(0);
       window.__timelines = window.__timelines || {};
       window.__timelines["scene2"] = tl;
       tl.seek(0);

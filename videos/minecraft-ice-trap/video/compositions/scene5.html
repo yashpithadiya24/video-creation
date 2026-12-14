@@ -4,164 +4,49 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #13192b;
+      background: #0b101d;
     }
 
-    #s5-camera {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      transform-origin: 50% 48%;
-    }
-
-    #s5-bg {
+    #s5-bg3d {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
       display: block;
+      z-index: 1;
     }
 
-    .s5-cliff {
+    .s5-char {
       position: absolute;
-      top: 845px;
-      width: 215px;
-      height: 450px;
-      background: #1f3566;
-      border-top: 6px solid #8db4e2;
-      z-index: 3;
-    }
-    #s5-cliff-l { left: 0; border-right: 6px solid #1a1a1a; }
-    #s5-cliff-r { right: 0; border-left: 6px solid #1a1a1a; }
-
-    .s5-tile {
-      position: absolute;
-      top: 780px;
-      width: 190px;
-      height: 190px;
-      z-index: 5;
-      opacity: 0;
-    }
-
-    #s5-t1 { left: 190px; }
-    #s5-t2 { left: 365px; }
-    #s5-t3 { left: 540px; }
-    #s5-t4 { left: 715px; }
-
-    .s5-tile svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    #s5-friend {
-      position: absolute;
-      left: 55px;
-      top: 565px;
-      width: 230px;
-      height: 295px;
-      z-index: 8;
-    }
-
-    #s5-builder {
-      position: absolute;
-      left: 815px;
-      top: 565px;
-      width: 230px;
-      height: 295px;
-      z-index: 8;
+      left: 0;
+      top: 0;
+      width: 260px;
+      height: 330px;
+      z-index: 6;
+      pointer-events: none;
     }
 
     #s5-wave-lines {
       position: absolute;
-      left: 745px;
-      top: 530px;
+      left: 730px;
+      top: 500px;
       width: 90px;
       height: 90px;
-      z-index: 9;
+      z-index: 8;
       opacity: 0;
+      pointer-events: none;
     }
   </style>
 
-  <div id="root" data-composition-id="scene5" data-width="1080" data-height="1920">
-    <div id="s5-camera" data-layout-allow-overflow>
-      <img id="s5-bg" src="assets/env-ice-canyon.svg" alt="" />
-      <div id="s5-cliff-l" class="s5-cliff"></div>
-      <div id="s5-cliff-r" class="s5-cliff"></div>
+  <div id="root" data-composition-id="scene5" data-width="1080" data-height="1920" data-duration="2.625">
+    <canvas id="s5-bg3d" width="1080" height="1920" data-layout-allow-overflow></canvas>
+    <div id="s5-friend-host" class="s5-char" data-layout-allow-overflow></div>
+    <div id="s5-builder-host" class="s5-char" data-layout-allow-overflow></div>
 
-      <div id="s5-t1" class="s5-tile">
-        <svg viewBox="0 0 320 320" aria-hidden="true">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
-        </svg>
-      </div>
-      <div id="s5-t2" class="s5-tile">
-        <svg viewBox="0 0 320 320" aria-hidden="true">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
-        </svg>
-      </div>
-      <div id="s5-t3" class="s5-tile">
-        <svg viewBox="0 0 320 320" aria-hidden="true">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
-        </svg>
-      </div>
-      <div id="s5-t4" class="s5-tile">
-        <svg viewBox="0 0 320 320" aria-hidden="true">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
-        </svg>
-      </div>
-
-      <!-- Cheerful Friend stepping onto bridge -->
-      <svg id="s5-friend" viewBox="0 0 240 310" aria-label="Friend walking onto bridge">
-        <line x1="100" y1="210" x2="84" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <line x1="142" y1="210" x2="158" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <path d="M158,148 Q192,162 204,185" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <path d="M84,148 Q58,175 56,198" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <rect x="80" y="128" width="80" height="88" rx="20" fill="#189A82" stroke="#1A1A1A" stroke-width="7"/>
-        <circle cx="120" cy="76" r="48" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
-        <path d="M78,56 Q100,20 148,28 Q166,34 166,56 Q136,42 118,52 Q98,42 78,56 Z" fill="#5A3E2B" stroke="#1A1A1A" stroke-width="5"/>
-        <ellipse cx="106" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-        <circle cx="109" cy="78" r="3.5" fill="#1A1A1A"/>
-        <ellipse cx="138" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-        <circle cx="141" cy="78" r="3.5" fill="#1A1A1A"/>
-        <path d="M108,98 Q124,110 138,98" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
-      </svg>
-
-      <!-- Builder waving invite -->
-      <svg id="s5-builder" viewBox="0 0 240 310" aria-label="Builder waving friend over">
-        <line x1="100" y1="210" x2="90" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <line x1="142" y1="210" x2="152" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <path d="M84,142 Q42,102 36,68" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <path d="M158,148 Q186,178 184,202" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
-        <rect x="80" y="128" width="80" height="88" rx="20" fill="#E8A84C" stroke="#1A1A1A" stroke-width="7"/>
-        <circle cx="120" cy="76" r="48" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
-        <path d="M68,62 Q120,12 172,62 Z" fill="#D4A843" stroke="#1A1A1A" stroke-width="5"/>
-        <rect x="62" y="58" width="116" height="14" rx="7" fill="#E8A84C" stroke="#1A1A1A" stroke-width="4"/>
-        <ellipse cx="102" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-        <circle cx="99" cy="78" r="3.5" fill="#1A1A1A"/>
-        <ellipse cx="134" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-        <circle cx="131" cy="78" r="3.5" fill="#1A1A1A"/>
-        <path d="M102,98 Q118,110 134,98" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
-      </svg>
-
-      <!-- Motion wave arcs -->
-      <svg id="s5-wave-lines" viewBox="0 0 90 90" aria-hidden="true">
-        <path d="M22,65 Q12,35 35,16" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-        <path d="M48,72 Q35,44 58,24" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-      </svg>
-    </div>
+    <svg id="s5-wave-lines" viewBox="0 0 90 90" aria-hidden="true">
+      <path d="M22,65 Q12,35 35,16" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+      <path d="M48,72 Q35,44 58,24" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    </svg>
   </div>
 
   <script>
@@ -179,37 +64,96 @@
       const tMake = wTime(55);   // "make"
       const tInvite = wTime(61); // "invite"
 
+      const friendHost = document.getElementById("s5-friend-host");
+      const builderHost = document.getElementById("s5-builder-host");
+      window.MC2D.mount(friendHost, "friend", "s5f");
+      window.MC2D.mount(builderHost, "builder", "s5b");
+
+      const canvas = document.getElementById("s5-bg3d");
+      const ctx = canvas.getContext("2d");
+
+      const staticBlocks = [];
+      for (let z = 4; z <= 8; z++) {
+        for (let y = -3; y <= 0; y++) {
+          staticBlocks.push({ x: -2.8, y, z, type: y === 0 ? "snow" : "stone" });
+          staticBlocks.push({ x: -3.8, y, z, type: "stone" });
+          staticBlocks.push({ x: 2.8, y, z, type: y === 0 ? "snow" : "stone" });
+          staticBlocks.push({ x: 3.8, y, z, type: "stone" });
+        }
+      }
+      staticBlocks.push({ x: -3.1, y: 1, z: 7.4, type: "spruce_log" });
+      staticBlocks.push({ x: -3.1, y: 2, z: 7.4, type: "spruce_leaves" });
+      staticBlocks.push({ x: 3.1, y: 1, z: 7.5, type: "spruce_log" });
+      staticBlocks.push({ x: 3.1, y: 2, z: 7.5, type: "spruce_leaves" });
+
+      const bridgeXs = [1.5, 0.5, -0.5, -1.5];
+      function easeOut3(u) { return 1 - Math.pow(1 - u, 3); }
+
+      function renderAt(t) {
+        const M = window.MC3D;
+        const u = M.clamp(t / sDur, 0, 1);
+        let camX = M.lerp(-0.65, 0.35, u);
+        let camZ = M.lerp(-0.2, 0.85, u);
+        let yaw = M.lerp(0.08, -0.05, u);
+
+        if (t >= tInvite) {
+          const ui = easeOut3(M.clamp((t - tInvite) / 0.25, 0, 1));
+          camZ += 0.65 * ui;
+        }
+
+        const cam = { x: camX, y: 1.55, z: camZ, yaw, pitch: -0.13, fov: 1050, cx: 540, cy: 840 };
+
+        M.drawSky(ctx, "canyon_sun", t);
+        const frameBlocks = staticBlocks.slice();
+
+        for (let i = 0; i < bridgeXs.length; i++) {
+          const dropStart = tMake + i * 0.11;
+          if (t >= dropStart) {
+            const du = easeOut3(M.clamp((t - dropStart) / 0.18, 0, 1));
+            frameBlocks.push({
+              x: bridgeXs[i],
+              y: M.lerp(1.4, 0, du),
+              z: 5.8,
+              type: "brittle",
+              highlight: true,
+              alpha: du,
+            });
+          }
+        }
+
+        M.renderBlocks(ctx, cam, frameBlocks, "#1D2A4D", 9, 17);
+        M.drawParticles(ctx, cam, t, "snow", 22, 505);
+        M.drawChasmVignette(ctx);
+
+        M.placeOverlayChar(builderHost, 2.55, 0.50, 5.8, cam, 0.96, 0, 0, 0, 260, 330);
+
+        let friendX = -2.45;
+        let friendY = 0.50;
+        if (t >= tInvite) {
+          const wu = M.clamp((t - tInvite) / Math.max(0.3, sDur - tInvite), 0, 1);
+          friendX = M.lerp(-2.45, -1.45, wu);
+          friendY = 0.50 + Math.abs(Math.sin(wu * Math.PI * 3)) * 0.08;
+        }
+        M.placeOverlayChar(friendHost, friendX, friendY, 5.8, cam, 0.96, 0, 0, 0, 260, 330);
+      }
+
       const tl = gsap.timeline({ paused: true });
+      const proxy = { p: 0 };
+      tl.to(proxy, {
+        p: 1,
+        duration: sDur,
+        ease: "none",
+        onUpdate: function () { renderAt(tl.time()); },
+      }, 0);
 
-      tl.set("#s5-camera", { scale: 1.0, x: -30 }, 0);
-      tl.set("#s5-friend", { x: -40 }, 0);
+      tl.fromTo("#s5b-arm-l", { attr: { d: "M88,154 Q52,174 48,205" } }, { attr: { d: "M88,154 Q36,92 32,46" }, duration: 0.22 }, tInvite);
+      tl.to("#s5-wave-lines", { opacity: 1, duration: 0.16 }, tInvite);
 
-      // Continuous tracking pan across bridge build
-      tl.to("#s5-camera", { scale: 1.08, x: 10, duration: Math.max(0.3, tInvite), ease: "none" }, 0);
-
-      // Rapid 4-tile snap build
-      ["#s5-t4", "#s5-t3", "#s5-t2", "#s5-t1"].forEach((sel, i) => {
-        tl.fromTo(
-          sel,
-          { y: -85, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.18, ease: "back.out(1.6)" },
-          tMake + i * 0.11
-        );
+      window.addEventListener("hf-seek", (e) => {
+        if (e && e.detail && typeof e.detail.time === "number") renderAt(e.detail.time);
       });
 
-      // Whip-zoom on "invite" + Friend marches onto tile 1
-      tl.to(
-        "#s5-camera",
-        { scale: 1.18, x: -20, duration: 0.25, ease: "power3.out" },
-        tInvite
-      );
-      tl.to("#s5-wave-lines", { opacity: 1, duration: 0.16 }, tInvite);
-      tl.to(
-        "#s5-friend",
-        { x: 145, duration: Math.max(0.35, sDur - tInvite - 0.05), ease: "power2.out" },
-        tInvite
-      );
-
+      renderAt(0);
       window.__timelines = window.__timelines || {};
       window.__timelines["scene5"] = tl;
       tl.seek(0);
