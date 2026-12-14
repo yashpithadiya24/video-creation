@@ -101,12 +101,12 @@
       const blocksC = [];
       for (let z = 4; z <= 8; z++) {
         for (let y = -3; y <= 0; y++) {
-          blocksC.push({ x: -2.7, y, z, type: y === 0 ? "stone" : "deepslate" });
-          blocksC.push({ x: 2.7, y, z, type: y === 0 ? "stone" : "deepslate" });
+          blocksC.push({ x: -2.35, y, z, type: y === 0 ? "stone" : "deepslate" });
+          blocksC.push({ x: 2.35, y, z, type: y === 0 ? "stone" : "deepslate" });
         }
       }
-      blocksC.push({ x: -2.7, y: 1.5, z: 6.5, type: "glowstone", highlight: true });
-      blocksC.push({ x: 2.7, y: 1.5, z: 6.5, type: "glowstone", highlight: true });
+      blocksC.push({ x: -2.35, y: 1.5, z: 6.5, type: "glowstone", highlight: true });
+      blocksC.push({ x: 2.35, y: 1.5, z: 6.5, type: "glowstone", highlight: true });
 
       function renderAt(t) {
         const M = window.MC3D;
@@ -180,14 +180,17 @@
           M.drawTorchLight(ctx, cam, 2.7, 2.0, 6.5, t);
 
           const frameBlocks = blocksC.slice();
-          const fX = M.lerp(-1.75, 1.65, u);
-          const tileXs = [-1.5, -0.5, 0.5, 1.5];
+          const fX = M.lerp(-1.45, 1.35, u);
+          const tileXs = [-1.35, -0.45, 0.45, 1.35];
           for (let i = 0; i < tileXs.length; i++) {
-            const active = Math.abs(fX - tileXs[i]) < 0.55;
+            const active = Math.abs(fX - tileXs[i]) < 0.50;
             frameBlocks.push({
               x: tileXs[i],
               y: 0,
               z: 5.8,
+              sx: 0.88,
+              sy: 1.0,
+              sz: 0.95,
               type: "brittle",
               crack: 0, // Zero cracks!
               highlight: active,
@@ -203,9 +206,9 @@
           bWatch.style.opacity = "1";
           fWalk.style.opacity = "1";
 
-          M.placeOverlayChar(bWatch, 2.55, 0.50, 5.8, cam, 0.95, 0, 0, 0);
+          M.placeOverlayChar(bWatch, 2.05, 0.50, 5.8, cam, 0.95, 0, 0, 0, 260, 330);
           const stepY = 0.50 + Math.abs(Math.sin(u * Math.PI * 4)) * 0.08;
-          M.placeOverlayChar(fWalk, fX, stepY, 5.8, cam, 0.98, 0, 0, 0);
+          M.placeOverlayChar(fWalk, fX, stepY, 5.8, cam, 0.96, 0, 0, 0, 280, 350);
         }
       }
 
@@ -226,7 +229,9 @@
       tl.fromTo("#s6bw-face-shock", { opacity: 0 }, { opacity: 1, duration: 0.04 }, tCutC);
 
       window.addEventListener("hf-seek", (e) => {
-        if (e && e.detail && typeof e.detail.time === "number") renderAt(e.detail.time);
+        if (e && e.detail && typeof e.detail.time === "number") {
+          renderAt(Math.max(0, Math.min(sDur, e.detail.time - sStart)));
+        }
       });
 
       renderAt(0);

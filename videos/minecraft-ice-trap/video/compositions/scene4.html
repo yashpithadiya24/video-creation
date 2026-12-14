@@ -199,7 +199,9 @@
       tl.to("#s4-frost-flash", { opacity: 0, duration: 0.24 }, tTurns + 0.18);
 
       window.addEventListener("hf-seek", (e) => {
-        if (e && e.detail && typeof e.detail.time === "number") renderAt(e.detail.time);
+        if (e && e.detail && typeof e.detail.time === "number") {
+          renderAt(Math.max(0, Math.min(sDur, e.detail.time - sStart)));
+        }
       });
 
       renderAt(0);

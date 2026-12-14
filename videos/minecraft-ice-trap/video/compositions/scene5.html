@@ -28,7 +28,7 @@
 
     #s5-wave-lines {
       position: absolute;
-      left: 730px;
+      left: 710px;
       top: 500px;
       width: 90px;
       height: 90px;
@@ -72,38 +72,36 @@
       const canvas = document.getElementById("s5-bg3d");
       const ctx = canvas.getContext("2d");
 
-      // Canyon cliff ledges & spruce pines
       const staticBlocks = [];
       for (let z = 4; z <= 8; z++) {
         for (let y = -3; y <= 0; y++) {
-          staticBlocks.push({ x: -2.8, y, z, type: y === 0 ? "snow" : "stone" });
-          staticBlocks.push({ x: -3.8, y, z, type: "stone" });
-          staticBlocks.push({ x: 2.8, y, z, type: "snow" });
-          staticBlocks.push({ x: 3.8, y, z, type: "stone" });
+          staticBlocks.push({ x: -2.4, y, z, type: y === 0 ? "snow" : "stone" });
+          staticBlocks.push({ x: -3.4, y, z, type: "stone" });
+          staticBlocks.push({ x: 2.4, y, z, type: y === 0 ? "snow" : "stone" });
+          staticBlocks.push({ x: 3.4, y, z, type: "stone" });
         }
       }
-      staticBlocks.push({ x: -3.1, y: 1, z: 7.4, type: "spruce_log" });
-      staticBlocks.push({ x: -3.1, y: 2, z: 7.4, type: "spruce_leaves" });
-      staticBlocks.push({ x: 3.1, y: 1, z: 7.5, type: "spruce_log" });
-      staticBlocks.push({ x: 3.1, y: 2, z: 7.5, type: "spruce_leaves" });
+      staticBlocks.push({ x: -2.8, y: 1, z: 7.4, type: "spruce_log" });
+      staticBlocks.push({ x: -2.8, y: 2, z: 7.4, type: "spruce_leaves" });
+      staticBlocks.push({ x: 2.8, y: 1, z: 7.5, type: "spruce_log" });
+      staticBlocks.push({ x: 2.8, y: 2, z: 7.5, type: "spruce_leaves" });
 
-      const bridgeXs = [1.5, 0.5, -0.5, -1.5];
+      const bridgeXs = [1.35, 0.45, -0.45, -1.35];
       function easeOut3(u) { return 1 - Math.pow(1 - u, 3); }
 
       function renderAt(t) {
         const M = window.MC3D;
-        // Dynamic 3D sweeping canyon dolly
         const u = M.clamp(t / sDur, 0, 1);
-        let camX = M.lerp(-0.65, 0.35, u);
-        let camZ = M.lerp(-0.2, 0.85, u);
-        let yaw = M.lerp(0.08, -0.05, u);
+        let camX = M.lerp(-0.35, 0.15, u);
+        let camZ = M.lerp(-0.4, 0.45, u);
+        let yaw = M.lerp(0.06, -0.04, u);
 
         if (t >= tInvite) {
           const ui = easeOut3(M.clamp((t - tInvite) / 0.25, 0, 1));
-          camZ += 0.65 * ui;
+          camZ += 0.45 * ui;
         }
 
-        const cam = { x: camX, y: 1.55, z: camZ, yaw, pitch: -0.13, fov: 1050, cx: 540, cy: 840 };
+        const cam = { x: camX, y: 1.55, z: camZ, yaw, pitch: -0.13, fov: 1020, cx: 540, cy: 840 };
 
         M.drawSky(ctx, "canyon_sun", t);
         const frameBlocks = staticBlocks.slice();
@@ -116,6 +114,9 @@
               x: bridgeXs[i],
               y: M.lerp(1.4, 0, du),
               z: 5.8,
+              sx: 0.88,
+              sy: 1.0,
+              sz: 0.95,
               type: "brittle",
               highlight: true,
               alpha: du,
@@ -127,16 +128,16 @@
         M.drawParticles(ctx, cam, t, "snow", 22, 505);
         M.drawChasmVignette(ctx);
 
-        M.placeOverlayChar(builderHost, 2.55, 0.50, 5.8, cam, 0.96, 0, 0, 0);
+        M.placeOverlayChar(builderHost, 2.05, 0.50, 5.8, cam, 0.95, 0, 0, 0, 260, 330);
 
-        let friendX = -2.45;
+        let friendX = -2.05;
         let friendY = 0.50;
         if (t >= tInvite) {
           const wu = M.clamp((t - tInvite) / Math.max(0.3, sDur - tInvite), 0, 1);
-          friendX = M.lerp(-2.45, -1.45, wu);
+          friendX = M.lerp(-2.05, -1.25, wu);
           friendY = 0.50 + Math.abs(Math.sin(wu * Math.PI * 3)) * 0.08;
         }
-        M.placeOverlayChar(friendHost, friendX, friendY, 5.8, cam, 0.96, 0, 0, 0);
+        M.placeOverlayChar(friendHost, friendX, friendY, 5.8, cam, 0.95, 0, 0, 0, 260, 330);
       }
 
       const tl = gsap.timeline({ paused: true });
@@ -152,7 +153,9 @@
       tl.to("#s5-wave-lines", { opacity: 1, duration: 0.16 }, tInvite);
 
       window.addEventListener("hf-seek", (e) => {
-        if (e && e.detail && typeof e.detail.time === "number") renderAt(e.detail.time);
+        if (e && e.detail && typeof e.detail.time === "number") {
+          renderAt(Math.max(0, Math.min(sDur, e.detail.time - sStart)));
+        }
       });
 
       renderAt(0);
@@ -162,4 +165,3 @@
     })();
   </script>
 </template>
-

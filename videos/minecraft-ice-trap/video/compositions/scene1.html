@@ -96,6 +96,9 @@
       staticBlocks.push({ x: -1.8, y: 3.6, z: 7.5, sx: 0.7, sy: 1.5, sz: 0.7, type: "ice" });
       staticBlocks.push({ x: 0.4, y: 4.0, z: 8.2, sx: 0.8, sy: 1.8, sz: 0.8, type: "ice" });
       staticBlocks.push({ x: 2.0, y: 3.5, z: 7.2, sx: 0.7, sy: 1.4, sz: 0.7, type: "ice" });
+      for (let rx = -3.0; rx <= 3.0; rx += 1.2) {
+        staticBlocks.push({ x: rx, y: 4.9, z: 7.6, sx: 1.3, sy: 1.1, sz: 2.2, type: "deepslate" });
+      }
       // Side bridge tiles (left & right stay solid)
       staticBlocks.push({ x: -1.1, y: 0, z: 5.5, type: "brittle", highlight: true });
       staticBlocks.push({ x: 1.1, y: 0, z: 5.5, type: "brittle", highlight: true });
@@ -217,7 +220,9 @@
       tl.to("#s1-speedlines", { opacity: 0, duration: 0.28 }, tBetrays + 0.18);
 
       window.addEventListener("hf-seek", (e) => {
-        if (e && e.detail && typeof e.detail.time === "number") renderAt(e.detail.time);
+        if (e && e.detail && typeof e.detail.time === "number") {
+          renderAt(Math.max(0, Math.min(sDur, e.detail.time - sStart)));
+        }
       });
 
       renderAt(0);
