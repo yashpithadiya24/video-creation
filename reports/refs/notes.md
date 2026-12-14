@@ -7,4 +7,22 @@ When you run `scripts/analyze.sh` in Codespaces, it adds a block below for each 
 
 - **Voice tone:** 
 - **Music:** 
+- **Sound effects:**
+
+## ref-1
+
+- **Voice tone:** 
+- **Music:** 
+- **Sound effects:**
+
+## ref-2
+
+- **Voice tone:** 
+- **Music:** 
+- **Sound effects:**
+
+## ref-3
+
+- **Voice tone:** 
+- **Music:** 
 - **Sound effects:** 

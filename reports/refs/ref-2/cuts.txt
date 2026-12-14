@@ -1,0 +1,7 @@
+# Scene cuts (ffmpeg scene score > 0.3) for ref-2.mp4
+# Total cuts: 4
+
+00:27.033  (27.033s)
+00:28.000  (28.000s)
+00:29.167  (29.167s)
+00:32.333  (32.333s)
