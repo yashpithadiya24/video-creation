@@ -1,28 +1,34 @@
 <template>
   <style>
-    @font-face {
-      font-family: "Anton";
-      src: url("assets/fonts/Anton-Regular.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-    }
-
     #root {
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #f2e9d9;
+      background: #161b24;
     }
 
-    #s2-camera {
+    .s2-shot {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
-      transform-origin: 50% 50%;
     }
 
-    #s2-bg {
+    #s2-shot-b {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    #s2-cam-a,
+    #s2-cam-b {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 45%;
+    }
+
+    .s2-bg {
       position: absolute;
       inset: 0;
       width: 1080px;
@@ -30,91 +36,71 @@
       display: block;
     }
 
-    #s2-header {
+    /* Shot A: single gleaming normal ice pedestal in cavern */
+    #s2-pedestal-a {
       position: absolute;
-      left: 120px;
-      top: 290px;
-      width: 760px;
-      z-index: 12;
+      left: 290px;
+      top: 900px;
+      width: 500px;
+      height: 360px;
+      background: #243b6b;
+      border: 6px solid #1a1a1a;
+      border-radius: 16px;
+      z-index: 3;
     }
 
-    #s2-kicker {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 8px 18px;
-      border-radius: 8px;
-      background: #34485d;
-      color: #f7f4ed;
-      border: 3px solid #252a32;
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 32px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    #s2-headline {
-      font-family: "Anton", sans-serif;
-      font-weight: 400;
-      font-size: 112px;
-      line-height: 1.38;
-      letter-spacing: 0.01em;
-      color: #252a32;
-      text-transform: uppercase;
-    }
-
-    #s2-headline .accent {
-      display: inline-block;
-      padding: 10px 16px;
-      line-height: 1.38;
-      border-radius: 10px;
-      background: #252a32;
-      color: #d8754e;
-    }
-
-    .s2-card {
+    #s2-block-a {
       position: absolute;
+      left: 365px;
+      top: 590px;
+      width: 350px;
+      height: 350px;
+      z-index: 6;
+    }
+
+    #s2-friend-a {
+      position: absolute;
+      left: 165px;
+      top: 560px;
+      width: 240px;
+      height: 310px;
+      z-index: 7;
+    }
+
+    #s2-sparkle-a {
+      position: absolute;
+      left: 615px;
       top: 550px;
-      width: 365px;
-      height: 600px;
-      border-radius: 20px;
-      background: #f7f4ed;
-      border: 4px solid #252a32;
-      padding: 28px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 5;
+      width: 90px;
+      height: 90px;
+      z-index: 9;
     }
 
-    #s2-card-left {
-      left: 120px;
+    /* Shot B: twin blocks side by side */
+    #s2-shelf-b {
+      position: absolute;
+      left: 90px;
+      top: 890px;
+      width: 900px;
+      height: 340px;
+      background: #1f3566;
+      border: 6px solid #1a1a1a;
+      border-radius: 18px;
+      z-index: 3;
     }
 
-    #s2-card-right {
-      left: 515px;
-      opacity: 0;
+    .s2-twin-block {
+      position: absolute;
+      top: 575px;
+      width: 320px;
+      height: 320px;
+      z-index: 6;
     }
+    #s2-twin-l { left: 130px; }
+    #s2-twin-r { left: 630px; }
 
-    .s2-card-title {
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 34px;
-      letter-spacing: 0.03em;
-      color: #252a32;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    .s2-block-box {
-      position: relative;
-      width: 260px;
-      height: 260px;
-    }
-
-    .s2-block-box svg,
-    .s2-block-box img {
+    .s2-twin-block svg,
+    .s2-twin-block img {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -122,98 +108,112 @@
       display: block;
     }
 
-    #s2-brittle-crack {
+    #s2-crack-reveal {
       opacity: 0;
     }
 
-    .s2-tag {
-      padding: 12px 26px;
-      border-radius: 10px;
-      border: 3px solid #252a32;
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 32px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    #s2-tag-sturdy {
-      background: #77aaa5;
-      color: #252a32;
-    }
-
-    #s2-tag-trap {
-      background: #d8754e;
-      color: #252a32;
-      opacity: 0;
-    }
-
-    #s2-vs-badge {
+    #s2-friend-b {
       position: absolute;
-      left: 460px;
-      top: 810px;
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      background: #34485d;
-      color: #f7f4ed;
-      border: 4px solid #252a32;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 32px;
-      z-index: 8;
+      left: 425px;
+      top: 515px;
+      width: 230px;
+      height: 295px;
+      z-index: 5;
+    }
+
+    #s2-alert-pop {
+      position: absolute;
+      left: 492px;
+      top: 395px;
+      width: 96px;
+      height: 96px;
+      z-index: 10;
       opacity: 0;
     }
   </style>
 
   <div id="root" data-composition-id="scene2" data-width="1080" data-height="1920">
-    <div id="s2-camera" data-layout-allow-overflow>
-      <img id="s2-bg" src="assets/bg-drafting-light.svg" alt="" />
+    <!-- Shot 2A: Normal ice closeup -->
+    <div id="s2-shot-a" class="s2-shot">
+      <div id="s2-cam-a" data-layout-allow-overflow>
+        <img class="s2-bg" src="assets/env-ice-cavern.svg" alt="" />
+        <div id="s2-pedestal-a"></div>
 
-      <div id="s2-card-left" class="s2-card">
-        <div class="s2-card-title">NORMAL ICE</div>
-        <div class="s2-block-box">
-          <svg viewBox="0 0 320 320" aria-hidden="true">
-            <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-            <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-            <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
-            <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-            <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
-            <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
-            <line x1="92" y1="84" x2="136" y2="64" stroke="#F7F4ED" stroke-width="6" stroke-linecap="round"/>
-            <line x1="176" y1="118" x2="220" y2="98" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div id="s2-tag-sturdy" class="s2-tag">STURDY</div>
+        <svg id="s2-friend-a" viewBox="0 0 240 310" aria-label="Friend admiring ice">
+          <line x1="96" y1="210" x2="86" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+          <line x1="142" y1="210" x2="152" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+          <path d="M156,144 Q198,136 218,122" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+          <path d="M84,148 Q56,178 62,202" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+          <rect x="80" y="128" width="80" height="88" rx="20" fill="#189A82" stroke="#1A1A1A" stroke-width="7"/>
+          <circle cx="120" cy="76" r="48" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
+          <path d="M78,56 Q100,20 148,28 Q166,34 166,56 Q136,42 118,52 Q98,42 78,56 Z" fill="#5A3E2B" stroke="#1A1A1A" stroke-width="5"/>
+          <ellipse cx="106" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="109" cy="78" r="3.5" fill="#1A1A1A"/>
+          <ellipse cx="138" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="141" cy="78" r="3.5" fill="#1A1A1A"/>
+          <path d="M108,98 Q124,108 138,98" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+
+        <svg id="s2-block-a" viewBox="0 0 320 320" aria-label="Gleaming ice block">
+          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.45"/>
+          <line x1="92" y1="84" x2="146" y2="58" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+          <line x1="176" y1="118" x2="225" y2="96" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+
+        <svg id="s2-sparkle-a" viewBox="0 0 90 90" aria-hidden="true">
+          <path d="M45,5 L54,36 L85,45 L54,54 L45,85 L36,54 L5,45 L36,36 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
+        </svg>
       </div>
-
-      <div id="s2-card-right" class="s2-card">
-        <div class="s2-card-title">BRITTLE ICE</div>
-        <div class="s2-block-box">
-          <svg viewBox="0 0 320 320" aria-hidden="true">
-            <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-            <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-            <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
-            <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-            <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
-            <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
-            <line x1="92" y1="84" x2="136" y2="64" stroke="#F7F4ED" stroke-width="6" stroke-linecap="round"/>
-            <line x1="176" y1="118" x2="220" y2="98" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
-          </svg>
-          <img id="s2-brittle-crack" src="assets/crack-stage-1.svg" alt="" />
-        </div>
-        <div id="s2-tag-trap" class="s2-tag">TRAP</div>
-      </div>
-
-      <div id="s2-vs-badge">=</div>
     </div>
 
-    <div id="s2-header">
-      <div id="s2-kicker">BLOCK COMPARISON</div>
-      <div id="s2-headline">LOOKS <span class="accent">IDENTICAL</span></div>
+    <!-- Shot 2B: Side-by-side twin comparison -->
+    <div id="s2-shot-b" class="s2-shot">
+      <div id="s2-cam-b" data-layout-allow-overflow>
+        <img class="s2-bg" src="assets/env-ice-cavern.svg" alt="" />
+        <div id="s2-shelf-b"></div>
+
+        <!-- Friend peeking between twin blocks -->
+        <svg id="s2-friend-b" viewBox="0 0 240 310" aria-label="Friend comparing blocks">
+          <rect x="80" y="130" width="80" height="100" rx="20" fill="#189A82" stroke="#1A1A1A" stroke-width="7"/>
+          <circle cx="120" cy="78" r="48" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
+          <path d="M78,56 Q100,20 148,28 Q166,34 166,56 Q136,42 118,52 Q98,42 78,56 Z" fill="#5A3E2B" stroke="#1A1A1A" stroke-width="5"/>
+          <circle cx="102" cy="80" r="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="105" cy="80" r="4" fill="#1A1A1A"/>
+          <circle cx="138" cy="80" r="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="141" cy="80" r="4" fill="#1A1A1A"/>
+          <line x1="108" y1="104" x2="132" y2="104" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+
+        <div id="s2-twin-l" class="s2-twin-block">
+          <svg viewBox="0 0 320 320" aria-label="Normal ice">
+            <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+            <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+            <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+            <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
+            <line x1="92" y1="84" x2="136" y2="64" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div id="s2-twin-r" class="s2-twin-block">
+          <svg viewBox="0 0 320 320" aria-label="Brittle ice">
+            <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+            <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+            <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+            <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
+            <line x1="92" y1="84" x2="136" y2="64" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+          <img id="s2-crack-reveal" src="assets/crack-stage-1.svg" alt="" />
+        </div>
+
+        <svg id="s2-alert-pop" viewBox="0 0 96 96" aria-hidden="true">
+          <circle cx="48" cy="48" r="42" fill="#E8A84C" stroke="#1A1A1A" stroke-width="6"/>
+          <rect x="42" y="20" width="12" height="36" rx="5" fill="#1A1A1A"/>
+          <circle cx="48" cy="70" r="7" fill="#1A1A1A"/>
+        </svg>
+      </div>
     </div>
   </div>
 
@@ -223,62 +223,54 @@
       const words = Array.isArray(window.WORDS) ? window.WORDS : [];
       const scene = (timing.scenes || []).find((s) => s.id === "scene2") || {};
       const sStart = Number(scene.start || 0);
-      const sDur = Number(scene.duration || 0);
+      const sDur = Number(scene.duration || 3.4624);
       const wTime = (idx) => {
         const w = words[idx];
         return w ? Math.max(0.02, Number(w.start) - sStart) : 0.02;
       };
 
-      const tBrittle = wTime(12); // "brittle"
-      const tLooks = wTime(16);   // "looks"
-      const tNormal = wTime(20);  // "normal"
+      const tCut = wTime(16);    // "looks" (~1.806s)
+      const tNormal = wTime(20); // "normal" (~2.556s)
 
       const tl = gsap.timeline({ paused: true });
 
-      tl.set("#s2-camera", { scale: 1.0 }, 0);
-      tl.set("#s2-card-left", { x: -30, opacity: 0.9 }, 0);
-
-      // Calm push across whole scene (100% -> 105%)
+      // Shot 2A: whip-settle then slow continuous push
+      tl.set("#s2-shot-a", { opacity: 1, visibility: "visible" }, 0);
+      tl.set("#s2-shot-b", { opacity: 0, visibility: "hidden" }, 0);
       tl.fromTo(
-        "#s2-camera",
-        { scale: 1.0 },
-        { scale: 1.05, duration: Math.max(0.5, sDur - 0.1), ease: "none" },
+        "#s2-cam-a",
+        { scale: 1.15, x: 90 },
+        { scale: 1.0, x: 0, duration: 0.25, ease: "power3.out" },
         0
       );
-
-      // Left card settles
+      tl.to(
+        "#s2-cam-a",
+        { scale: 1.07, duration: Math.max(0.3, tCut - 0.25), ease: "none" },
+        0.25
+      );
       tl.fromTo(
-        "#s2-card-left",
-        { x: -30, opacity: 0.9 },
-        { x: 0, opacity: 1, duration: 0.35, ease: "power2.out" },
-        0.04
+        "#s2-sparkle-a",
+        { scale: 0.4, rotation: -20, opacity: 0.6 },
+        { scale: 1.1, rotation: 25, opacity: 1, duration: 0.7, ease: "power2.out" },
+        0.3
       );
 
-      // Beat 1 ("brittle"): right card slides in cleanly
+      // Hard cut to Shot 2B ("looks a lot like normal ice")
+      tl.set("#s2-shot-a", { opacity: 0, visibility: "hidden" }, tCut);
+      tl.set("#s2-shot-b", { opacity: 1, visibility: "visible" }, tCut);
       tl.fromTo(
-        "#s2-card-right",
-        { x: 70, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.32, ease: "power2.out" },
-        tBrittle
-      );
-      tl.fromTo(
-        "#s2-vs-badge",
-        { scale: 0.7, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(1.6)" },
-        tLooks
+        "#s2-cam-b",
+        { scale: 1.0 },
+        { scale: 1.08, duration: Math.max(0.3, sDur - tCut), ease: "none" },
+        tCut
       );
 
-      // Beat 2 ("normal"): reveal faint hairline crack + TRAP pill
+      // On "normal": reveal subtle crack + pop "!" alert
+      tl.to("#s2-crack-reveal", { opacity: 0.85, duration: 0.16, ease: "power2.out" }, tNormal);
       tl.fromTo(
-        "#s2-brittle-crack",
-        { opacity: 0 },
-        { opacity: 0.7, duration: 0.25, ease: "power2.out" },
-        tNormal
-      );
-      tl.fromTo(
-        "#s2-tag-trap",
-        { opacity: 0, scale: 0.85 },
-        { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.6)" },
+        "#s2-alert-pop",
+        { opacity: 0, scale: 0.5, y: 18 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: "back.out(2)" },
         tNormal
       );
 

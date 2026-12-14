@@ -1,68 +1,42 @@
-# Video Brief: minecraft-ice-trap
+# Video Brief: minecraft-ice-trap (Ref-Style Re-creation)
 
 ## Story World
-**"Block Trap Blueprint" (Tactical Paper Case-File)**
-- The story plays out on a `paper` (`#F2E9D9`) drafting table with flat paper-cutout Minecraft-inspired geometry (all original SVGs).
-- `teal` (`#77AAA5`) represents normal/brittle ice and flowing water; `slate` (`#34485D`) represents deep cave crevasses and Blue Ice; `ivory` (`#F7F4ED`) highlights ice edges and frost; `ink` (`#252A32`) is used for clean outlines and main text; `orange` (`#D8754E`) highlights traps and active words; `grey` (`#B8B1A5`) marks muted blueprint lines; `stamp red` (`#E10600`) is reserved only for the `WRONG MOVE` stamp.
-- Characters are original blocky cutout silhouettes:
-  - **Builder:** `ink` silhouette with an `orange` safety badge.
-  - **Friend:** `ink` silhouette with a `teal` tunic.
-  - **Frostbite:** `slate` and `teal` blocky zombie silhouette with `ivory` frost spikes.
+**"Deep Freeze Cavern" (Full-Bleed Atmospheric 2D-in-3D Cavern)**
+- Replaces the old flat paper drafting board with full-bleed layered icy caverns (`#1E2547` / `#243B6B` / `#2B3B75`), warm torchlight (`#D4A843` / `#E8A84C` / `#E07B4F`), glowing teal/cyan brittle ice & water (`#189A82` / `#77AAA5` / `#6495D6`), and deep Blue Ice (`#1F3566`).
+- Zero UI title banners or paper infographic cards; storytelling happens through character acting, camera whip-zooms, cross-dissolves, and close-up props.
+- Original expressive acting characters (`#F5F5F5` face, `#1A1A1A` outline, animated eyes, brows, sweat drops, limbs):
+  - **Builder:** Warm `#E8A84C` gold/orange vest & hard-cap.
+  - **Friend:** Bright `#189A82` teal tunic.
+  - **Frostbite:** Deep `#2B3B75` / `#77AAA5` frozen zombie with `#FFFFFF` frost crown & glowing icy eyes.
 
 ## Official Art Needed
 - None. All 7 scenes use 100% original SVG art.
 
 ## Voice & Style Decisions
-- Voice: `en-US-AndrewNeural`, rate `+0%`.
-- `WRONG MOVE` stamp: skipped for this video (do not use `#E10600`).
+- Voice: Existing `voice.mp3` (`en-US-AndrewNeural`, rate `+0%`, `29.088s`).
+- Captions: Solid `#FFFFFF` bold sans-serif (`72px`), dark `#111111` stroke/shadow, `1–3` words, no highlight color, `top: 1140px`.
 
-## Scenes (7 scenes)
+## Scenes (7 scenes, split into ~2s visual beats)
 
-1. **Scene 1 — `TRAP FLOOR`** (Layer: Motion Comic)
-   - **Words covered:** "Minecraft just added a floor that betrays your friends."
-   - **Picture:** Frame 0 already shows an isometric blocky `teal` ice bridge over a `slate` cave gap, the center tile dropping downward with a shocked `teal`-tunic friend tipping into the gap, and bold `Anton` headline `TRAP FLOOR`.
-   - **Motion:** Punchy. No fade-in on frame 0; fast 0.3s snap zoom and tile drop with slight overshoot on "betrays".
-   - **Sound:** Crisp ice-snap click on "betrays".
-   - **Source:** Original SVG drawing; Deep Freeze update fact from `minecraft.net` (Dec 8, 2026).
-
-2. **Scene 2 — `LOOKS IDENTICAL`** (Layer: Info Graphics)
-   - **Words covered:** "It is called brittle ice, and it looks a lot like normal ice."
-   - **Picture:** Side-by-side blueprint comparison card: `NORMAL ICE` (`teal` block, `STURDY` check) vs. `BRITTLE ICE` (nearly identical `teal` block with faint hairline cracks and an `orange` `TRAP` tag).
-   - **Motion:** Calm. Slow 100% to 106% push; clean mask wipe reveals the hairline cracks and `TRAP` badge.
-   - **Sound:** Soft paper slide on reveal.
-   - **Source:** Original infographic SVG; block comparison based on `minecraft.net` (Dec 8, 2026).
-
-3. **Scene 3 — `3 CRACKS`** (Layer: Info Graphics)
-   - **Words covered:** "Stand on it and it cracks. Three cracks later, you fall."
-   - **Picture:** Large `1 -> 2 -> 3` step counter over a single `teal` brittle ice block. A blocky boot steps on it; three stages of `ink` spiderweb cracks spread across the block before it shatters into falling shards.
-   - **Motion:** Calm boot entry, then 3 punchy crack pulses synced to the three stages and a fast drop on "fall".
-   - **Sound:** Three rising crack ticks (`tick1`, `tick2`, `tick3`) and a shatter pop on "fall".
-   - **Source:** Original SVG diagram; 3-stage cracking verified in Deep Freeze mechanics.
-
-4. **Scene 4 — `BLUE ICE RECIPE`** (Layer: Evidence)
-   - **Words covered:** "You can even build it yourself. Let water flow against the side of blue ice. That water turns into brittle ice."
-   - **Picture:** Pinned `paper` recipe card showing a dark `slate` `BLUE ICE` block on the left, a `teal` flowing water stream arriving from the right, and an `orange` conversion arrow turning the side water into `BRITTLE ICE`.
-   - **Motion:** Calm. 100% to 106% push; water stream mask glides into the Blue Ice side, then target tile flips to `BRITTLE ICE`.
-   - **Sound:** Paper flick on card entry; crisp freeze chime on "turns into".
-   - **Source:** Original blueprint card SVG; Blue Ice + flowing water rule from `minecraft.net` (Dec 8, 2026).
-
-5. **Scene 5 — `THE BRIDGE`** (Layer: Motion Comic)
-   - **Words covered:** "Now make a bridge with it, and invite a friend."
-   - **Picture:** Side-view `slate` canyon. Brittle ice tiles snap together into a clean bridge across the drop. The `orange`-badged builder waves a paper invite from the far edge as the friend happily walks onto the first tile.
-   - **Motion:** Calm tile-by-tile bridge slide-in, followed by steady friend footsteps onto the bridge.
-   - **Sound:** Light block clicks for the bridge tiles; paper flick on "invite".
-   - **Source:** Original SVG drawing.
-
-6. **Scene 6 — `FROSTBITE`** (Layer: Motion Comic)
-   - **Words covered:** "But one mob ruins everything. The frostbite, a new ice zombie, walks straight across without breaking it."
-   - **Picture:** Short dark `slate` beat (`#34485D` backdrop, `ivory` text). The icy `Frostbite` zombie (`teal` and `ivory` frost crystals) marches across the brittle ice bridge leaving zero cracks. An `orange` (`#D8754E`) `IMMUNE` badge snaps onto the bridge plan on "ruins" (no `WRONG MOVE` stamp).
-   - **Motion:** Punchy. Cut to dark beat; `IMMUNE` badge pops in with 0.3s overshoot and quick impact beat on "ruins" as the Frostbite strides cleanly across.
-   - **Sound:** Crisp heavy thud/clack on "ruins"; muted icy footsteps across the bridge.
-   - **Source:** Original SVG drawing; Frostbite immunity to Brittle Ice verified via `minecraft.net` (Dec 8, 2026).
-
-7. **Scene 7 — `WHO'S FIRST?`** (Layer: Evidence)
-   - **Words covered:** "So, which friend are you testing this on first?"
-   - **Picture:** Returns to the bright `paper` drafting board with the exact bridge framing of Frame 0, an `orange` target ring over the center brittle tile, and `Anton` headline `WHO'S FIRST?`, matching back into Frame 0 for a clean loop.
-   - **Motion:** Directional wipe back to light `paper` scene, punchy 0.3s headline pop, calm hold to loop frame.
-   - **Sound:** Crisp chime on "which".
-   - **Source:** Original SVG drawing.
+1. **Scene 1 (`0.000s–3.069s`)** — `"Minecraft just added a floor that betrays your friends."`
+   - Frame 0: Torchlit ice bridge over deep cavern abyss, Friend stepping onto center tile, Builder peeking smugly.
+   - `0.65s`: Fast `0.35s` whip-zoom onto Friend's panicked wide eyes & hairline crack on `"floor"`.
+   - `"betrays"`: Ice shatters into shards, Friend drops, `0.32s` camera impact shake + speed lines.
+2. **Scene 2 (`3.069s–6.531s`)** — `"It is called brittle ice, and it looks a lot like normal ice."`
+   - Shot 2A: Frozen cavern gallery; Friend admires a gleaming normal ice block (`1.00 -> 1.06` push).
+   - Shot 2B: Snap-cut to twin blocks side by side; hairline crack glints on the right block on `"normal ice"` as `"!"` pops over Friend.
+3. **Scene 3 (`6.531s–10.506s`)** — `"Stand on it and it cracks. Three cracks later, you fall."`
+   - 3 escalating close-ups: boot steps on block -> Crack 1 -> punch-in Crack 2 + sweat -> tighter punch-in Crack 3 -> shatter + fall with `0.32s` shake on `"fall"`.
+4. **Scene 4 (`10.506s–17.119s`)** — `"You can even build it yourself. Let water flow against the side of blue ice. That water turns into brittle ice."`
+   - Shot 4A: Builder drops glowing deep-blue `Blue Ice` block into stone channel.
+   - Shot 4B (`0.35s` cross-dissolve): 3/4 view as flowing cyan water surges down the channel and slams sideways into Blue Ice.
+   - Shot 4C: Snap-zoom + frost flash as the side water freezes into translucent Brittle Ice.
+5. **Scene 5 (`17.119s–19.744s`)** — `"Now make a bridge with it, and invite a friend."`
+   - Shot 5A: Builder rapidly slaps 4 brittle ice tiles across a chasm while camera tracks.
+   - Shot 5B: Whip-pan to Builder waving enthusiastically as Friend marches onto tile 1.
+6. **Scene 6 (`19.744s–26.231s`)** — `"But one mob ruins everything. The frostbite, a new ice zombie, walks straight across without breaking it."`
+   - Shot 6A: Night-blue mood drop, whip-zoom on Builder's face turning pale/purple in shock (`#6D2B8C`) + `0.30s` impact shake on `"ruins"`.
+   - Shot 6B (`0.35s` cross-dissolve): Low-angle reveal of Frostbite emerging from icy mist.
+   - Shot 6C: Side-tracking shot as Frostbite casually walks across all 4 tiles with zero cracks while Builder stares helplessly.
+7. **Scene 7 (`26.231s–29.088s`)** — `"So, which friend are you testing this on first?"`
+   - Cross-dissolve back to torchlit chasm bridge; Builder peeks grinning behind a pillar while Friend cheerfully steps onto the center tile -> zoom-in as first crack + frost flash hits on `"first?"` (cliffhanger punchline).

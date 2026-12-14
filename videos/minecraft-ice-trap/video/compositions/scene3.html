@@ -1,17 +1,10 @@
 <template>
   <style>
-    @font-face {
-      font-family: "Anton";
-      src: url("assets/fonts/Anton-Regular.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-    }
-
     #root {
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #f2e9d9;
+      background: #161b24;
     }
 
     #s3-camera {
@@ -19,7 +12,7 @@
       inset: 0;
       width: 1080px;
       height: 1920px;
-      transform-origin: 50% 54%;
+      transform-origin: 50% 44%;
     }
 
     #s3-bg {
@@ -30,95 +23,29 @@
       display: block;
     }
 
-    #s3-header {
+    .s3-ledge {
       position: absolute;
-      left: 120px;
-      top: 290px;
-      width: 760px;
-      z-index: 12;
+      top: 840px;
+      width: 280px;
+      height: 460px;
+      background: #243b6b;
+      border-top: 6px solid #6495d6;
+      z-index: 3;
     }
-
-    #s3-kicker {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 8px 18px;
-      border-radius: 8px;
-      background: #34485d;
-      color: #f7f4ed;
-      border: 3px solid #252a32;
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 32px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    #s3-headline {
-      font-family: "Anton", sans-serif;
-      font-weight: 400;
-      font-size: 112px;
-      line-height: 1.38;
-      letter-spacing: 0.01em;
-      color: #252a32;
-      text-transform: uppercase;
-    }
-
-    #s3-headline .accent {
-      display: inline-block;
-      padding: 10px 18px;
-      line-height: 1.38;
-      border-radius: 10px;
-      background: #252a32;
-      color: #d8754e;
-    }
-
-    #s3-counter-row {
-      position: absolute;
-      left: 140px;
-      top: 545px;
-      width: 720px;
-      display: flex;
-      justify-content: space-between;
-      gap: 28px;
-      z-index: 10;
-    }
-
-    .s3-step {
-      flex: 1;
-      height: 104px;
-      border-radius: 16px;
-      background: #f2e9d9;
-      border: 4px solid #252a32;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Anton", sans-serif;
-      font-size: 62px;
-      color: #34485d;
-    }
-
-    #s3-stage-pad {
-      position: absolute;
-      left: 180px;
-      top: 940px;
-      width: 720px;
-      height: 280px;
-      border-radius: 22px;
-      background: #34485d;
-      border: 4px solid #252a32;
-      z-index: 2;
-    }
+    #s3-ledge-l { left: 0; border-right: 6px solid #1a1a1a; }
+    #s3-ledge-r { right: 0; border-left: 6px solid #1a1a1a; }
 
     #s3-tile-wrap {
       position: absolute;
       left: 360px;
-      top: 800px;
+      top: 720px;
       width: 360px;
       height: 360px;
-      z-index: 5;
+      z-index: 6;
       transform-origin: center center;
     }
 
+    #s3-tile-wrap svg,
     #s3-tile-wrap img {
       position: absolute;
       inset: 0;
@@ -133,50 +60,121 @@
       opacity: 0;
     }
 
-    #s3-boot-wrap {
+    #s3-friend {
       position: absolute;
-      left: 390px;
-      top: 645px;
-      width: 280px;
-      height: 236px;
+      left: 415px;
+      top: 470px;
+      width: 250px;
+      height: 310px;
       z-index: 8;
       transform-origin: center bottom;
     }
 
-    #s3-boot-wrap img {
-      width: 100%;
-      height: 100%;
-      display: block;
+    /* Small crisp crack-number flash badges near block */
+    .s3-pop-num {
+      position: absolute;
+      left: 660px;
+      top: 635px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #e8a84c;
+      border: 6px solid #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 52px;
+      color: #1a1a1a;
+      z-index: 12;
+      opacity: 0;
+    }
+
+    #s3-shards {
+      position: absolute;
+      left: 350px;
+      top: 740px;
+      width: 380px;
+      height: 280px;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #s3-speedlines {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 14;
+      opacity: 0;
+      pointer-events: none;
     }
   </style>
 
   <div id="root" data-composition-id="scene3" data-width="1080" data-height="1920">
     <div id="s3-camera" data-layout-allow-overflow>
-      <img id="s3-bg" src="assets/bg-drafting-light.svg" alt="" />
-
-      <div id="s3-counter-row">
-        <div id="s3-num-1" class="s3-step">1</div>
-        <div id="s3-num-2" class="s3-step">2</div>
-        <div id="s3-num-3" class="s3-step">3</div>
-      </div>
-
-      <div id="s3-stage-pad"></div>
+      <img id="s3-bg" src="assets/env-ice-cavern.svg" alt="" />
+      <div id="s3-ledge-l" class="s3-ledge"></div>
+      <div id="s3-ledge-r" class="s3-ledge"></div>
 
       <div id="s3-tile-wrap">
-        <img src="assets/ice-block-intact.svg" alt="Brittle ice tile" />
+        <svg viewBox="0 0 320 320" aria-label="Brittle ice block">
+          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
+        </svg>
         <img id="s3-crack1" src="assets/crack-stage-1.svg" alt="" />
         <img id="s3-crack2" src="assets/crack-stage-2.svg" alt="" />
         <img id="s3-crack3" src="assets/crack-stage-3.svg" alt="" />
       </div>
 
-      <div id="s3-boot-wrap">
-        <img src="assets/boot-step.svg" alt="Player boot stepping on brittle ice" />
-      </div>
-    </div>
+      <svg id="s3-friend" viewBox="0 0 260 320" aria-label="Friend standing on brittle ice">
+        <line x1="108" y1="215" x2="98" y2="290" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <line x1="152" y1="215" x2="162" y2="290" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <path d="M90,148 Q56,170 52,196" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <path d="M170,148 Q204,170 208,196" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <rect x="88" y="130" width="84" height="92" rx="22" fill="#189A82" stroke="#1A1A1A" stroke-width="7"/>
+        <circle cx="130" cy="78" r="52" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
+        <path d="M84,56 Q106,18 156,28 Q176,34 178,56 Q146,42 126,52 Q104,42 84,56 Z" fill="#5A3E2B" stroke="#1A1A1A" stroke-width="5"/>
+        <g id="s3-face-calm">
+          <ellipse cx="112" cy="80" rx="8" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="112" cy="80" r="4" fill="#1A1A1A"/>
+          <ellipse cx="148" cy="80" rx="8" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="148" cy="80" r="4" fill="#1A1A1A"/>
+          <path d="M116,102 Q130,110 144,102" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g id="s3-face-sweat" opacity="0">
+          <circle cx="110" cy="80" r="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="110" cy="82" r="5" fill="#1A1A1A"/>
+          <circle cx="150" cy="80" r="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="150" cy="82" r="5" fill="#1A1A1A"/>
+          <ellipse cx="130" cy="108" rx="12" ry="13" fill="#E07B4F" stroke="#1A1A1A" stroke-width="4"/>
+          <path d="M172,54 Q184,70 172,78 Q160,70 172,54 Z" fill="#8DB4E2" stroke="#1A1A1A" stroke-width="3"/>
+        </g>
+      </svg>
 
-    <div id="s3-header">
-      <div id="s3-kicker">STEP COUNTDOWN</div>
-      <div id="s3-headline"><span class="accent">3</span> CRACKS</div>
+      <div id="s3-pop-1" class="s3-pop-num">1</div>
+      <div id="s3-pop-2" class="s3-pop-num">2</div>
+      <div id="s3-pop-3" class="s3-pop-num">3</div>
+
+      <svg id="s3-shards" viewBox="0 0 380 280" aria-hidden="true">
+        <polygon points="75,110 108,85 122,124" fill="#8DB4E2" stroke="#1A1A1A" stroke-width="4"/>
+        <polygon points="255,95 296,78 282,122" fill="#77AAA5" stroke="#1A1A1A" stroke-width="4"/>
+        <polygon points="155,165 190,145 185,190" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+        <polygon points="225,175 262,158 250,202" fill="#6495D6" stroke="#1A1A1A" stroke-width="4"/>
+      </svg>
+
+      <svg id="s3-speedlines" viewBox="0 0 1080 1920" aria-hidden="true">
+        <g stroke="#FFFFFF" stroke-width="5" opacity="0.65">
+          <line x1="120" y1="220" x2="360" y2="560"/>
+          <line x1="960" y1="220" x2="720" y2="560"/>
+          <line x1="60" y1="680" x2="290" y2="780"/>
+          <line x1="1020" y1="680" x2="790" y2="780"/>
+        </g>
+      </svg>
     </div>
   </div>
 
@@ -199,64 +197,73 @@
 
       const tl = gsap.timeline({ paused: true });
 
-      tl.set("#s3-camera", { scale: 1.0, y: 0 }, 0);
-      tl.set("#s3-boot-wrap", { y: -70, opacity: 0.9 }, 0);
+      tl.set("#s3-camera", { scale: 1.0, x: 0, y: 0 }, 0);
+      tl.set("#s3-friend", { y: -55, rotation: 0 }, 0);
       tl.set("#s3-tile-wrap", { y: 0, rotation: 0, opacity: 1 }, 0);
-      ["#s3-num-1", "#s3-num-2", "#s3-num-3"].forEach((sel) => {
-        tl.set(sel, { backgroundColor: "#F2E9D9", color: "#34485D", scale: 1 }, 0);
-      });
+      tl.set("#s3-face-calm", { opacity: 1 }, 0);
+      tl.set("#s3-face-sweat", { opacity: 0 }, 0);
+      tl.set(["#s3-pop-1", "#s3-pop-2", "#s3-pop-3"], { opacity: 0, scale: 0.5 }, 0);
 
-      // Boot steps down on "Stand"
-      tl.fromTo(
-        "#s3-boot-wrap",
-        { y: -70, opacity: 0.9 },
-        { y: 12, opacity: 1, duration: 0.28, ease: "power2.out" },
-        tStand
-      );
+      // Step onto block
+      tl.to("#s3-friend", { y: 0, duration: 0.25, ease: "power2.out" }, tStand);
+      tl.to("#s3-camera", { scale: 1.06, duration: 0.85, ease: "none" }, 0);
 
-      // Crack 1
-      tl.fromTo("#s3-crack1", { opacity: 0 }, { opacity: 1, duration: 0.06 }, tCrack1);
+      // Crack 1 + punch-in 1.16
+      tl.to("#s3-crack1", { opacity: 1, duration: 0.05 }, tCrack1);
+      tl.to("#s3-tile-wrap", { y: 8, duration: 0.10, ease: "power2.out" }, tCrack1);
+      tl.to("#s3-camera", { scale: 1.16, y: -25, duration: 0.18, ease: "power3.out" }, tCrack1);
       tl.fromTo(
-        "#s3-num-1",
-        { backgroundColor: "#F2E9D9", color: "#34485D", scale: 1 },
-        { backgroundColor: "#D8754E", color: "#252A32", scale: 1.08, duration: 0.16, ease: "back.out(2)" },
+        "#s3-pop-1",
+        { opacity: 0, scale: 0.5 },
+        { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)" },
         tCrack1
       );
-      tl.fromTo("#s3-tile-wrap", { y: 0 }, { y: 8, duration: 0.10, ease: "power2.out" }, tCrack1);
 
-      // Crack 2
-      tl.fromTo("#s3-crack2", { opacity: 0 }, { opacity: 1, duration: 0.06 }, tCrack2);
+      // Crack 2 + punch-in 1.30 + sweat face
+      tl.set("#s3-face-calm", { opacity: 0 }, tCrack2);
+      tl.set("#s3-face-sweat", { opacity: 1 }, tCrack2);
+      tl.set("#s3-pop-1", { opacity: 0 }, tCrack2);
       tl.fromTo(
-        "#s3-num-2",
-        { backgroundColor: "#F2E9D9", color: "#34485D", scale: 1 },
-        { backgroundColor: "#D8754E", color: "#252A32", scale: 1.08, duration: 0.16, ease: "back.out(2)" },
+        "#s3-pop-2",
+        { opacity: 0, scale: 0.5 },
+        { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)" },
         tCrack2
       );
-      tl.fromTo("#s3-tile-wrap", { y: 8 }, { y: 16, duration: 0.10, ease: "power2.out" }, tCrack2);
+      tl.to("#s3-crack2", { opacity: 1, duration: 0.05 }, tCrack2);
+      tl.to("#s3-tile-wrap", { y: 16, duration: 0.10, ease: "power2.out" }, tCrack2);
+      tl.to("#s3-friend", { y: 14, rotation: -4, duration: 0.12 }, tCrack2);
+      tl.to("#s3-camera", { scale: 1.30, y: -45, duration: 0.18, ease: "power3.out" }, tCrack2);
 
-      // Crack 3
-      tl.fromTo("#s3-crack3", { opacity: 0 }, { opacity: 1, duration: 0.06 }, tCrack3);
+      // Crack 3 + punch-in 1.46
+      tl.set("#s3-pop-2", { opacity: 0 }, tCrack3);
       tl.fromTo(
-        "#s3-num-3",
-        { backgroundColor: "#F2E9D9", color: "#34485D", scale: 1 },
-        { backgroundColor: "#D8754E", color: "#252A32", scale: 1.1, duration: 0.16, ease: "back.out(2)" },
+        "#s3-pop-3",
+        { opacity: 0, scale: 0.5 },
+        { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)" },
         tCrack3
       );
-      tl.fromTo("#s3-camera", { scale: 1.0 }, { scale: 1.05, duration: 0.20, ease: "power2.out" }, tCrack3);
+      tl.to("#s3-crack3", { opacity: 1, duration: 0.05 }, tCrack3);
+      tl.to("#s3-tile-wrap", { y: 24, duration: 0.10, ease: "power2.out" }, tCrack3);
+      tl.to("#s3-friend", { y: 22, rotation: 5, duration: 0.12 }, tCrack3);
+      tl.to("#s3-camera", { scale: 1.46, y: -65, duration: 0.20, ease: "power3.out" }, tCrack3);
+      tl.to("#s3-pop-3", { opacity: 0, duration: 0.15 }, Math.max(tCrack3 + 0.18, tFall - 0.12));
 
-      // Fall!
+      // Fall + shatter + 0.30s shake
+      tl.to("#s3-speedlines", { opacity: 0.9, duration: 0.08 }, tFall);
+      tl.to("#s3-speedlines", { opacity: 0, duration: 0.28 }, tFall + 0.16);
       tl.fromTo(
-        "#s3-tile-wrap",
-        { y: 16, rotation: 0, opacity: 1 },
-        { y: 230, rotation: 10, opacity: 0.15, duration: 0.34, ease: "power2.in" },
+        "#s3-shards",
+        { opacity: 0, scale: 0.75, y: 0 },
+        { opacity: 1, scale: 1.25, y: 120, duration: 0.32, ease: "power2.out" },
         tFall
       );
-      tl.fromTo(
-        "#s3-boot-wrap",
-        { y: 12 },
-        { y: 215, rotation: -8, duration: 0.34, ease: "power2.in" },
-        tFall
-      );
+      tl.to("#s3-tile-wrap", { y: 280, rotation: 14, opacity: 0.15, duration: 0.36, ease: "power2.in" }, tFall);
+      tl.to("#s3-friend", { y: 310, rotation: -18, duration: 0.38, ease: "power2.in" }, tFall);
+
+      tl.to("#s3-camera", { x: -16, y: -50, duration: 0.06 }, tFall);
+      tl.to("#s3-camera", { x: 16, y: -78, duration: 0.06 }, tFall + 0.06);
+      tl.to("#s3-camera", { x: -10, y: -60, duration: 0.06 }, tFall + 0.12);
+      tl.to("#s3-camera", { x: 0, y: -65, duration: 0.08 }, tFall + 0.18);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["scene3"] = tl;

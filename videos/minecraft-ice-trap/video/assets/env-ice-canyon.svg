@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <linearGradient id="canyonSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3E6FA8"/>
+      <stop offset="32%" stop-color="#6495D6"/>
+      <stop offset="56%" stop-color="#E8A84C"/>
+      <stop offset="100%" stop-color="#1E2547"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFF2B2" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#E8A84C" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#E8A84C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="1920" fill="url(#canyonSky)"/>
+  <circle cx="540" cy="480" r="360" fill="url(#sunGlow)"/>
+
+  <!-- Distant snowy/icy peaks -->
+  <polygon points="0,780 190,540 370,740 580,500 790,720 960,550 1080,680 1080,1920 0,1920" fill="#2B3B75" opacity="0.72"/>
+  <polygon points="150,585 190,540 230,585 205,575 190,592 175,575" fill="#F5F5F5" opacity="0.8"/>
+  <polygon points="530,555 580,500 630,555 602,542 580,564 558,542" fill="#F5F5F5" opacity="0.85"/>
+
+  <!-- Steep canyon cliffs framing left and right -->
+  <polygon points="0,680 260,820 220,1920 0,1920" fill="#1F3566"/>
+  <polygon points="0,840 250,940 220,1920 0,1920" fill="#1A2648"/>
+  <polygon points="1080,690 820,830 860,1920 1080,1920" fill="#1F3566"/>
+  <polygon points="1080,850 830,950 860,1920 1080,1920" fill="#1A2648"/>
+
+  <!-- Deep dark canyon gorge center (high contrast for captions at y=1140..1245) -->
+  <polygon points="220,960 860,960 920,1920 160,1920" fill="#13192B"/>
+  <polygon points="310,1040 770,1040 830,1920 250,1920" fill="#0D1220"/>
+</svg>

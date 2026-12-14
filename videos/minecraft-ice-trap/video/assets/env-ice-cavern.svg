@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E2547"/>
+      <stop offset="38%" stop-color="#243B6B"/>
+      <stop offset="68%" stop-color="#1A2648"/>
+      <stop offset="100%" stop-color="#111626"/>
+    </linearGradient>
+    <radialGradient id="torchGlowL" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2C96B" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#E07B4F" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E07B4F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="torchGlowR" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2C96B" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#E07B4F" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#E07B4F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="iceWallL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6495D6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1F3566" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="iceWallR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#77AAA5" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1F3566" stop-opacity="0.94"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep cavern atmosphere -->
+  <rect width="1080" height="1920" fill="url(#skyGrad)"/>
+
+  <!-- Distant layered ice arches -->
+  <path d="M0,420 Q290,260 540,380 T1080,350 L1080,1920 L0,1920 Z" fill="#1F3566" opacity="0.55"/>
+  <path d="M0,560 Q320,450 560,540 T1080,490 L1080,1920 L0,1920 Z" fill="#19284E" opacity="0.75"/>
+
+  <!-- Ceiling stalactites (top 18% safe atmosphere) -->
+  <polygon points="0,0 180,0 130,270 50,190 0,250" fill="#2B3B75"/>
+  <polygon points="160,0 360,0 280,220 210,140" fill="#3B4D7A" opacity="0.85"/>
+  <polygon points="410,0 670,0 590,190 520,250 460,150" fill="#243B6B"/>
+  <polygon points="730,0 1080,0 1080,290 960,210 860,280 790,160" fill="#2B3B75"/>
+
+  <!-- Side icy rock walls -->
+  <polygon points="0,190 210,380 175,920 260,1360 150,1920 0,1920" fill="url(#iceWallL)"/>
+  <polygon points="1080,220 870,400 905,940 820,1380 930,1920 1080,1920" fill="url(#iceWallR)"/>
+
+  <!-- Deep dark chasm floor (keeps caption band y=1140..1245 high-contrast dark) -->
+  <polygon points="175,1030 905,1030 1080,1920 0,1920" fill="#121829"/>
+  <polygon points="240,1080 840,1080 940,1920 140,1920" fill="#0D1220"/>
+
+  <!-- Warm torch glows & brackets on cavern pillars -->
+  <circle cx="155" cy="560" r="220" fill="url(#torchGlowL)"/>
+  <circle cx="925" cy="590" r="210" fill="url(#torchGlowR)"/>
+
+  <!-- Left Torch -->
+  <rect x="145" y="555" width="20" height="78" rx="4" fill="#8C6239" stroke="#1A1A1A" stroke-width="3"/>
+  <path d="M138,558 Q155,495 172,558 Z" fill="#E07B4F"/>
+  <path d="M145,558 Q155,515 165,558 Z" fill="#F2C96B"/>
+
+  <!-- Right Torch -->
+  <rect x="915" y="585" width="20" height="78" rx="4" fill="#8C6239" stroke="#1A1A1A" stroke-width="3"/>
+  <path d="M908,588 Q925,525 942,588 Z" fill="#E07B4F"/>
+  <path d="M915,588 Q925,545 935,588 Z" fill="#F2C96B"/>
+
+  <!-- Subtle frost crystal shards -->
+  <polygon points="230,440 250,390 272,445 250,470" fill="#8DB4E2" opacity="0.5"/>
+  <polygon points="815,470 835,415 860,475 835,498" fill="#77AAA5" opacity="0.5"/>
+</svg>

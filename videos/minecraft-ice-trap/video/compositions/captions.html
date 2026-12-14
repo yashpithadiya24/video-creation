@@ -7,13 +7,13 @@
       pointer-events: none;
     }
 
-    /* Captions sit near y 1380 per STYLE.md, width inside x 120..880 */
+    /* Ref-style captions: ~4% height, centered around ~62% down, inside title-safe & <= 1248px */
     #cap-band {
       position: absolute;
-      left: 120px;
-      width: 760px;
-      top: 1320px;
-      height: 170px;
+      left: 110px;
+      width: 860px;
+      top: 1140px;
+      height: 105px;
       overflow: visible;
     }
 
@@ -23,10 +23,10 @@
       right: 0;
       top: 0;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       justify-content: center;
       align-items: baseline;
-      gap: 6px 22px;
+      gap: 0 20px;
       text-align: center;
       visibility: hidden;
       opacity: 0;
@@ -36,27 +36,20 @@
     .cap-word {
       display: inline-block;
       font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 74px;
-      line-height: 1.12;
+      font-weight: 800;
+      font-size: 72px;
+      line-height: 1.1;
       letter-spacing: -0.02em;
+      color: #ffffff;
+      -webkit-text-stroke: 11px #111111;
       paint-order: stroke fill;
-      transform-origin: center center;
-    }
-
-    .cap-group--light .cap-word {
-      color: #252a32;
-      -webkit-text-stroke: 12px #f7f4ed;
-    }
-
-    .cap-group--dark .cap-word {
-      color: #f7f4ed;
-      -webkit-text-stroke: 12px #252a32;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
+      white-space: nowrap;
     }
   </style>
 
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
-    <div id="cap-band" aria-live="off" data-layout-allow-safe-zone></div>
+    <div id="cap-band" aria-live="off"></div>
   </div>
 
   <script>
@@ -70,17 +63,20 @@
       const sceneEndWordIndices = new Set(
         scenes.map((s) => Number(s.wordEndIndex))
       );
-      const darkScene = scenes.find((s) => s.id === "scene6");
 
-      // Build groups of 1 to 3 words, breaking at scene ends or >= 0.14s pauses.
+      // Build 1 to 3 short words per group (typically 1-2 words, single line), matching refs.
       const groups = [];
       let current = [];
       for (let i = 0; i < words.length; i++) {
         current.push({ ...words[i], index: i });
         const next = words[i + 1];
         const gap = next ? next.start - words[i].end : 999;
+        const nextChars = next
+          ? current.reduce((acc, w) => acc + w.text.length + 1, 0) + next.text.length
+          : 999;
         if (
           current.length >= 3 ||
+          (current.length >= 2 && nextChars > 14) ||
           sceneEndWordIndices.has(i) ||
           gap >= 0.14 ||
           !next
@@ -94,24 +90,17 @@
 
       groups.forEach((group, gIdx) => {
         const gStart = Math.max(0.05, Number(group[0].start));
-        const isDark =
-          darkScene &&
-          gStart >= Number(darkScene.start) &&
-          gStart < Number(darkScene.end);
-        const baseColor = isDark ? "#F7F4ED" : "#252A32";
-        const activeColor = "#D8754E";
 
         const groupEl = document.createElement("div");
         groupEl.id = `cap-group-${gIdx}`;
-        groupEl.className = `cap-group ${isDark ? "cap-group--dark" : "cap-group--light"}`;
+        groupEl.className = "cap-group";
 
-        const wordEls = group.map((w) => {
+        group.forEach((w) => {
           const span = document.createElement("span");
           span.id = `cap-${w.id}`;
           span.className = "cap-word";
           span.textContent = w.text;
           groupEl.appendChild(span);
-          return { el: span, word: w };
         });
 
         band.appendChild(groupEl);
@@ -122,41 +111,11 @@
             : totalDuration;
         const gEnd = Math.min(
           nextGroupStart,
-          Number(group[group.length - 1].end) + 0.18
+          Number(group[group.length - 1].end) + 0.16
         );
-        const fadeOutStart = Math.max(gStart + 0.05, gEnd - 0.08);
 
         tl.set(groupEl, { opacity: 0, visibility: "hidden" }, 0);
-        tl.set(groupEl, { visibility: "visible", opacity: 0 }, gStart);
-        tl.fromTo(
-          groupEl,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.06, ease: "power2.out" },
-          gStart
-        );
-
-        wordEls.forEach(({ el, word }) => {
-          const wStart = Number(word.start);
-          const wEnd = Math.max(wStart + 0.08, Number(word.end));
-          tl.set(el, { color: baseColor, scale: 1 }, 0);
-          tl.fromTo(
-            el,
-            { color: baseColor, scale: 1 },
-            { color: activeColor, scale: 1.07, duration: 0.06, ease: "power2.out" },
-            wStart
-          );
-          tl.to(
-            el,
-            { color: baseColor, scale: 1, duration: 0.07, ease: "power2.inOut" },
-            wEnd
-          );
-        });
-
-        tl.to(
-          groupEl,
-          { opacity: 0, duration: 0.08, ease: "power2.in" },
-          fadeOutStart
-        );
+        tl.set(groupEl, { opacity: 1, visibility: "visible" }, gStart);
         tl.set(groupEl, { opacity: 0, visibility: "hidden" }, gEnd);
       });
 

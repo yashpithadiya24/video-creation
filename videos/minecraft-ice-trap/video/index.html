@@ -7,21 +7,17 @@
     <script src="data/timing.js"></script>
     <script src="data/words.js"></script>
     <style>
-      @font-face {
-        font-family: "Anton";
-        src: url("assets/fonts/Anton-Regular.woff2") format("woff2");
-        font-weight: 400;
-        font-style: normal;
-      }
-
       :root {
-        --paper: #f2e9d9;
-        --ivory: #f7f4ed;
-        --ink: #252a32;
-        --orange: #d8754e;
-        --teal: #77aaa5;
-        --slate: #34485d;
-        --grey: #b8b1a5;
+        --cavern-deep: #161b24;
+        --night-navy: #1e2547;
+        --cavern-blue: #243b6b;
+        --ice-teal: #189a82;
+        --ice-soft: #77aaa5;
+        --sky-ice: #6495d6;
+        --gold-warm: #d4a843;
+        --amber-warm: #e8a84c;
+        --char-white: #f5f5f5;
+        --ink-outline: #1a1a1a;
       }
 
       * {
@@ -35,7 +31,7 @@
         width: 1080px;
         height: 1920px;
         overflow: hidden;
-        background: var(--paper);
+        background: var(--cavern-deep);
         font-family: "Inter", sans-serif;
       }
 
@@ -49,7 +45,7 @@
       #stage-bg {
         position: absolute;
         inset: 0;
-        background: var(--paper);
+        background: var(--cavern-deep);
         z-index: 0;
       }
 
@@ -73,7 +69,7 @@
     >
       <div id="stage-bg"></div>
 
-      <!-- Scene 1: TRAP FLOOR -->
+      <!-- Scene 1: Hook (first 2s whip-zoom + brittle ice shatter drop) -->
       <div
         id="scene1"
         class="clip"
@@ -88,7 +84,7 @@
         style="z-index: 1;"
       ></div>
 
-      <!-- Scene 2: LOOKS IDENTICAL -->
+      <!-- Scene 2: Twin ice comparison in cavern (normal vs brittle) -->
       <div
         id="scene2"
         class="clip"
@@ -103,7 +99,7 @@
         style="z-index: 1;"
       ></div>
 
-      <!-- Scene 3: 3 CRACKS -->
+      <!-- Scene 3: 3 escalating crack close-ups + fall -->
       <div
         id="scene3"
         class="clip"
@@ -118,7 +114,7 @@
         style="z-index: 1;"
       ></div>
 
-      <!-- Scene 4: BLUE ICE RECIPE -->
+      <!-- Scene 4: 3-shot recipe (Blue Ice -> flowing water -> Brittle Ice) -->
       <div
         id="scene4"
         class="clip"
@@ -133,7 +129,7 @@
         style="z-index: 1;"
       ></div>
 
-      <!-- Scene 5: THE BRIDGE -->
+      <!-- Scene 5: Canyon bridge build + inviting a friend -->
       <div
         id="scene5"
         class="clip"
@@ -148,7 +144,7 @@
         style="z-index: 1;"
       ></div>
 
-      <!-- Scene 6: THE FROSTBITE (dark beat) -->
+      <!-- Scene 6: 3-shot Frostbite twist (panic -> reveal -> walks across unbroken) -->
       <div
         id="scene6"
         class="clip"
@@ -163,7 +159,7 @@
         style="z-index: 1;"
       ></div>
 
-      <!-- Scene 7: WHO'S FIRST? (loops to frame 0) -->
+      <!-- Scene 7: Cliffhanger punchline ("So, which friend are you testing this on first?") -->
       <div
         id="scene7"
         class="clip"
@@ -178,7 +174,7 @@
         style="z-index: 1;"
       ></div>
 
-      <!-- Word-by-word captions layer -->
+      <!-- Ref-style white captions layer -->
       <div
         id="captions"
         class="clip"
@@ -203,24 +199,27 @@
         data-track-index="3"
       ></audio>
 
-      <!-- SFX cues anchored to word indices (non-overlapping on lane 4) -->
-      <audio id="sfx-s1-crack" src="assets/sfx/ice_crack_1.wav" data-word-index="4" data-start="1.2375" data-duration="0.14" data-volume="0.50" data-track-index="4"></audio>
-      <audio id="sfx-s1-shatter" src="assets/sfx/ice_shatter.wav" data-word-index="6" data-start="1.7875" data-duration="0.32" data-volume="0.58" data-track-index="4"></audio>
-      <audio id="sfx-s2-slide" src="assets/sfx/paper_slide.wav" data-word-index="12" data-start="3.8375" data-duration="0.26" data-volume="0.46" data-track-index="4"></audio>
-      <audio id="sfx-s3-crack1" src="assets/sfx/ice_crack_1.wav" data-word-index="27" data-start="7.725" data-duration="0.14" data-volume="0.52" data-track-index="4"></audio>
-      <audio id="sfx-s3-crack2" src="assets/sfx/ice_crack_2.wav" data-word-index="28" data-start="8.65" data-duration="0.14" data-volume="0.56" data-track-index="4"></audio>
-      <audio id="sfx-s3-crack3" src="assets/sfx/ice_crack_3.wav" data-word-index="29" data-start="8.95" data-duration="0.14" data-volume="0.60" data-track-index="4"></audio>
-      <audio id="sfx-s3-shatter" src="assets/sfx/ice_shatter.wav" data-word-index="32" data-start="10.0125" data-duration="0.32" data-volume="0.62" data-track-index="4"></audio>
-      <audio id="sfx-s4-flick" src="assets/sfx/paper_flick.wav" data-word-index="36" data-start="11.25" data-duration="0.16" data-volume="0.46" data-track-index="4"></audio>
-      <audio id="sfx-s4-freeze" src="assets/sfx/freeze_chime.wav" data-word-index="50" data-start="15.7" data-duration="0.42" data-volume="0.50" data-track-index="4"></audio>
-      <audio id="sfx-s5-click1" src="assets/sfx/block_click.wav" data-word-index="55" data-start="17.55" data-duration="0.11" data-volume="0.48" data-track-index="4"></audio>
-      <audio id="sfx-s5-click2" src="assets/sfx/block_click.wav" data-word-index="57" data-start="17.8" data-duration="0.11" data-volume="0.48" data-track-index="4"></audio>
-      <audio id="sfx-s5-flick" src="assets/sfx/paper_flick.wav" data-word-index="61" data-start="18.8" data-duration="0.16" data-volume="0.46" data-track-index="4"></audio>
-      <audio id="sfx-s6-thud" src="assets/sfx/frostbite_thud.wav" data-word-index="67" data-start="20.575" data-duration="0.30" data-volume="0.62" data-track-index="4"></audio>
-      <audio id="sfx-s6-step1" src="assets/sfx/ice_step.wav" data-word-index="75" data-start="24.1" data-duration="0.12" data-volume="0.45" data-track-index="4"></audio>
-      <audio id="sfx-s6-step2" src="assets/sfx/ice_step.wav" data-word-index="77" data-start="24.7" data-duration="0.12" data-volume="0.45" data-track-index="4"></audio>
-      <audio id="sfx-s6-step3" src="assets/sfx/ice_step.wav" data-word-index="79" data-start="25.475" data-duration="0.12" data-volume="0.45" data-track-index="4"></audio>
+      <!-- Non-overlapping SFX cues anchored to word indices on lane 4 -->
+      <audio id="sfx-s1-crack" src="assets/sfx/ice_crack_1.wav" data-word-index="4" data-start="1.2375" data-duration="0.14" data-volume="0.52" data-track-index="4"></audio>
+      <audio id="sfx-s1-shatter" src="assets/sfx/ice_shatter.wav" data-word-index="6" data-start="1.7875" data-duration="0.32" data-volume="0.60" data-track-index="4"></audio>
+      <audio id="sfx-s2-whoosh" src="assets/sfx/whoosh_fast.wav" data-word-index="9" data-word-offset="-0.1812" data-start="3.0688" data-duration="0.24" data-volume="0.46" data-track-index="4"></audio>
+      <audio id="sfx-s2-slide" src="assets/sfx/paper_slide.wav" data-word-index="16" data-start="4.875" data-duration="0.26" data-volume="0.46" data-track-index="4"></audio>
+      <audio id="sfx-s3-crack1" src="assets/sfx/ice_crack_1.wav" data-word-index="27" data-start="7.725" data-duration="0.14" data-volume="0.54" data-track-index="4"></audio>
+      <audio id="sfx-s3-crack2" src="assets/sfx/ice_crack_2.wav" data-word-index="28" data-start="8.65" data-duration="0.14" data-volume="0.58" data-track-index="4"></audio>
+      <audio id="sfx-s3-crack3" src="assets/sfx/ice_crack_3.wav" data-word-index="29" data-start="8.95" data-duration="0.14" data-volume="0.62" data-track-index="4"></audio>
+      <audio id="sfx-s3-shatter" src="assets/sfx/ice_shatter.wav" data-word-index="32" data-start="10.0125" data-duration="0.32" data-volume="0.64" data-track-index="4"></audio>
+      <audio id="sfx-s4-flick" src="assets/sfx/paper_flick.wav" data-word-index="36" data-start="11.25" data-duration="0.16" data-volume="0.48" data-track-index="4"></audio>
+      <audio id="sfx-s4-whoosh" src="assets/sfx/whoosh_soft.wav" data-word-index="40" data-start="12.7375" data-duration="0.30" data-volume="0.44" data-track-index="4"></audio>
+      <audio id="sfx-s4-freeze" src="assets/sfx/freeze_chime.wav" data-word-index="50" data-start="15.7" data-duration="0.42" data-volume="0.52" data-track-index="4"></audio>
+      <audio id="sfx-s5-click1" src="assets/sfx/block_click.wav" data-word-index="55" data-start="17.55" data-duration="0.11" data-volume="0.50" data-track-index="4"></audio>
+      <audio id="sfx-s5-click2" src="assets/sfx/block_click.wav" data-word-index="57" data-start="17.8" data-duration="0.11" data-volume="0.50" data-track-index="4"></audio>
+      <audio id="sfx-s5-flick" src="assets/sfx/paper_flick.wav" data-word-index="61" data-start="18.8" data-duration="0.16" data-volume="0.48" data-track-index="4"></audio>
+      <audio id="sfx-s6-thud" src="assets/sfx/frostbite_thud.wav" data-word-index="67" data-start="20.575" data-duration="0.30" data-volume="0.64" data-track-index="4"></audio>
+      <audio id="sfx-s6-step1" src="assets/sfx/ice_step.wav" data-word-index="75" data-start="24.1" data-duration="0.12" data-volume="0.46" data-track-index="4"></audio>
+      <audio id="sfx-s6-step2" src="assets/sfx/ice_step.wav" data-word-index="77" data-start="24.7" data-duration="0.12" data-volume="0.46" data-track-index="4"></audio>
+      <audio id="sfx-s6-step3" src="assets/sfx/ice_step.wav" data-word-index="79" data-start="25.475" data-duration="0.12" data-volume="0.46" data-track-index="4"></audio>
       <audio id="sfx-s7-chime" src="assets/sfx/freeze_chime.wav" data-word-index="82" data-start="26.8625" data-duration="0.42" data-volume="0.50" data-track-index="4"></audio>
+      <audio id="sfx-s7-crack" src="assets/sfx/ice_crack_1.wav" data-word-index="89" data-start="28.1875" data-duration="0.14" data-volume="0.54" data-track-index="4"></audio>
     </div>
 
     <script>

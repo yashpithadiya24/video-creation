@@ -209,6 +209,25 @@ def make_ice_step() -> list[float]:
     return out
 
 
+def make_whoosh(dur: float, seed: int, cutoff: float) -> list[float]:
+    """Smooth air whoosh for whip-zooms and scene transitions."""
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(seed)
+    lp1 = 0.0
+    lp2 = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        phase = min(1.0, t / dur)
+        noise = rng.uniform(-1.0, 1.0)
+        lp1 = cutoff * lp1 + (1.0 - cutoff) * noise
+        lp2 = 0.90 * lp2 + 0.10 * lp1
+        air = (lp1 - lp2) * (math.sin(math.pi * phase) ** 1.6)
+        sub = math.sin(2.0 * math.pi * (140.0 - 65.0 * phase) * t) * (math.sin(math.pi * phase) ** 2.0) * 0.20
+        out.append(air + sub)
+    return out
+
+
 GENERATORS = {
     "ice_crack_1.wav": (lambda: make_ice_crack(1050.0, 201), 0.52),
     "ice_crack_2.wav": (lambda: make_ice_crack(1320.0, 202), 0.56),
@@ -220,6 +239,8 @@ GENERATORS = {
     "freeze_chime.wav": (make_freeze_chime, 0.50),
     "frostbite_thud.wav": (make_frostbite_thud, 0.66),
     "ice_step.wav": (make_ice_step, 0.48),
+    "whoosh_fast.wav": (lambda: make_whoosh(0.24, 210, 0.58), 0.44),
+    "whoosh_soft.wav": (lambda: make_whoosh(0.30, 211, 0.70), 0.40),
 }
 
 

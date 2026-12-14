@@ -1,17 +1,10 @@
 <template>
   <style>
-    @font-face {
-      font-family: "Anton";
-      src: url("assets/fonts/Anton-Regular.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-    }
-
     #root {
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #f2e9d9;
+      background: #161b24;
     }
 
     #s1-camera {
@@ -19,7 +12,7 @@
       inset: 0;
       width: 1080px;
       height: 1920px;
-      transform-origin: 50% 48%;
+      transform-origin: 50% 42%;
     }
 
     #s1-bg {
@@ -30,119 +23,43 @@
       display: block;
     }
 
-    /* Headline inside both STYLE.md and Shorts safe zone (x 120..880, y 290..480) */
-    #s1-header {
+    /* Stone bridge ledges */
+    .s1-ledge {
       position: absolute;
-      left: 120px;
-      top: 290px;
-      width: 760px;
-      z-index: 12;
+      top: 845px;
+      width: 240px;
+      height: 440px;
+      background: #243b6b;
+      border-top: 6px solid #6495d6;
+      z-index: 3;
     }
+    #s1-ledge-l { left: 0; border-right: 6px solid #1a1a1a; }
+    #s1-ledge-r { right: 0; border-left: 6px solid #1a1a1a; }
 
-    #s1-kicker {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 8px 18px;
-      border-radius: 8px;
-      background: #34485d;
-      color: #f7f4ed;
-      border: 3px solid #252a32;
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 32px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    #s1-headline {
-      font-family: "Anton", sans-serif;
-      font-weight: 400;
-      font-size: 112px;
-      line-height: 1.38;
-      letter-spacing: 0.01em;
-      color: #252a32;
-      text-transform: uppercase;
-    }
-
-    #s1-headline .accent {
-      display: inline-block;
-      padding: 10px 16px;
-      line-height: 1.38;
-      border-radius: 10px;
-      background: #252a32;
-      color: #d8754e;
-    }
-
-    /* Deep slate crevasse framing the bridge */
-    #s1-abyss {
-      position: absolute;
-      left: 120px;
-      top: 785px;
-      width: 840px;
-      height: 460px;
-      border-radius: 22px;
-      background: #34485d;
-      border: 4px solid #252a32;
-      overflow: hidden;
-      z-index: 2;
-    }
-
-    #s1-ledge-left {
-      position: absolute;
-      left: 0;
-      top: 120px;
-      width: 130px;
-      height: 340px;
-      background: #252a32;
-    }
-
-    #s1-ledge-right {
-      position: absolute;
-      right: 0;
-      top: 120px;
-      width: 130px;
-      height: 340px;
-      background: #252a32;
-    }
-
-    #s1-depth-label {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 24px;
-      text-align: center;
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 30px;
-      letter-spacing: 0.08em;
-      color: #b8b1a5;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
+    /* Ice bridge tiles */
     .s1-tile {
       position: absolute;
       top: 760px;
-      width: 240px;
-      height: 240px;
+      width: 230px;
+      height: 230px;
       z-index: 5;
     }
+    #s1-tile-l { left: 195px; }
+    #s1-tile-r { left: 655px; }
 
-    #s1-tile-left { left: 150px; }
-    #s1-tile-right { left: 690px; }
-
-    #s1-tile-mid-wrap {
+    #s1-tile-mid {
       position: absolute;
-      left: 420px;
+      left: 425px;
       top: 760px;
-      width: 240px;
-      height: 240px;
+      width: 230px;
+      height: 230px;
       z-index: 6;
+      transform-origin: center center;
     }
 
     .s1-tile svg,
-    #s1-tile-mid-wrap svg,
-    #s1-tile-mid-wrap img {
+    #s1-tile-mid svg,
+    #s1-tile-mid img {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -150,108 +67,169 @@
       display: block;
     }
 
-    #s1-crack1 { opacity: 1; }
-    #s1-crack3 { opacity: 0; }
+    #s1-crack1,
+    #s1-crack3 {
+      opacity: 0;
+    }
 
-    #s1-friend-wrap {
+    /* Shatter shards */
+    #s1-shards {
       position: absolute;
-      left: 405px;
-      top: 535px;
-      width: 270px;
-      height: 304px;
+      left: 360px;
+      top: 760px;
+      width: 360px;
+      height: 260px;
+      z-index: 9;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Expressive Builder peeking on right ledge */
+    #s1-builder {
+      position: absolute;
+      left: 785px;
+      top: 610px;
+      width: 190px;
+      height: 260px;
+      z-index: 7;
+    }
+
+    /* Expressive Friend standing on center brittle ice */
+    #s1-friend {
+      position: absolute;
+      left: 415px;
+      top: 525px;
+      width: 250px;
+      height: 310px;
       z-index: 8;
       transform-origin: center center;
     }
 
-    #s1-friend-wrap img {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    #s1-badge {
+    /* Anime/cartoon speed-lines overlay on shatter */
+    #s1-speedlines {
       position: absolute;
-      right: 210px;
-      top: 560px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      background: #d8754e;
-      color: #252a32;
-      border: 4px solid #252a32;
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 32px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
       z-index: 14;
       opacity: 0;
+      pointer-events: none;
     }
   </style>
 
   <div id="root" data-composition-id="scene1" data-width="1080" data-height="1920">
     <div id="s1-camera" data-layout-allow-overflow>
-      <img id="s1-bg" src="assets/bg-drafting-light.svg" alt="" />
+      <img id="s1-bg" src="assets/env-ice-cavern.svg" alt="" />
 
-      <div id="s1-abyss">
-        <div id="s1-ledge-left"></div>
-        <div id="s1-ledge-right"></div>
-        <div id="s1-depth-label">ICE CAVE CREVASSE</div>
-      </div>
+      <div id="s1-ledge-l" class="s1-ledge"></div>
+      <div id="s1-ledge-r" class="s1-ledge"></div>
 
-      <div id="s1-tile-left" class="s1-tile">
+      <!-- Smug Builder peeking from right -->
+      <svg id="s1-builder" viewBox="0 0 200 280" aria-label="Builder peeking">
+        <line x1="88" y1="185" x2="78" y2="258" stroke="#1A1A1A" stroke-width="9" stroke-linecap="round"/>
+        <line x1="122" y1="185" x2="132" y2="258" stroke="#1A1A1A" stroke-width="9" stroke-linecap="round"/>
+        <path d="M72,140 Q62,102 42,95" fill="none" stroke="#1A1A1A" stroke-width="9" stroke-linecap="round"/>
+        <rect x="74" y="114" width="60" height="78" rx="18" fill="#E8A84C" stroke="#1A1A1A" stroke-width="6"/>
+        <circle cx="104" cy="76" r="40" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="6"/>
+        <!-- Hard hat -->
+        <path d="M62,62 Q104,22 146,62 Z" fill="#D4A843" stroke="#1A1A1A" stroke-width="5"/>
+        <rect x="56" y="58" width="96" height="12" rx="6" fill="#E8A84C" stroke="#1A1A1A" stroke-width="4"/>
+        <!-- Smug eyes & grin -->
+        <ellipse cx="90" cy="80" rx="7" ry="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
+        <circle cx="88" cy="80" r="3" fill="#1A1A1A"/>
+        <ellipse cx="114" cy="80" rx="7" ry="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
+        <circle cx="112" cy="80" r="3" fill="#1A1A1A"/>
+        <path d="M90,96 Q102,106 116,94" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Bridge tiles -->
+      <div id="s1-tile-l" class="s1-tile">
         <svg viewBox="0 0 320 320" aria-hidden="true">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
-          <line x1="92" y1="84" x2="136" y2="64" stroke="#F7F4ED" stroke-width="6" stroke-linecap="round"/>
-          <line x1="176" y1="118" x2="220" y2="98" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
-          <line x1="56" y1="138" x2="96" y2="158" stroke="#F7F4ED" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.34"/>
+          <line x1="92" y1="84" x2="136" y2="64" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
         </svg>
       </div>
 
-      <div id="s1-tile-mid-wrap">
+      <div id="s1-tile-mid">
         <svg viewBox="0 0 320 320" aria-hidden="true">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
-          <line x1="92" y1="84" x2="136" y2="64" stroke="#F7F4ED" stroke-width="6" stroke-linecap="round"/>
-          <line x1="176" y1="118" x2="220" y2="98" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
-          <line x1="56" y1="138" x2="96" y2="158" stroke="#F7F4ED" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
+          <line x1="92" y1="84" x2="136" y2="64" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+          <line x1="178" y1="114" x2="220" y2="96" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
         </svg>
         <img id="s1-crack1" src="assets/crack-stage-1.svg" alt="" />
         <img id="s1-crack3" src="assets/crack-stage-3.svg" alt="" />
       </div>
 
-      <div id="s1-tile-right" class="s1-tile">
+      <div id="s1-tile-r" class="s1-tile">
         <svg viewBox="0 0 320 320" aria-hidden="true">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
-          <line x1="92" y1="84" x2="136" y2="64" stroke="#F7F4ED" stroke-width="6" stroke-linecap="round"/>
-          <line x1="176" y1="118" x2="220" y2="98" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
-          <line x1="56" y1="138" x2="96" y2="158" stroke="#F7F4ED" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.34"/>
+          <line x1="92" y1="84" x2="136" y2="64" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
         </svg>
       </div>
 
-      <div id="s1-friend-wrap">
-        <img src="assets/char-friend-falling.svg" alt="Friend falling through brittle ice" />
-      </div>
+      <!-- Ice shards burst -->
+      <svg id="s1-shards" viewBox="0 0 360 260" aria-hidden="true">
+        <polygon points="65,110 95,85 110,120" fill="#8DB4E2" stroke="#1A1A1A" stroke-width="4"/>
+        <polygon points="245,95 285,78 272,118" fill="#77AAA5" stroke="#1A1A1A" stroke-width="4"/>
+        <polygon points="145,165 180,145 175,188" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+        <polygon points="215,170 250,155 240,198" fill="#6495D6" stroke="#1A1A1A" stroke-width="4"/>
+        <polygon points="105,185 130,170 120,210" fill="#77AAA5" stroke="#1A1A1A" stroke-width="4"/>
+      </svg>
 
-      <div id="s1-badge">BRITTLE ICE</div>
-    </div>
+      <!-- Expressive 2D stick-style Friend -->
+      <svg id="s1-friend" viewBox="0 0 260 320" aria-label="Friend on brittle ice">
+        <!-- Legs -->
+        <line id="s1-leg-l" x1="108" y1="215" x2="94" y2="288" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <line id="s1-leg-r" x1="152" y1="215" x2="166" y2="288" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <!-- Arms -->
+        <path id="s1-arm-l" d="M90,148 Q56,172 52,198" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <path id="s1-arm-r" d="M170,148 Q204,172 208,198" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <!-- Torso -->
+        <rect x="88" y="130" width="84" height="92" rx="22" fill="#189A82" stroke="#1A1A1A" stroke-width="7"/>
+        <path d="M114,132 L130,158 L146,132" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="4"/>
+        <!-- Head -->
+        <circle cx="130" cy="78" r="52" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
+        <!-- Hair swoosh -->
+        <path d="M84,56 Q106,18 156,28 Q176,34 178,56 Q146,42 126,52 Q104,42 84,56 Z" fill="#5A3E2B" stroke="#1A1A1A" stroke-width="5"/>
+        <!-- Normal vs wide eyes -->
+        <g id="s1-eyes-calm">
+          <ellipse cx="112" cy="80" rx="8" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="112" cy="80" r="4" fill="#1A1A1A"/>
+          <ellipse cx="148" cy="80" rx="8" ry="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="148" cy="80" r="4" fill="#1A1A1A"/>
+          <path d="M116,102 Q130,112 144,102" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g id="s1-eyes-panic" opacity="0">
+          <circle cx="110" cy="80" r="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="110" cy="82" r="5" fill="#1A1A1A"/>
+          <circle cx="150" cy="80" r="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="150" cy="82" r="5" fill="#1A1A1A"/>
+          <ellipse cx="130" cy="108" rx="11" ry="13" fill="#E07B4F" stroke="#1A1A1A" stroke-width="4"/>
+          <!-- Sweat drop -->
+          <path d="M170,54 Q182,70 170,78 Q158,70 170,54 Z" fill="#8DB4E2" stroke="#1A1A1A" stroke-width="3"/>
+        </g>
+      </svg>
 
-    <div id="s1-header">
-      <div id="s1-kicker">DEEP FREEZE 26.4</div>
-      <div id="s1-headline">TRAP <span class="accent">FLOOR</span></div>
+      <!-- Speed lines -->
+      <svg id="s1-speedlines" viewBox="0 0 1080 1920" aria-hidden="true">
+        <g stroke="#FFFFFF" stroke-width="5" opacity="0.65">
+          <line x1="120" y1="220" x2="360" y2="560"/>
+          <line x1="960" y1="220" x2="720" y2="560"/>
+          <line x1="60" y1="680" x2="290" y2="780"/>
+          <line x1="1020" y1="680" x2="790" y2="780"/>
+          <line x1="140" y1="1450" x2="370" y2="1120"/>
+          <line x1="940" y1="1450" x2="710" y2="1120"/>
+        </g>
+      </svg>
     </div>
   </div>
 
@@ -261,70 +239,82 @@
       const words = Array.isArray(window.WORDS) ? window.WORDS : [];
       const scene = (timing.scenes || []).find((s) => s.id === "scene1") || {};
       const sStart = Number(scene.start || 0);
-      const sDur = Number(scene.duration || 0);
+      const sDur = Number(scene.duration || 3.0688);
       const wTime = (idx) => {
         const w = words[idx];
         return w ? Math.max(0.02, Number(w.start) - sStart) : 0.02;
       };
 
-      const tFloor = wTime(4);    // "floor"
-      const tBetrays = wTime(6);  // "betrays"
+      const tZoom = wTime(1);     // "just" (~0.65s)
+      const tFloor = wTime(4);    // "floor" (~1.2375s)
+      const tBetrays = wTime(6);  // "betrays" (~1.7875s)
 
       const tl = gsap.timeline({ paused: true });
 
+      // Frame 0 already live (no fade-in)
       tl.set("#s1-camera", { scale: 1.0, x: 0, y: 0 }, 0);
-      tl.set("#s1-tile-mid-wrap", { y: 0, rotation: 0, opacity: 1 }, 0);
-      tl.set("#s1-friend-wrap", { y: 0, rotation: 0 }, 0);
+      tl.set("#s1-friend", { y: 0, rotation: 0 }, 0);
+      tl.set("#s1-tile-mid", { y: 0, rotation: 0, opacity: 1 }, 0);
+      tl.set("#s1-crack1", { opacity: 0 }, 0);
+      tl.set("#s1-crack3", { opacity: 0 }, 0);
 
-      // Beat 1 ("floor"): center tile splits wider, friend wobbles.
-      tl.fromTo(
-        "#s1-crack3",
-        { opacity: 0 },
-        { opacity: 1, duration: 0.08, ease: "power2.out" },
-        tFloor
-      );
-      tl.fromTo(
-        "#s1-tile-mid-wrap",
-        { y: 0 },
-        { y: 14, duration: 0.16, ease: "power2.out" },
-        tFloor
-      );
-      tl.fromTo(
-        "#s1-friend-wrap",
-        { y: 0, rotation: 0 },
-        { y: 16, rotation: -4, duration: 0.18, ease: "power2.out" },
-        tFloor
-      );
+      // Gentle live motion 0.0 -> 0.65s
+      tl.to("#s1-friend", { y: -8, duration: 0.30, ease: "power1.out" }, 0.05);
+      tl.to("#s1-friend", { y: 0, duration: 0.30, ease: "power1.in" }, 0.35);
 
-      // Beat 2 ("betrays"): punchy tile collapse + friend drops + BRITTLE ICE tag pops.
+      // Ref-style fast ~0.35s whip-zoom into Friend + brittle tile around 0.65s
       tl.fromTo(
         "#s1-camera",
-        { scale: 1.0, y: 0 },
-        {
-          scale: 1.06,
-          y: -14,
-          duration: Math.max(0.35, sDur - tBetrays - 0.12),
-          ease: "power2.out",
-        },
+        { scale: 1.0, x: 0, y: 0 },
+        { scale: 1.48, x: 0, y: -70, duration: 0.35, ease: "power3.out" },
+        tZoom
+      );
+
+      // Eyes widen in panic on zoom arrival
+      tl.set("#s1-eyes-calm", { opacity: 0 }, tZoom + 0.25);
+      tl.set("#s1-eyes-panic", { opacity: 1 }, tZoom + 0.25);
+
+      // "floor": hairline crack snaps + tile sags
+      tl.to("#s1-crack1", { opacity: 1, duration: 0.06 }, tFloor);
+      tl.to("#s1-tile-mid", { y: 16, duration: 0.14, ease: "power2.out" }, tFloor);
+      tl.to("#s1-friend", { y: 18, rotation: -5, duration: 0.14, ease: "power2.out" }, tFloor);
+
+      // "betrays": full shatter + fall + 0.30s impact camera shake
+      tl.to("#s1-crack3", { opacity: 1, duration: 0.05 }, tBetrays);
+      tl.to("#s1-speedlines", { opacity: 0.9, duration: 0.08 }, tBetrays);
+      tl.to("#s1-speedlines", { opacity: 0, duration: 0.30 }, tBetrays + 0.18);
+      tl.fromTo(
+        "#s1-shards",
+        { opacity: 0, scale: 0.7, y: 0 },
+        { opacity: 1, scale: 1.25, y: 120, duration: 0.34, ease: "power2.out" },
         tBetrays
       );
-      tl.fromTo(
-        "#s1-tile-mid-wrap",
-        { y: 14, rotation: 0, opacity: 1 },
-        { y: 245, rotation: 14, opacity: 0.2, duration: 0.36, ease: "power2.in" },
-        tBetrays
+      tl.to("#s1-shards", { opacity: 0, duration: 0.15 }, tBetrays + 0.34);
+
+      tl.to(
+        "#s1-tile-mid",
+        { y: 310, rotation: 18, opacity: 0.15, duration: 0.40, ease: "power2.in" },
+        tBetrays + 0.04
       );
-      tl.fromTo(
-        "#s1-friend-wrap",
-        { y: 16, rotation: -4 },
-        { y: 220, rotation: -18, duration: 0.38, ease: "power2.in" },
-        tBetrays
+      tl.to(
+        "#s1-friend",
+        { y: 320, rotation: -22, duration: 0.42, ease: "power2.in" },
+        tBetrays + 0.04
       );
-      tl.fromTo(
-        "#s1-badge",
-        { opacity: 0, scale: 0.85, y: 18 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.7)" },
-        tBetrays + 0.06
+
+      // 0.30s camera impact shake
+      tl.to("#s1-camera", { x: -16, y: -56, duration: 0.06 }, tBetrays);
+      tl.to("#s1-camera", { x: 16, y: -82, duration: 0.06 }, tBetrays + 0.06);
+      tl.to("#s1-camera", { x: -10, y: -64, duration: 0.06 }, tBetrays + 0.12);
+      tl.to("#s1-camera", { x: 8, y: -74, duration: 0.06 }, tBetrays + 0.18);
+      tl.to("#s1-camera", { x: 0, y: -70, duration: 0.08 }, tBetrays + 0.24);
+
+      // Whip-zoom out into Scene 2
+      const whipAt = Math.max(tBetrays + 0.45, sDur - 0.22);
+      tl.to(
+        "#s1-camera",
+        { scale: 1.95, x: -180, duration: Math.max(0.14, sDur - whipAt), ease: "power3.in" },
+        whipAt
       );
 
       window.__timelines = window.__timelines || {};

@@ -1,17 +1,10 @@
 <template>
   <style>
-    @font-face {
-      font-family: "Anton";
-      src: url("assets/fonts/Anton-Regular.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-    }
-
     #root {
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: #f2e9d9;
+      background: #13192b;
     }
 
     #s7-camera {
@@ -19,7 +12,7 @@
       inset: 0;
       width: 1080px;
       height: 1920px;
-      transform-origin: 50% 48%;
+      transform-origin: 50% 44%;
     }
 
     #s7-bg {
@@ -30,119 +23,40 @@
       display: block;
     }
 
-    /* Matches Scene 1 header layout for seamless loop back to Frame 0 */
-    #s7-header {
+    .s7-cliff {
       position: absolute;
-      left: 120px;
-      top: 290px;
-      width: 760px;
-      z-index: 12;
+      top: 845px;
+      width: 240px;
+      height: 450px;
+      background: #1f3566;
+      border-top: 6px solid #8db4e2;
+      z-index: 3;
     }
-
-    #s7-kicker {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 8px 18px;
-      border-radius: 8px;
-      background: #34485d;
-      color: #f7f4ed;
-      border: 3px solid #252a32;
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 32px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    #s7-headline {
-      font-family: "Anton", sans-serif;
-      font-weight: 400;
-      font-size: 112px;
-      line-height: 1.38;
-      letter-spacing: 0.01em;
-      color: #252a32;
-      text-transform: uppercase;
-    }
-
-    #s7-headline .accent {
-      display: inline-block;
-      padding: 10px 16px;
-      line-height: 1.38;
-      border-radius: 10px;
-      background: #252a32;
-      color: #d8754e;
-    }
-
-    /* Identical bridge & abyss framing to Scene 1 Frame 0 */
-    #s7-abyss {
-      position: absolute;
-      left: 120px;
-      top: 785px;
-      width: 840px;
-      height: 460px;
-      border-radius: 22px;
-      background: #34485d;
-      border: 4px solid #252a32;
-      overflow: hidden;
-      z-index: 2;
-    }
-
-    #s7-ledge-left {
-      position: absolute;
-      left: 0;
-      top: 120px;
-      width: 130px;
-      height: 340px;
-      background: #252a32;
-    }
-
-    #s7-ledge-right {
-      position: absolute;
-      right: 0;
-      top: 120px;
-      width: 130px;
-      height: 340px;
-      background: #252a32;
-    }
-
-    #s7-depth-label {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 24px;
-      text-align: center;
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 30px;
-      letter-spacing: 0.08em;
-      color: #b8b1a5;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
+    #s7-cliff-l { left: 0; border-right: 6px solid #1a1a1a; }
+    #s7-cliff-r { right: 0; border-left: 6px solid #1a1a1a; }
 
     .s7-tile {
       position: absolute;
       top: 760px;
-      width: 240px;
-      height: 240px;
+      width: 230px;
+      height: 230px;
       z-index: 5;
     }
+    #s7-tile-l { left: 195px; }
+    #s7-tile-r { left: 655px; }
 
-    #s7-tile-left { left: 150px; }
-    #s7-tile-right { left: 690px; }
-
-    #s7-tile-mid-wrap {
+    #s7-tile-mid {
       position: absolute;
-      left: 420px;
+      left: 425px;
       top: 760px;
-      width: 240px;
-      height: 240px;
+      width: 230px;
+      height: 230px;
       z-index: 6;
     }
 
     .s7-tile svg,
-    #s7-tile-mid-wrap svg,
-    #s7-tile-mid-wrap img {
+    #s7-tile-mid svg,
+    #s7-tile-mid img {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -150,101 +64,109 @@
       display: block;
     }
 
-    #s7-friend-wrap {
-      position: absolute;
-      left: 405px;
-      top: 535px;
-      width: 270px;
-      height: 304px;
-      z-index: 8;
-      transform-origin: center center;
-    }
-
-    #s7-friend-wrap img {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    #s7-target-pill {
-      position: absolute;
-      right: 210px;
-      top: 560px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      background: #d8754e;
-      color: #252a32;
-      border: 4px solid #252a32;
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 32px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      z-index: 14;
+    #s7-crack-end {
       opacity: 0;
+    }
+
+    #s7-friend {
+      position: absolute;
+      left: 245px;
+      top: 525px;
+      width: 240px;
+      height: 305px;
+      z-index: 8;
+    }
+
+    #s7-builder {
+      position: absolute;
+      left: 785px;
+      top: 575px;
+      width: 215px;
+      height: 280px;
+      z-index: 7;
+    }
+
+    #s7-spark {
+      position: absolute;
+      left: 485px;
+      top: 710px;
+      width: 110px;
+      height: 110px;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
     }
   </style>
 
   <div id="root" data-composition-id="scene7" data-width="1080" data-height="1920">
     <div id="s7-camera" data-layout-allow-overflow>
-      <img id="s7-bg" src="assets/bg-drafting-light.svg" alt="" />
+      <img id="s7-bg" src="assets/env-ice-canyon.svg" alt="" />
+      <div id="s7-cliff-l" class="s7-cliff"></div>
+      <div id="s7-cliff-r" class="s7-cliff"></div>
 
-      <div id="s7-abyss">
-        <div id="s7-ledge-left"></div>
-        <div id="s7-ledge-right"></div>
-        <div id="s7-depth-label">ICE CAVE CREVASSE</div>
-      </div>
-
-      <div id="s7-tile-left" class="s7-tile">
+      <!-- Bridge tiles -->
+      <div id="s7-tile-l" class="s7-tile">
         <svg viewBox="0 0 320 320" aria-hidden="true">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
-          <line x1="92" y1="84" x2="136" y2="64" stroke="#F7F4ED" stroke-width="6" stroke-linecap="round"/>
-          <line x1="176" y1="118" x2="220" y2="98" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.4"/>
         </svg>
       </div>
 
-      <div id="s7-tile-mid-wrap">
+      <div id="s7-tile-mid">
         <svg viewBox="0 0 320 320" aria-hidden="true">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
-          <line x1="92" y1="84" x2="136" y2="64" stroke="#F7F4ED" stroke-width="6" stroke-linecap="round"/>
-          <line x1="176" y1="118" x2="220" y2="98" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.42"/>
         </svg>
-        <img src="assets/crack-stage-1.svg" alt="" />
+        <img id="s7-crack-end" src="assets/crack-stage-1.svg" alt="" />
       </div>
 
-      <div id="s7-tile-right" class="s7-tile">
+      <div id="s7-tile-r" class="s7-tile">
         <svg viewBox="0 0 320 320" aria-hidden="true">
-          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="34,96 160,156 160,280 34,220" fill="#34485D" opacity="0.22"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#77AAA5" stroke="#252A32" stroke-width="4" stroke-linejoin="round"/>
-          <polygon points="160,156 286,96 286,220 160,280" fill="#252A32" opacity="0.16"/>
-          <polygon points="160,48 258,94 160,140 62,94" fill="#F7F4ED" opacity="0.38"/>
-          <line x1="92" y1="84" x2="136" y2="64" stroke="#F7F4ED" stroke-width="6" stroke-linecap="round"/>
-          <line x1="176" y1="118" x2="220" y2="98" stroke="#F7F4ED" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="160,36 286,96 160,156 34,96" fill="#77AAA5" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="34,96 160,156 160,280 34,220" fill="#189A82" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,156 286,96 286,220 160,280" fill="#243B6B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="160,48 258,94 160,140 62,94" fill="#FFFFFF" opacity="0.4"/>
         </svg>
       </div>
 
-      <div id="s7-friend-wrap">
-        <img src="assets/char-friend-falling.svg" alt="Friend over brittle ice trap" />
-      </div>
+      <!-- Smug Builder watching from right -->
+      <svg id="s7-builder" viewBox="0 0 240 310" aria-label="Builder grinning">
+        <line x1="100" y1="210" x2="90" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <line x1="142" y1="210" x2="152" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <rect x="80" y="128" width="80" height="88" rx="20" fill="#E8A84C" stroke="#1A1A1A" stroke-width="7"/>
+        <circle cx="120" cy="76" r="48" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
+        <path d="M68,62 Q120,12 172,62 Z" fill="#D4A843" stroke="#1A1A1A" stroke-width="5"/>
+        <rect x="62" y="58" width="116" height="14" rx="7" fill="#E8A84C" stroke="#1A1A1A" stroke-width="4"/>
+        <ellipse cx="102" cy="78" rx="7" ry="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+        <circle cx="99" cy="78" r="3.5" fill="#1A1A1A"/>
+        <ellipse cx="134" cy="78" rx="7" ry="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+        <circle cx="131" cy="78" r="3.5" fill="#1A1A1A"/>
+        <path d="M100,98 Q118,112 136,96" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+      </svg>
 
-      <div id="s7-target-pill">TAG A FRIEND</div>
-    </div>
+      <!-- Unsuspecting Friend walking onto center tile -->
+      <svg id="s7-friend" viewBox="0 0 240 310" aria-label="Friend walking into trap">
+        <line x1="100" y1="210" x2="86" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <line x1="142" y1="210" x2="156" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <path d="M158,148 Q192,162 204,185" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <path d="M84,148 Q58,175 56,198" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <rect x="80" y="128" width="80" height="88" rx="20" fill="#189A82" stroke="#1A1A1A" stroke-width="7"/>
+        <circle cx="120" cy="76" r="48" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
+        <path d="M78,56 Q100,20 148,28 Q166,34 166,56 Q136,42 118,52 Q98,42 78,56 Z" fill="#5A3E2B" stroke="#1A1A1A" stroke-width="5"/>
+        <ellipse cx="106" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+        <circle cx="109" cy="78" r="3.5" fill="#1A1A1A"/>
+        <ellipse cx="138" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+        <circle cx="141" cy="78" r="3.5" fill="#1A1A1A"/>
+        <path d="M108,98 Q124,110 138,98" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+      </svg>
 
-    <div id="s7-header">
-      <div id="s7-kicker">YOUR TURN</div>
-      <div id="s7-headline">WHO'S <span class="accent">FIRST?</span></div>
+      <svg id="s7-spark" viewBox="0 0 110 110" aria-hidden="true">
+        <path d="M55,8 L66,44 L102,55 L66,66 L55,102 L44,66 L8,55 L44,44 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+      </svg>
     </div>
   </div>
 
@@ -254,43 +176,41 @@
       const words = Array.isArray(window.WORDS) ? window.WORDS : [];
       const scene = (timing.scenes || []).find((s) => s.id === "scene7") || {};
       const sStart = Number(scene.start || 0);
-      const sDur = Number(scene.duration || 0);
+      const sDur = Number(scene.duration || 2.8567);
       const wTime = (idx) => {
         const w = words[idx];
         return w ? Math.max(0.02, Number(w.start) - sStart) : 0.02;
       };
 
-      const tWhich = wTime(82); // "which"
+      const tWhich = wTime(82); // "which" (~0.63s)
+      const tFirst = wTime(89); // "first" (~1.96s)
 
       const tl = gsap.timeline({ paused: true });
 
-      // Lands cleanly on the exact camera/bridge/friend pose of Frame 0 for a seamless loop.
-      tl.set("#s7-camera", { scale: 1.04 }, 0);
-      tl.set("#s7-friend-wrap", { y: -14 }, 0);
+      tl.set("#s7-camera", { scale: 1.0, x: 0, y: 0 }, 0);
+      tl.set("#s7-friend", { x: 0 }, 0);
 
-      tl.fromTo(
-        "#s7-camera",
-        { scale: 1.04 },
-        { scale: 1.0, duration: Math.max(0.4, sDur - 0.3), ease: "power2.out" },
-        0.04
-      );
-      tl.fromTo(
-        "#s7-friend-wrap",
-        { y: -14 },
-        { y: 0, duration: 0.35, ease: "back.out(1.5)" },
-        0.06
-      );
-      tl.fromTo(
-        "#s7-target-pill",
-        { opacity: 0, scale: 0.85, y: 12 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.7)" },
-        tWhich
-      );
+      // Smooth push-in toward Friend stepping onto center tile
       tl.to(
-        "#s7-target-pill",
-        { opacity: 0, duration: 0.16, ease: "power2.in" },
-        Math.max(tWhich + 0.5, sDur - 0.22)
+        "#s7-camera",
+        { scale: 1.24, y: -35, duration: Math.max(0.4, sDur - 0.15), ease: "power1.inOut" },
+        0
       );
+      tl.to("#s7-friend", { x: 165, duration: Math.max(0.4, tFirst), ease: "power1.out" }, 0.05);
+
+      // Builder reacts on "which"
+      tl.to("#s7-builder", { y: -12, duration: 0.18, ease: "power2.out" }, tWhich);
+      tl.to("#s7-builder", { y: 0, duration: 0.18, ease: "power2.in" }, tWhich + 0.18);
+
+      // Cliffhanger crack + frost flash right on "first?"
+      tl.to("#s7-crack-end", { opacity: 1, duration: 0.05 }, tFirst);
+      tl.fromTo(
+        "#s7-spark",
+        { opacity: 0, scale: 0.4, rotation: -15 },
+        { opacity: 1, scale: 1.15, rotation: 15, duration: 0.18, ease: "back.out(2)" },
+        tFirst
+      );
+      tl.to("#s7-spark", { opacity: 0, duration: 0.22 }, tFirst + 0.22);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["scene7"] = tl;
