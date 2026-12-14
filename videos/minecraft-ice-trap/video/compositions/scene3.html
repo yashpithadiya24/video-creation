@@ -70,25 +70,20 @@
       transform-origin: center bottom;
     }
 
-    /* Small crisp crack-number flash badges near block */
+    #s3-face-sweat {
+      opacity: 0;
+    }
+
+    /* Graphic SVG crack-stage badges (non-text vector shapes) */
     .s3-pop-num {
       position: absolute;
-      left: 660px;
-      top: 635px;
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      background: #e8a84c;
-      border: 6px solid #1a1a1a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Inter", sans-serif;
-      font-weight: 800;
-      font-size: 52px;
-      color: #1a1a1a;
+      left: 655px;
+      top: 630px;
+      width: 104px;
+      height: 104px;
       z-index: 12;
       opacity: 0;
+      pointer-events: none;
     }
 
     #s3-shards {
@@ -146,7 +141,7 @@
           <circle cx="148" cy="80" r="4" fill="#1A1A1A"/>
           <path d="M116,102 Q130,110 144,102" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
         </g>
-        <g id="s3-face-sweat" opacity="0">
+        <g id="s3-face-sweat">
           <circle cx="110" cy="80" r="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
           <circle cx="110" cy="82" r="5" fill="#1A1A1A"/>
           <circle cx="150" cy="80" r="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
@@ -156,9 +151,19 @@
         </g>
       </svg>
 
-      <div id="s3-pop-1" class="s3-pop-num">1</div>
-      <div id="s3-pop-2" class="s3-pop-num">2</div>
-      <div id="s3-pop-3" class="s3-pop-num">3</div>
+      <!-- Crack count icons: 1, 2, 3 bars/tally in vector badge -->
+      <svg id="s3-pop-1" class="s3-pop-num" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="#E8A84C" stroke="#1A1A1A" stroke-width="6"/>
+        <path d="M40,34 L54,26 L54,74" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <svg id="s3-pop-2" class="s3-pop-num" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="#E8A84C" stroke="#1A1A1A" stroke-width="6"/>
+        <path d="M34,36 Q50,20 65,36 Q68,48 34,72 L66,72" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <svg id="s3-pop-3" class="s3-pop-num" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="#E07B4F" stroke="#1A1A1A" stroke-width="6"/>
+        <path d="M35,32 Q66,24 62,46 Q58,50 44,50 Q66,50 64,66 Q60,78 34,72" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
 
       <svg id="s3-shards" viewBox="0 0 380 280" aria-hidden="true">
         <polygon points="75,110 108,85 122,124" fill="#8DB4E2" stroke="#1A1A1A" stroke-width="4"/>
@@ -200,9 +205,6 @@
       tl.set("#s3-camera", { scale: 1.0, x: 0, y: 0 }, 0);
       tl.set("#s3-friend", { y: -55, rotation: 0 }, 0);
       tl.set("#s3-tile-wrap", { y: 0, rotation: 0, opacity: 1 }, 0);
-      tl.set("#s3-face-calm", { opacity: 1 }, 0);
-      tl.set("#s3-face-sweat", { opacity: 0 }, 0);
-      tl.set(["#s3-pop-1", "#s3-pop-2", "#s3-pop-3"], { opacity: 0, scale: 0.5 }, 0);
 
       // Step onto block
       tl.to("#s3-friend", { y: 0, duration: 0.25, ease: "power2.out" }, tStand);
@@ -220,9 +222,9 @@
       );
 
       // Crack 2 + punch-in 1.30 + sweat face
-      tl.set("#s3-face-calm", { opacity: 0 }, tCrack2);
-      tl.set("#s3-face-sweat", { opacity: 1 }, tCrack2);
-      tl.set("#s3-pop-1", { opacity: 0 }, tCrack2);
+      tl.fromTo("#s3-face-calm", { opacity: 1 }, { opacity: 0, duration: 0.04 }, tCrack2);
+      tl.fromTo("#s3-face-sweat", { opacity: 0 }, { opacity: 1, duration: 0.04 }, tCrack2);
+      tl.to("#s3-pop-1", { opacity: 0, duration: 0.04 }, tCrack2);
       tl.fromTo(
         "#s3-pop-2",
         { opacity: 0, scale: 0.5 },
@@ -235,7 +237,7 @@
       tl.to("#s3-camera", { scale: 1.30, y: -45, duration: 0.18, ease: "power3.out" }, tCrack2);
 
       // Crack 3 + punch-in 1.46
-      tl.set("#s3-pop-2", { opacity: 0 }, tCrack3);
+      tl.to("#s3-pop-2", { opacity: 0, duration: 0.04 }, tCrack3);
       tl.fromTo(
         "#s3-pop-3",
         { opacity: 0, scale: 0.5 },

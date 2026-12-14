@@ -7,11 +7,21 @@
       background: #161b24;
     }
 
+    #s2-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+      z-index: 0;
+    }
+
     .s2-shot {
       position: absolute;
       inset: 0;
       width: 1080px;
       height: 1920px;
+      z-index: 2;
     }
 
     #s2-shot-b {
@@ -28,40 +38,29 @@
       transform-origin: 50% 45%;
     }
 
-    .s2-bg {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      display: block;
-    }
-
-    /* Shot A: single gleaming normal ice pedestal in cavern */
+    /* Beveled stone pedestals above caption zone y=1140 */
     #s2-pedestal-a {
       position: absolute;
-      left: 290px;
-      top: 900px;
-      width: 500px;
-      height: 360px;
-      background: #243b6b;
-      border: 6px solid #1a1a1a;
-      border-radius: 16px;
+      left: 160px;
+      top: 840px;
+      width: 760px;
+      height: 160px;
       z-index: 3;
     }
 
     #s2-block-a {
       position: absolute;
-      left: 365px;
-      top: 590px;
-      width: 350px;
-      height: 350px;
+      left: 410px;
+      top: 560px;
+      width: 340px;
+      height: 340px;
       z-index: 6;
     }
 
     #s2-friend-a {
       position: absolute;
-      left: 165px;
-      top: 560px;
+      left: 175px;
+      top: 540px;
       width: 240px;
       height: 310px;
       z-index: 7;
@@ -69,35 +68,32 @@
 
     #s2-sparkle-a {
       position: absolute;
-      left: 615px;
-      top: 550px;
+      left: 650px;
+      top: 525px;
       width: 90px;
       height: 90px;
       z-index: 9;
     }
 
-    /* Shot B: twin blocks side by side */
+    /* Shot B: twin blocks on beveled stone bridge shelf */
     #s2-shelf-b {
       position: absolute;
       left: 90px;
-      top: 890px;
+      top: 830px;
       width: 900px;
-      height: 340px;
-      background: #1f3566;
-      border: 6px solid #1a1a1a;
-      border-radius: 18px;
+      height: 160px;
       z-index: 3;
     }
 
     .s2-twin-block {
       position: absolute;
-      top: 575px;
-      width: 320px;
-      height: 320px;
+      top: 550px;
+      width: 315px;
+      height: 315px;
       z-index: 6;
     }
     #s2-twin-l { left: 130px; }
-    #s2-twin-r { left: 630px; }
+    #s2-twin-r { left: 635px; }
 
     .s2-twin-block svg,
     .s2-twin-block img {
@@ -115,7 +111,7 @@
     #s2-friend-b {
       position: absolute;
       left: 425px;
-      top: 515px;
+      top: 505px;
       width: 230px;
       height: 295px;
       z-index: 5;
@@ -124,7 +120,7 @@
     #s2-alert-pop {
       position: absolute;
       left: 492px;
-      top: 395px;
+      top: 385px;
       width: 96px;
       height: 96px;
       z-index: 10;
@@ -133,11 +129,18 @@
   </style>
 
   <div id="root" data-composition-id="scene2" data-width="1080" data-height="1920">
+    <!-- Single background media node to avoid duplicate discovery -->
+    <img id="s2-bg" src="assets/env-ice-cavern.svg" alt="" />
+
     <!-- Shot 2A: Normal ice closeup -->
     <div id="s2-shot-a" class="s2-shot">
       <div id="s2-cam-a" data-layout-allow-overflow>
-        <img class="s2-bg" src="assets/env-ice-cavern.svg" alt="" />
-        <div id="s2-pedestal-a"></div>
+        <svg id="s2-pedestal-a" viewBox="0 0 760 160" aria-hidden="true">
+          <polygon points="30,0 730,0 760,35 0,35" fill="#6495D6" stroke="#1A1A1A" stroke-width="5"/>
+          <rect x="0" y="35" width="760" height="125" rx="12" fill="#1F3566" stroke="#1A1A1A" stroke-width="5"/>
+          <line x1="80" y1="75" x2="210" y2="75" stroke="#3B4D7A" stroke-width="6" stroke-linecap="round"/>
+          <line x1="520" y1="105" x2="680" y2="105" stroke="#3B4D7A" stroke-width="6" stroke-linecap="round"/>
+        </svg>
 
         <svg id="s2-friend-a" viewBox="0 0 240 310" aria-label="Friend admiring ice">
           <line x1="96" y1="210" x2="86" y2="285" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
@@ -172,8 +175,12 @@
     <!-- Shot 2B: Side-by-side twin comparison -->
     <div id="s2-shot-b" class="s2-shot">
       <div id="s2-cam-b" data-layout-allow-overflow>
-        <img class="s2-bg" src="assets/env-ice-cavern.svg" alt="" />
-        <div id="s2-shelf-b"></div>
+        <svg id="s2-shelf-b" viewBox="0 0 900 160" aria-hidden="true">
+          <polygon points="30,0 870,0 900,35 0,35" fill="#6495D6" stroke="#1A1A1A" stroke-width="5"/>
+          <rect x="0" y="35" width="900" height="125" rx="12" fill="#1F3566" stroke="#1A1A1A" stroke-width="5"/>
+          <line x1="90" y1="75" x2="290" y2="75" stroke="#3B4D7A" stroke-width="6" stroke-linecap="round"/>
+          <line x1="600" y1="105" x2="810" y2="105" stroke="#3B4D7A" stroke-width="6" stroke-linecap="round"/>
+        </svg>
 
         <!-- Friend peeking between twin blocks -->
         <svg id="s2-friend-b" viewBox="0 0 240 310" aria-label="Friend comparing blocks">
@@ -234,7 +241,6 @@
 
       const tl = gsap.timeline({ paused: true });
 
-      // Shot 2A: whip-settle then slow continuous push
       tl.set("#s2-shot-a", { opacity: 1, visibility: "visible" }, 0);
       tl.set("#s2-shot-b", { opacity: 0, visibility: "hidden" }, 0);
       tl.fromTo(
@@ -255,7 +261,7 @@
         0.3
       );
 
-      // Hard cut to Shot 2B ("looks a lot like normal ice")
+      // Hard cut to Shot 2B
       tl.set("#s2-shot-a", { opacity: 0, visibility: "hidden" }, tCut);
       tl.set("#s2-shot-b", { opacity: 1, visibility: "visible" }, tCut);
       tl.fromTo(
@@ -265,7 +271,6 @@
         tCut
       );
 
-      // On "normal": reveal subtle crack + pop "!" alert
       tl.to("#s2-crack-reveal", { opacity: 0.85, duration: 0.16, ease: "power2.out" }, tNormal);
       tl.fromTo(
         "#s2-alert-pop",

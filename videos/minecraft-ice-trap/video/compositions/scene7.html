@@ -157,11 +157,21 @@
         <rect x="80" y="128" width="80" height="88" rx="20" fill="#189A82" stroke="#1A1A1A" stroke-width="7"/>
         <circle cx="120" cy="76" r="48" fill="#F5F5F5" stroke="#1A1A1A" stroke-width="7"/>
         <path d="M78,56 Q100,20 148,28 Q166,34 166,56 Q136,42 118,52 Q98,42 78,56 Z" fill="#5A3E2B" stroke="#1A1A1A" stroke-width="5"/>
-        <ellipse cx="106" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-        <circle cx="109" cy="78" r="3.5" fill="#1A1A1A"/>
-        <ellipse cx="138" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
-        <circle cx="141" cy="78" r="3.5" fill="#1A1A1A"/>
-        <path d="M108,98 Q124,110 138,98" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+        <g id="s7-eyes-calm">
+          <ellipse cx="106" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="109" cy="78" r="3.5" fill="#1A1A1A"/>
+          <ellipse cx="138" cy="78" rx="7" ry="9" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="141" cy="78" r="3.5" fill="#1A1A1A"/>
+          <path d="M108,98 Q124,110 138,98" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g id="s7-eyes-panic" opacity="0">
+          <circle cx="104" cy="78" r="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="104" cy="80" r="4.5" fill="#1A1A1A"/>
+          <circle cx="140" cy="78" r="12" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4"/>
+          <circle cx="140" cy="80" r="4.5" fill="#1A1A1A"/>
+          <ellipse cx="122" cy="103" rx="9" ry="11" fill="#E07B4F" stroke="#1A1A1A" stroke-width="4"/>
+          <path d="M158,56 Q168,70 158,78 Q148,70 158,56 Z" fill="#8DB4E2" stroke="#1A1A1A" stroke-width="3"/>
+        </g>
       </svg>
 
       <svg id="s7-spark" viewBox="0 0 110 110" aria-hidden="true">
@@ -202,7 +212,9 @@
       tl.to("#s7-builder", { y: -12, duration: 0.18, ease: "power2.out" }, tWhich);
       tl.to("#s7-builder", { y: 0, duration: 0.18, ease: "power2.in" }, tWhich + 0.18);
 
-      // Cliffhanger crack + frost flash right on "first?"
+      // Cliffhanger crack + frost flash + surprised eyes right on "first?"
+      tl.fromTo("#s7-eyes-calm", { opacity: 1 }, { opacity: 0, duration: 0.04 }, tFirst);
+      tl.fromTo("#s7-eyes-panic", { opacity: 0 }, { opacity: 1, duration: 0.04 }, tFirst);
       tl.to("#s7-crack-end", { opacity: 1, duration: 0.05 }, tFirst);
       tl.fromTo(
         "#s7-spark",
