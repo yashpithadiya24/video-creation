@@ -52,6 +52,7 @@
     <canvas id="s3-bg3d" width="1080" height="1920" data-layout-allow-overflow></canvas>
     <div id="s3-friend-host" data-layout-allow-overflow></div>
 
+    <!-- Vector crack count badges 1, 2, 3 -->
     <svg id="s3-pop-1" class="s3-pop-num" viewBox="0 0 100 100" aria-hidden="true">
       <circle cx="50" cy="50" r="44" fill="#E8A84C" stroke="#1A1A1A" stroke-width="6"/>
       <path d="M40,34 L54,26 L54,74" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
@@ -99,6 +100,7 @@
       const canvas = document.getElementById("s3-bg3d");
       const ctx = canvas.getContext("2d");
 
+      // Deep vertical ice crevasse walls & distant stalagmites
       const staticBlocks = [];
       for (let z = 3; z <= 8; z++) {
         for (let y = -3; y <= 1; y++) {
@@ -121,6 +123,7 @@
 
       function renderAt(t) {
         const M = window.MC3D;
+        // 3 escalating 3D punch-ins + shake on fall
         let camZ = 0.0 + t * 0.12;
         let camY = 0.95;
         let camX = 0;
@@ -192,6 +195,7 @@
         M.drawParticles(ctx, cam, t, "frost", 24, 303);
         M.drawChasmVignette(ctx);
 
+        // Friend drop onto block -> sag -> plummet
         let wy = 0.55;
         let rot = 0;
         if (t < tStand + 0.25) {
@@ -203,10 +207,10 @@
           if (t >= tCrack3) rot = 5;
         } else {
           const dt = t - tFall;
-          wy = 0.35 - 4.2 * dt * dt;
+          wy = 0.35 - 5.2 * dt * dt;
           rot = -20 * M.clamp(dt / 0.35, 0, 1);
         }
-        M.placeOverlayChar(friendHost, 0, wy, 4.8, cam, 1.0, 0, 0, rot, 260, 330);
+        M.placeOverlayChar(friendHost, 0, wy, 4.8, cam, 1.0, 0, 0, rot);
       }
 
       const tl = gsap.timeline({ paused: true });
@@ -241,3 +245,4 @@
     })();
   </script>
 </template>
+

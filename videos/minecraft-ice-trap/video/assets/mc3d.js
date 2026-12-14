@@ -109,7 +109,7 @@
       g.fillRect(0, 0, s, 1);
       g.fillRect(0, 0, 1, s);
     });
-    T.water = pxGrid(114, ["#1F8E9B", "#26A4B2", "#1A7D8A", "#33BAC7"], (g) => {
+    T.water = pxGrid(114, ["#1F8E9B", "#26A4B2", "#1A7D8A", "#33BAC7"], (g, s) => {
       g.fillStyle = "rgba(215,250,255,0.6)";
       g.fillRect(2, 3, 5, 1);
       g.fillRect(9, 8, 5, 1);
@@ -163,6 +163,8 @@
     return TEXTURES;
   }
 
+  // Transform world point (wx, wy, wz) into camera space & screen space
+  // World coords: +X right, +Y up, +Z forward (into screen)
   function transformPoint(wx, wy, wz, cam) {
     const dx = wx - cam.x;
     const dy = wy - cam.y;
@@ -202,6 +204,7 @@
   }
 
   function drawTriTex(ctx, img, p0, p1, p2, u0, v0, u1, v1, u2, v2) {
+    // Slightly expand triangle vertices from centroid to eliminate diagonal seam
     const gx = (p0.x + p1.x + p2.x) / 3;
     const gy = (p0.y + p1.y + p2.y) / 3;
     const exp = (p) => {
@@ -281,6 +284,7 @@
     }
   }
 
+  // Face definitions around block center (bx, by, bz) with size (sx, sy, sz)
   const FACES = [
     { name: "top",    nx: 0,  ny: 1,  nz: 0,  shade: 0.0,  corners: [[-0.5, 0.5, 0.5], [0.5, 0.5, 0.5], [0.5, 0.5, -0.5], [-0.5, 0.5, -0.5]] },
     { name: "bottom", nx: 0,  ny: -1, nz: 0,  shade: 0.48, corners: [[-0.5, -0.5, -0.5], [0.5, -0.5, -0.5], [0.5, -0.5, 0.5], [-0.5, -0.5, 0.5]] },
@@ -325,6 +329,7 @@
 
       for (let f = 0; f < FACES.length; f++) {
         const fc = FACES[f];
+        // Transform face center to world for culling
         let nx = fc.nx, ny = fc.ny, nz = fc.nz;
         if (rotZ) {
           const tnx = nx * cz - ny * szR;
@@ -342,6 +347,7 @@
         const toCamX = cam.x - fcx;
         const toCamY = cam.y - fcy;
         const toCamZ = cam.z - fcz;
+        // Backface cull
         if (nx * toCamX + ny * toCamY + nz * toCamZ <= 0) continue;
 
         const pts = [];
@@ -371,6 +377,7 @@
         }
         if (!allVis) continue;
 
+        // Rough screen bounds cull
         const minX = Math.min(pts[0].x, pts[1].x, pts[2].x, pts[3].x);
         const maxX = Math.max(pts[0].x, pts[1].x, pts[2].x, pts[3].x);
         const minY = Math.min(pts[0].y, pts[1].y, pts[2].y, pts[3].y);
@@ -393,6 +400,7 @@
       }
     }
 
+    // Painter's sort: farthest first
     faceQueue.sort((a, b) => b.dist - a.dist);
 
     for (let i = 0; i < faceQueue.length; i++) {
@@ -445,6 +453,7 @@
       grad.addColorStop(0.78, "#161B2E");
       grad.addColorStop(1, "#0B0E18");
     } else {
+      // cavern / deep ice cave
       grad.addColorStop(0, "#121A33");
       grad.addColorStop(0.45, "#1E305C");
       grad.addColorStop(0.75, "#141D36");
@@ -453,6 +462,7 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 1080, 1920);
 
+    // Sun / moon / distant glow
     if (theme === "day_taiga" || theme === "canyon_sun" || theme === "sunset_cliff") {
       const sunX = theme === "sunset_cliff" ? 760 : 540 + Math.sin(t * 0.2) * 30;
       const sunY = theme === "sunset_cliff" ? 560 : 420;
@@ -463,6 +473,7 @@
       ctx.fillStyle = sg;
       ctx.fillRect(0, 0, 1080, 1100);
 
+      // Blocky clouds drifting horizontally
       ctx.fillStyle = "rgba(255,255,255,0.68)";
       for (let i = 0; i < 4; i++) {
         const cx = ((i * 340 + t * (28 + i * 7)) % 1400) - 180;
@@ -472,6 +483,7 @@
       }
     }
 
+    // Distant blocky mountain silhouettes
     if (theme !== "cavern") {
       ctx.fillStyle = theme === "storm_twilight" ? "rgba(20, 16, 44, 0.72)" : "rgba(28, 44, 84, 0.62)";
       const off = Math.sin(t * 0.15) * 20;
@@ -542,6 +554,7 @@
   }
 
   function drawChasmVignette(ctx) {
+    // Deep shadow vignette at lower band (y=1050..1920) so white captions pop effortlessly
     const g = ctx.createLinearGradient(0, 960, 0, 1450);
     g.addColorStop(0, "rgba(10, 14, 24, 0)");
     g.addColorStop(0.45, "rgba(10, 14, 24, 0.58)");
@@ -550,7 +563,7 @@
     ctx.fillRect(0, 960, 1080, 960);
   }
 
-  function placeOverlayChar(el, wx, wy, wz, cam, baseScale, extraX, extraY, rotDeg, boxW, boxH) {
+  function placeOverlayChar(el, wx, wy, wz, cam, baseScale, extraX, extraY, rotDeg) {
     if (!el) return;
     const p = transformPoint(wx, wy, wz, cam);
     if (!p.visible) {
@@ -558,8 +571,8 @@
       return;
     }
     const sc = (p.scale / 210) * (baseScale || 1);
-    const w = boxW || 260;
-    const h = boxH || 330;
+    const w = el.offsetWidth || 260;
+    const h = el.offsetHeight || 320;
     const px = p.x - w * 0.5 + (extraX || 0);
     const py = p.y - h * 0.92 + (extraY || 0);
     el.style.transformOrigin = "50% 92%";
@@ -578,3 +591,4 @@
     placeOverlayChar,
   };
 })(window);
+

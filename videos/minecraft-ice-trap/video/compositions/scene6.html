@@ -77,6 +77,7 @@
       const canvas = document.getElementById("s6-bg3d");
       const ctx = canvas.getContext("2d");
 
+      // Shot 6A: Stormy twilight overlook ledge
       const blocksA = [];
       for (let x = -2.5; x <= 2.5; x += 1) {
         for (let z = 3.8; z <= 6.8; z += 1) {
@@ -86,6 +87,7 @@
       blocksA.push({ x: -1.8, y: 0.4, z: 5.5, type: "glowstone", highlight: true });
       blocksA.push({ x: 1.8, y: 0.4, z: 5.5, type: "glowstone", highlight: true });
 
+      // Shot 6B: Dark Frost Crystal Cave
       const blocksB = [];
       for (let x = -2.5; x <= 2.5; x += 1) {
         for (let z = 3.8; z <= 6.8; z += 1) {
@@ -95,6 +97,7 @@
       blocksB.push({ x: -1.7, y: 0.6, z: 5.6, sx: 0.7, sy: 1.7, sz: 0.7, type: "ice" });
       blocksB.push({ x: 1.7, y: 0.8, z: 5.8, sx: 0.8, sy: 2.0, sz: 0.8, type: "ice" });
 
+      // Shot 6C: Cavern bridge crossing
       const blocksC = [];
       for (let z = 4; z <= 8; z++) {
         for (let y = -3; y <= 0; y++) {
@@ -108,6 +111,7 @@
       function renderAt(t) {
         const M = window.MC3D;
         if (t < tCutB) {
+          // Shot 6A: Builder shock + shake on "ruins"
           const u = M.clamp(t / tCutB, 0, 1);
           let camX = 0;
           let camY = M.lerp(1.45, 1.30, u);
@@ -131,8 +135,9 @@
           fHero.style.opacity = "0";
           bWatch.style.opacity = "0";
           fWalk.style.opacity = "0";
-          M.placeOverlayChar(bShock, 0, -0.10, 4.7, cam, 1.15, 0, 0, 0, 260, 330);
+          M.placeOverlayChar(bShock, 0, -0.10, 4.7, cam, 1.15, 0, 0, 0);
         } else if (t < tCutC) {
+          // Shot 6B: Frostbite low-angle reveal
           const u = M.clamp((t - tCutB) / (tCutC - tCutB), 0, 1);
           const cam = {
             x: M.lerp(-0.25, 0.1, u),
@@ -155,8 +160,9 @@
           fHero.style.opacity = "1";
           bWatch.style.opacity = "0";
           fWalk.style.opacity = "0";
-          M.placeOverlayChar(fHero, 0, -0.10, 4.7, cam, 1.18, 0, 0, 0, 280, 350);
+          M.placeOverlayChar(fHero, 0, -0.10, 4.7, cam, 1.18, 0, 0, 0);
         } else {
+          // Shot 6C: Side-tracking bridge march across 4 unbroken tiles
           const u = M.clamp((t - tCutC) / Math.max(0.4, sDur - tCutC), 0, 1);
           const cam = {
             x: M.lerp(-0.85, 0.75, u),
@@ -183,7 +189,7 @@
               y: 0,
               z: 5.8,
               type: "brittle",
-              crack: 0,
+              crack: 0, // Zero cracks!
               highlight: active,
             });
           }
@@ -197,9 +203,9 @@
           bWatch.style.opacity = "1";
           fWalk.style.opacity = "1";
 
-          M.placeOverlayChar(bWatch, 2.55, 0.50, 5.8, cam, 0.95, 0, 0, 0, 260, 330);
+          M.placeOverlayChar(bWatch, 2.55, 0.50, 5.8, cam, 0.95, 0, 0, 0);
           const stepY = 0.50 + Math.abs(Math.sin(u * Math.PI * 4)) * 0.08;
-          M.placeOverlayChar(fWalk, fX, stepY, 5.8, cam, 0.98, 0, 0, 0, 280, 350);
+          M.placeOverlayChar(fWalk, fX, stepY, 5.8, cam, 0.98, 0, 0, 0);
         }
       }
 
@@ -212,6 +218,7 @@
         onUpdate: function () { renderAt(tl.time()); },
       }, 0);
 
+      // Builder shock acting (purple head + wide eyes)
       tl.fromTo("#s6bs-face-smug", { opacity: 1 }, { opacity: 0, duration: 0.04 }, 0.04);
       tl.fromTo("#s6bs-face-shock", { opacity: 0 }, { opacity: 1, duration: 0.04 }, 0.04);
       tl.to("#s6bs-head", { fill: "#6D2B8C", duration: 0.22 }, tRuins);
@@ -229,3 +236,4 @@
     })();
   </script>
 </template>
+

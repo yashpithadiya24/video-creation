@@ -72,12 +72,13 @@
       const canvas = document.getElementById("s5-bg3d");
       const ctx = canvas.getContext("2d");
 
+      // Canyon cliff ledges & spruce pines
       const staticBlocks = [];
       for (let z = 4; z <= 8; z++) {
         for (let y = -3; y <= 0; y++) {
           staticBlocks.push({ x: -2.8, y, z, type: y === 0 ? "snow" : "stone" });
           staticBlocks.push({ x: -3.8, y, z, type: "stone" });
-          staticBlocks.push({ x: 2.8, y, z, type: y === 0 ? "snow" : "stone" });
+          staticBlocks.push({ x: 2.8, y, z, type: "snow" });
           staticBlocks.push({ x: 3.8, y, z, type: "stone" });
         }
       }
@@ -91,6 +92,7 @@
 
       function renderAt(t) {
         const M = window.MC3D;
+        // Dynamic 3D sweeping canyon dolly
         const u = M.clamp(t / sDur, 0, 1);
         let camX = M.lerp(-0.65, 0.35, u);
         let camZ = M.lerp(-0.2, 0.85, u);
@@ -125,7 +127,7 @@
         M.drawParticles(ctx, cam, t, "snow", 22, 505);
         M.drawChasmVignette(ctx);
 
-        M.placeOverlayChar(builderHost, 2.55, 0.50, 5.8, cam, 0.96, 0, 0, 0, 260, 330);
+        M.placeOverlayChar(builderHost, 2.55, 0.50, 5.8, cam, 0.96, 0, 0, 0);
 
         let friendX = -2.45;
         let friendY = 0.50;
@@ -134,7 +136,7 @@
           friendX = M.lerp(-2.45, -1.45, wu);
           friendY = 0.50 + Math.abs(Math.sin(wu * Math.PI * 3)) * 0.08;
         }
-        M.placeOverlayChar(friendHost, friendX, friendY, 5.8, cam, 0.96, 0, 0, 0, 260, 330);
+        M.placeOverlayChar(friendHost, friendX, friendY, 5.8, cam, 0.96, 0, 0, 0);
       }
 
       const tl = gsap.timeline({ paused: true });
@@ -160,3 +162,4 @@
     })();
   </script>
 </template>
+

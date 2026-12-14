@@ -79,8 +79,10 @@
           staticBlocks.push({ x: 3.4, y, z, type: "stone" });
         }
       }
+      // Wooden signpost pillar on right cliff
       staticBlocks.push({ x: 1.75, y: 0.7, z: 5.1, sx: 0.25, sy: 0.85, sz: 0.25, type: "wood" });
       staticBlocks.push({ x: 1.75, y: 1.25, z: 5.1, sx: 0.85, sy: 0.55, sz: 0.18, type: "wood" });
+      // Bridge side tiles
       staticBlocks.push({ x: -1.1, y: 0, z: 5.4, type: "brittle", highlight: true });
       staticBlocks.push({ x: 1.1, y: 0, z: 5.4, type: "brittle", highlight: true });
 
@@ -117,12 +119,12 @@
         M.drawParticles(ctx, cam, t, "snow", 22, 707);
         M.drawChasmVignette(ctx);
 
-        M.placeOverlayChar(builderHost, 2.30, 0.50, 5.4, cam, 0.96, 0, 0, 0, 260, 330);
+        M.placeOverlayChar(builderHost, 2.30, 0.50, 5.4, cam, 0.96, 0, 0, 0);
 
         const walkU = M.clamp(t / Math.max(0.5, tFirst), 0, 1);
         const friendX = M.lerp(-1.35, 0.0, walkU);
         const friendY = 0.50 + (t < tFirst ? Math.abs(Math.sin(walkU * Math.PI * 3)) * 0.07 : -0.06);
-        M.placeOverlayChar(friendHost, friendX, friendY, 5.4, cam, 1.0, 0, 0, 0, 260, 330);
+        M.placeOverlayChar(friendHost, friendX, friendY, 5.4, cam, 1.0, 0, 0, 0);
       }
 
       const tl = gsap.timeline({ paused: true });
@@ -155,3 +157,4 @@
     })();
   </script>
 </template>
+

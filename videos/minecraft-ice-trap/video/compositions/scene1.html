@@ -78,6 +78,7 @@
       const canvas = document.getElementById("s1-bg3d");
       const ctx = canvas.getContext("2d");
 
+      // Static 3D ice-cave cliffs, pillars, torches, stalactites
       const staticBlocks = [];
       for (let z = 3; z <= 9; z++) {
         for (let y = -3; y <= 0; y++) {
@@ -87,6 +88,7 @@
           staticBlocks.push({ x: 3.4, y, z, type: "deepslate" });
         }
       }
+      // Cave back pillars & hanging stalactites
       staticBlocks.push({ x: -2.4, y: 1, z: 6.5, type: "deepslate" });
       staticBlocks.push({ x: -2.4, y: 2, z: 6.5, type: "glowstone", highlight: true });
       staticBlocks.push({ x: 2.4, y: 1, z: 6.5, type: "deepslate" });
@@ -94,6 +96,7 @@
       staticBlocks.push({ x: -1.8, y: 3.6, z: 7.5, sx: 0.7, sy: 1.5, sz: 0.7, type: "ice" });
       staticBlocks.push({ x: 0.4, y: 4.0, z: 8.2, sx: 0.8, sy: 1.8, sz: 0.8, type: "ice" });
       staticBlocks.push({ x: 2.0, y: 3.5, z: 7.2, sx: 0.7, sy: 1.4, sz: 0.7, type: "ice" });
+      // Side bridge tiles (left & right stay solid)
       staticBlocks.push({ x: -1.1, y: 0, z: 5.5, type: "brittle", highlight: true });
       staticBlocks.push({ x: 1.1, y: 0, z: 5.5, type: "brittle", highlight: true });
 
@@ -110,6 +113,7 @@
 
       function renderAt(t) {
         const M = window.MC3D;
+        // 3D camera dolly-zoom from wide bridge (0..tZoom) -> close-up (tZoom+0.35) -> impact shake
         let camZ = 0.25 + t * 0.25;
         let camY = 1.45;
         let camX = Math.sin(t * 1.4) * 0.12;
@@ -120,9 +124,9 @@
         if (t >= tZoom) {
           const u = M.clamp((t - tZoom) / 0.36, 0, 1);
           const e = easeOut3(u);
-          camZ = M.lerp(0.41, 2.15, e);
-          camY = M.lerp(1.45, 1.22, e);
-          pitch = M.lerp(-0.15, -0.10, e);
+          camZ = M.lerp(0.41, 2.25, e);
+          camY = M.lerp(1.45, 1.18, e);
+          pitch = M.lerp(-0.15, -0.11, e);
           yaw = M.lerp(0.037, -0.02, e);
         }
 
@@ -141,6 +145,7 @@
 
         const frameBlocks = staticBlocks.slice();
 
+        // Center brittle ice block behavior
         if (t < tBetrays) {
           const sag = t >= tFloor ? M.clamp((t - tFloor) / 0.12, 0, 1) * 0.10 : 0;
           frameBlocks.push({
@@ -152,6 +157,7 @@
             highlight: true,
           });
         } else {
+          // Exploding 3D ice shards tumbling into abyss
           const dt = t - tBetrays;
           for (let i = 0; i < shardSeeds.length; i++) {
             const s = shardSeeds[i];
@@ -177,7 +183,8 @@
         M.drawTorchLight(ctx, cam, 2.4, 2.3, 6.5, t, "rgba(255,215,120,0.32)");
         M.drawChasmVignette(ctx);
 
-        M.placeOverlayChar(builderHost, 2.35, 0.50, 5.5, cam, 0.96, 0, 0, 0, 260, 330);
+        // Anchor 2D overlay characters onto 3D world blocks
+        M.placeOverlayChar(builderHost, 2.35, 0.50, 5.5, cam, 0.96, 0, 0, 0);
 
         let friendY = 0.50 + Math.sin(t * 7) * 0.03;
         let friendRot = 0;
@@ -186,10 +193,10 @@
           friendRot = -4;
         } else if (t >= tBetrays) {
           const dt = t - tBetrays;
-          friendY = 0.40 - 3.0 * easeIn2(M.clamp(dt / 0.55, 0, 1));
+          friendY = 0.40 - 4.2 * easeIn2(M.clamp(dt / 0.55, 0, 1));
           friendRot = -24 * M.clamp(dt / 0.4, 0, 1);
         }
-        M.placeOverlayChar(friendHost, 0.0, friendY, 5.5, cam, 1.0, 0, 0, friendRot, 260, 330);
+        M.placeOverlayChar(friendHost, 0.0, friendY, 5.5, cam, 1.0, 0, 0, friendRot);
       }
 
       const tl = gsap.timeline({ paused: true });
@@ -201,6 +208,7 @@
         onUpdate: function () { renderAt(tl.time()); },
       }, 0);
 
+      // Character acting (eyes & speedlines)
       tl.fromTo("#s1f-face-calm", { opacity: 1 }, { opacity: 0, duration: 0.04 }, tZoom + 0.22);
       tl.fromTo("#s1f-face-panic", { opacity: 0 }, { opacity: 1, duration: 0.04 }, tZoom + 0.22);
       tl.fromTo("#s1f-arm-l", { attr: { d: "M88,154 Q52,174 48,205" } }, { attr: { d: "M88,154 Q46,112 42,74" }, duration: 0.18 }, tBetrays);
@@ -219,3 +227,4 @@
     })();
   </script>
 </template>
+
