@@ -132,9 +132,9 @@
         if (t < tCut) {
           // Orbiting camera in snowy taiga
           const u = M.clamp(t / tCut, 0, 1);
-          const yaw = M.lerp(-0.18, 0.14, u);
-          const camX = M.lerp(-0.9, 0.75, u);
-          const camZ = M.lerp(0.2, 0.95, u);
+          const yaw = M.lerp(-0.10, 0.05, u);
+          const camX = M.lerp(-0.55, 0.20, u);
+          const camZ = M.lerp(0.1, 0.80, u);
           const cam = { x: camX, y: 1.55, z: camZ, yaw, pitch: -0.14, fov: 1050, cx: 540, cy: 840 };
 
           M.drawSky(ctx, "day_taiga", t);

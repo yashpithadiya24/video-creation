@@ -144,19 +144,22 @@
           M.drawSky(ctx, "sunset_cliff", t);
           const frameBlocks = blocksB.slice();
 
-          // Flowing water blocks surging from right (x=+2.4) up against Blue Ice side (x=+0.02)
+          // Flowing water blocks surging from right (x=+2.4) flush up against Blue Ice side (x=-0.45)
           const flowU = M.clamp((t - tWater) / Math.max(0.5, tBlue - tWater), 0, 1);
-          const headX = M.lerp(2.55, 0.05, easeOut3(flowU));
+          const headX = M.lerp(2.40, -0.02, easeOut3(flowU));
           const waveBob = Math.sin(t * 14) * 0.04;
 
-          for (let wx = 2.45; wx >= headX; wx -= 0.65) {
-            const isContactBlock = wx < 0.55;
+          for (let wx = 2.40; wx >= headX - 0.05; wx -= 0.60) {
+            const isContactBlock = wx < 0.35;
             if (isContactBlock && t >= tTurns) {
               // Converted water turns into glowing Brittle Ice!
               frameBlocks.push({
-                x: 0.05,
+                x: 0.02,
                 y: 0.55,
                 z: 5.2,
+                sx: 0.96,
+                sy: 1.0,
+                sz: 1.0,
                 type: "brittle",
                 crack: 1,
                 highlight: true,
@@ -166,7 +169,7 @@
                 x: wx,
                 y: 0.42 + waveBob * (wx % 1),
                 z: 5.2,
-                sx: 0.85,
+                sx: 0.92,
                 sy: 0.72,
                 sz: 0.92,
                 type: "water",
