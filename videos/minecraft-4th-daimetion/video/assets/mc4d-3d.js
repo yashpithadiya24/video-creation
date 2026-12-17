@@ -661,6 +661,229 @@
     el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${sc.toFixed(3)}) rotate(${(rotDeg || 0).toFixed(2)}deg)`;
   }
 
+  function buildScene1Presets() {
+    const overworld = [];
+    for (let x = -3; x <= 3; x++) {
+      for (let z = 3; z <= 7; z++) {
+        overworld.push({ x, y: -1, z, type: "grass" });
+      }
+    }
+    overworld.push({ x: -2, y: 0, z: 5, type: "oak_log" });
+    overworld.push({ x: -2, y: 1, z: 5, type: "oak_log" });
+    for (let lx = -3; lx <= -1; lx++) {
+      for (let lz = 4; lz <= 6; lz++) {
+        overworld.push({ x: lx, y: 2, z: lz, type: "oak_leaves" });
+      }
+    }
+
+    const nether = [];
+    for (let x = -3; x <= 3; x++) {
+      for (let z = 3; z <= 7; z++) {
+        nether.push({ x, y: -1.4, z, type: Math.abs(x) <= 1 ? "nether_brick" : "lava" });
+      }
+    }
+    nether.push({ x: -2.4, y: 0, z: 5, type: "netherrack" });
+    nether.push({ x: -2.4, y: 1, z: 5, type: "glowstone" });
+    nether.push({ x: 2.4, y: 0, z: 5, type: "netherrack" });
+
+    const end = [];
+    for (let x = -3; x <= 3; x++) {
+      for (let z = 4; z <= 7; z++) {
+        end.push({ x, y: -1, z, type: "end_stone" });
+      }
+    }
+    for (let py = 0; py <= 3; py++) {
+      end.push({ x: 2, y: py, z: 6, type: "obsidian" });
+    }
+    end.push({ x: 2, y: 4, z: 6, type: "crystal_pale", highlight: true });
+
+    const sift = [];
+    for (let x = -4; x <= 4; x++) {
+      for (let z = 2; z <= 8; z++) {
+        const hill = Math.abs(x) >= 2 && z >= 5 ? 1 : 0;
+        sift.push({ x, y: -1 + hill * 0.4, z, type: "pink_grass" });
+      }
+    }
+    for (let ty = 0; ty <= 2; ty++) {
+      sift.push({ x: -2.2, y: ty, z: 5, type: "white_log" });
+      sift.push({ x: 2.5, y: ty, z: 6.5, type: "white_log" });
+    }
+    for (let lx = -3; lx <= -1; lx++) {
+      for (let lz = 4; lz <= 6; lz++) {
+        sift.push({ x: lx - 0.2, y: 3, z: lz, type: "white_leaves" });
+      }
+    }
+    sift.push({ x: -2.2, y: 4, z: 5, type: "white_leaves" });
+    for (let lx = 2; lx <= 3; lx++) {
+      for (let lz = 6; lz <= 7; lz++) {
+        sift.push({ x: lx + 0.2, y: 3, z: lz, type: "white_leaves" });
+      }
+    }
+
+    const pinkMacro = [];
+    for (let x = -2; x <= 2; x++) {
+      for (let z = 2; z <= 5; z++) {
+        pinkMacro.push({ x, y: -0.6, z, type: "pink_grass", highlight: x === 0 && z === 3 });
+      }
+    }
+
+    return { overworld, nether, end, sift, pinkMacro };
+  }
+
+  function drawBootStomp(ctx, dt) {
+    const stepY = Math.max(0, 1 - Math.min(1, dt * 3.8)) * 220;
+    const stompSquash = stepY < 10 ? 1.06 : 1;
+    ctx.save();
+    ctx.translate(540, 995 - stepY);
+    ctx.scale(stompSquash, 2 - stompSquash);
+    ctx.fillStyle = "#189A82";
+    ctx.strokeStyle = "#111111";
+    ctx.lineWidth = 8;
+    ctx.fillRect(-130, -190, 95, 150);
+    ctx.strokeRect(-130, -190, 95, 150);
+    ctx.fillRect(35, -170, 95, 130);
+    ctx.strokeRect(35, -170, 95, 130);
+    ctx.fillStyle = "#2A3242";
+    ctx.fillRect(-142, -50, 116, 52);
+    ctx.strokeRect(-142, -50, 116, 52);
+    ctx.fillRect(26, -50, 116, 52);
+    ctx.strokeRect(26, -50, 116, 52);
+    ctx.restore();
+  }
+
+  function renderSiftPanel(ctx, t, mode, tm, p) {
+    if (mode === "pink_cut") {
+      drawSky(ctx, "sift_day", t);
+      const dt = t - tm.tPink;
+      const cam = {
+        x: 0.15 * Math.sin(dt * 2),
+        y: 1.05 - Math.min(0.45, dt * 0.55),
+        z: 0.35 + dt * 0.4,
+        pitch: -0.46,
+        yaw: 0.06,
+        fov: 1320,
+        cx: 540,
+        cy: 980,
+      };
+      renderBlocks(ctx, cam, p.pinkMacro, "#14D8C4", 5.5, 11);
+      drawParticles(ctx, cam, t, "souls", 18, 911);
+      drawBootStomp(ctx, dt);
+    } else if (mode === "white_cut") {
+      drawSky(ctx, "sift_day", t);
+      const dt = t - tm.tWhite;
+      const cam = {
+        x: -2.0,
+        y: 0.4 + dt * 1.45,
+        z: 2.3 - dt * 0.15,
+        pitch: 0.34 + dt * 0.22,
+        yaw: -0.05,
+        fov: 1260,
+        cx: 540,
+        cy: 980,
+      };
+      renderBlocks(ctx, cam, p.sift, "#14D8C4", 5.5, 12);
+      drawParticles(ctx, cam, t, "souls", 22, 912);
+    } else if (mode === "teal_cut") {
+      drawSky(ctx, "sift_day", t);
+      const dt = t - tm.tTeal;
+      const cam = {
+        x: 0.2 * Math.sin(dt * 1.4),
+        y: 2.1 + dt * 0.35,
+        z: 0.2 + dt * 0.4,
+        pitch: 0.48,
+        yaw: -0.14 + dt * 0.25,
+        fov: 1080,
+        cx: 540,
+        cy: 920,
+      };
+      renderBlocks(ctx, cam, p.sift, "#14D8C4", 6, 13);
+      drawParticles(ctx, cam, t, "souls", 32, 913);
+    } else {
+      drawSky(ctx, "sift_day", t);
+      const frac = clamp((t - tm.tTear) / 4.5, 0, 1);
+      const cam = {
+        x: lerp(-0.4, 0.35, frac),
+        y: 1.55,
+        z: lerp(0.6, 1.35, frac),
+        pitch: -0.08,
+        yaw: lerp(0.14, -0.08, frac),
+        fov: 1120,
+        cx: 540,
+        cy: 920,
+      };
+      renderBlocks(ctx, cam, p.sift, "#14D8C4", 6, 13);
+      drawParticles(ctx, cam, t, "souls", 26, 910);
+    }
+  }
+
+  function drawScene1Canvas(ctx, t, tm, p) {
+    ctx.clearRect(0, 0, 1080, 1920);
+    if (t < tm.tFourth) {
+      const drift = Math.min(1, t / Math.max(0.1, tm.tFourth));
+      const panels = [
+        { y: 0, sky: "overworld", cam: { x: -0.2 + drift * 0.5, y: 1.15, z: 0.2 + drift * 0.6, pitch: -0.1, yaw: 0.08, fov: 900, cx: 540, cy: 360 }, blocks: p.overworld, fog: "#56A6E8", fs: 5, fe: 11 },
+        { y: 640, sky: "nether", cam: { x: 0.3 - drift * 0.5, y: 1.1, z: 0.4 + drift * 0.55, pitch: -0.14, yaw: -0.06, fov: 920, cx: 540, cy: 960 }, blocks: p.nether, fog: "#701C14", fs: 4.5, fe: 10, ember: true },
+        { y: 1280, sky: "end_void", cam: { x: 0.0, y: 1.4, z: 0.5 + drift * 0.6, pitch: -0.08, yaw: 0.12 - drift * 0.18, fov: 920, cx: 540, cy: 1580 }, blocks: p.end, fog: "#150D29", fs: 5, fe: 11 },
+      ];
+      for (let i = 0; i < panels.length; i++) {
+        const pn = panels[i];
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, pn.y, 1080, 640);
+        ctx.clip();
+        drawSky(ctx, pn.sky, t, { x: 0, y: pn.y, w: 1080, h: 640 });
+        renderBlocks(ctx, pn.cam, pn.blocks, pn.fog, pn.fs, pn.fe);
+        if (pn.ember) drawParticles(ctx, pn.cam, t, "ember", 16, 404);
+        ctx.restore();
+      }
+      ctx.fillStyle = "#111111";
+      ctx.fillRect(0, 636, 1080, 8);
+      ctx.fillRect(0, 1276, 1080, 8);
+
+      const tearP = t < tm.tTear
+        ? 0.02 + 0.04 * clamp(t / Math.max(0.1, tm.tTear), 0, 1)
+        : clamp((t - tm.tTear) / Math.max(0.2, tm.tFourth - tm.tTear), 0.06, 1.0);
+      const spread = Math.pow(tearP, 1.45) * 680 + 8;
+
+      ctx.save();
+      drawRiftPolygonPath(ctx, spread, 505, t);
+      ctx.clip();
+      renderSiftPanel(ctx, t, "pan", tm, p);
+      ctx.restore();
+
+      ctx.save();
+      drawRiftPolygonPath(ctx, spread, 505, t);
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 10;
+      ctx.shadowColor = "#38F6FF";
+      ctx.shadowBlur = 24;
+      ctx.stroke();
+      ctx.strokeStyle = "#38F6FF";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      let mode = "pan";
+      if (t >= tm.tPink && t < tm.tWhite) mode = "pink_cut";
+      else if (t >= tm.tWhite && t < tm.tTeal) mode = "white_cut";
+      else if (t >= tm.tTeal) mode = "teal_cut";
+      renderSiftPanel(ctx, t, mode, tm, p);
+
+      const burst =
+        t < tm.tFourth + 0.35
+          ? 1 - (t - tm.tFourth) / 0.35
+          : t >= tm.tPink && t < tm.tPink + 0.20
+          ? 1 - (t - tm.tPink) / 0.20
+          : t >= tm.tWhite && t < tm.tWhite + 0.20
+          ? 1 - (t - tm.tWhite) / 0.20
+          : t >= tm.tTeal && t < tm.tTeal + 0.20
+          ? 1 - (t - tm.tTeal) / 0.20
+          : 0;
+      if (burst > 0) drawSpeedLines(ctx, 540, 860, burst * 0.65, t, "#E0FFFF");
+    }
+    drawBottomScrim(ctx);
+  }
+
   global.MC4D3D = {
     clamp,
     lerp,
@@ -672,6 +895,11 @@
     drawRiftPolygonPath,
     drawSpeedLines,
     drawBottomScrim,
+    drawBootStomp,
+    drawScene1Canvas,
     placeOverlayChar,
+    presets: {
+      scene1: buildScene1Presets,
+    },
   };
 })(window);
