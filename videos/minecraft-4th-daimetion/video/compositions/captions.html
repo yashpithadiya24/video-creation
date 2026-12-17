@@ -1,0 +1,127 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Ref-style captions: ~4% height (72px on 1920), bottom safe zone <= 1248px */
+    #cap-band {
+      position: absolute;
+      left: 120px;
+      width: 840px;
+      top: 1130px;
+      height: 110px;
+      overflow: visible;
+    }
+
+    .cap-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 0 20px;
+      text-align: center;
+      visibility: hidden;
+      opacity: 0;
+      overflow: visible;
+    }
+
+    .cap-word {
+      display: inline-block;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 70px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      -webkit-text-stroke: 11px #111111;
+      paint-order: stroke fill;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-band" aria-live="off"></div>
+  </div>
+
+  <script>
+    (function () {
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const timing = window.TIMING || {};
+      const totalDuration = Number(timing.totalDuration || 0);
+      const scenes = Array.isArray(timing.scenes) ? timing.scenes : [];
+      const band = document.getElementById("cap-band");
+
+      const sceneEndWordIndices = new Set(
+        scenes.map((s) => Number(s.wordEndIndex))
+      );
+
+      // 1-3 short words per group (typically 1-2 words, single line), matching refs.
+      const groups = [];
+      let current = [];
+      for (let i = 0; i < words.length; i++) {
+        current.push({ ...words[i], index: i });
+        const next = words[i + 1];
+        const gap = next ? next.start - words[i].end : 999;
+        const nextChars = next
+          ? current.reduce((acc, w) => acc + w.text.length + 1, 0) + next.text.length
+          : 999;
+        if (
+          current.length >= 3 ||
+          (current.length >= 2 && nextChars > 14) ||
+          sceneEndWordIndices.has(i) ||
+          gap >= 0.14 ||
+          !next
+        ) {
+          groups.push(current);
+          current = [];
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+
+      groups.forEach((group, gIdx) => {
+        const gStart = Math.max(0.05, Number(group[0].start));
+
+        const groupEl = document.createElement("div");
+        groupEl.id = `cap-group-${gIdx}`;
+        groupEl.className = "cap-group";
+
+        group.forEach((w) => {
+          const span = document.createElement("span");
+          span.id = `cap-${w.id}`;
+          span.className = "cap-word";
+          span.textContent = w.text;
+          groupEl.appendChild(span);
+        });
+
+        band.appendChild(groupEl);
+
+        const nextGroupStart =
+          gIdx + 1 < groups.length
+            ? Number(groups[gIdx + 1][0].start)
+            : totalDuration;
+        const gEnd = Math.min(
+          nextGroupStart,
+          Number(group[group.length - 1].end) + 0.16
+        );
+
+        tl.set(groupEl, { opacity: 0, visibility: "hidden" }, 0);
+        tl.set(groupEl, { opacity: 1, visibility: "visible" }, gStart);
+        tl.set(groupEl, { opacity: 0, visibility: "hidden" }, gEnd);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

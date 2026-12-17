@@ -1,0 +1,208 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Anton";
+      src: url("assets/fonts/Anton-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d6e78;
+    }
+
+    #s3-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    #s3-blub {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 280px;
+      height: 280px;
+      pointer-events: none;
+    }
+
+    #s3-title {
+      position: absolute;
+      left: 160px;
+      width: 760px;
+      top: 325px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .s3-badge {
+      display: inline-block;
+      padding: 12px 38px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.94);
+      border: 5px solid #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 26px rgba(56, 246, 255, 0.72);
+      font-family: "Anton", "Inter", sans-serif;
+      font-size: 64px;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    #s3-squeak {
+      position: absolute;
+      left: 585px;
+      top: 525px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 5px solid #1a1a1a;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      font-family: "Anton", "Inter", sans-serif;
+      font-size: 40px;
+      letter-spacing: 0.04em;
+      color: #0284c7;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene3" data-width="1080" data-height="1920">
+    <canvas id="s3-canvas" width="1080" height="1920"></canvas>
+    <div id="s3-blub"></div>
+    <div id="s3-title">
+      <span class="s3-badge">THE BLUB</span>
+    </div>
+    <div id="s3-squeak">SQUEAK!</div>
+  </div>
+
+  <script>
+    (function () {
+      const E = window.MC4D3D;
+      const timing = window.TIMING || { scenes: [] };
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const sc = (timing.scenes && timing.scenes[2]) || { start: 19.425, duration: 4.2187 };
+      const dur = Number(sc.duration || 4.2187);
+
+      const wordTime = (idx, fallback) =>
+        words[idx] ? Math.max(0, Number(words[idx].start) - Number(sc.start || 0)) : fallback;
+
+      const tSqueak = wordTime(49, 1.45); // "squeaky"
+
+      const canvas = document.getElementById("s3-canvas");
+      const ctx = canvas.getContext("2d");
+      const blubEl = document.getElementById("s3-blub");
+      const earsEl = () => document.getElementById("s3b-ears");
+      window.MC4DChars.mount(blubEl, "blub", "s3b");
+
+      // Bright pink Sift meadow with pale white trees
+      const meadowBlocks = [];
+      for (let x = -4; x <= 4; x++) {
+        for (let z = 2; z <= 8; z++) {
+          const bump = (Math.abs(x) <= 1 && z >= 3 && z <= 5) ? 0.35 : 0;
+          meadowBlocks.push({ x, y: -1 + bump, z, type: "pink_grass" });
+        }
+      }
+      // Foreground stepping pink block under The Blub
+      meadowBlocks.push({ x: 0, y: -0.3, z: 4, type: "pink_grass", highlight: true });
+
+      // Two pale white trees framing the meadow (kept out of right Shorts margin)
+      for (let ty = 0; ty <= 2; ty++) {
+        meadowBlocks.push({ x: -2.6, y: ty, z: 5.5, type: "white_log" });
+        meadowBlocks.push({ x: 2.2, y: ty, z: 7.0, type: "white_log" });
+      }
+      for (let lx = -3; lx <= -2; lx++) {
+        for (let lz = 5; lz <= 6; lz++) {
+          meadowBlocks.push({ x: lx - 0.1, y: 3, z: lz, type: "white_leaves" });
+        }
+      }
+      meadowBlocks.push({ x: -2.6, y: 4, z: 5.5, type: "white_leaves" });
+      for (let lx = 1.7; lx <= 2.7; lx++) {
+        for (let lz = 6.5; lz <= 7.5; lz++) {
+          meadowBlocks.push({ x: lx, y: 3, z: lz, type: "white_leaves" });
+        }
+      }
+
+      function drawScene(t) {
+        ctx.clearRect(0, 0, 1080, 1920);
+        E.drawSky(ctx, "sift_day", t);
+
+        // Quick whip-zoom reveal into playful orbit
+        const zoomIn = E.clamp(t / 0.32, 0, 1);
+        const easeZ = 1 - Math.pow(1 - zoomIn, 3);
+        const cam = {
+          x: E.lerp(-0.45, 0.25, t / dur),
+          y: E.lerp(1.4, 1.05, easeZ),
+          z: E.lerp(0.1, 1.05, easeZ) + (t / dur) * 0.35,
+          pitch: E.lerp(-0.08, -0.14, easeZ),
+          yaw: E.lerp(0.12, -0.06, t / dur),
+          fov: E.lerp(880, 1180, easeZ),
+          cx: 540,
+          cy: 950,
+        };
+
+        E.renderBlocks(ctx, cam, meadowBlocks, "#14D8C4", 6.5, 13);
+        E.drawParticles(ctx, cam, t, "souls", 24, 303);
+
+        if (t < 0.25) {
+          E.drawSpeedLines(ctx, 540, 860, (1 - t / 0.25) * 0.6, t, "#FFFFFF");
+        }
+        E.drawBottomScrim(ctx);
+
+        // Bouncy hopping trajectory for The Blub
+        const hopCycle = Math.abs(Math.sin(t * Math.PI * 1.6));
+        const hopX = Math.sin(t * 2.1) * 0.38;
+        const hopY = 0.2 + hopCycle * 0.48;
+        const squash = hopCycle < 0.14 ? 1.08 : 1.0;
+        const tilt = Math.cos(t * 2.1) * 5;
+
+        blubEl.style.opacity = "1";
+        E.placeOverlayChar(blubEl, hopX, hopY, 4.0, cam, 1.15 * squash, 0, 0, tilt);
+
+        const ears = earsEl();
+        if (ears) {
+          const earWig = (hopCycle - 0.5) * 10;
+          ears.setAttribute("transform", `rotate(${earWig.toFixed(2)} 140 84)`);
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(
+        driver,
+        { t: 0 },
+        {
+          t: dur,
+          duration: dur,
+          ease: "none",
+          onUpdate: () => drawScene(driver.t),
+        },
+        0
+      );
+
+      tl.fromTo(
+        "#s3-title",
+        { opacity: 0, scale: 0.78, y: 20 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.6)" },
+        0.12
+      );
+
+      tl.fromTo(
+        "#s3-squeak",
+        { opacity: 0, scale: 0.4, y: 30, rotation: -12 },
+        { opacity: 1, scale: 1, y: 0, rotation: -6, duration: 0.26, ease: "back.out(1.9)" },
+        tSqueak
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene3"] = tl;
+      drawScene(0);
+    })();
+  </script>
+</template>

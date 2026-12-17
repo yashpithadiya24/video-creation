@@ -1,0 +1,296 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Anton";
+      src: url("assets/fonts/Anton-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0e17;
+    }
+
+    #s2-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    #s2-boss {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 300px;
+      height: 320px;
+      pointer-events: none;
+    }
+
+    #s2-rabbit {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 260px;
+      height: 260px;
+      pointer-events: none;
+    }
+
+    /* Countdown bar strictly inside safe zone top (>= 295px, x=150..880) */
+    #s2-bar-wrap {
+      position: absolute;
+      left: 160px;
+      top: 298px;
+      width: 760px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(11, 14, 23, 0.85);
+      border: 3px solid #ffffff;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #s2-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #14d8c4, #38f6ff);
+      transform-origin: 0% 50%;
+    }
+
+    #s2-qa-title {
+      position: absolute;
+      left: 130px;
+      width: 820px;
+      top: 332px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .s2-pill {
+      display: inline-block;
+      padding: 12px 32px;
+      border-radius: 999px;
+      background: rgba(17, 22, 34, 0.92);
+      border: 4px solid #38f6ff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      font-family: "Anton", "Inter", sans-serif;
+      font-size: 56px;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    #s2-count-text {
+      position: absolute;
+      left: 240px;
+      width: 600px;
+      top: 350px;
+      text-align: center;
+      font-family: "Anton", "Inter", sans-serif;
+      font-size: 112px;
+      color: #38f6ff;
+      -webkit-text-stroke: 10px #111111;
+      paint-order: stroke fill;
+      text-shadow: 0 0 28px rgba(56, 246, 255, 0.9);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene2" data-width="1080" data-height="1920">
+    <canvas id="s2-canvas" width="1080" height="1920"></canvas>
+    <div id="s2-boss"></div>
+    <div id="s2-rabbit"></div>
+    <div id="s2-bar-wrap">
+      <div id="s2-bar-fill"></div>
+    </div>
+    <div id="s2-qa-title">
+      <span class="s2-pill">BOSS OR RABBIT?</span>
+    </div>
+    <div id="s2-count-text">3...</div>
+  </div>
+
+  <script>
+    (function () {
+      const E = window.MC4D3D;
+      const timing = window.TIMING || { scenes: [] };
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const sc = (timing.scenes && timing.scenes[1]) || { start: 11.4313, duration: 7.9937 };
+      const dur = Number(sc.duration || 7.9937);
+
+      const wordTime = (idx, fallback) =>
+        words[idx] ? Math.max(0, Number(words[idx].start) - Number(sc.start || 0)) : fallback;
+
+      const tBoss = wordTime(36, 3.98);     // "boss"
+      const tRabbit = wordTime(39, 4.84);   // "rabbit"
+      const tLock = wordTime(40, 5.59);     // "Lock"
+      const tThree = wordTime(43, 6.58);    // "Three"
+      const tTwo = wordTime(44, 7.31);      // "two"
+
+      const canvas = document.getElementById("s2-canvas");
+      const ctx = canvas.getContext("2d");
+      const bossEl = document.getElementById("s2-boss");
+      const rabbitEl = document.getElementById("s2-rabbit");
+      const countEl = document.getElementById("s2-count-text");
+      window.MC4DChars.mount(bossEl, "boss_shadow", "s2bs");
+      window.MC4DChars.mount(rabbitEl, "rabbit_shadow", "s2rs");
+
+      const bossBlocks = [];
+      for (let x = -3; x <= 3; x++) {
+        for (let z = 3; z <= 6; z++) {
+          bossBlocks.push({ x, y: -1, z, type: "deepslate" });
+        }
+      }
+      bossBlocks.push({ x: -2.3, y: 0, z: 5, type: "reinforced" });
+      bossBlocks.push({ x: -2.3, y: 1, z: 5, type: "amber_rift", highlight: true });
+      bossBlocks.push({ x: 2.3, y: 0, z: 5, type: "reinforced" });
+      bossBlocks.push({ x: 2.3, y: 1, z: 5, type: "amber_rift", highlight: true });
+
+      const rabbitBlocks = [];
+      for (let x = -3; x <= 3; x++) {
+        for (let z = 3; z <= 6; z++) {
+          rabbitBlocks.push({ x, y: -1, z, type: "pink_grass" });
+        }
+      }
+      rabbitBlocks.push({ x: -2.2, y: 0, z: 5, type: "white_log" });
+      rabbitBlocks.push({ x: -2.2, y: 1, z: 5, type: "white_leaves" });
+
+      let lastCount = "";
+
+      function drawScene(t) {
+        ctx.clearRect(0, 0, 1080, 1920);
+
+        if (t >= tTwo) {
+          if (lastCount !== "1...") {
+            countEl.textContent = "2... 1...";
+            lastCount = "1...";
+          }
+        } else if (t >= tThree) {
+          if (lastCount !== "3...") {
+            countEl.textContent = "3...";
+            lastCount = "3...";
+          }
+        }
+
+        // Bounce-zoom between top boss and bottom rabbit during countdown
+        let splitY = 960;
+        let topBounce = 1.0;
+        let botBounce = 1.0;
+        if (t >= tBoss && t < tRabbit) {
+          topBounce = 1.12;
+        } else if (t >= tRabbit && t < tLock) {
+          botBounce = 1.12;
+        } else if (t >= tLock) {
+          const bounceCycle = Math.sin((t - tLock) * Math.PI * 3.0);
+          splitY = 960 + bounceCycle * 110;
+          topBounce = bounceCycle > 0 ? 1.14 : 0.94;
+          botBounce = bounceCycle <= 0 ? 1.14 : 0.94;
+        }
+
+        // TOP HALF: Dark Horned Boss Chamber
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, 1080, splitY);
+        ctx.clip();
+        E.drawSky(ctx, "deep_dark", t, { x: 0, y: 0, w: 1080, h: splitY });
+        const camTop = {
+          x: 0,
+          y: 1.0,
+          z: 0.4 + Math.min(0.4, t * 0.05),
+          pitch: -0.08,
+          yaw: Math.sin(t * 1.1) * 0.05,
+          fov: 880 * topBounce,
+          cx: 540,
+          cy: splitY * 0.68,
+        };
+        E.renderBlocks(ctx, camTop, bossBlocks, "#0B0E17", 4.5, 10);
+        E.drawParticles(ctx, camTop, t, "ember", 16, 202);
+        ctx.restore();
+
+        // BOTTOM HALF: Glowing Rabbit on Pink Grass
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, splitY, 1080, 1920 - splitY);
+        ctx.clip();
+        E.drawSky(ctx, "sift_day", t, { x: 0, y: splitY, w: 1080, h: 1920 - splitY });
+        const camBot = {
+          x: 0,
+          y: 1.05,
+          z: 0.4 + Math.min(0.4, t * 0.05),
+          pitch: -0.1,
+          yaw: -Math.sin(t * 1.1) * 0.05,
+          fov: 880 * botBounce,
+          cx: 540,
+          cy: splitY + (1920 - splitY) * 0.52,
+        };
+        E.renderBlocks(ctx, camBot, rabbitBlocks, "#14D8C4", 5, 11);
+        E.drawParticles(ctx, camBot, t, "souls", 16, 203);
+        ctx.restore();
+
+        // Split border beam
+        ctx.fillStyle = "#111111";
+        ctx.fillRect(0, splitY - 6, 1080, 12);
+        ctx.fillStyle = "#38F6FF";
+        ctx.fillRect(0, splitY - 2, 1080, 4);
+
+        E.drawBottomScrim(ctx);
+
+        // Place Boss & Rabbit silhouettes in their panels
+        bossEl.style.opacity = "1";
+        rabbitEl.style.opacity = "1";
+        const bx = 540 - 150;
+        const by = Math.max(360, splitY * 0.68 - 170);
+        bossEl.style.transform = `translate3d(${bx}px, ${by.toFixed(1)}px, 0) scale(${(topBounce * 0.95).toFixed(3)})`;
+
+        const rx = 540 - 130;
+        const ry = splitY + (1920 - splitY) * 0.34 - 110;
+        rabbitEl.style.transform = `translate3d(${rx}px, ${ry.toFixed(1)}px, 0) scale(${(botBounce * 0.95).toFixed(3)})`;
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const driver = { t: 0 };
+      tl.fromTo(
+        driver,
+        { t: 0 },
+        {
+          t: dur,
+          duration: dur,
+          ease: "none",
+          onUpdate: () => drawScene(driver.t),
+        },
+        0
+      );
+
+      tl.fromTo(
+        "#s2-qa-title",
+        { opacity: 0, scale: 0.85 },
+        { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.6)" },
+        0.05
+      );
+      tl.to("#s2-qa-title", { opacity: 0, scale: 1.08, duration: 0.18 }, tLock);
+
+      tl.fromTo("#s2-bar-wrap", { opacity: 0 }, { opacity: 1, duration: 0.18 }, tLock);
+      tl.fromTo(
+        "#s2-bar-fill",
+        { scaleX: 1 },
+        { scaleX: 0.02, duration: Math.max(0.5, dur - tLock - 0.1), ease: "none" },
+        tLock
+      );
+      tl.fromTo(
+        "#s2-count-text",
+        { opacity: 0, scale: 0.7 },
+        { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(1.7)" },
+        tThree
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene2"] = tl;
+      drawScene(0);
+    })();
+  </script>
+</template>

@@ -1,0 +1,49 @@
+=== Voice Report ===
+Voice: en-US-AndrewNeural
+Rate: +0%
+Total length: 49.5840s
+Raw first word start: 0.1000s
+Trim applied: 0.0000s
+Final first word start: 0.1000s (limit <= 0.25s)
+Total words: 132
+
+=== Line Pace (target 2.5 to 3.1 words/sec) ===
+Line 1: 2.41 wps | 13 words | 0.10s-5.49s (5.39s) | WARNING (outside 2.5-3.1 wps)
+  For fourteen years, Minecraft only had three dimensions—until Mojang confirmed a fourth.
+Line 2: 2.78 wps | 15 words | 5.85s-11.25s (5.40s) | OK
+  Meet The Sift: coming in 2027 with pink grass, white trees, and a turquoise sky.
+Line 3: 2.57 wps | 13 words | 11.61s-16.66s (5.05s) | OK
+  Quick guess: only one vanilla mob is confirmed—terrifying boss or tiny rabbit?
+Line 4: 2.50 wps | 5 words | 17.02s-19.02s (2.00s) | OK
+  Lock it in. Three... two...
+Line 5: 3.30 wps | 12 words | 19.82s-23.46s (3.64s) | WARNING (outside 2.5-3.1 wps)
+  It's The Blub—a squeaky blue rabbit hopping through the pink grass.
+Line 6: 3.12 wps | 15 words | 23.82s-28.64s (4.81s) | WARNING (outside 2.5-3.1 wps)
+  Cute—except you don't even have to wait until 2027 to see its dark side.
+Line 7: 3.07 wps | 10 words | 29.00s-32.26s (3.26s) | OK
+  Playable Sift rifts are already live in Minecraft Dungeons II—
+Line 8: 3.51 wps | 13 words | 32.48s-36.17s (3.70s) | WARNING (outside 2.5-3.1 wps)
+  —from the soul-filled Meadow to the Carapace, a desert of giant skeletons.
+Line 9: 3.40 wps | 13 words | 36.54s-40.36s (3.82s) | WARNING (outside 2.5-3.1 wps)
+  The only mystery left? Nobody knows how to open the vanilla portal yet.
+Line 10: 3.84 wps | 17 words | 40.73s-45.15s (4.42s) | WARNING (outside 2.5-3.1 wps)
+  Half the fanbase swears it's the Ancient City frame; the rest bet on a brand-new block.
+Line 11: 2.70 wps | 10 words | 45.51s-49.21s (3.70s) | OK
+  Comment 'ANCIENT CITY' or 'NEW PORTAL'—because it's crazy that
+
+=== Scenes ===
+scene1 (4TH DIMENSION AND THE SIFT): 0.0000s -> 11.4313s (duration 11.4313s, speech 0.1000s-11.2500s)
+scene2 (BOSS OR RABBIT): 11.4313s -> 19.4250s (duration 7.9937s, speech 11.6125s-19.0250s)
+scene3 (MEET THE BLUB): 19.4250s -> 23.6437s (duration 4.2187s, speech 19.8250s-23.4625s)
+scene4 (DARK SIDE AND DUNGEONS II): 23.6437s -> 32.3688s (duration 8.7251s, speech 23.8250s-32.2625s)
+scene5 (MEADOW TO CARAPACE): 32.3688s -> 36.3563s (duration 3.9875s, speech 32.4750s-36.1750s)
+scene6 (PORTAL MYSTERY AND THEORIES): 36.3563s -> 45.3312s (duration 8.9749s, speech 36.5375s-45.1500s)
+scene7 (DEBATE CTA AND LOOP): 45.3312s -> 49.5840s (duration 4.2528s, speech 45.5125s-49.2125s)
+
+=== Warnings ===
+Line 1: 2.41 wps
+Line 5: 3.30 wps
+Line 6: 3.12 wps
+Line 8: 3.51 wps
+Line 9: 3.40 wps
+Line 10: 3.84 wps
