@@ -22,12 +22,11 @@
       display: block;
     }
 
-    /* Dual CTA banner inside upper safe zone (y=318, x=130..950) */
     #s7-cta {
       position: absolute;
-      left: 130px;
-      width: 820px;
-      top: 318px;
+      left: 192px;
+      width: 696px;
+      top: 316px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -36,13 +35,15 @@
     }
 
     .s7-question {
+      padding: 8px 30px;
+      border-radius: 16px;
+      background: rgba(11, 16, 28, 0.88);
+      border: 4px solid #38f6ff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
       font-family: "Anton", "Inter", sans-serif;
-      font-size: 56px;
+      font-size: 52px;
       letter-spacing: 0.04em;
       color: #ffffff;
-      -webkit-text-stroke: 8px #111111;
-      paint-order: stroke fill;
-      text-shadow: 0 6px 14px rgba(0, 0, 0, 0.85);
       white-space: nowrap;
     }
 
@@ -183,7 +184,7 @@
       tl.to("#s7-chip-new", { scale: 1.12, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, tNew);
 
       // Final flash peaking just before 49.584s to snap into Scene 1 frame 0!
-      tl.fromTo("#s7-flash", { opacity: 0 }, { opacity: 0.92, duration: 0.32, ease: "power3.in" }, Math.max(0.2, dur - 0.36));
+      tl.fromTo("#s7-flash", { opacity: 0 }, { opacity: 0.88, duration: 0.24, ease: "power3.in" }, Math.max(0.2, dur - 0.26));
 
       window.__timelines = window.__timelines || {};
       window.__timelines["scene7"] = tl;

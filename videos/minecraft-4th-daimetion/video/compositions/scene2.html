@@ -40,12 +40,11 @@
       pointer-events: none;
     }
 
-    /* Countdown bar strictly inside safe zone top (>= 295px, x=150..880) */
     #s2-bar-wrap {
       position: absolute;
-      left: 160px;
+      left: 192px;
       top: 298px;
-      width: 760px;
+      width: 696px;
       height: 24px;
       border-radius: 999px;
       background: rgba(11, 14, 23, 0.85);
@@ -64,9 +63,9 @@
 
     #s2-qa-title {
       position: absolute;
-      left: 130px;
-      width: 820px;
-      top: 332px;
+      left: 192px;
+      width: 696px;
+      top: 318px;
       text-align: center;
       pointer-events: none;
     }
@@ -177,19 +176,19 @@
           }
         }
 
-        // Bounce-zoom between top boss and bottom rabbit during countdown
-        let splitY = 960;
+        // Bounce-zoom between top boss and bottom rabbit; keep rabbit above y=1130 captions & <1248 safe zone
+        let splitY = 820;
         let topBounce = 1.0;
         let botBounce = 1.0;
         if (t >= tBoss && t < tRabbit) {
-          topBounce = 1.12;
+          topBounce = 1.10;
         } else if (t >= tRabbit && t < tLock) {
-          botBounce = 1.12;
+          botBounce = 1.10;
         } else if (t >= tLock) {
           const bounceCycle = Math.sin((t - tLock) * Math.PI * 3.0);
-          splitY = 960 + bounceCycle * 110;
-          topBounce = bounceCycle > 0 ? 1.14 : 0.94;
-          botBounce = bounceCycle <= 0 ? 1.14 : 0.94;
+          splitY = 820 + bounceCycle * 70;
+          topBounce = bounceCycle > 0 ? 1.12 : 0.94;
+          botBounce = bounceCycle <= 0 ? 1.12 : 0.94;
         }
 
         // TOP HALF: Dark Horned Boss Chamber
@@ -240,16 +239,16 @@
 
         E.drawBottomScrim(ctx);
 
-        // Place Boss & Rabbit silhouettes in their panels
+        // Place Boss & Rabbit silhouettes cleanly inside safe zone (y <= 1120)
         bossEl.style.opacity = "1";
         rabbitEl.style.opacity = "1";
         const bx = 540 - 150;
-        const by = Math.max(360, splitY * 0.68 - 170);
-        bossEl.style.transform = `translate3d(${bx}px, ${by.toFixed(1)}px, 0) scale(${(topBounce * 0.95).toFixed(3)})`;
+        const by = Math.max(395, splitY * 0.62 - 115);
+        bossEl.style.transform = `translate3d(${bx}px, ${by.toFixed(1)}px, 0) scale(${(topBounce * 0.85).toFixed(3)})`;
 
         const rx = 540 - 130;
-        const ry = splitY + (1920 - splitY) * 0.34 - 110;
-        rabbitEl.style.transform = `translate3d(${rx}px, ${ry.toFixed(1)}px, 0) scale(${(botBounce * 0.95).toFixed(3)})`;
+        const ry = splitY + 18;
+        rabbitEl.style.transform = `translate3d(${rx}px, ${ry.toFixed(1)}px, 0) scale(${(botBounce * 0.85).toFixed(3)})`;
       }
 
       const tl = gsap.timeline({ paused: true });

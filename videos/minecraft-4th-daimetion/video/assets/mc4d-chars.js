@@ -126,11 +126,11 @@
   function buildRabbitSilhouette(p) {
     return `
       <svg viewBox="0 0 260 260" width="260" height="260" aria-label="Tiny glowing rabbit silhouette">
-        <circle cx="130" cy="142" r="88" fill="rgba(56, 246, 255, 0.24)"/>
-        <rect x="78" y="34" width="28" height="66" rx="14" transform="rotate(-10 92 67)" fill="#14D8C4" stroke="#E0FFFF" stroke-width="4"/>
-        <rect x="154" y="34" width="28" height="66" rx="14" transform="rotate(10 168 67)" fill="#14D8C4" stroke="#E0FFFF" stroke-width="4"/>
-        <rect x="66" y="88" width="128" height="122" rx="38" fill="#14D8C4" stroke="#E0FFFF" stroke-width="5"/>
-        <text x="130" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="64" fill="#FFFFFF">?</text>
+        <circle cx="130" cy="142" r="88" fill="rgba(56, 246, 255, 0.28)"/>
+        <rect x="78" y="34" width="28" height="66" rx="14" transform="rotate(-10 92 67)" fill="#38F6FF" stroke="#111111" stroke-width="5"/>
+        <rect x="154" y="34" width="28" height="66" rx="14" transform="rotate(10 168 67)" fill="#38F6FF" stroke="#111111" stroke-width="5"/>
+        <rect x="66" y="88" width="128" height="122" rx="38" fill="#38F6FF" stroke="#111111" stroke-width="6"/>
+        <text x="130" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="68" fill="#111111">?</text>
       </svg>`;
   }
 
