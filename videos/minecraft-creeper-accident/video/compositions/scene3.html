@@ -1,0 +1,199 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #101321;
+    }
+
+    #s3-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    /* Shot 5a: Giant red voxel ENTER icon key */
+    #s3-enter-key {
+      position: absolute;
+      left: 300px;
+      top: 620px;
+      width: 420px;
+      height: 290px;
+      pointer-events: none;
+    }
+
+    /* Shot 5b: Markus frozen face with eyebrows shooting off + sweat drop */
+    #s3-markus-freeze {
+      position: absolute;
+      left: 360px;
+      top: 520px;
+      width: 280px;
+      height: 340px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Shot 6: Glowing arrows swapping & stretching pink cube like taffy */
+    #s3-typo-stage {
+      position: absolute;
+      left: 160px;
+      top: 360px;
+      width: 720px;
+      height: 760px;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene3" data-width="1080" data-height="1920">
+    <canvas id="s3-canvas" width="1080" height="1920" data-layout-allow-overflow></canvas>
+
+    <!-- Shot 5a: Giant red voxel ENTER icon key (icon only, zero readable text) -->
+    <div id="s3-enter-key">
+      <svg viewBox="0 0 420 290" width="420" height="290" aria-label="Red voxel enter key">
+        <rect x="30" y="92" width="360" height="165" rx="22" fill="#9E1A14" stroke="#3B2316" stroke-width="10"/>
+        <rect id="s3-key-top" x="30" y="54" width="360" height="155" rx="22" fill="#FF3B30" stroke="#3B2316" stroke-width="10"/>
+        <!-- Return arrow icon only -->
+        <path id="s3-key-icon" d="M270,104 L270,144 L156,144 M186,118 L152,144 L186,170" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Stick fist slamming down -->
+        <g id="s3-fist">
+          <line x1="210" y1="0" x2="210" y2="86" stroke="#3B2316" stroke-width="18" stroke-linecap="round"/>
+          <rect x="170" y="64" width="80" height="58" rx="16" fill="#F7F3EB" stroke="#3B2316" stroke-width="9"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Shot 5b: Markus freeze reaction -->
+    <div id="s3-markus-freeze"></div>
+
+    <!-- Shot 6: Typo visual (arrows swap + pink cube stretches upward like taffy) -->
+    <div id="s3-typo-stage">
+      <svg viewBox="0 0 720 760" width="720" height="760" aria-label="Arrows swap and stretch pink pig cube">
+        <!-- Glowing monitor frame -->
+        <rect x="70" y="80" width="580" height="580" rx="28" fill="#0B1E15" stroke="#3B2316" stroke-width="14"/>
+        <rect x="96" y="106" width="528" height="528" rx="16" fill="#0E2A1C" stroke="#39FF5A" stroke-width="6"/>
+        <!-- Vertical & horizontal glowing arrows -->
+        <g id="s3-arrow-v">
+          <rect x="135" y="185" width="90" height="150" rx="18" fill="#173D2B" stroke="#39FF5A" stroke-width="6"/>
+          <path d="M180,210 L180,310 M155,235 L180,206 L205,235 M155,285 L180,314 L205,285" fill="none" stroke="#39FF5A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="s3-arrow-h">
+          <rect x="495" y="185" width="90" height="150" rx="18" fill="#3D1F17" stroke="#FF6A1A" stroke-width="6"/>
+          <path d="M512,260 L568,260 M530,236 L508,260 L530,284 M550,236 L572,260 L550,284" fill="none" stroke="#FF6A1A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <!-- Tiny pink cube stretching upward like taffy -->
+        <g id="s3-taffy-group">
+          <rect id="s3-taffy-cube" x="295" y="420" width="130" height="120" rx="14" fill="#FF9BB8" stroke="#3B2316" stroke-width="10"/>
+          <rect id="s3-taffy-snout" x="334" y="458" width="52" height="34" rx="7" fill="#FF759F" stroke="#3B2316" stroke-width="6"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const E = window.MC3D;
+      const C = window.MCChars;
+      const timing = window.TIMING || { scenes: [] };
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const sc = (timing.scenes && timing.scenes[2]) || { start: 11.6687, duration: 5.5251 };
+      const dur = Number(sc.duration || 5.5251);
+
+      const wordTime = (idx, fallback) =>
+        words[idx] ? Math.max(0, Number(words[idx].start) - Number(sc.start || 0)) : fallback;
+
+      // Shot 5a slam -> Shot 5b freeze ("and freezes") -> Shot 6 typo visual ("He mixed up...")
+      const tHitRun = wordTime(40, 2.14);
+      const tFreeze = wordTime(42, 2.79);
+      const tTypo = wordTime(43, 3.78);
+
+      const enterKey = document.getElementById("s3-enter-key");
+      const fist = document.getElementById("s3-fist");
+      const keyTop = document.getElementById("s3-key-top");
+      const markusFreeze = document.getElementById("s3-markus-freeze");
+      markusFreeze.innerHTML = C.buildMarkus("s3m");
+
+      const browL = document.getElementById("s3m-brow-l");
+      const browR = document.getElementById("s3m-brow-r");
+      const sweat = document.getElementById("s3m-sweat");
+
+      const typoStage = document.getElementById("s3-typo-stage");
+      const arrowV = document.getElementById("s3-arrow-v");
+      const arrowH = document.getElementById("s3-arrow-h");
+      const taffyGroup = document.getElementById("s3-taffy-group");
+
+      const canvas = document.getElementById("s3-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const deskBlocks = [];
+      for (let x = -3; x <= 3; x++) {
+        for (let z = 1; z <= 4; z++) {
+          deskBlocks.push({ x, y: -1, z, type: "desk_wood" });
+        }
+      }
+      deskBlocks.push({ x: 0, y: 0.7, z: 3, sx: 2.2, sy: 1.8, sz: 0.4, type: "monitor_code", glow: true });
+
+      function renderAt(t) {
+        E.drawWorldBackdrop(ctx, "cozy_bedroom", t);
+        const isTypo = t >= tTypo;
+        const typoP = isTypo ? E.clamp((t - tTypo) / 0.8, 0, 1) : 0;
+
+        const cam = {
+          x: 0,
+          y: isTypo ? E.lerp(1.2, 1.75, typoP) : 1.35,
+          z: isTypo ? E.lerp(-3.2, -2.4, typoP) : -3.4,
+          yaw: 0,
+          pitch: isTypo ? E.lerp(0.05, -0.14, typoP) : 0.14,
+          fov: 1080,
+          cx: 540,
+          cy: 960,
+        };
+        E.renderBlocks(ctx, cam, deskBlocks, "#0B111C", 4.0, 9.0);
+        if (isTypo && typoP > 0.3) {
+          E.drawSpeedLines(ctx, (typoP - 0.3) * 1.1, 303, "#FF9BB8");
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set(enterKey, { opacity: 1, scale: 1.0 }, 0);
+      tl.set(fist, { y: -90 }, 0);
+      tl.set(markusFreeze, { opacity: 0, scale: 1.15 }, 0);
+      tl.set(sweat, { opacity: 0, y: 0 }, 0);
+      tl.set(typoStage, { opacity: 0, scale: 0.94 }, 0);
+
+      // Shot 5a: Fist slams giant red ENTER key
+      const slamAt = Math.max(0.4, tHitRun - 0.15);
+      tl.to(fist, { y: 12, duration: 0.16, ease: "power4.in" }, slamAt);
+      tl.to(keyTop, { y: 22, duration: 0.12, ease: "power2.out" }, slamAt + 0.12);
+      tl.to(enterKey, { scale: 1.08, duration: 0.16, ease: "back.out(2)" }, slamAt + 0.12);
+
+      // Shot 5b: Crash-zoom to frozen Markus, eyebrows shoot off forehead + sweat drop slides down
+      const freezeAt = Math.max(slamAt + 0.45, tFreeze - 0.15);
+      tl.set(enterKey, { opacity: 0 }, freezeAt);
+      tl.set(markusFreeze, { opacity: 1 }, freezeAt);
+      tl.to(markusFreeze, { scale: 1.48, duration: 0.2, ease: "power4.out" }, freezeAt);
+      tl.to([browL, browR], { y: -42, duration: 0.24, ease: "back.out(3)" }, freezeAt + 0.05);
+      tl.set(sweat, { opacity: 1 }, freezeAt + 0.12);
+      tl.to(sweat, { y: 52, duration: Math.max(0.3, tTypo - freezeAt - 0.15), ease: "power1.in" }, freezeAt + 0.12);
+
+      // Shot 6: Arrows violently swap places + pink cube stretches straight upward like taffy!
+      tl.set(markusFreeze, { opacity: 0 }, tTypo);
+      tl.set(typoStage, { opacity: 1 }, tTypo);
+      tl.to(typoStage, { scale: 1.04, duration: 0.2, ease: "back.out(2)" }, tTypo);
+      tl.to(arrowV, { x: 360, duration: 0.32, ease: "back.inOut(2)" }, tTypo + 0.15);
+      tl.to(arrowH, { x: -360, duration: 0.32, ease: "back.inOut(2)" }, tTypo + 0.15);
+      tl.to(taffyGroup, { scaleX: 0.55, scaleY: 2.35, y: -120, transformOrigin: "50% 100%", duration: 0.55, ease: "elastic.out(1, 0.45)" }, tTypo + 0.38);
+
+      tl.to({}, { duration: 0.01 }, Math.max(0.1, dur - 0.02));
+
+      window.addEventListener("hf-seek", (e) => renderAt(Number(e.detail.time || 0)));
+      renderAt(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene3"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

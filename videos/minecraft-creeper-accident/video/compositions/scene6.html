@@ -1,0 +1,214 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #3ca6ff;
+    }
+
+    #s6-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    /* Shot 10: Paint job on tall pink -> green Pig-Creeper */
+    #s6-paint-stage {
+      position: absolute;
+      left: 340px;
+      top: 430px;
+      width: 340px;
+      height: 490px;
+      pointer-events: none;
+    }
+
+    #s6-pink-layer,
+    #s6-green-layer {
+      position: absolute;
+      left: 30px;
+      top: 15px;
+      width: 280px;
+      height: 460px;
+      overflow: hidden;
+    }
+
+    #s6-roller {
+      position: absolute;
+      left: 5px;
+      top: -40px;
+      width: 330px;
+      height: 160px;
+      pointer-events: none;
+    }
+
+    /* Shot 11a: Overhead open head lid + TNT drop */
+    #s6-lid-stage {
+      position: absolute;
+      left: 220px;
+      top: 420px;
+      width: 580px;
+      height: 580px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Shot 11b: Creeper grinning blankly */
+    #s6-final-creeper {
+      position: absolute;
+      left: 360px;
+      top: 430px;
+      width: 280px;
+      height: 460px;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene6" data-width="1080" data-height="1920">
+    <canvas id="s6-canvas" width="1080" height="1920" data-layout-allow-overflow></canvas>
+
+    <!-- Shot 10: Paint Roller transforming pink pig into leafy green Creeper -->
+    <div id="s6-paint-stage">
+      <div id="s6-pink-layer"></div>
+      <div id="s6-green-layer"></div>
+      <div id="s6-roller">
+        <svg viewBox="0 0 330 160" width="330" height="160" aria-label="Leafy green paint roller">
+          <!-- Paint splashes -->
+          <circle cx="48" cy="112" r="14" fill="#39FF5A" stroke="#3B2316" stroke-width="5"/>
+          <circle cx="282" cy="120" r="16" fill="#26C942" stroke="#3B2316" stroke-width="5"/>
+          <!-- Handle -->
+          <path d="M250,55 L312,55 L312,115" fill="none" stroke="#3B2316" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="294" y="108" width="34" height="44" rx="10" fill="#FF6A1A" stroke="#3B2316" stroke-width="6"/>
+          <!-- Leafy green roller cylinder -->
+          <rect x="44" y="22" width="212" height="66" rx="18" fill="#39FF5A" stroke="#3B2316" stroke-width="9"/>
+          <rect x="66" y="34" width="44" height="22" fill="#26C942"/>
+          <rect x="148" y="48" width="52" height="22" fill="#1FA336"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Shot 11a: Overhead hinged head lid open + TNT block drop -->
+    <div id="s6-lid-stage">
+      <svg viewBox="0 0 580 580" width="580" height="580" aria-label="Open Creeper head with TNT block inside">
+        <!-- Open hollow green head cavity -->
+        <rect x="130" y="170" width="320" height="320" rx="22" fill="#2BA84A" stroke="#3B2316" stroke-width="12"/>
+        <rect x="166" y="206" width="248" height="248" rx="12" fill="#112E19" stroke="#3B2316" stroke-width="8"/>
+        <!-- Hinged top lid popped open -->
+        <g id="s6-head-lid">
+          <rect x="130" y="44" width="320" height="122" rx="18" fill="#39FF5A" stroke="#3B2316" stroke-width="12"/>
+          <rect x="165" y="64" width="56" height="46" fill="#26C942"/>
+          <rect x="315" y="88" width="66" height="48" fill="#1FA336"/>
+        </g>
+        <!-- Sizzling cartoon TNT block (icon stripe only, zero text) -->
+        <g id="s6-tnt-drop">
+          <rect x="210" y="236" width="160" height="160" rx="14" fill="#FF4D1A" stroke="#3B2316" stroke-width="10"/>
+          <rect x="210" y="290" width="160" height="52" fill="#F5F2EB" stroke="#3B2316" stroke-width="6"/>
+          <!-- Flame / fuse squiggle icon -->
+          <rect x="242" y="308" width="26" height="16" fill="#3B2316"/>
+          <rect x="282" y="302" width="16" height="28" fill="#3B2316"/>
+          <rect x="312" y="308" width="26" height="16" fill="#3B2316"/>
+          <!-- Sizzling fuse & spark -->
+          <path d="M290,236 Q310,194 342,188" fill="none" stroke="#3B2316" stroke-width="9" stroke-linecap="round"/>
+          <circle id="s6-spark" cx="348" cy="184" r="18" fill="#FFD23F" stroke="#FF6A1A" stroke-width="6"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Shot 11b: Creeper grinning blankly -->
+    <div id="s6-final-creeper"></div>
+  </div>
+
+  <script>
+    (function () {
+      const E = window.MC3D;
+      const C = window.MCChars;
+      const timing = window.TIMING || { scenes: [] };
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const sc = (timing.scenes && timing.scenes[5]) || { start: 29.4438, duration: 4.2124 };
+      const dur = Number(sc.duration || 4.2124);
+
+      const wordTime = (idx, fallback) =>
+        words[idx] ? Math.max(0, Number(words[idx].start) - Number(sc.start || 0)) : fallback;
+
+      // Shot 10 paint swipe -> Shot 11a overhead TNT drop ("and gives...") -> Shot 11b blank grin
+      const tLidOpen = wordTime(94, 2.66);
+      const tBlankGrin = wordTime(98, 3.64);
+
+      const paintStage = document.getElementById("s6-paint-stage");
+      const pinkLayer = document.getElementById("s6-pink-layer");
+      const greenLayer = document.getElementById("s6-green-layer");
+      const roller = document.getElementById("s6-roller");
+      const lidStage = document.getElementById("s6-lid-stage");
+      const headLid = document.getElementById("s6-head-lid");
+      const tntDrop = document.getElementById("s6-tnt-drop");
+      const finalCreeper = document.getElementById("s6-final-creeper");
+
+      pinkLayer.innerHTML = C.buildTallPinkPig("s6p");
+      greenLayer.innerHTML = C.buildTallCreeper("s6g");
+      finalCreeper.innerHTML = C.buildTallCreeper("s6f");
+
+      const canvas = document.getElementById("s6-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const blocks = [];
+      for (let x = -4; x <= 4; x++) {
+        for (let z = -2; z <= 5; z++) {
+          blocks.push({ x, y: -1, z, type: "grass" });
+        }
+      }
+
+      function renderAt(t) {
+        E.drawWorldBackdrop(ctx, "sunny_overworld", t);
+        const cam = {
+          x: E.lerp(-0.8, 0.8, E.clamp(t / Math.max(0.1, dur), 0, 1)),
+          y: 1.5,
+          z: -4.2,
+          yaw: 0,
+          pitch: 0.1,
+          fov: 1080,
+          cx: 540,
+          cy: 1020,
+        };
+        E.renderBlocks(ctx, cam, blocks, "#9BE2FF", 7.0, 13.0);
+        E.drawSunBloomOverlay(ctx, 0.22);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set(paintStage, { opacity: 1 }, 0);
+      tl.set(greenLayer, { clipPath: "inset(0 0 100% 0)" }, 0);
+      tl.set(roller, { y: 0 }, 0);
+      tl.set(lidStage, { opacity: 0, scale: 0.94 }, 0);
+      tl.set(tntDrop, { y: -180, scale: 0.82 }, 0);
+      tl.set(finalCreeper, { opacity: 0, scale: 1.24 }, 0);
+
+      // Shot 10: Roller swipes cleanly top-to-bottom turning pink pig into green camo
+      const swipeDur = Math.max(0.7, tLidOpen - 0.55);
+      tl.to(roller, { y: 420, duration: swipeDur, ease: "power2.inOut" }, 0.35);
+      tl.to(greenLayer, { clipPath: "inset(0 0 0% 0)", duration: swipeDur, ease: "power2.inOut" }, 0.35);
+
+      // Shot 11a: Overhead snap-cut, lid pops open, TNT drops inside, lid snaps shut
+      tl.set(paintStage, { opacity: 0 }, tLidOpen);
+      tl.set(lidStage, { opacity: 1 }, tLidOpen);
+      tl.to(lidStage, { scale: 1.04, duration: 0.16, ease: "back.out(2)" }, tLidOpen);
+      tl.to(tntDrop, { y: 12, scale: 1.0, duration: 0.36, ease: "bounce.out" }, tLidOpen + 0.12);
+      tl.to(headLid, { y: 128, duration: 0.16, ease: "power4.in" }, Math.max(tLidOpen + 0.55, tBlankGrin - 0.22));
+
+      // Shot 11b: Hard cut to green Pig-Creeper grinning blankly
+      const grinAt = Math.min(dur - 0.25, tBlankGrin);
+      tl.set(lidStage, { opacity: 0 }, grinAt);
+      tl.set(finalCreeper, { opacity: 1 }, grinAt);
+      tl.to(finalCreeper, { scale: 1.32, duration: Math.max(0.15, dur - grinAt), ease: "back.out(1.6)" }, grinAt);
+
+      tl.to({}, { duration: 0.01 }, Math.max(0.1, dur - 0.02));
+
+      window.addEventListener("hf-seek", (e) => renderAt(Number(e.detail.time || 0)));
+      renderAt(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene6"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

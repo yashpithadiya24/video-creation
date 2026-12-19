@@ -1,0 +1,158 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #3ca6ff;
+    }
+
+    #s1-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    #s1-pig-wrap {
+      position: absolute;
+      left: 330px;
+      top: 660px;
+      width: 340px;
+      height: 280px;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene1" data-width="1080" data-height="1920">
+    <canvas id="s1-canvas" width="1080" height="1920" data-layout-allow-overflow></canvas>
+    <div id="s1-pig-wrap"></div>
+  </div>
+
+  <script>
+    (function () {
+      const E = window.MC3D;
+      const C = window.MCChars;
+      const timing = window.TIMING || { scenes: [] };
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const sc = (timing.scenes && timing.scenes[0]) || { start: 0, duration: 7.4812 };
+      const dur = Number(sc.duration || 7.4812);
+
+      const wordTime = (idx, fallback) =>
+        words[idx] ? Math.max(0, Number(words[idx].start) - Number(sc.start || 0)) : fallback;
+
+      // Shot 2 crash-zoom lands on "and accidentally..."
+      const tCut = wordTime(13, 4.45);
+      const tMonster = wordTime(19, 6.41);
+
+      const pigWrap = document.getElementById("s1-pig-wrap");
+      pigWrap.innerHTML = C.buildPig2D("s1p");
+
+      const pigHead = document.getElementById("s1p-head");
+      const carrot = document.getElementById("s1p-carrot");
+      const browsHappy = document.getElementById("s1p-brows-happy");
+      const browsEvil = document.getElementById("s1p-brows-evil");
+
+      const canvas = document.getElementById("s1-canvas");
+      const ctx = canvas.getContext("2d");
+
+      // Build sunny Overworld meadow voxel blocks
+      const meadowBlocks = [];
+      for (let x = -4; x <= 4; x++) {
+        for (let z = -3; z <= 6; z++) {
+          meadowBlocks.push({ x, y: -1, z, type: "grass" });
+        }
+      }
+      E.addTree(meadowBlocks, -3, -1, 4);
+      E.addTree(meadowBlocks, 3, -1, 5);
+      meadowBlocks.push({ x: -2, y: 0, z: 1, sx: 0.35, sy: 0.35, sz: 0.35, type: "flower_yellow" });
+      meadowBlocks.push({ x: 2, y: 0, z: 2, sx: 0.35, sy: 0.35, sz: 0.35, type: "flower_yellow" });
+
+      function renderAt(t) {
+        const isDark = t >= tCut;
+        const darkPhase = isDark ? E.clamp((t - tCut) / 0.32, 0, 1) : 0;
+
+        E.drawWorldBackdrop(ctx, isDark ? "dark_emerald" : "sunny_overworld", t);
+
+        // Smooth push-in on Shot 1 -> hard crash-zoom on Shot 2
+        const push1 = E.clamp(t / Math.max(0.1, tCut), 0, 1);
+        const camZ = isDark
+          ? E.lerp(-3.6, -2.55, E.easeOutCubic(darkPhase))
+          : E.lerp(-5.6, -4.1, push1);
+        const camY = isDark ? E.lerp(1.35, 1.55, darkPhase) : 1.3;
+        const shakeX = isDark && darkPhase < 0.8 ? Math.sin(t * 95) * 14 * (1 - darkPhase) : 0;
+        const shakeY = isDark && darkPhase < 0.8 ? Math.cos(t * 82) * 10 * (1 - darkPhase) : 0;
+
+        const cam = {
+          x: 0.08 * Math.sin(t * 0.7) + shakeX * 0.008,
+          y: camY + shakeY * 0.008,
+          z: camZ,
+          yaw: 0,
+          pitch: 0.14,
+          fov: 1080,
+          cx: 540 + shakeX,
+          cy: 1040 + shakeY,
+        };
+
+        // Creeper shadow stretching tall behind pig in Shot 2
+        if (isDark) {
+          const shadowH = E.lerp(140, 620, E.easeOutBack(darkPhase));
+          E.drawCreeperShadowSilhouette(ctx, 510, 960, shadowH, 0.92);
+        }
+
+        E.renderBlocks(
+          ctx,
+          cam,
+          meadowBlocks,
+          isDark ? "#05190D" : "#8EE0FF",
+          6.5,
+          12.5
+        );
+
+        if (!isDark) {
+          E.drawSunBloomOverlay(ctx, 0.22);
+        } else if (darkPhase < 0.95) {
+          E.drawSpeedLines(ctx, 1 - darkPhase, 71, "#39FF5A");
+        }
+      }
+
+      // Deterministic GSAP timeline
+      const tl = gsap.timeline({ paused: true });
+      tl.set(pigWrap, { x: 0, y: 0, scale: 1.0 }, 0);
+      tl.set(browsHappy, { opacity: 1 }, 0);
+      tl.set(browsEvil, { opacity: 0 }, 0);
+      tl.set(carrot, { opacity: 1, rotate: 0 }, 0);
+
+      // Cute pig carrot chewing bob (Shot 1)
+      const chewSteps = Math.max(2, Math.floor(tCut / 0.35));
+      for (let i = 0; i < chewSteps; i++) {
+        const ct = i * 0.35;
+        tl.to(pigHead, { y: i % 2 === 0 ? -7 : 2, duration: 0.18, ease: "sine.inOut" }, ct);
+        tl.to(carrot, { rotate: i % 2 === 0 ? -8 : 6, duration: 0.18, ease: "sine.inOut" }, ct);
+      }
+      tl.to(pigWrap, { scale: 1.12, y: 12, duration: Math.max(0.2, tCut), ease: "none" }, 0);
+
+      // Hard crash-zoom to dark emerald Creeper reveal (Shot 2)
+      tl.set(browsHappy, { opacity: 0 }, tCut);
+      tl.set(browsEvil, { opacity: 1 }, tCut);
+      tl.set(carrot, { opacity: 0 }, tCut);
+      tl.to(pigWrap, { scale: 1.38, y: 42, x: -20, duration: 0.26, ease: "power4.out" }, tCut);
+      tl.to(pigHead, { y: -10, duration: 0.2, ease: "back.out(2)" }, tCut);
+      tl.to(pigWrap, { scale: 1.44, duration: Math.max(0.2, dur - tCut - 0.3), ease: "none" }, tCut + 0.28);
+
+      // Keep timeline alive to scene end
+      tl.to({}, { duration: 0.01 }, Math.max(0.1, dur - 0.02));
+
+      window.addEventListener("hf-seek", (e) => {
+        const localT = Number(e.detail.time || 0);
+        renderAt(localT);
+      });
+
+      renderAt(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene1"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

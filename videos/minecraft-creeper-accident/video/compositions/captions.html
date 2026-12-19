@@ -1,0 +1,114 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Selective STYLE.md captions: ~4% height (70px on 1920), strictly inside Shorts safe zone */
+    #cap-band {
+      position: absolute;
+      left: 120px;
+      width: 760px;
+      top: 1120px;
+      height: 115px;
+      overflow: visible;
+    }
+
+    .cap-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 0 20px;
+      text-align: center;
+      visibility: hidden;
+      opacity: 0;
+      overflow: visible;
+    }
+
+    .cap-word {
+      display: inline-block;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 68px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      -webkit-text-stroke: 12px #111111;
+      paint-order: stroke fill;
+      text-shadow: 0 5px 12px rgba(0, 0, 0, 0.88);
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-band" aria-live="off"></div>
+  </div>
+
+  <script>
+    (function () {
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const timing = window.TIMING || {};
+      const totalDuration = Number(timing.totalDuration || 45.576);
+      const band = document.getElementById("cap-band");
+
+      // Selective punchline/emphasis beats only (1-2 short words, matching STYLE.md)
+      const EMPHASIS_GROUPS = [
+        [11, 12],   // "pink pig"
+        [17, 18],   // "most hated"
+        [28, 29],   // "raw code"
+        [41, 42],   // "and freezes"
+        [47],       // "height"
+        [50],       // "length"
+        [59, 60],   // "four-legged freak"
+        [72, 73],   // "Not him"
+        [82, 83],   // "pretty creepy"
+        [97, 98],   // "hilarious job"
+        [114, 115], // "walking bomb"
+        [116, 117], // "One typo"
+        [136, 137], // "glitched pig"
+      ];
+
+      const groups = EMPHASIS_GROUPS
+        .map((indices) => indices.map((idx) => words[idx]).filter(Boolean))
+        .filter((g) => g.length > 0);
+
+      const tl = gsap.timeline({ paused: true });
+
+      groups.forEach((group, gIdx) => {
+        const gStart = Math.max(0.05, Number(group[0].start));
+        const gEnd = Math.min(totalDuration, Number(group[group.length - 1].end) + 0.24);
+
+        const groupEl = document.createElement("div");
+        groupEl.id = `cap-group-${gIdx}`;
+        groupEl.className = "cap-group";
+
+        group.forEach((w) => {
+          const span = document.createElement("span");
+          span.id = `cap-${w.id}`;
+          span.className = "cap-word";
+          span.textContent = w.text.replace(/[.,!?]+$/g, "");
+          groupEl.appendChild(span);
+        });
+
+        band.appendChild(groupEl);
+
+        tl.set(groupEl, { opacity: 0, visibility: "hidden", scale: 0.92 }, 0);
+        tl.set(groupEl, { opacity: 1, visibility: "visible" }, gStart);
+        tl.to(groupEl, { scale: 1.0, duration: 0.12, ease: "back.out(2)" }, gStart);
+        tl.set(groupEl, { opacity: 0, visibility: "hidden" }, gEnd);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

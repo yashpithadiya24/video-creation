@@ -34,7 +34,7 @@ Never copy colors, fonts or motion values into this file or into shared scripts.
    Never change my script without asking.
 3. **Plan.** Write brief.md: story world, 5 to 8 scenes (words covered, picture, motion, sound, source)
    and official art needed. Write scenes.json. Ask me at most 3 questions. STOP for "Approved".
-4. **Voice.** Tell me to run voice.sh. I listen. STOP for "Voice OK".
+4. **Voice.** Create voice locally and tell me to listen. I listen. STOP for "Voice OK".
 5. **Build.** Make art and sounds, then the first scene and the key scene. STOP for "Go".
    Then build the rest. All times come from data files.
 6. **Check.** Tell me to run check.sh. Open every frame and log. List problems, fix, repeat.

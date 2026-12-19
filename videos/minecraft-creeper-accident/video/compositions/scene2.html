@@ -1,0 +1,163 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #101321;
+    }
+
+    #s2-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    #s2-markus-desk {
+      position: absolute;
+      left: 330px;
+      top: 520px;
+      width: 280px;
+      height: 340px;
+      pointer-events: none;
+    }
+
+    /* Shot 4: Extreme close-up of squinting dot eyes + glowing green squiggle bars */
+    #s2-closeup {
+      position: absolute;
+      left: 160px;
+      top: 470px;
+      width: 720px;
+      height: 440px;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene2" data-width="1080" data-height="1920">
+    <canvas id="s2-canvas" width="1080" height="1920" data-layout-allow-overflow></canvas>
+    <div id="s2-markus-desk"></div>
+    <div id="s2-closeup">
+      <svg viewBox="0 0 720 440" width="720" height="440" aria-label="Markus eyes reflecting code squiggles">
+        <rect x="40" y="30" width="640" height="380" rx="34" fill="#F7F3EB" stroke="#3B2316" stroke-width="14"/>
+        <!-- Fedora brim edge at top -->
+        <rect x="10" y="10" width="700" height="58" rx="18" fill="#1D1E26" stroke="#3B2316" stroke-width="12"/>
+        <!-- Tired eyebags -->
+        <path d="M135,275 Q205,305 275,275" fill="none" stroke="#9B93A8" stroke-width="9" stroke-linecap="round"/>
+        <path d="M445,275 Q515,305 585,275" fill="none" stroke="#9B93A8" stroke-width="9" stroke-linecap="round"/>
+        <!-- Squinting dot eyes -->
+        <rect x="145" y="185" width="120" height="48" rx="16" fill="#0A1E13" stroke="#3B2316" stroke-width="9"/>
+        <rect x="455" y="185" width="120" height="48" rx="16" fill="#0A1E13" stroke="#3B2316" stroke-width="9"/>
+        <!-- Glowing green squiggle-code reflections (zero readable text) -->
+        <g id="s2-eye-squiggles">
+          <rect x="163" y="198" width="44" height="7" rx="3" fill="#39FF5A"/>
+          <rect x="175" y="213" width="68" height="7" rx="3" fill="#8AFF9E"/>
+          <rect x="473" y="198" width="44" height="7" rx="3" fill="#39FF5A"/>
+          <rect x="485" y="213" width="68" height="7" rx="3" fill="#8AFF9E"/>
+        </g>
+        <!-- Thick squinting eyebrows -->
+        <rect x="132" y="142" width="144" height="22" rx="9" transform="rotate(8 204 153)" fill="#3B2316"/>
+        <rect x="444" y="142" width="144" height="22" rx="9" transform="rotate(-8 516 153)" fill="#3B2316"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const E = window.MC3D;
+      const C = window.MCChars;
+      const timing = window.TIMING || { scenes: [] };
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const sc = (timing.scenes && timing.scenes[1]) || { start: 7.4812, duration: 4.1875 };
+      const dur = Number(sc.duration || 4.1875);
+
+      const wordTime = (idx, fallback) =>
+        words[idx] ? Math.max(0, Number(words[idx].start) - Number(sc.start || 0)) : fallback;
+
+      // Shot 3 -> Shot 4 hard cut around "raw code"
+      const tCutClose = wordTime(28, 1.94);
+
+      const deskWrap = document.getElementById("s2-markus-desk");
+      deskWrap.innerHTML = C.buildMarkus("s2m");
+      const armL = document.getElementById("s2m-arm-l");
+      const armR = document.getElementById("s2m-arm-r");
+      const closeup = document.getElementById("s2-closeup");
+      const squiggles = document.getElementById("s2-eye-squiggles");
+
+      const canvas = document.getElementById("s2-canvas");
+      const ctx = canvas.getContext("2d");
+
+      // Cozy dimly lit 3D voxel bedroom + desk + glowing monitor + bookshelves
+      const roomBlocks = [];
+      for (let x = -4; x <= 4; x++) {
+        for (let z = 1; z <= 6; z++) {
+          roomBlocks.push({ x, y: -1, z, type: "desk_wood" });
+        }
+        roomBlocks.push({ x, y: 0, z: 6, type: "bookshelf" });
+        roomBlocks.push({ x, y: 1, z: 6, type: "bookshelf" });
+        roomBlocks.push({ x, y: 2, z: 6, type: "dark_wall" });
+      }
+      // Desk + monitor
+      for (let dx = -2; dx <= 2; dx++) {
+        roomBlocks.push({ x: dx, y: 0, z: 2, type: "desk_wood" });
+      }
+      roomBlocks.push({ x: 0, y: 1.2, z: 2.3, sx: 1.6, sy: 1.1, sz: 0.3, type: "monitor_code", glow: true });
+      roomBlocks.push({ x: 1.35, y: 0.9, z: 2.2, sx: 0.55, sy: 0.95, sz: 0.75, type: "dark_wall" });
+
+      function renderAt(t) {
+        const isClose = t >= tCutClose;
+        E.drawWorldBackdrop(ctx, "cozy_bedroom", t);
+
+        const push = E.clamp(t / Math.max(0.1, tCutClose), 0, 1);
+        const swayX = isClose ? Math.sin(t * 3.8) * 18 : 0;
+        const swayY = isClose ? Math.cos(t * 2.9) * 12 : 0;
+
+        const cam = {
+          x: isClose ? swayX * 0.008 : E.lerp(-0.5, -0.1, push),
+          y: isClose ? 1.5 + swayY * 0.008 : E.lerp(1.9, 1.65, push),
+          z: isClose ? -1.4 : E.lerp(-3.8, -2.5, push),
+          yaw: isClose ? 0 : 0.08,
+          pitch: 0.08,
+          fov: 1080,
+          cx: 540 + swayX,
+          cy: 960 + swayY,
+        };
+
+        E.renderBlocks(ctx, cam, roomBlocks, "#0B111C", 4.0, 9.5);
+
+        // Soft monitor green glow bloom on face
+        const glowA = isClose ? 0.36 : 0.24;
+        E.drawSunBloomOverlay(ctx, glowA, `rgba(57, 255, 90, ${glowA})`);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set(deskWrap, { opacity: 1, scale: 1.0, x: 0, y: 0 }, 0);
+      tl.set(closeup, { opacity: 0, scale: 0.96 }, 0);
+
+      // Shot 3: furious stick-hand typing + slow dolly-in
+      const typeSteps = Math.max(4, Math.floor(tCutClose / 0.16));
+      for (let i = 0; i < typeSteps; i++) {
+        const tt = i * 0.16;
+        tl.to(armL, { y: i % 2 === 0 ? -12 : 6, duration: 0.08, ease: "none" }, tt);
+        tl.to(armR, { y: i % 2 === 0 ? 6 : -12, duration: 0.08, ease: "none" }, tt);
+      }
+      tl.to(deskWrap, { scale: 1.12, y: 18, duration: tCutClose, ease: "none" }, 0);
+
+      // Shot 4: Hard cut to squinting eyes close-up + handheld sway + pulsing squiggle code
+      tl.set(deskWrap, { opacity: 0 }, tCutClose);
+      tl.set(closeup, { opacity: 1 }, tCutClose);
+      tl.to(closeup, { scale: 1.06, x: -10, y: 10, duration: Math.max(0.2, dur - tCutClose), ease: "sine.inOut" }, tCutClose);
+      tl.to(squiggles, { y: -6, duration: 0.25, repeat: Math.max(0, Math.floor((dur - tCutClose) / 0.25) - 1), yoyo: true }, tCutClose);
+
+      tl.to({}, { duration: 0.01 }, Math.max(0.1, dur - 0.02));
+
+      window.addEventListener("hf-seek", (e) => renderAt(Number(e.detail.time || 0)));
+      renderAt(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene2"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

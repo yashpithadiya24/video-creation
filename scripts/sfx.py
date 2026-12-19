@@ -447,6 +447,289 @@ MC4D_GENERATORS = {
 }
 
 
+def make_pig_oink(tiny: bool = False) -> list[float]:
+    dur = 0.24 if tiny else 0.34
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    p1_f = 340.0 if tiny else 245.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        # Double nasal pig grunt/oink with pitch bend
+        env1 = _envelope(t, 0.012, 0.045, 0.12)
+        f1 = p1_f + 85.0 * math.sin(math.pi * min(1.0, t / 0.11))
+        oink1 = (math.sin(2.0 * math.pi * f1 * t) * 0.62 + math.sin(4.0 * math.pi * f1 * t) * 0.28 + math.sin(6.0 * math.pi * f1 * t) * 0.14) * env1
+        oink2 = 0.0
+        if not tiny and t >= 0.13:
+            dt = t - 0.13
+            f2 = 270.0 + 95.0 * math.sin(math.pi * min(1.0, dt / 0.14))
+            env2 = _envelope(dt, 0.010, 0.065, dur - 0.13)
+            oink2 = (math.sin(2.0 * math.pi * f2 * dt) * 0.65 + math.sin(4.0 * math.pi * f2 * dt) * 0.26) * env2
+        out.append(oink1 + oink2)
+    return out
+
+
+def make_creeper_hiss(dur: float = 0.95) -> list[float]:
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(401)
+    lp1 = 0.0
+    lp2 = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        phase = t / dur
+        noise = rng.uniform(-1.0, 1.0)
+        lp1 = 0.22 * lp1 + 0.78 * noise
+        lp2 = 0.74 * lp2 + 0.26 * lp1
+        hiss = lp1 - lp2
+        riser = (0.35 + 0.65 * (phase ** 1.35)) * math.sin(math.pi * min(1.0, phase * 0.96))
+        sizzle = math.sin(2.0 * math.pi * (2400.0 + 1800.0 * phase) * t) * 0.10 * phase
+        out.append((hiss * 0.90 + sizzle) * riser)
+    return out
+
+
+def make_key_clack() -> list[float]:
+    dur = 0.55
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(402)
+    out = [0.0] * n
+    hits = [0.02, 0.09, 0.15, 0.22, 0.28, 0.35, 0.42, 0.48]
+    for idx, ht in enumerate(hits):
+        pitch = 1050.0 + (idx % 3) * 180.0
+        for i in range(int(ht * SAMPLE_RATE), n):
+            dt = (i / SAMPLE_RATE) - ht
+            if dt > 0.05:
+                break
+            sig = (math.sin(2.0 * math.pi * pitch * dt) * 0.45 + rng.uniform(-1.0, 1.0) * 0.55) * _envelope(dt, 0.0005, 0.011, 0.05)
+            out[i] += sig
+    return out
+
+
+def make_key_thunk() -> list[float]:
+    dur = 0.26
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(403)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        thud = math.sin(2.0 * math.pi * (165.0 * math.exp(-t * 14.0) + 55.0) * t) * _envelope(t, 0.001, 0.085, dur) * 0.90
+        clack = rng.uniform(-1.0, 1.0) * _envelope(t, 0.0005, 0.012, dur) * 0.42
+        out.append(thud + clack)
+    return out
+
+
+def make_rubber_boing() -> list[float]:
+    dur = 0.42
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        wobble = 210.0 + 340.0 * (t / dur) + 85.0 * math.sin(2.0 * math.pi * 16.0 * t)
+        sig = (math.sin(2.0 * math.pi * wobble * t) * 0.72 + math.sin(4.0 * math.pi * wobble * t) * 0.20) * _envelope(t, 0.006, 0.16, dur)
+        out.append(sig)
+    return out
+
+
+def make_bonk_pop() -> list[float]:
+    dur = 0.20
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        f = 580.0 * math.exp(-t * 14.0) + 190.0
+        sig = math.sin(2.0 * math.pi * f * t) * _envelope(t, 0.001, 0.05, dur)
+        out.append(sig)
+    return out
+
+
+def make_cricket_blink() -> list[float]:
+    dur = 0.48
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        pulse = 0.5 + 0.5 * math.sin(2.0 * math.pi * 28.0 * t)
+        chirp = math.sin(2.0 * math.pi * 4150.0 * t) * pulse * _envelope(t, 0.01, 0.14, 0.28) * 0.40
+        blink = 0.0
+        if t >= 0.30:
+            dt = t - 0.30
+            blink = math.sin(2.0 * math.pi * (460.0 + 280.0 * dt / 0.14) * dt) * _envelope(dt, 0.002, 0.035, dur - 0.30) * 0.65
+        out.append(chirp + blink)
+    return out
+
+
+def make_paint_splat() -> list[float]:
+    dur = 0.36
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(404)
+    lp = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        lp = 0.58 * lp + 0.42 * rng.uniform(-1.0, 1.0)
+        squish = (lp * 0.72 + math.sin(2.0 * math.pi * (280.0 - 110.0 * (t / dur)) * t) * 0.35) * _envelope(t, 0.004, 0.09, 0.24)
+        ding = 0.0
+        if t >= 0.14:
+            dt = t - 0.14
+            ding = math.sin(2.0 * math.pi * 1318.5 * dt) * _envelope(dt, 0.002, 0.08, dur - 0.14) * 0.45
+        out.append(squish + ding)
+    return out
+
+
+def make_lid_pop_tnt() -> list[float]:
+    dur = 0.46
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        pop = math.sin(2.0 * math.pi * (380.0 + 440.0 * min(1.0, t / 0.08)) * t) * _envelope(t, 0.002, 0.035, 0.12) * 0.65
+        thud = 0.0
+        if t >= 0.18:
+            dt = t - 0.18
+            thud = math.sin(2.0 * math.pi * (140.0 * math.exp(-dt * 12.0) + 48.0) * dt) * _envelope(dt, 0.002, 0.09, dur - 0.18) * 0.85
+        out.append(pop + thud)
+    return out
+
+
+def make_tiptoe_xylo() -> list[float]:
+    dur = 0.72
+    n = int(SAMPLE_RATE * dur)
+    notes = [(0.0, 523.25), (0.18, 659.25), (0.36, 587.33), (0.54, 783.99)]
+    out = [0.0] * n
+    for start, freq in notes:
+        for i in range(int(start * SAMPLE_RATE), n):
+            dt = (i / SAMPLE_RATE) - start
+            sig = (math.sin(2.0 * math.pi * freq * dt) * 0.75 + math.sin(6.0 * math.pi * freq * dt) * 0.15) * _envelope(dt, 0.001, 0.045, dur - start)
+            out[i] += sig
+    return out
+
+
+def make_steam_whistle() -> list[float]:
+    dur = 0.48
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(405)
+    lp = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        lp = 0.35 * lp + 0.65 * rng.uniform(-1.0, 1.0)
+        whistle = math.sin(2.0 * math.pi * (1560.0 + 380.0 * (t / dur)) * t) * 0.55 + lp * 0.45
+        out.append(whistle * _envelope(t, 0.015, 0.18, dur))
+    return out
+
+
+def make_mega_explosion() -> list[float]:
+    dur = 1.05
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(406)
+    lp1 = 0.0
+    lp2 = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        noise = rng.uniform(-1.0, 1.0)
+        lp1 = 0.72 * lp1 + 0.28 * noise
+        lp2 = 0.91 * lp2 + 0.09 * lp1
+        boom = math.sin(2.0 * math.pi * (135.0 * math.exp(-t * 6.5) + 34.0) * t) * _envelope(t, 0.002, 0.36, dur) * 0.92
+        blast = (lp1 * 0.7 + lp2 * 0.4) * _envelope(t, 0.003, 0.28, dur) * 0.85
+        out.append(boom + blast)
+    return out
+
+
+def make_creeper_bgm(timing_path: Path) -> list[float]:
+    """Scene-aware upbeat plucky -> tense -> sneaky -> climax BGM synced to data/timing.json."""
+    timing = json.loads(timing_path.read_text(encoding="utf-8"))
+    total_dur = float(timing["totalDuration"])
+    scenes = timing.get("scenes", [])
+    n = int(BGM_SAMPLE_RATE * total_dur)
+    out = [0.0] * n
+
+    def scene_at(t: float) -> str:
+        for sc in scenes:
+            if float(sc["start"]) <= t < float(sc["end"]):
+                return sc["id"]
+        return scenes[-1]["id"] if scenes else "scene1"
+
+    beat_dur = 0.4615  # 130 BPM
+    plucky_c = [261.63, 329.63, 392.00, 523.25]
+    sneaky_am = [220.00, 261.63, 329.63, 246.94]
+    tense_dm = [146.83, 174.61, 220.00, 277.18]
+
+    for i in range(n):
+        t = i / BGM_SAMPLE_RATE
+        sid = scene_at(t)
+        beat_idx = int(t / beat_dur)
+        beat_t = t - beat_idx * beat_dur
+        sub_idx = int(t / (beat_dur * 0.5))
+        sub_t = t - sub_idx * (beat_dur * 0.5)
+
+        val = 0.0
+        if sid == "scene1":
+            if t < 4.2:
+                note = plucky_c[sub_idx % len(plucky_c)]
+                pluck = math.sin(2.0 * math.pi * note * t) * math.exp(-sub_t * 13.0) * 0.36
+                bass = math.sin(2.0 * math.pi * 130.81 * t) * math.exp(-beat_t * 9.0) * 0.34
+                val = pluck + bass
+            else:
+                # Dark emerald Creeper shadow snap
+                sub = math.sin(2.0 * math.pi * 65.41 * t) * 0.42
+                pulse = math.sin(2.0 * math.pi * 196.0 * t) * math.exp(-beat_t * 12.0) * 0.22
+                val = sub + pulse
+        elif sid in ("scene2", "scene3"):
+            bass = math.sin(2.0 * math.pi * 110.0 * t) * math.exp(-beat_t * 11.0) * 0.28
+            arp = math.sin(2.0 * math.pi * plucky_c[sub_idx % len(plucky_c)] * t) * math.exp(-sub_t * 16.0) * 0.16
+            val = bass + arp
+        elif sid == "scene4":
+            # Awkward pause / low curious drone
+            val = math.sin(2.0 * math.pi * 98.0 * t) * 0.18 + math.sin(2.0 * math.pi * 293.66 * t) * math.exp(-beat_t * 15.0) * 0.08
+        elif sid in ("scene5", "scene6"):
+            # Sneaky mischievous groove
+            note = sneaky_am[sub_idx % len(sneaky_am)]
+            pizz = (math.sin(2.0 * math.pi * note * t) + 0.25 * math.sin(4.0 * math.pi * note * t)) * math.exp(-sub_t * 14.0) * 0.36
+            walk = math.sin(2.0 * math.pi * (110.0 if beat_idx % 2 == 0 else 130.81) * t) * math.exp(-beat_t * 9.0) * 0.30
+            val = pizz + walk
+        elif sid == "scene7":
+            # Cheerful tiptoe -> building tension
+            note = tense_dm[sub_idx % len(tense_dm)]
+            kick = math.sin(2.0 * math.pi * (110.0 * math.exp(-beat_t * 18.0) + 46.0) * beat_t) * math.exp(-beat_t * 10.0) * 0.38
+            synth = math.sin(2.0 * math.pi * note * t) * math.exp(-sub_t * 10.0) * 0.28
+            val = kick + synth
+        else:
+            # Final blast punch + quick fade to silence before hard cut
+            val = math.sin(2.0 * math.pi * 73.42 * t) * math.exp(-beat_t * 10.0) * 0.24
+
+        env = 1.0
+        if t < 0.04:
+            env *= t / 0.04
+        elif t > total_dur - 0.12:
+            env *= max(0.0, (total_dur - t) / 0.12)
+        out[i] = val * env
+
+    return out
+
+
+MCCA_GENERATORS = {
+    **BASE_GENERATORS,
+    "pig_oink.wav": (lambda: make_pig_oink(False), 0.62),
+    "pig_oink_tiny.wav": (lambda: make_pig_oink(True), 0.56),
+    "creeper_hiss.wav": (lambda: make_creeper_hiss(0.95), 0.64),
+    "sub_boom.wav": (make_dark_drop, 0.72),
+    "key_clack.wav": (make_key_clack, 0.52),
+    "key_thunk.wav": (make_key_thunk, 0.68),
+    "record_scratch.wav": (make_record_scratch, 0.60),
+    "rubber_boing.wav": (make_rubber_boing, 0.58),
+    "bonk_pop.wav": (make_bonk_pop, 0.58),
+    "cricket_blink.wav": (make_cricket_blink, 0.54),
+    "clock_tick.wav": (lambda: make_tick(1280.0, 0.09, 410), 0.52),
+    "mischief_chime.wav": (make_chime_swell, 0.54),
+    "paint_splat.wav": (make_paint_splat, 0.60),
+    "lid_pop_tnt.wav": (make_lid_pop_tnt, 0.64),
+    "tiptoe_xylo.wav": (make_tiptoe_xylo, 0.56),
+    "steam_whistle.wav": (make_steam_whistle, 0.58),
+    "mega_explosion.wav": (make_mega_explosion, 0.78),
+    "whoosh_whip.wav": (lambda: make_whoosh(0.22, 420, 0.55), 0.52),
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate WAV sound effects for a video.")
     parser.add_argument("name", nargs="?", default=None, help="Video folder name under videos/")
@@ -457,7 +740,12 @@ def main() -> None:
     else:
         out_dir = ROOT / "video" / "assets" / "sfx"
 
-    gens = MC4D_GENERATORS if args.name == "minecraft-4th-daimetion" else BASE_GENERATORS
+    if args.name == "minecraft-4th-daimetion":
+        gens = MC4D_GENERATORS
+    elif args.name == "minecraft-creeper-accident":
+        gens = MCCA_GENERATORS
+    else:
+        gens = BASE_GENERATORS
 
     created: list[Path] = []
     for filename, (fn, peak) in gens.items():
@@ -473,6 +761,18 @@ def main() -> None:
                 "bgm_sift.wav",
                 make_sift_bgm(timing_path),
                 target_peak=0.45,
+                sample_rate=BGM_SAMPLE_RATE,
+            )
+            created.append(bgm_path)
+            print(f"Created {bgm_path} ({bgm_path.stat().st_size} bytes)")
+    elif args.name == "minecraft-creeper-accident":
+        timing_path = ROOT / "videos" / args.name / "data" / "timing.json"
+        if timing_path.exists():
+            bgm_path = _write_wav(
+                out_dir,
+                "bgm_creeper.wav",
+                make_creeper_bgm(timing_path),
+                target_peak=0.42,
                 sample_rate=BGM_SAMPLE_RATE,
             )
             created.append(bgm_path)
