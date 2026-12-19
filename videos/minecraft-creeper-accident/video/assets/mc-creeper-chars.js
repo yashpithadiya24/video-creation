@@ -18,9 +18,11 @@
         <!-- Chubby blocky pink body -->
         <rect x="78" y="106" width="176" height="98" rx="14" fill="#FF9BB8" stroke="${INK}" stroke-width="8"/>
         <rect x="88" y="114" width="154" height="24" rx="6" fill="rgba(255,255,255,0.28)"/>
+        <rect x="82" y="172" width="168" height="28" rx="8" fill="rgba(42, 36, 92, 0.16)"/>
         <!-- Square pig head -->
         <g id="${p}-head">
           <rect x="188" y="58" width="112" height="104" rx="14" fill="#FFA8C2" stroke="${INK}" stroke-width="8"/>
+          <rect x="268" y="64" width="26" height="92" rx="6" fill="rgba(42, 36, 92, 0.14)"/>
           <!-- Snout -->
           <rect x="228" y="102" width="54" height="36" rx="8" fill="#FF759F" stroke="${INK}" stroke-width="6"/>
           <circle cx="244" cy="120" r="5" fill="${INK}"/>
@@ -100,8 +102,10 @@
         <path id="${p}-arm-r" d="M182,176 Q222,196 228,228" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>
         <!-- Torso -->
         <rect x="94" y="164" width="92" height="86" rx="16" fill="#323846" stroke="${INK}" stroke-width="8"/>
+        <rect x="152" y="168" width="28" height="78" rx="6" fill="rgba(20, 18, 46, 0.22)"/>
         <!-- White square head -->
         <rect x="74" y="48" width="132" height="122" rx="14" fill="#F7F3EB" stroke="${INK}" stroke-width="8"/>
+        <rect x="174" y="54" width="26" height="110" rx="6" fill="rgba(42, 36, 92, 0.14)"/>
         <!-- Black fedora -->
         <g id="${p}-fedora">
           <rect x="48" y="44" width="184" height="18" rx="8" fill="#1D1E26" stroke="${INK}" stroke-width="7"/>
@@ -135,9 +139,11 @@
         <path id="${p}-arm-r" d="M182,176 Q226,158 242,188" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>
         <!-- Cyan Tunic -->
         <rect x="94" y="164" width="92" height="86" rx="14" fill="#18B6C8" stroke="${INK}" stroke-width="8"/>
+        <rect x="152" y="168" width="28" height="78" rx="6" fill="rgba(30, 26, 74, 0.20)"/>
         <rect x="128" y="164" width="24" height="20" fill="#118E9C"/>
         <!-- Square Head (switches from calm tan to rage-purple #6D2B8C) -->
         <rect id="${p}-head-normal" x="76" y="46" width="128" height="122" rx="14" fill="#F2D2B6" stroke="${INK}" stroke-width="8"/>
+        <rect x="172" y="52" width="26" height="110" rx="6" fill="rgba(42, 36, 92, 0.14)"/>
         <rect id="${p}-head-rage" x="76" y="46" width="128" height="122" rx="14" fill="#6D2B8C" stroke="${INK}" stroke-width="8" opacity="0"/>
         <!-- Blocky brown hair -->
         <path d="M76,82 L76,48 Q76,46 90,46 L190,46 Q204,46 204,60 L204,82 L184,82 L184,68 L96,68 L96,82 Z" fill="#5B3724" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>

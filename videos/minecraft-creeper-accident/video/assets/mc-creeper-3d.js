@@ -266,12 +266,13 @@
       ctx.lineTo(p2.x, p2.y);
       ctx.lineTo(p3.x, p3.y);
       ctx.closePath();
-      ctx.fillStyle = tintColor || `rgba(18, 12, 8, ${shadeAlpha.toFixed(3)})`;
+      // Cool violet-blue shadows per claude-animated-shorts STYLE_BIBLE (never muddy grey-black)
+      ctx.fillStyle = tintColor || `rgba(42, 36, 92, ${(shadeAlpha * 0.92).toFixed(3)})`;
       ctx.fill();
       ctx.restore();
     }
 
-    // Thick cartoon dark-brown cel-outline
+    // Crisp cartoon ink outline on 3D geometry (~2.6px dark ink)
     if (outlineAlpha > 0.01) {
       ctx.save();
       ctx.beginPath();
@@ -280,8 +281,8 @@
       ctx.lineTo(p2.x, p2.y);
       ctx.lineTo(p3.x, p3.y);
       ctx.closePath();
-      ctx.strokeStyle = `rgba(59, 35, 22, ${outlineAlpha.toFixed(3)})`;
-      ctx.lineWidth = 2.0;
+      ctx.strokeStyle = `rgba(36, 20, 18, ${Math.min(0.92, outlineAlpha * 1.85).toFixed(3)})`;
+      ctx.lineWidth = 2.6;
       ctx.stroke();
       ctx.restore();
     }
@@ -462,27 +463,27 @@
     const grad = ctx.createLinearGradient(0, 0, 0, H);
 
     if (theme === "sunny_overworld") {
-      grad.addColorStop(0, "#3CA6FF");
-      grad.addColorStop(0.45, "#83DAFF");
-      grad.addColorStop(0.75, "#BEEFFF");
-      grad.addColorStop(1, "#3A8F4A");
+      grad.addColorStop(0, "#3E7FD2");
+      grad.addColorStop(0.45, "#7EB8F0");
+      grad.addColorStop(0.76, "#B8D0EC");
+      grad.addColorStop(1, "#3B944B");
     } else if (theme === "dark_emerald") {
-      grad.addColorStop(0, "#041209");
-      grad.addColorStop(0.52, "#0B2E19");
-      grad.addColorStop(1, "#05170D");
+      grad.addColorStop(0, "#061A0E");
+      grad.addColorStop(0.52, "#0E3820");
+      grad.addColorStop(1, "#071E11");
     } else if (theme === "cozy_bedroom") {
-      grad.addColorStop(0, "#101321");
-      grad.addColorStop(0.55, "#1E192B");
-      grad.addColorStop(1, "#140F1C");
+      grad.addColorStop(0, "#15192B");
+      grad.addColorStop(0.55, "#241E36");
+      grad.addColorStop(1, "#181324");
     } else if (theme === "golden_house") {
-      grad.addColorStop(0, "#3C96E8");
-      grad.addColorStop(0.42, "#FFBD69");
-      grad.addColorStop(0.78, "#FFE099");
+      grad.addColorStop(0, "#8A6F8A");
+      grad.addColorStop(0.40, "#FFC47C");
+      grad.addColorStop(0.78, "#FFD08A");
       grad.addColorStop(1, "#3D8E46");
     } else {
-      grad.addColorStop(0, "#241B1E");
-      grad.addColorStop(0.55, "#4E2E20");
-      grad.addColorStop(1, "#1E181A");
+      grad.addColorStop(0, "#2A2024");
+      grad.addColorStop(0.55, "#5A3524");
+      grad.addColorStop(1, "#221C1E");
     }
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
