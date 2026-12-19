@@ -3,16 +3,22 @@ v22.23.5
 
 === npx hyperframes doctor ===
 
+  Hyperframes collects usage data to improve the tool, anonymous until you sign in.
+  File paths and composition content are never collected.
+  If you sign in to HeyGen, your account (email and username) is linked to your usage.
+
+  Disable anytime: hyperframes telemetry disable
+
+
 hyperframes doctor
 
-  ✗ Version          0.9.104 → 0.10.40 available
-                     Run: npm install hyperframes@0.10.40
+  ✓ Version          0.9.104 (not checked yet)
   ✓ CLI binary       project-local install (node_modules) · /workspaces/video-creation/node_modules/hyperframes/bin/hyperframes.mjs
   ✓ Node.js          v22.23.5 (linux x64)
   ✓ CPU              2 cores · AMD EPYC 7763 64-Core Processor
   ✓ Memory           7.8 GB total · 5.5 GB available
-  ✓ Disk             27.8 GB free
-  ✓ Frames cache     /tmp/hyperframes-extract-cache-1000 · 38.1 GB free at /tmp · default
+  ✓ Disk             27.7 GB free
+  ✓ Frames cache     /tmp/hyperframes-extract-cache-1000 · 38.0 GB free at /tmp · default
   ✓ Archive extractor unzip
   ✓ Settings lock    Not locked
   ✗ /dev/shm         64 MB
