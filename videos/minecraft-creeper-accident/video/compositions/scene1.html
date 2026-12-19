@@ -18,7 +18,7 @@
     #s1-pig-wrap {
       position: absolute;
       left: 340px;
-      top: 790px;
+      top: 860px;
       width: 340px;
       height: 280px;
       pointer-events: none;
@@ -92,13 +92,13 @@
           pitch: 0.14,
           fov: 1080,
           cx: 540 + shakeX,
-          cy: 1040 + shakeY,
+          cy: 900 + shakeY,
         };
 
         // Creeper shadow stretching tall behind pig in Shot 2
         if (isDark) {
           const shadowH = E.lerp(140, 620, E.easeOutBack(darkPhase));
-          E.drawCreeperShadowSilhouette(ctx, 510, 960, shadowH, 0.92);
+          E.drawCreeperShadowSilhouette(ctx, 510, 1080, shadowH, 0.92);
         }
 
         E.renderBlocks(

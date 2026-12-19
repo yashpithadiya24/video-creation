@@ -94,13 +94,13 @@
         const shakeY = isPanic ? Math.cos(t * 98) * 12 : 0;
         const cam = {
           x: (isPanic ? E.lerp(0.0, 0.35, panicPhase) : 0.0) + shakeX * 0.006,
-          y: 1.55 + shakeY * 0.006,
+          y: 1.45 + shakeY * 0.006,
           z: isPanic ? E.lerp(-2.2, -1.65, panicPhase) : E.lerp(-5.2, -2.2, push),
           yaw: isPanic ? E.lerp(0.0, -0.14, panicPhase) : 0.0,
-          pitch: 0.08,
+          pitch: 0.04,
           fov: 1080,
           cx: 540 + shakeX,
-          cy: 1020 + shakeY,
+          cy: 780 + shakeY,
         };
 
         E.renderBlocks(ctx, cam, worldBlocks, "#FFE3A6", 8.0, 14.0);
@@ -141,11 +141,11 @@
       tl.to(creeperWrap, { x: 25, scale: 1.16, duration: 0.22, ease: "power3.out" }, tTurn);
       tl.to(steveWrap, { x: 75, scale: 1.24, y: -15, duration: 0.22, ease: "back.out(2)" }, tTurn);
 
-      tl.set(steveHeadNorm, { opacity: 0 }, tTurn + 0.03);
-      tl.set(steveHeadRage, { opacity: 1 }, tTurn + 0.03);
-      tl.set(steveFaceProud, { opacity: 0 }, tTurn + 0.03);
-      tl.set(steveFacePanic, { opacity: 1 }, tTurn + 0.03);
-      tl.to(steveSteam, { scale: 1.18, duration: 0.25, ease: "back.out(2)" }, tTurn + 0.03);
+      tl.set(steveHeadNorm, { opacity: 0 }, tTurn);
+      tl.set(steveHeadRage, { opacity: 1 }, tTurn);
+      tl.set(steveFaceProud, { opacity: 0 }, tTurn);
+      tl.set(steveFacePanic, { opacity: 1 }, tTurn);
+      tl.to(steveSteam, { scale: 1.18, duration: 0.25, ease: "back.out(2)" }, tTurn);
 
       // Creeper flashes white rapidly as fuse hisses
       const flashStart = tTurn + 0.1;

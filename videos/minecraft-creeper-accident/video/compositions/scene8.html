@@ -18,7 +18,7 @@
     #s8-creeper-pre {
       position: absolute;
       left: 360px;
-      top: 620px;
+      top: 600px;
       width: 280px;
       height: 460px;
       pointer-events: none;
@@ -27,7 +27,7 @@
     #s8-steve-soot {
       position: absolute;
       left: 360px;
-      top: 720px;
+      top: 860px;
       width: 280px;
       height: 340px;
       opacity: 0;
@@ -137,13 +137,13 @@
         const pullBack = isBlast ? E.clamp(blastAge / 0.85, 0, 1) : 0;
         const cam = {
           x: shakeX * 0.008,
-          y: E.lerp(1.4, 2.3, pullBack) + shakeY * 0.008,
-          z: E.lerp(-3.6, -6.4, pullBack),
+          y: E.lerp(1.4, 2.1, pullBack) + shakeY * 0.008,
+          z: E.lerp(-3.6, -6.2, pullBack),
           yaw: 0,
-          pitch: E.lerp(0.08, 0.22, pullBack),
+          pitch: E.lerp(0.05, 0.18, pullBack),
           fov: 1080,
           cx: 540 + shakeX,
-          cy: 1020 + shakeY,
+          cy: 840 + shakeY,
         };
 
         if (!isBlast) {
