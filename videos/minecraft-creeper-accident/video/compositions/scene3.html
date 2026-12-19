@@ -53,7 +53,7 @@
 
     <!-- Shot 5a: Giant red voxel ENTER icon key (icon only, zero readable text) -->
     <div id="s3-enter-key">
-      <svg viewBox="0 0 420 290" width="420" height="290" aria-label="Red voxel enter key">
+      <svg viewBox="0 0 420 290" width="420" height="290" data-layout-allow-overflow aria-label="Red voxel enter key">
         <rect x="30" y="92" width="360" height="165" rx="22" fill="#9E1A14" stroke="#3B2316" stroke-width="10"/>
         <rect id="s3-key-top" x="30" y="54" width="360" height="155" rx="22" fill="#FF3B30" stroke="#3B2316" stroke-width="10"/>
         <!-- Return arrow icon only -->
@@ -157,12 +157,13 @@
         }
       }
 
+      gsap.set(enterKey, { opacity: 1, scale: 1.0 });
+      gsap.set(fist, { y: -90 });
+      gsap.set(markusFreeze, { opacity: 0, scale: 1.15 });
+      gsap.set(sweat, { opacity: 0, y: 0 });
+      gsap.set(typoStage, { opacity: 0, scale: 0.94 });
+
       const tl = gsap.timeline({ paused: true });
-      tl.set(enterKey, { opacity: 1, scale: 1.0 }, 0);
-      tl.set(fist, { y: -90 }, 0);
-      tl.set(markusFreeze, { opacity: 0, scale: 1.15 }, 0);
-      tl.set(sweat, { opacity: 0, y: 0 }, 0);
-      tl.set(typoStage, { opacity: 0, scale: 0.94 }, 0);
 
       // Shot 5a: Fist slams giant red ENTER key
       const slamAt = Math.max(0.4, tHitRun - 0.15);
@@ -189,7 +190,10 @@
 
       tl.to({}, { duration: 0.01 }, Math.max(0.1, dur - 0.02));
 
-      window.addEventListener("hf-seek", (e) => renderAt(Number(e.detail.time || 0)));
+      window.addEventListener("hf-seek", (e) => {
+        const localT = Math.max(0, Number(e.detail.time || 0) - Number(sc.start || 0));
+        renderAt(localT);
+      });
       renderAt(0);
       window.__timelines = window.__timelines || {};
       window.__timelines["scene3"] = tl;

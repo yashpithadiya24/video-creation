@@ -153,7 +153,10 @@
 
       tl.to({}, { duration: 0.01 }, Math.max(0.1, dur - 0.02));
 
-      window.addEventListener("hf-seek", (e) => renderAt(Number(e.detail.time || 0)));
+      window.addEventListener("hf-seek", (e) => {
+        const localT = Math.max(0, Number(e.detail.time || 0) - Number(sc.start || 0));
+        renderAt(localT);
+      });
       renderAt(0);
       window.__timelines = window.__timelines || {};
       window.__timelines["scene2"] = tl;

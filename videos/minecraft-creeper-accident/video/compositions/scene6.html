@@ -19,7 +19,7 @@
     #s6-paint-stage {
       position: absolute;
       left: 340px;
-      top: 430px;
+      top: 560px;
       width: 340px;
       height: 490px;
       pointer-events: none;
@@ -59,7 +59,7 @@
     #s6-final-creeper {
       position: absolute;
       left: 360px;
-      top: 430px;
+      top: 560px;
       width: 280px;
       height: 460px;
       opacity: 0;
@@ -176,13 +176,14 @@
         E.drawSunBloomOverlay(ctx, 0.22);
       }
 
+      gsap.set(paintStage, { opacity: 1 });
+      gsap.set(greenLayer, { clipPath: "inset(0 0 100% 0)" });
+      gsap.set(roller, { y: 0 });
+      gsap.set(lidStage, { opacity: 0, scale: 0.94 });
+      gsap.set(tntDrop, { y: -180, scale: 0.82 });
+      gsap.set(finalCreeper, { opacity: 0, scale: 1.24 });
+
       const tl = gsap.timeline({ paused: true });
-      tl.set(paintStage, { opacity: 1 }, 0);
-      tl.set(greenLayer, { clipPath: "inset(0 0 100% 0)" }, 0);
-      tl.set(roller, { y: 0 }, 0);
-      tl.set(lidStage, { opacity: 0, scale: 0.94 }, 0);
-      tl.set(tntDrop, { y: -180, scale: 0.82 }, 0);
-      tl.set(finalCreeper, { opacity: 0, scale: 1.24 }, 0);
 
       // Shot 10: Roller swipes cleanly top-to-bottom turning pink pig into green camo
       const swipeDur = Math.max(0.7, tLidOpen - 0.55);
@@ -204,7 +205,10 @@
 
       tl.to({}, { duration: 0.01 }, Math.max(0.1, dur - 0.02));
 
-      window.addEventListener("hf-seek", (e) => renderAt(Number(e.detail.time || 0)));
+      window.addEventListener("hf-seek", (e) => {
+        const localT = Math.max(0, Number(e.detail.time || 0) - Number(sc.start || 0));
+        renderAt(localT);
+      });
       renderAt(0);
       window.__timelines = window.__timelines || {};
       window.__timelines["scene6"] = tl;

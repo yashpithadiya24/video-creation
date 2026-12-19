@@ -18,7 +18,7 @@
     #s4-pink-freak {
       position: absolute;
       left: 360px;
-      top: 430px;
+      top: 560px;
       width: 280px;
       height: 460px;
       pointer-events: none;
@@ -83,9 +83,10 @@
         E.drawSunBloomOverlay(ctx, 0.24);
       }
 
+      gsap.set(freakWrap, { scale: 1.24, y: 20 });
+      gsap.set([blinkL, blinkR], { opacity: 0 });
+
       const tl = gsap.timeline({ paused: true });
-      tl.set(freakWrap, { scale: 1.24, y: 20 }, 0);
-      tl.set([blinkL, blinkR], { opacity: 0 }, 0);
 
       // Slow towering hero scale push + gentle idle head shift
       tl.to(freakWrap, { scale: 1.36, y: 0, duration: dur, ease: "none" }, 0);
@@ -97,7 +98,10 @@
 
       tl.to({}, { duration: 0.01 }, Math.max(0.1, dur - 0.02));
 
-      window.addEventListener("hf-seek", (e) => renderAt(Number(e.detail.time || 0)));
+      window.addEventListener("hf-seek", (e) => {
+        const localT = Math.max(0, Number(e.detail.time || 0) - Number(sc.start || 0));
+        renderAt(localT);
+      });
       renderAt(0);
       window.__timelines = window.__timelines || {};
       window.__timelines["scene4"] = tl;

@@ -18,7 +18,7 @@
     #s8-creeper-pre {
       position: absolute;
       left: 360px;
-      top: 460px;
+      top: 620px;
       width: 280px;
       height: 460px;
       pointer-events: none;
@@ -27,7 +27,7 @@
     #s8-steve-soot {
       position: absolute;
       left: 360px;
-      top: 590px;
+      top: 720px;
       width: 280px;
       height: 340px;
       opacity: 0;
@@ -175,12 +175,13 @@
         }
       }
 
+      gsap.set(creeperPre, { opacity: 1, scale: 1.12 });
+      gsap.set(creeperFlash, { opacity: 0.85 });
+      gsap.set(steveSoot, { opacity: 0, scale: 1.18 });
+      gsap.set(snout, { y: -260, opacity: 0 });
+      gsap.set(blackout, { opacity: 0 });
+
       const tl = gsap.timeline({ paused: true });
-      tl.set(creeperPre, { opacity: 1, scale: 1.12 }, 0);
-      tl.set(creeperFlash, { opacity: 0.85 }, 0);
-      tl.set(steveSoot, { opacity: 0, scale: 1.18 }, 0);
-      tl.set(snout, { y: -260, opacity: 0 }, 0);
-      tl.set(blackout, { opacity: 0 }, 0);
 
       // Creeper swells right before BOOM
       tl.to(creeperPre, { scale: 1.38, duration: Math.max(0.2, tBoom), ease: "power2.in" }, 0);
@@ -196,7 +197,10 @@
       tl.set(blackout, { opacity: 1 }, tBlackout);
       tl.to({}, { duration: 0.01 }, Math.max(0.1, dur - 0.02));
 
-      window.addEventListener("hf-seek", (e) => renderAt(Number(e.detail.time || 0)));
+      window.addEventListener("hf-seek", (e) => {
+        const localT = Math.max(0, Number(e.detail.time || 0) - Number(sc.start || 0));
+        renderAt(localT);
+      });
       renderAt(0);
       window.__timelines = window.__timelines || {};
       window.__timelines["scene8"] = tl;
