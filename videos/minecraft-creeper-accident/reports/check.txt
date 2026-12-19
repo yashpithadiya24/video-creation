@@ -30,67 +30,15 @@ Synced voice, timing, and words into /workspaces/video-creation/videos/minecraft
 ffmpeg and ffprobe already installed.
 Checking HyperFrames browser...
 HyperFrames browser already installed at: /home/node/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.88/chrome-headless-shell-linux64/chrome-headless-shell
-Installing missing Chrome shared libraries...
-Hit:1 http://deb.debian.org/debian trixie InRelease
-Hit:2 http://deb.debian.org/debian trixie-updates InRelease
-Hit:3 http://deb.debian.org/debian-security trixie-security InRelease
-Reading package lists...
-Reading package lists...
-Building dependency tree...
-Reading state information...
-libpango-1.0-0 is already the newest version (1.56.3-1).
-libpango-1.0-0 set to manually installed.
-libcairo2 is already the newest version (1.18.4-1+b1).
-libcairo2 set to manually installed.
-libexpat1 is already the newest version (2.9.0-1~deb13u1).
-libexpat1 set to manually installed.
-The following NEW packages will be installed:
-  libnspr4 libnss3
-0 upgraded, 2 newly installed, 0 to remove and 58 not upgraded.
-Need to get 1503 kB of archives.
-After this operation, 4915 kB of additional disk space will be used.
-Get:1 http://deb.debian.org/debian trixie/main amd64 libnspr4 amd64 2:4.36-1 [110 kB]
-Get:2 http://deb.debian.org/debian trixie/main amd64 libnss3 amd64 2:3.110-1+deb13u5 [1393 kB]
-debconf: unable to initialize frontend: Dialog
-debconf: (Dialog frontend requires a screen at least 13 lines tall and 31 columns wide.)
-debconf: falling back to frontend: Readline
-Fetched 1503 kB in 0s (11.9 MB/s)
-Selecting previously unselected package libnspr4:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 40106 files and directories currently installed.)
-Preparing to unpack .../libnspr4_2%3a4.36-1_amd64.deb ...
-Unpacking libnspr4:amd64 (2:4.36-1) ...
-Selecting previously unselected package libnss3:amd64.
-Preparing to unpack .../libnss3_2%3a3.110-1+deb13u5_amd64.deb ...
-Unpacking libnss3:amd64 (2:3.110-1+deb13u5) ...
-Setting up libnspr4:amd64 (2:4.36-1) ...
-Setting up libnss3:amd64 (2:3.110-1+deb13u5) ...
-Processing triggers for libc-bin (2.41-12+deb13u4) ...
 
 === 3. HyperFrames lint ===
 ◆  Linting video/10 files
 
-  ⚠ [compositions/scene1.html] gsap_timeline_set_initial_hide: Initial hidden state for "#s1p-brows-evil" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ [compositions/scene3.html] gsap_timeline_set_initial_hide: Initial hidden state for "#s3m-sweat" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ [compositions/scene4.html] gsap_timeline_set_initial_hide: Initial hidden state for "#s4p-blink-l, #s4p-blink-r" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ [compositions/scene5.html] gsap_timeline_set_initial_hide: Initial hidden state for "#s5m-mouth-open" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ [compositions/scene7.html] gsap_timeline_set_initial_hide: Initial hidden state for "#s7c-flash" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ [compositions/scene7.html] gsap_timeline_set_initial_hide: Initial hidden state for "#s7s-head-rage" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ [compositions/scene7.html] gsap_timeline_set_initial_hide: Initial hidden state for "#s7s-face-panic" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ [compositions/scene8.html] gsap_timeline_set_initial_hide: Initial hidden state for "#s8s-snout" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-
-◇  0 error(s), 8 warning(s)
+◇  0 errors, 0 warnings
 
 === 4. HyperFrames check ===
 ◆  Checking video
-[hyperframes] check: the report is saved to /workspaces/video-creation/videos/minecraft-creeper-accident/video/.hyperframes/artifacts/checks/6ed99c34-f1b8-4f78-9e2f-9dfb9a4cd638.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: the report is saved to /workspaces/video-creation/videos/minecraft-creeper-accident/video/.hyperframes/artifacts/checks/d0a8b18e-78bc-4de3-869f-bc97be38313c.json when the check ends, unless a warning says it could not be saved
 [INFO] [Compiler] Fetched 11 font face(s) for "Inter" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/inter)
 [INFO] [Compiler] Injected deterministic @font-face rules for 1 requested font families
 [hyperframes] check: starting Chrome
@@ -109,175 +57,152 @@ Processing triggers for libc-bin (2.41-12+deb13u4) ...
 [hyperframes] check: running the overlap pass
 [hyperframes] check: craft 1/365
 [hyperframes] check: craft 4/365
-[hyperframes] check: craft 7/365
-[hyperframes] check: craft 10/365
-[hyperframes] check: craft 14/365
-[hyperframes] check: craft 18/365
-[hyperframes] check: craft 21/365
-[hyperframes] check: craft 25/365
-[hyperframes] check: craft 29/365
+[hyperframes] check: craft 8/365
+[hyperframes] check: craft 12/365
+[hyperframes] check: craft 16/365
+[hyperframes] check: craft 20/365
+[hyperframes] check: craft 24/365
+[hyperframes] check: craft 28/365
 [hyperframes] check: craft 32/365
-[hyperframes] check: craft 35/365
-[hyperframes] check: craft 38/365
-[hyperframes] check: craft 41/365
+[hyperframes] check: craft 36/365
+[hyperframes] check: craft 40/365
 [hyperframes] check: craft 44/365
-[hyperframes] check: craft 47/365
-[hyperframes] check: craft 50/365
-[hyperframes] check: craft 53/365
-[hyperframes] check: craft 56/365
-[hyperframes] check: craft 59/365
-[hyperframes] check: craft 62/365
-[hyperframes] check: craft 65/365
-[hyperframes] check: craft 68/365
-[hyperframes] check: craft 71/365
+[hyperframes] check: craft 48/365
+[hyperframes] check: craft 52/365
+[hyperframes] check: craft 55/365
+[hyperframes] check: craft 58/365
+[hyperframes] check: craft 61/365
+[hyperframes] check: craft 64/365
+[hyperframes] check: craft 67/365
+[hyperframes] check: craft 70/365
 [hyperframes] check: still running the overlap pass (0 s in this step)
-[hyperframes] check: craft 74/365
-[hyperframes] check: craft 77/365
-[hyperframes] check: craft 80/365
-[hyperframes] check: craft 83/365
-[hyperframes] check: craft 86/365
-[hyperframes] check: craft 89/365
-[hyperframes] check: craft 92/365
-[hyperframes] check: craft 95/365
-[hyperframes] check: craft 98/365
-[hyperframes] check: craft 101/365
-[hyperframes] check: craft 104/365
-[hyperframes] check: craft 107/365
-[hyperframes] check: craft 110/365
-[hyperframes] check: craft 113/365
-[hyperframes] check: craft 116/365
-[hyperframes] check: craft 119/365
-[hyperframes] check: craft 122/365
-[hyperframes] check: craft 125/365
-[hyperframes] check: craft 128/365
-[hyperframes] check: craft 131/365
-[hyperframes] check: craft 134/365
-[hyperframes] check: craft 137/365
-[hyperframes] check: craft 140/365
-[hyperframes] check: craft 143/365
-[hyperframes] check: craft 146/365
-[hyperframes] check: craft 149/365
-[hyperframes] check: craft 152/365
-[hyperframes] check: craft 155/365
-[hyperframes] check: craft 158/365
-[hyperframes] check: craft 161/365
-[hyperframes] check: craft 164/365
-[hyperframes] check: craft 167/365
-[hyperframes] check: craft 170/365
-[hyperframes] check: craft 173/365
-[hyperframes] check: craft 176/365
-[hyperframes] check: craft 179/365
-[hyperframes] check: craft 182/365
-[hyperframes] check: craft 185/365
-[hyperframes] check: craft 188/365
-[hyperframes] check: craft 191/365
-[hyperframes] check: craft 194/365
-[hyperframes] check: craft 197/365
-[hyperframes] check: craft 200/365
-[hyperframes] check: craft 203/365
-[hyperframes] check: craft 206/365
-[hyperframes] check: craft 209/365
-[hyperframes] check: craft 212/365
-[hyperframes] check: craft 215/365
+[hyperframes] check: craft 73/365
+[hyperframes] check: craft 76/365
+[hyperframes] check: craft 79/365
+[hyperframes] check: craft 82/365
+[hyperframes] check: craft 85/365
+[hyperframes] check: craft 88/365
+[hyperframes] check: craft 91/365
+[hyperframes] check: craft 94/365
+[hyperframes] check: craft 97/365
+[hyperframes] check: craft 100/365
+[hyperframes] check: craft 103/365
+[hyperframes] check: craft 106/365
+[hyperframes] check: craft 109/365
+[hyperframes] check: craft 112/365
+[hyperframes] check: craft 115/365
+[hyperframes] check: craft 118/365
+[hyperframes] check: craft 121/365
+[hyperframes] check: craft 124/365
+[hyperframes] check: craft 127/365
+[hyperframes] check: craft 130/365
+[hyperframes] check: craft 133/365
+[hyperframes] check: craft 136/365
+[hyperframes] check: craft 139/365
+[hyperframes] check: craft 142/365
+[hyperframes] check: craft 145/365
+[hyperframes] check: craft 148/365
+[hyperframes] check: craft 151/365
+[hyperframes] check: craft 154/365
+[hyperframes] check: craft 157/365
+[hyperframes] check: craft 160/365
+[hyperframes] check: craft 163/365
+[hyperframes] check: craft 166/365
+[hyperframes] check: craft 169/365
+[hyperframes] check: craft 172/365
+[hyperframes] check: craft 175/365
+[hyperframes] check: craft 178/365
+[hyperframes] check: craft 181/365
+[hyperframes] check: craft 184/365
+[hyperframes] check: craft 187/365
+[hyperframes] check: craft 190/365
 [hyperframes] check: still running the overlap pass (1 s in this step)
-[hyperframes] check: craft 218/365
-[hyperframes] check: craft 221/365
-[hyperframes] check: craft 224/365
-[hyperframes] check: craft 227/365
-[hyperframes] check: craft 230/365
-[hyperframes] check: craft 233/365
-[hyperframes] check: craft 236/365
-[hyperframes] check: craft 239/365
-[hyperframes] check: craft 242/365
-[hyperframes] check: craft 245/365
-[hyperframes] check: craft 248/365
-[hyperframes] check: craft 251/365
+[hyperframes] check: craft 193/365
+[hyperframes] check: craft 196/365
+[hyperframes] check: craft 199/365
+[hyperframes] check: craft 202/365
+[hyperframes] check: craft 205/365
+[hyperframes] check: craft 208/365
+[hyperframes] check: craft 211/365
+[hyperframes] check: craft 214/365
+[hyperframes] check: craft 217/365
+[hyperframes] check: craft 220/365
+[hyperframes] check: craft 223/365
+[hyperframes] check: craft 226/365
+[hyperframes] check: craft 229/365
+[hyperframes] check: craft 232/365
+[hyperframes] check: craft 235/365
+[hyperframes] check: craft 238/365
+[hyperframes] check: craft 241/365
+[hyperframes] check: craft 244/365
+[hyperframes] check: craft 247/365
+[hyperframes] check: craft 250/365
 [hyperframes] check: craft 253/365
-[hyperframes] check: craft 255/365
-[hyperframes] check: craft 257/365
+[hyperframes] check: craft 256/365
 [hyperframes] check: craft 259/365
-[hyperframes] check: craft 261/365
-[hyperframes] check: craft 263/365
+[hyperframes] check: craft 262/365
 [hyperframes] check: craft 265/365
-[hyperframes] check: craft 267/365
-[hyperframes] check: craft 269/365
+[hyperframes] check: craft 268/365
 [hyperframes] check: craft 271/365
-[hyperframes] check: craft 273/365
-[hyperframes] check: craft 275/365
+[hyperframes] check: craft 274/365
 [hyperframes] check: craft 277/365
-[hyperframes] check: craft 279/365
-[hyperframes] check: craft 281/365
+[hyperframes] check: craft 280/365
 [hyperframes] check: craft 283/365
-[hyperframes] check: craft 285/365
-[hyperframes] check: craft 287/365
+[hyperframes] check: craft 286/365
 [hyperframes] check: craft 289/365
-[hyperframes] check: craft 291/365
-[hyperframes] check: craft 293/365
+[hyperframes] check: craft 292/365
 [hyperframes] check: craft 295/365
-[hyperframes] check: craft 297/365
-[hyperframes] check: craft 299/365
+[hyperframes] check: craft 298/365
 [hyperframes] check: craft 301/365
-[hyperframes] check: craft 303/365
-[hyperframes] check: craft 305/365
+[hyperframes] check: craft 304/365
 [hyperframes] check: craft 307/365
-[hyperframes] check: craft 309/365
-[hyperframes] check: craft 311/365
-[hyperframes] check: craft 313/365
-[hyperframes] check: craft 315/365
-[hyperframes] check: craft 317/365
-[hyperframes] check: craft 319/365
-[hyperframes] check: craft 321/365
-[hyperframes] check: craft 323/365
-[hyperframes] check: craft 325/365
+[hyperframes] check: craft 310/365
 [hyperframes] check: still running the overlap pass (0 s in this step)
-[hyperframes] check: craft 327/365
-[hyperframes] check: craft 329/365
+[hyperframes] check: craft 313/365
+[hyperframes] check: craft 316/365
+[hyperframes] check: craft 319/365
+[hyperframes] check: craft 322/365
+[hyperframes] check: craft 325/365
+[hyperframes] check: craft 328/365
 [hyperframes] check: craft 331/365
-[hyperframes] check: craft 333/365
-[hyperframes] check: craft 335/365
+[hyperframes] check: craft 334/365
 [hyperframes] check: craft 337/365
-[hyperframes] check: craft 339/365
-[hyperframes] check: craft 341/365
+[hyperframes] check: craft 340/365
 [hyperframes] check: craft 343/365
-[hyperframes] check: craft 345/365
-[hyperframes] check: craft 347/365
+[hyperframes] check: craft 346/365
 [hyperframes] check: craft 349/365
-[hyperframes] check: craft 351/365
-[hyperframes] check: craft 353/365
+[hyperframes] check: craft 352/365
 [hyperframes] check: craft 355/365
-[hyperframes] check: craft 357/365
-[hyperframes] check: craft 359/365
+[hyperframes] check: craft 358/365
 [hyperframes] check: craft 361/365
-[hyperframes] check: craft 362/365
 [hyperframes] check: craft 363/365
-[hyperframes] check: craft 364/365
 [hyperframes] check: craft 365/365
 [hyperframes] check: overlap 1/23
 [hyperframes] check: overlap 2/23
 [hyperframes] check: overlap 3/23
-[hyperframes] check: still running the overlap pass (3 s in this step)
+[hyperframes] check: still running the overlap pass (1 s in this step)
 [hyperframes] check: overlap 4/23
 [hyperframes] check: overlap 5/23
 [hyperframes] check: overlap 6/23
 [hyperframes] check: overlap 7/23
 [hyperframes] check: overlap 8/23
+[hyperframes] check: still running the overlap pass (3 s in this step)
 [hyperframes] check: overlap 9/23
-[hyperframes] check: still running the overlap pass (4 s in this step)
 [hyperframes] check: overlap 10/23
 [hyperframes] check: overlap 11/23
 [hyperframes] check: overlap 12/23
 [hyperframes] check: overlap 13/23
+[hyperframes] check: still running the overlap pass (4 s in this step)
 [hyperframes] check: overlap 14/23
 [hyperframes] check: overlap 15/23
 [hyperframes] check: overlap 16/23
-[hyperframes] check: still running the overlap pass (0 s in this step)
 [hyperframes] check: overlap 17/23
 [hyperframes] check: overlap 18/23
+[hyperframes] check: still running the overlap pass (3 s in this step)
 [hyperframes] check: overlap 19/23
 [hyperframes] check: overlap 20/23
 [hyperframes] check: overlap 21/23
 [hyperframes] check: overlap 22/23
-[hyperframes] check: still running the overlap pass (1 s in this step)
 [hyperframes] check: overlap 23/23
 [hyperframes] check: checking samples
 [hyperframes] check: analyze 0/3
@@ -286,41 +211,13 @@ Processing triggers for libc-bin (2.41-12+deb13u4) ...
 [hyperframes] check: analyze 2/3
 
 Lint
-  ⚠ gsap_timeline_set_initial_hide: Initial hidden state for "#s1p-brows-evil" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    /workspaces/video-creation/videos/minecraft-creeper-accident/video/compositions/scene1.html #s1p-brows-evil t=0s
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ gsap_timeline_set_initial_hide: Initial hidden state for "#s3m-sweat" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    /workspaces/video-creation/videos/minecraft-creeper-accident/video/compositions/scene3.html #s3m-sweat t=0s
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ gsap_timeline_set_initial_hide: Initial hidden state for "#s4p-blink-l, #s4p-blink-r" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    /workspaces/video-creation/videos/minecraft-creeper-accident/video/compositions/scene4.html #s4p-blink-l, #s4p-blink-r t=0s
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ gsap_timeline_set_initial_hide: Initial hidden state for "#s5m-mouth-open" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    /workspaces/video-creation/videos/minecraft-creeper-accident/video/compositions/scene5.html #s5m-mouth-open t=0s
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ gsap_timeline_set_initial_hide: Initial hidden state for "#s7c-flash" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    /workspaces/video-creation/videos/minecraft-creeper-accident/video/compositions/scene7.html #s7c-flash t=0s
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ gsap_timeline_set_initial_hide: Initial hidden state for "#s7s-head-rage" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    /workspaces/video-creation/videos/minecraft-creeper-accident/video/compositions/scene7.html #s7s-head-rage t=0s
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ gsap_timeline_set_initial_hide: Initial hidden state for "#s7s-face-panic" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    /workspaces/video-creation/videos/minecraft-creeper-accident/video/compositions/scene7.html #s7s-face-panic t=0s
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  ⚠ gsap_timeline_set_initial_hide: Initial hidden state for "#s8s-snout" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.
-    /workspaces/video-creation/videos/minecraft-creeper-accident/video/compositions/scene8.html #s8s-snout t=0s
-    Fix: Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.
-  0 error(s), 8 warning(s), 0 info(s)
+  ◇ 0 errors, 0 warnings
 
 Runtime
   ◇ 0 errors, 0 warnings
 
 Layout
-  ℹ t=12.66s container_overflow #s3-fist inside #s3-enter-key > svg:nth-of-type(1) overflowed top 90px — Element extends outside a clipping layout container.
-        Fix: Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.
-  ℹ t=22.788s container_overflow #s5-delete-stage > svg:nth-of-type(1) > circle:nth-of-type(1) inside #s5-delete-stage > svg:nth-of-type(1) overflowed bottom 10.2px — Element extends outside a clipping layout container.
-        Fix: Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.
-  0 error(s), 0 warning(s), 2 info(s)
+  ◇ 0 issues across 9 sample(s)
 
 Motion
   ◇ 0 errors, 0 warnings
@@ -338,8 +235,8 @@ Snapshots
   ◇ disabled
 
 ◇  Check passed
-Report: /workspaces/video-creation/videos/minecraft-creeper-accident/video/.hyperframes/artifacts/checks/6ed99c34-f1b8-4f78-9e2f-9dfb9a4cd638.json
-Revision: none (unversioned)
+Report: /workspaces/video-creation/videos/minecraft-creeper-accident/video/.hyperframes/artifacts/checks/d0a8b18e-78bc-4de3-869f-bc97be38313c.json
+Revision: 59fd3381-ac48-420f-9339-54712eab2629 (recorded-revision)
 
 === 5. HyperFrames snapshot ===
 Snapshot times (--at): 0,0.3,3.7406,5.6109,7.7812,9.5749,10.6218,11.9687,14.4312,15.8125,17.4938,19.8188,21.1313,22.7438,25.9438,27.6938,29.7438,31.55,32.6031,33.9562,37.3312,39.1688,41.3063,43.2912,44.4336,45.5427
@@ -377,7 +274,7 @@ Snapshot times (--at): 0,0.3,3.7406,5.6109,7.7812,9.5749,10.6218,11.9687,14.4312
 [hyperframes] snapshot: frame 25/27 at 44.4336s
 [hyperframes] snapshot: frame 26/27 at 45.5427s
 [hyperframes] snapshot: frame 27/27 at 45.326s
-   Revision: none (unversioned)
+   Revision: 59fd3381-ac48-420f-9339-54712eab2629 (recorded-revision)
    State: /workspaces/video-creation/videos/minecraft-creeper-accident/video/.hyperframes/video-state.json
 
 ◇  27 snapshots saved to /workspaces/video-creation/videos/minecraft-creeper-accident/reports/frames
@@ -418,56 +315,52 @@ Snapshot times (--at): 0,0.3,3.7406,5.6109,7.7812,9.5749,10.6218,11.9687,14.4312
    30fps · draft · 1 workers
    GPU: browser GPU (auto-detect)
 
-
-  Lint: 0 error(s), 8 warning(s) — run `hyperframes lint` for full output.
-  Continuing render despite lint issues. Use --strict to block errors.
-
 Checking browser...
 Browser: cache
-[INFO] [Render] Pipeline started {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","platform":"linux","arch":"x64","nodeVersion":"v22.23.5","fps":{"num":30,"den":1},"format":"mp4","quality":"draft","browserGpuMode":"auto","forceScreenshot":false,"protocolTimeout":300000,"browserTimeout":120000,"pageNavigationTimeout":60000,"playerReadyTimeout":45000}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"pipeline","status":"checkpoint","elapsedMs":5,"message":"started","format":"mp4","quality":"draft","browserGpuMode":"auto","forceScreenshot":false,"protocolTimeoutMs":300000,"pageNavigationTimeoutMs":60000,"playerReadyTimeoutMs":45000,"requestedWorkers":1}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"compile","status":"start","elapsedMs":8,"needsAlpha":false}
+[INFO] [Render] Pipeline started {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","platform":"linux","arch":"x64","nodeVersion":"v22.23.5","fps":{"num":30,"den":1},"format":"mp4","quality":"draft","browserGpuMode":"auto","forceScreenshot":false,"protocolTimeout":300000,"browserTimeout":120000,"pageNavigationTimeout":60000,"playerReadyTimeout":45000}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"pipeline","status":"checkpoint","elapsedMs":6,"message":"started","format":"mp4","quality":"draft","browserGpuMode":"auto","forceScreenshot":false,"protocolTimeoutMs":300000,"pageNavigationTimeoutMs":60000,"playerReadyTimeoutMs":45000,"requestedWorkers":1}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"compile","status":"start","elapsedMs":10,"needsAlpha":false}
   █░░░░░░░░░░░░░░░░░░░░░░░░  5%  Compiling composition
 @hf-progress {"code":"compile","pct":5}
 [INFO] [Compiler] Fetched 11 font face(s) for "Inter" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/inter)
 [INFO] [Compiler] Injected deterministic @font-face rules for 1 requested font families
-[INFO] Compiled composition metadata {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","entryFile":"index.html","staticDuration":45.576,"width":1080,"height":1920,"videoCount":0,"audioCount":24,"renderModeHints":{"recommendScreenshot":false,"reasons":[]}}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"compile","status":"end","elapsedMs":5463,"durationMs":5455,"needsAlpha":false}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"compile","status":"checkpoint","elapsedMs":5465,"message":"composition metadata resolved","width":1080,"height":1920,"videoCount":0,"audioCount":24,"imageCount":0,"deviceScaleFactor":1,"forceScreenshot":false,"compositionHash":"cdcabc0a6f958a5e"}
-[INFO] [Render] Low-memory render profile active: screenshot capture, auto-worker calibration skipped. Override with --no-low-memory-mode or PRODUCER_LOW_MEMORY_MODE=false. {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","totalMemMb":7942,"thresholdMb":8192}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"browser_probe","status":"start","elapsedMs":5466,"forceScreenshot":true,"stagePhase":"calibrating"}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"browser_probe","status":"end","elapsedMs":5944,"durationMs":478,"forceScreenshot":true,"stagePhase":"calibrating"}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"browser_probe","status":"checkpoint","elapsedMs":5946,"message":"duration resolved","durationSeconds":45.576,"totalFrames":90,"compositionHash":"cdcabc0a6f958a5e","beginFrameStalled":false}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"video_extract","status":"start","elapsedMs":5946,"videoCount":0}
+[INFO] Compiled composition metadata {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","entryFile":"index.html","staticDuration":45.576,"width":1080,"height":1920,"videoCount":0,"audioCount":24,"renderModeHints":{"recommendScreenshot":false,"reasons":[]}}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"compile","status":"end","elapsedMs":5408,"durationMs":5397,"needsAlpha":false}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"compile","status":"checkpoint","elapsedMs":5413,"message":"composition metadata resolved","width":1080,"height":1920,"videoCount":0,"audioCount":24,"imageCount":0,"deviceScaleFactor":1,"forceScreenshot":false,"compositionHash":"02d6ffdd0599e7a1"}
+[INFO] [Render] Low-memory render profile active: screenshot capture, auto-worker calibration skipped. Override with --no-low-memory-mode or PRODUCER_LOW_MEMORY_MODE=false. {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","totalMemMb":7942,"thresholdMb":8192}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"browser_probe","status":"start","elapsedMs":5415,"forceScreenshot":true,"stagePhase":"calibrating"}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"browser_probe","status":"end","elapsedMs":5884,"durationMs":468,"forceScreenshot":true,"stagePhase":"calibrating"}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"browser_probe","status":"checkpoint","elapsedMs":5886,"message":"duration resolved","durationSeconds":45.576,"totalFrames":90,"compositionHash":"02d6ffdd0599e7a1","beginFrameStalled":false}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"video_extract","status":"start","elapsedMs":5887,"videoCount":0}
   ██░░░░░░░░░░░░░░░░░░░░░░░  10%  Extracting video frames
 @hf-progress {"code":"extract_video","pct":10}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"video_extract","status":"end","elapsedMs":5948,"durationMs":1,"videoCount":0}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"video_extract","status":"checkpoint","elapsedMs":5955,"message":"frames resolved","videoCount":0,"extractedVideoCount":0,"totalFramesExtracted":0,"maxFramesPerVideo":0,"avgFramesPerExtractedVideo":null,"vfrPreflightCount":null,"vfrPreflightMs":null,"cacheHits":null,"cacheMisses":null,"transientRetries":null,"minVideoFrameCoverageRatio":null,"authoredTimedClipCount":34}
-[INFO] [Render] No HDR sources detected, rendering SDR {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f"}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"hdr_detection","status":"checkpoint","elapsedMs":5956,"message":"resolved","requestedHdrMode":"auto","effectiveHdr":"sdr","nativeHdrVideoCount":0,"nativeHdrImageCount":0}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"audio_process","status":"start","elapsedMs":5956,"audioCount":24}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"file_server","status":"start","elapsedMs":5960,"reused":false}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"video_extract","status":"end","elapsedMs":5888,"durationMs":1,"videoCount":0}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"video_extract","status":"checkpoint","elapsedMs":5899,"message":"frames resolved","videoCount":0,"extractedVideoCount":0,"totalFramesExtracted":0,"maxFramesPerVideo":0,"avgFramesPerExtractedVideo":null,"vfrPreflightCount":null,"vfrPreflightMs":null,"cacheHits":null,"cacheMisses":null,"transientRetries":null,"minVideoFrameCoverageRatio":null,"authoredTimedClipCount":34}
+[INFO] [Render] No HDR sources detected, rendering SDR {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f"}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"hdr_detection","status":"checkpoint","elapsedMs":5903,"message":"resolved","requestedHdrMode":"auto","effectiveHdr":"sdr","nativeHdrVideoCount":0,"nativeHdrImageCount":0}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"audio_process","status":"start","elapsedMs":5903,"audioCount":24}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"file_server","status":"start","elapsedMs":5910,"reused":false}
   █████░░░░░░░░░░░░░░░░░░░░  20%  Processing audio tracks
 @hf-progress {"code":"process_audio","pct":20}
   ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
 @hf-progress {"code":"start_browsers","pct":25}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"file_server","status":"end","elapsedMs":5970,"durationMs":10}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"file_server","status":"end","elapsedMs":5929,"durationMs":18}
   ██████░░░░░░░░░░░░░░░░░░░  25%  Checking browser GPU
 @hf-progress {"code":"start_browsers","pct":25}
 [hyperframes] browserGpuMode probe → software (WebGL unavailable)
   ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
 @hf-progress {"code":"start_browsers","pct":25}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"capture_calibration","status":"checkpoint","elapsedMs":6669,"message":"skipped","requestedWorkers":1,"totalFrames":90,"htmlInCanvasDetected":false,"lowMemoryMode":true,"deInversionEligible":false,"deParallelRouterEligible":false}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"worker_resolution","status":"checkpoint","elapsedMs":6670,"message":"resolved","workerCount":1}
-[INFO] streaming-encode gate {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","enabled":false,"reason":"disabled_by_config","configFlag":false,"durationCapEnabled":false,"outputFormat":"mp4","workerCount":1,"durationSeconds":3,"maxDurationSeconds":240}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"capture_strategy","status":"checkpoint","elapsedMs":6674,"message":"resolved","workerCount":1,"forceScreenshot":true,"captureBeyondViewport":null,"useStreamingEncode":false,"useLayeredComposite":false,"usePageSideCompositing":false,"hasHdrContent":false,"hasShaderTransitions":false,"isPngSequence":false}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"capture_calibration","status":"checkpoint","elapsedMs":6594,"message":"skipped","requestedWorkers":1,"totalFrames":90,"htmlInCanvasDetected":false,"lowMemoryMode":true,"deInversionEligible":false,"deParallelRouterEligible":false}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"worker_resolution","status":"checkpoint","elapsedMs":6600,"message":"resolved","workerCount":1}
+[INFO] streaming-encode gate {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","enabled":false,"reason":"disabled_by_config","configFlag":false,"durationCapEnabled":false,"outputFormat":"mp4","workerCount":1,"durationSeconds":3,"maxDurationSeconds":240}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"capture_strategy","status":"checkpoint","elapsedMs":6603,"message":"resolved","workerCount":1,"forceScreenshot":true,"captureBeyondViewport":null,"useStreamingEncode":false,"useLayeredComposite":false,"usePageSideCompositing":false,"hasHdrContent":false,"hasShaderTransitions":false,"isPngSequence":false}
   ██████░░░░░░░░░░░░░░░░░░░  25%  Processing audio tracks
 @hf-progress {"code":"process_audio","pct":25}
   ██████░░░░░░░░░░░░░░░░░░░  25%  Processing audio tracks
 @hf-progress {"code":"process_audio","pct":25}
-[INFO] [audio] phases {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","prepare":5303,"groups":0,"mix":431,"master":0,"encode":570,"guard":455}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"audio_process","status":"end","elapsedMs":12736,"durationMs":6780,"audioCount":24}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"capture_disk","status":"start","elapsedMs":12741,"stagePhase":"capturing","needsAlpha":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":0,"captureMode":"screenshot","captureOperation":"captureScreenshot"}
+[INFO] [audio] phases {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","prepare":5612,"groups":0,"mix":629,"master":0,"encode":711,"guard":425}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"audio_process","status":"end","elapsedMs":13296,"durationMs":7393,"audioCount":24}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"capture_disk","status":"start","elapsedMs":13297,"stagePhase":"capturing","needsAlpha":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":0,"captureMode":"screenshot","captureOperation":"captureScreenshot"}
   ██████░░░░░░░░░░░░░░░░░░░  26%  Capturing frame 1/90
 @hf-progress {"code":"capture","done":1,"total":90,"pct":26}
   ██████░░░░░░░░░░░░░░░░░░░  26%  Capturing frame 2/90
@@ -526,13 +419,13 @@ Browser: cache
 @hf-progress {"code":"capture","done":28,"total":90,"pct":39}
   ██████████░░░░░░░░░░░░░░░  40%  Capturing frame 29/90
 @hf-progress {"code":"capture","done":29,"total":90,"pct":40}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"capture_disk","status":"checkpoint","elapsedMs":43299,"message":"stage still running","stagePhase":"capturing","needsAlpha":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":29,"captureMode":"screenshot","captureOperation":"captureScreenshot","heartbeatIndex":1,"stageElapsedMs":30002}
   ██████████░░░░░░░░░░░░░░░  40%  Capturing frame 30/90
 @hf-progress {"code":"capture","done":30,"total":90,"pct":40}
   ██████████░░░░░░░░░░░░░░░  41%  Capturing frame 31/90
 @hf-progress {"code":"capture","done":31,"total":90,"pct":41}
   ██████████░░░░░░░░░░░░░░░  41%  Capturing frame 32/90
 @hf-progress {"code":"capture","done":32,"total":90,"pct":41}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"capture_disk","status":"checkpoint","elapsedMs":42743,"message":"stage still running","stagePhase":"capturing","needsAlpha":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":32,"captureMode":"screenshot","captureOperation":"captureScreenshot","heartbeatIndex":1,"stageElapsedMs":30000}
   ██████████░░░░░░░░░░░░░░░  42%  Capturing frame 33/90
 @hf-progress {"code":"capture","done":33,"total":90,"pct":42}
   ██████████░░░░░░░░░░░░░░░  42%  Capturing frame 34/90
@@ -593,6 +486,7 @@ Browser: cache
 @hf-progress {"code":"capture","done":61,"total":90,"pct":56}
   ██████████████░░░░░░░░░░░  56%  Capturing frame 62/90
 @hf-progress {"code":"capture","done":62,"total":90,"pct":56}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"capture_disk","status":"checkpoint","elapsedMs":73299,"message":"stage still running","stagePhase":"capturing","needsAlpha":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":62,"captureMode":"screenshot","captureOperation":"captureScreenshot","heartbeatIndex":2,"stageElapsedMs":60002}
   ██████████████░░░░░░░░░░░  57%  Capturing frame 63/90
 @hf-progress {"code":"capture","done":63,"total":90,"pct":57}
   ██████████████░░░░░░░░░░░  57%  Capturing frame 64/90
@@ -603,7 +497,6 @@ Browser: cache
 @hf-progress {"code":"capture","done":66,"total":90,"pct":58}
   ██████████████░░░░░░░░░░░  59%  Capturing frame 67/90
 @hf-progress {"code":"capture","done":67,"total":90,"pct":59}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"capture_disk","status":"checkpoint","elapsedMs":72745,"message":"stage still running","stagePhase":"capturing","needsAlpha":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":67,"captureMode":"screenshot","captureOperation":"captureScreenshot","heartbeatIndex":2,"stageElapsedMs":60002}
   ██████████████░░░░░░░░░░░  59%  Capturing frame 68/90
 @hf-progress {"code":"capture","done":68,"total":90,"pct":59}
   ███████████████░░░░░░░░░░  60%  Capturing frame 69/90
@@ -650,32 +543,32 @@ Browser: cache
 @hf-progress {"code":"capture","done":89,"total":90,"pct":70}
   █████████████████░░░░░░░░  70%  Capturing frame 90/90
 @hf-progress {"code":"capture","done":90,"total":90,"pct":70}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"capture_disk","status":"end","elapsedMs":89361,"durationMs":76618,"stagePhase":"capturing","needsAlpha":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"encode","status":"start","elapsedMs":89362,"stagePhase":"capturing","hasAudio":true,"isPngSequence":false,"isGif":false,"chunkedEncode":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"capture_disk","status":"end","elapsedMs":98756,"durationMs":85459,"stagePhase":"capturing","needsAlpha":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"encode","status":"start","elapsedMs":98756,"stagePhase":"capturing","hasAudio":true,"isPngSequence":false,"isGif":false,"chunkedEncode":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
   ██████████████████░░░░░░░  75%  Encoding video
 @hf-progress {"code":"encode","done":0,"total":90,"pct":75}
-  ███████████████████░░░░░░  78%  Encoding frame 18/90
-@hf-progress {"code":"encode","done":18,"total":90,"pct":78}
-  ████████████████████░░░░░  82%  Encoding frame 41/90
-@hf-progress {"code":"encode","done":41,"total":90,"pct":82}
-  █████████████████████░░░░  86%  Encoding frame 65/90
-@hf-progress {"code":"encode","done":65,"total":90,"pct":86}
+  ███████████████████░░░░░░  78%  Encoding frame 17/90
+@hf-progress {"code":"encode","done":17,"total":90,"pct":78}
+  ████████████████████░░░░░  82%  Encoding frame 40/90
+@hf-progress {"code":"encode","done":40,"total":90,"pct":82}
+  █████████████████████░░░░  86%  Encoding frame 68/90
+@hf-progress {"code":"encode","done":68,"total":90,"pct":86}
   ██████████████████████░░░  90%  Encoding frame 90/90
 @hf-progress {"code":"encode","done":90,"total":90,"pct":90}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"encode","status":"end","elapsedMs":91388,"durationMs":2026,"stagePhase":"capturing","hasAudio":true,"isPngSequence":false,"isGif":false,"chunkedEncode":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"assemble","status":"start","elapsedMs":91389,"stagePhase":"capturing","hasAudio":true,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"encode","status":"end","elapsedMs":100792,"durationMs":2035,"stagePhase":"capturing","hasAudio":true,"isPngSequence":false,"isGif":false,"chunkedEncode":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"assemble","status":"start","elapsedMs":100793,"stagePhase":"capturing","hasAudio":true,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
   ██████████████████████░░░  90%  Assembling final video
 @hf-progress {"code":"assemble","done":0,"total":3,"pct":90}
   ████████████████████████░  99%  Assembling final video
 @hf-progress {"code":"assemble","done":3,"total":3,"pct":99}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"assemble","status":"end","elapsedMs":92053,"durationMs":664,"stagePhase":"capturing","hasAudio":true,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
-[INFO] [Render:trace] {"renderJobId":"23bf12ea-6e24-48b8-a7c7-decbc6f3797f","phase":"pipeline","status":"checkpoint","elapsedMs":92156,"message":"artifact validated","totalElapsedMs":92154}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"assemble","status":"end","elapsedMs":101449,"durationMs":656,"stagePhase":"capturing","hasAudio":true,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"c8ca942a-9f35-43ca-805d-5b3ae3a08b7f","phase":"pipeline","status":"checkpoint","elapsedMs":101576,"message":"artifact validated","totalElapsedMs":101574}
   █████████████████████████  100%  Render complete
 
 ◇  /workspaces/video-creation/videos/minecraft-creeper-accident/renders/test.mp4
-   2.7 MB · 45.6s video · rendered in 1m 32.2s
-   screenshot capture · software gpu · compile 5.9s · extract 0.0s · audio 6.8s · probe 0.5s · setup 6.8s · capture 1m 16.6s · encode 2.0s · assemble 0.7s
+   2.7 MB · 45.6s video · rendered in 1m 41.7s
+   screenshot capture · software gpu · compile 5.9s · extract 0.0s · audio 7.4s · probe 0.5s · setup 7.4s · capture 1m 25.5s · encode 2.0s · assemble 0.7s
    Screenshot capture (slower): BeginFrame did not run. Needs chrome-headless-shell and no --resolution upscale. Heavy compositions can stall on software GL.
-  How likely are you to recommend HyperFrames? [0=not likely 10=extremely likely, enter to skip] @hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[11,26,16]}}
+@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[11,26,16]}}
 
 === Done ===
