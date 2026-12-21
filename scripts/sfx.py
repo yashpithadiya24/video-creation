@@ -730,6 +730,236 @@ MCCA_GENERATORS = {
 }
 
 
+def make_enderman_screech_rev() -> list[float]:
+    dur = 0.88
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(601)
+    lp = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        p = t / dur
+        # Reversed-envelope eerie vocal formant warble + sub drone
+        rev_env = (p ** 1.7) * (1.0 - max(0.0, (p - 0.90) / 0.10))
+        warble = math.sin(2.0 * math.pi * 17.0 * t) * 95.0
+        f1 = 210.0 + 480.0 * (p ** 1.3) + warble
+        f2 = 520.0 - 180.0 * p + math.sin(2.0 * math.pi * 9.5 * t) * 65.0
+        lp = 0.55 * lp + 0.45 * rng.uniform(-1.0, 1.0)
+        sig = (
+            math.sin(2.0 * math.pi * f1 * t) * 0.42
+            + math.sin(2.0 * math.pi * f2 * t) * 0.28
+            + math.sin(2.0 * math.pi * 68.0 * t) * 0.34
+            + lp * 0.22
+        )
+        out.append(sig * rev_env)
+    return out
+
+
+def make_teleport_vwoop() -> list[float]:
+    dur = 0.42
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        p = t / dur
+        f = 190.0 + 640.0 * (math.sin(math.pi * p) ** 0.7)
+        mod = math.sin(2.0 * math.pi * 29.0 * t) * 0.4 + 0.6
+        sig = (
+            math.sin(2.0 * math.pi * f * t) * 0.65
+            + math.sin(2.0 * math.pi * f * 1.5 * t) * 0.25
+        ) * mod
+        out.append(sig * _envelope(t, 0.015, 0.22, dur))
+    return out
+
+
+def make_slap_pow() -> list[float]:
+    dur = 0.50
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(602)
+    lp = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        noise = rng.uniform(-1.0, 1.0)
+        lp = 0.38 * lp + 0.62 * noise
+        crack = lp * _envelope(t, 0.0005, 0.032, dur) * 0.95
+        thump = math.sin(2.0 * math.pi * (240.0 * math.exp(-t * 14.0) + 46.0) * t) * _envelope(t, 0.001, 0.14, dur) * 0.85
+        boing = math.sin(2.0 * math.pi * (310.0 + 180.0 * math.sin(2.0 * math.pi * 12.0 * t)) * t) * _envelope(t, 0.01, 0.16, dur) * 0.22
+        out.append(crack + thump + boing)
+    return out
+
+
+def make_slide_whistle_down() -> list[float]:
+    dur = 0.68
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        p = t / dur
+        f = 1320.0 * math.exp(-p * 1.95)
+        sig = math.sin(2.0 * math.pi * f * t) * 0.72 + math.sin(4.0 * math.pi * f * t) * 0.14
+        out.append(sig * _envelope(t, 0.012, 0.38, dur))
+    return out
+
+
+def make_tape_rewind_zip() -> list[float]:
+    dur = 0.44
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(603)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        p = t / dur
+        f = 340.0 + 1850.0 * (p ** 1.4) + math.sin(2.0 * math.pi * 42.0 * t) * 140.0
+        sig = math.sin(2.0 * math.pi * f * t) * 0.55 + rng.uniform(-0.2, 0.2) * (1.0 - p * 0.4)
+        out.append(sig * _envelope(t, 0.008, 0.24, dur))
+    return out
+
+
+def make_cricket_chirp() -> list[float]:
+    dur = 0.92
+    n = int(SAMPLE_RATE * dur)
+    out = [0.0] * n
+    chirps = [0.04, 0.36, 0.66]
+    for st in chirps:
+        for i in range(int(st * SAMPLE_RATE), min(n, int((st + 0.16) * SAMPLE_RATE))):
+            dt = (i / SAMPLE_RATE) - st
+            pulse = 0.5 + 0.5 * math.sin(2.0 * math.pi * 34.0 * dt)
+            tone = math.sin(2.0 * math.pi * 4120.0 * dt) * pulse * _envelope(dt, 0.008, 0.075, 0.16)
+            out[i] += tone * 0.75
+    return out
+
+
+def make_standoff_whistle() -> list[float]:
+    dur = 0.85
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        p = t / dur
+        f = 620.0 + 460.0 * p + math.sin(2.0 * math.pi * 6.5 * t) * 16.0
+        out.append(math.sin(2.0 * math.pi * f * t) * _envelope(t, 0.04, 0.46, dur) * 0.72)
+    return out
+
+
+def make_run_patter() -> list[float]:
+    dur = 0.78
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(604)
+    out = [0.0] * n
+    for step in range(9):
+        st = step * 0.082
+        start_i = int(st * SAMPLE_RATE)
+        pitch = 260.0 + (step % 2) * 55.0
+        for i in range(start_i, min(n, start_i + int(0.06 * SAMPLE_RATE))):
+            dt = (i / SAMPLE_RATE) - st
+            thud = math.sin(2.0 * math.pi * pitch * dt) * _envelope(dt, 0.001, 0.015, 0.06)
+            tap = rng.uniform(-1.0, 1.0) * _envelope(dt, 0.0005, 0.008, 0.06) * 0.35
+            out[i] += thud + tap
+    return out
+
+
+def make_enderman_bgm(timing_path: Path) -> list[float]:
+    """Sneaky eerie-comedic mystery beat synced to data/timing.json for enderman-reversed-voice."""
+    timing = json.loads(timing_path.read_text(encoding="utf-8"))
+    total_dur = float(timing["totalDuration"])
+    scenes = timing.get("scenes", [])
+    n = int(BGM_SAMPLE_RATE * total_dur)
+    out = [0.0] * n
+
+    def scene_at(t: float) -> str:
+        for sc in scenes:
+            if float(sc["start"]) <= t < float(sc["end"]):
+                return sc["id"]
+        return scenes[-1]["id"] if scenes else "s01_hook_screech"
+
+    beat_dur = 0.48  # 125 BPM sneaky mystery groove
+    sneaky_em = [164.81, 196.00, 246.94, 220.00]
+    playful_g = [196.00, 246.94, 293.66, 220.00]
+    tense_b = [123.47, 146.83, 185.00, 233.08]
+
+    for i in range(n):
+        t = i / BGM_SAMPLE_RATE
+        sid = scene_at(t)
+        beat_idx = int(t / beat_dur)
+        beat_t = t - beat_idx * beat_dur
+        sub_idx = int(t / (beat_dur * 0.5))
+        sub_t = t - sub_idx * (beat_dur * 0.5)
+
+        val = 0.0
+        if sid == "s01_hook_screech":
+            # Moody mysterious purple sub pulse
+            sub = math.sin(2.0 * math.pi * 82.41 * t) * 0.36
+            pluck = math.sin(2.0 * math.pi * 329.63 * t) * math.exp(-beat_t * 11.0) * 0.22
+            val = sub + pluck
+        elif sid == "s02_saying_hello":
+            # Cute playful bounce chime feel
+            note = playful_g[sub_idx % len(playful_g)]
+            val = math.sin(2.0 * math.pi * note * t) * math.exp(-sub_t * 12.0) * 0.28
+        elif sid in ("s03_sound_designer", "s04_grabbed_mic"):
+            # Cozy sneaky bassline groove
+            note = sneaky_em[sub_idx % len(sneaky_em)]
+            bass = math.sin(2.0 * math.pi * (82.41 if beat_idx % 2 == 0 else 98.00) * t) * math.exp(-beat_t * 8.5) * 0.34
+            pizz = math.sin(2.0 * math.pi * note * t) * math.exp(-sub_t * 15.0) * 0.22
+            val = bass + pizz
+        elif sid in ("s05_slowed_dropped", "s06_flipped_backward", "s07_nightmare_fuel"):
+            # Escalating weird wobble + synth pulse
+            note = tense_b[sub_idx % len(tense_b)]
+            bass = math.sin(2.0 * math.pi * 61.74 * t) * 0.32
+            arp = (math.sin(2.0 * math.pi * note * t) + 0.2 * math.sin(4.0 * math.pi * note * t)) * math.exp(-sub_t * 11.0) * 0.25
+            val = bass + arp
+        elif sid == "s08_sprinting_panic":
+            # Fast frantic sprint pulse
+            kick = math.sin(2.0 * math.pi * (120.0 * math.exp(-sub_t * 18.0) + 48.0) * sub_t) * math.exp(-sub_t * 12.0) * 0.36
+            hi = math.sin(2.0 * math.pi * playful_g[sub_idx % len(playful_g)] * 2.0 * t) * math.exp(-sub_t * 18.0) * 0.14
+            val = kick + hi
+        elif sid == "s09_dirt_block_hi":
+            # Hard drop to near silence for awkward cricket chirp gag!
+            val = math.sin(2.0 * math.pi * 110.0 * t) * 0.03
+        elif sid == "s10_not_monsters":
+            # Playful detective bass groove returns
+            note = sneaky_em[sub_idx % len(sneaky_em)]
+            bass = math.sin(2.0 * math.pi * (110.0 if beat_idx % 2 == 0 else 130.81) * t) * math.exp(-beat_t * 9.0) * 0.34
+            pizz = math.sin(2.0 * math.pi * note * t) * math.exp(-sub_t * 13.0) * 0.24
+            val = bass + pizz
+        elif sid == "s11_reverse_greeting":
+            # Tense rising standoff drone
+            val = math.sin(2.0 * math.pi * 73.42 * t) * 0.34 + math.sin(2.0 * math.pi * 220.0 * t) * math.exp(-beat_t * 10.0) * 0.18
+        else:
+            # Final sting cut sharply right before slap punchline end
+            val = math.sin(2.0 * math.pi * 65.41 * t) * 0.28
+
+        env = 1.0
+        if t < 0.04:
+            env *= t / 0.04
+        elif t > total_dur - 0.10:
+            env *= max(0.0, (total_dur - t) / 0.10)
+        out[i] = val * env
+
+    return out
+
+
+ENDERMAN_GENERATORS = {
+    **BASE_GENERATORS,
+    "enderman_screech_rev.wav": (make_enderman_screech_rev, 0.72),
+    "teleport_vwoop.wav": (make_teleport_vwoop, 0.68),
+    "slap_pow.wav": (make_slap_pow, 0.80),
+    "slide_whistle_down.wav": (make_slide_whistle_down, 0.60),
+    "tape_rewind_zip.wav": (make_tape_rewind_zip, 0.60),
+    "cricket_chirp.wav": (make_cricket_chirp, 0.56),
+    "standoff_whistle.wav": (make_standoff_whistle, 0.56),
+    "run_patter.wav": (make_run_patter, 0.62),
+    "sub_boom.wav": (make_dark_drop, 0.72),
+    "record_scratch.wav": (make_record_scratch, 0.60),
+    "cartoon_chime.wav": (make_chime_swell, 0.56),
+    "clock_tick.wav": (lambda: make_tick(1280.0, 0.09, 610), 0.50),
+    "mic_click.wav": (make_block_click, 0.52),
+    "steam_whistle.wav": (make_steam_whistle, 0.60),
+    "heartbeat_thump.wav": (make_heartbeat_echo, 0.66),
+    "whoosh_whip.wav": (lambda: make_whoosh(0.22, 620, 0.55), 0.56),
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate WAV sound effects for a video.")
     parser.add_argument("name", nargs="?", default=None, help="Video folder name under videos/")
@@ -744,6 +974,8 @@ def main() -> None:
         gens = MC4D_GENERATORS
     elif args.name == "minecraft-creeper-accident":
         gens = MCCA_GENERATORS
+    elif args.name == "enderman-reversed-voice":
+        gens = ENDERMAN_GENERATORS
     else:
         gens = BASE_GENERATORS
 
@@ -773,6 +1005,18 @@ def main() -> None:
                 "bgm_creeper.wav",
                 make_creeper_bgm(timing_path),
                 target_peak=0.42,
+                sample_rate=BGM_SAMPLE_RATE,
+            )
+            created.append(bgm_path)
+            print(f"Created {bgm_path} ({bgm_path.stat().st_size} bytes)")
+    elif args.name == "enderman-reversed-voice":
+        timing_path = ROOT / "videos" / args.name / "data" / "timing.json"
+        if timing_path.exists():
+            bgm_path = _write_wav(
+                out_dir,
+                "bgm_enderman.wav",
+                make_enderman_bgm(timing_path),
+                target_peak=0.40,
                 sample_rate=BGM_SAMPLE_RATE,
             )
             created.append(bgm_path)

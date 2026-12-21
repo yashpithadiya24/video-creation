@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "rule": "Reuse these exact character specs across every shot and episode to prevent face/body drift.",
+    "outlineColor": "#1A1A1A",
+    "outlineWidthPx1080p": 5,
+    "mouthRule": "Static closed/expression line unless speaking a quoted line in CURRENT_VIDEO.md."
+  },
+  "cast": {
+    "markus": {
+      "role": "Minecraft Creator / Dev",
+      "head": {
+        "shape": "rounded_square",
+        "fill": "#F5F5F5",
+        "scale": 1.35
+      },
+      "torso": {
+        "shape": "compact_bean_block",
+        "fill": "#2E3440"
+      },
+      "limbs": "thin_dark_stick_voxel",
+      "signatureItem": "black_fedora_hat_with_grey_band",
+      "faceFeatures": [
+        "dot_eyes",
+        "thick_expressive_eyebrows",
+        "subtle_goatee_dash",
+        "tired_eyebag_lines"
+      ],
+      "expressions": [
+        "deadpan",
+        "focused_squint",
+        "shocked_sweat",
+        "mischievous_smirk"
+      ]
+    },
+    "steve": {
+      "role": "Survival Player Protagonist",
+      "head": {
+        "shape": "rounded_square",
+        "fill": "#F5F5F5",
+        "scale": 1.3
+      },
+      "torso": {
+        "shape": "compact_bean_block",
+        "fill": "#18A8B8"
+      },
+      "limbs": "thin_dark_stick_voxel",
+      "signatureItem": "cyan_tunic_and_square_hair_cap",
+      "faceFeatures": [
+        "dot_eyes",
+        "thick_expressive_eyebrows",
+        "tiny_smile_line"
+      ],
+      "expressions": [
+        "proud_builder",
+        "confused_blink",
+        "rage_purple_steam",
+        "soot_covered_deadpan"
+      ]
+    },
+    "pink_pig": {
+      "role": "Harmless Overworld Pig",
+      "head": {
+        "shape": "horizontal_voxel_box",
+        "fill": "#F48FB1",
+        "scale": 1.0
+      },
+      "torso": {
+        "shape": "chubby_horizontal_block",
+        "fill": "#F48FB1"
+      },
+      "limbs": "four_stubby_pink_blocks",
+      "signatureItem": "protruding_pink_snout_with_two_dots",
+      "faceFeatures": [
+        "wide_set_dot_eyes",
+        "tiny_happy_eyebrows"
+      ],
+      "expressions": [
+        "happy_chewing",
+        "evil_shadow_frown"
+      ]
+    },
+    "creeper_pig": {
+      "role": "Glitched Vertical Pig -> Creeper",
+      "head": {
+        "shape": "tall_vertical_voxel_top",
+        "fill": "#F48FB1_or_2ECC71",
+        "scale": 1.15
+      },
+      "torso": {
+        "shape": "tall_skinny_vertical_pillar",
+        "fill": "#F48FB1_or_2ECC71"
+      },
+      "limbs": "four_stubby_base_feet",
+      "signatureItem": "pixelated_leafy_green_camo_and_hinged_tnt_head",
+      "faceFeatures": [
+        "classic_square_frown",
+        "blank_stare_eyes"
+      ],
+      "expressions": [
+        "awkward_pink_blink",
+        "blank_green_grin",
+        "flashing_white_explode"
+      ]
+    },
+    "villager": {
+      "role": "Recurring Side Character / Doubter",
+      "head": {
+        "shape": "tall_rounded_voxel",
+        "fill": "#F5F5F5",
+        "scale": 1.35
+      },
+      "torso": {
+        "shape": "folded_arms_robe",
+        "fill": "#8C6239"
+      },
+      "limbs": "thin_dark_stick_voxel",
+      "signatureItem": "oversized_flat_2d_nose_and_unibrow",
+      "faceFeatures": [
+        "unibrow",
+        "suspicious_half_lids"
+      ],
+      "expressions": [
+        "skeptical_hrmm",
+        "emerald_greed",
+        "panicked_run"
+      ]
+    },
+    "blub": {
+      "role": "The Sift Confirmed Mob (2027)",
+      "head": {
+        "shape": "tiny_glowing_voxel_cube",
+        "fill": "#38BDF8",
+        "scale": 0.75
+      },
+      "torso": {
+        "shape": "round_voxel_puff",
+        "fill": "#38BDF8"
+      },
+      "limbs": "tiny_hopping_feet",
+      "signatureItem": "long_floppy_glowing_ears",
+      "faceFeatures": [
+        "big_cute_dot_eyes",
+        "tiny_squeak_mouth"
+      ],
+      "expressions": [
+        "happy_hop",
+        "curious_tilt"
+      ]
+    },
+    "c418": {
+      "role": "Minecraft Sound Designer & Composer",
+      "head": {
+        "shape": "rounded_square",
+        "fill": "#F5F5F5",
+        "scale": 1.35
+      },
+      "torso": {
+        "shape": "compact_bean_block",
+        "fill": "#2E3440"
+      },
+      "limbs": "thin_dark_stick_voxel",
+      "signatureItem": "oversized_studio_headphones_and_dark_hoodie",
+      "faceFeatures": [
+        "dot_eyes",
+        "thick_expressive_eyebrows",
+        "tiny_neutral_mouth_line"
+      ],
+      "expressions": [
+        "thinking_chin_tap",
+        "deadpan_whisper",
+        "lever_yank_grin",
+        "startled_rewind"
+      ]
+    },
+    "enderman": {
+      "role": "Socially Anxious Tall Void Mob",
+      "head": {
+        "shape": "tall_narrow_voxel_square",
+        "fill": "#0D0D14",
+        "scale": 1.15
+      },
+      "torso": {
+        "shape": "ultra_skinny_black_pillar",
+        "fill": "#0D0D14"
+      },
+      "limbs": "extra_long_stick_voxel_arms_and_legs",
+      "signatureItem": "glowing_neon_purple_dot_eyes_and_grass_block",
+      "accentRimColor": "#A855F7",
+      "faceFeatures": [
+        "glowing_neon_purple_dot_eyes",
+        "hinged_screech_jaw",
+        "awkward_tiny_smile"
+      ],
+      "expressions": [
+        "peek_screech_jaw",
+        "awkward_smile_wave",
+        "sad_gift_block_blink",
+        "rage_purple_steam_slap"
+      ]
+    }
+  }
+}

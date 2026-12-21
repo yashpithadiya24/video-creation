@@ -1,0 +1,155 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #1D2B53;
+    }
+    #s07-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 540px 680px;
+    }
+    #s07-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s07_nightmare_fuel" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="s07-stage">
+      <canvas id="s07-canvas" width="1080" height="1920"></canvas>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const E3 = window.MCEnder3D;
+      const timing = window.TIMING || {};
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const scene = (timing.scenes || []).find((s) => s.id === "s07_nightmare_fuel") || { start: 19.7847, duration: 3.0542 };
+      const sStart = Number(scene.start || 19.7847);
+      const dur = Number(scene.duration || 3.0542);
+
+      const wNightmare = words.find((w) => w.id === "w65") || { start: 21.9368 };
+      const morphEnd = Math.max(1.2, Number(wNightmare.start) - sStart + 0.25);
+
+      const canvas = document.getElementById("s07-canvas");
+      const ctx = canvas.getContext("2d");
+      const stage = document.getElementById("s07-stage");
+
+      // Nighttime voxel ridge silhouette below camera as we pan upward into starry sky
+      const blocks = [];
+      for (let x = -7; x <= 7; x++) {
+        for (let z = 4; z <= 12; z++) {
+          blocks.push({ x, y: -1, z, type: (x + z) % 3 === 0 ? "sculk_accent" : "grass_night" });
+        }
+      }
+      E3.addDarkOakTree(blocks, -5, 0, 8);
+      E3.addDarkOakTree(blocks, 5, 0, 9);
+      E3.addDarkOakTree(blocks, -2, 0, 11);
+      E3.addDarkOakTree(blocks, 3, 0, 12);
+
+      const rng = E3.mulberry32(707);
+      const shards = Array.from({ length: 34 }, (_, i) => ({
+        startX: 190 + (i / 33) * 700,
+        startY: 1020 + ((i % 2 === 0 ? -1 : 1) * (40 + rng() * 65)),
+        endX: 140 + rng() * 800,
+        endY: 360 + rng() * 540,
+        size: 16 + rng() * 24,
+        phase: rng() * Math.PI * 2,
+      }));
+
+      function render(t) {
+        const p = E3.clamp(t / dur, 0, 1);
+        const morphP = E3.easeInOutCubic(E3.clamp(t / morphEnd, 0, 1));
+        const eyeP = E3.easeOutCubic(E3.clamp((t - (morphEnd - 0.55)) / 0.55, 0, 1));
+
+        // Sweeping low-angle pan up into starry voxel sky + continuous zoom drift
+        const scale = E3.lerp(1.0, 1.10, p);
+        stage.style.transform = `scale(${scale.toFixed(4)})`;
+
+        E3.drawSkyBackdrop(ctx, "moonlit_forest", t);
+
+        const cam = {
+          x: Math.sin(t * 0.45) * 0.45,
+          y: E3.lerp(1.6, 2.9, p),
+          z: -2.6,
+          yaw: Math.sin(t * 0.3) * 0.05,
+          pitch: E3.lerp(-0.08, 0.24, p),
+          fov: 960,
+          cx: 540,
+          cy: E3.lerp(1000, 1260, p),
+        };
+        E3.renderBlocks(ctx, blocks, cam, { fogStart: 7.5, fogDist: 10, fogTint: "#1E2A4A" });
+
+        // Volumetric neon-purple bloom expanding across starry night sky
+        E3.drawBloomHalo(ctx, 540, E3.lerp(960, 620, morphP), 520, `rgba(168, 85, 247, ${(0.32 + morphP * 0.28).toFixed(2)})`);
+
+        // Fading jagged purple soundwave breaking apart into floating Enderman particles
+        if (morphP < 0.85) {
+          ctx.save();
+          ctx.globalAlpha = 1 - morphP / 0.85;
+          ctx.strokeStyle = "#E879F9";
+          ctx.lineWidth = 14;
+          ctx.beginPath();
+          for (let i = 0; i <= 24; i++) {
+            const u = i / 24;
+            const wx = 170 + u * 740;
+            const wy = E3.lerp(1020, 820, morphP) + (i % 2 === 0 ? -1 : 1) * (58 + Math.sin(t * 28 + i) * 32);
+            if (i === 0) ctx.moveTo(wx, wy);
+            else ctx.lineTo(wx, wy);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Morphing voxel purple shards drifting skyward
+        ctx.save();
+        for (let i = 0; i < shards.length; i++) {
+          const s = shards[i];
+          const px = E3.lerp(s.startX, s.endX, morphP) + Math.sin(t * 3 + s.phase) * 28;
+          const py = E3.lerp(s.startY, s.endY, morphP) - Math.cos(t * 2.2 + s.phase) * 22;
+          ctx.globalAlpha = E3.clamp(0.45 + 0.5 * Math.sin(t * 5 + s.phase), 0.2, 0.95);
+          ctx.fillStyle = i % 3 === 0 ? "#F5D0FE" : i % 2 === 0 ? "#A855F7" : "#C084FC";
+          ctx.strokeStyle = "#1A1A1A";
+          ctx.lineWidth = 3;
+          ctx.fillRect(px - s.size / 2, py - s.size / 2, s.size, s.size);
+          ctx.strokeRect(px - s.size / 2, py - s.size / 2, s.size, s.size);
+        }
+        ctx.restore();
+
+        // Ominous giant glowing Enderman dot eyes materialize in the starry sky!
+        if (eyeP > 0.02) {
+          ctx.save();
+          ctx.globalAlpha = eyeP;
+          E3.drawBloomHalo(ctx, 390, 620, 170, "rgba(232, 121, 249, 0.65)");
+          E3.drawBloomHalo(ctx, 690, 620, 170, "rgba(232, 121, 249, 0.65)");
+          ctx.fillStyle = "#E879F9";
+          ctx.strokeStyle = "#1A1A1A";
+          ctx.lineWidth = 6;
+          ctx.fillRect(300, 588, 172, 64);
+          ctx.strokeRect(300, 588, 172, 64);
+          ctx.fillRect(608, 588, 172, 64);
+          ctx.strokeRect(608, 588, 172, 64);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(354, 598, 64, 44);
+          ctx.fillRect(662, 598, 64, 44);
+          ctx.restore();
+        }
+      }
+
+      const proxy = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(proxy, { t: dur, duration: dur, ease: "none", onUpdate: () => render(proxy.t) }, 0);
+
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s07_nightmare_fuel"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

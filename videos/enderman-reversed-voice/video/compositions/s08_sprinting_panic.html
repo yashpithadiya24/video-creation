@@ -1,0 +1,164 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #1D2B53;
+    }
+    #s08-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 540px 800px;
+    }
+    #s08-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #s08-steve-wrap {
+      position: absolute;
+      left: 300px;
+      top: 560px;
+      width: 480px;
+      height: 590px;
+      transform-origin: 50% 70%;
+      pointer-events: none;
+    }
+    #s08-steve-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s08_sprinting_panic" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="s08-stage">
+      <canvas id="s08-canvas" width="1080" height="1920"></canvas>
+      <div id="s08-steve-wrap"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const E3 = window.MCEnder3D;
+      const Chars = window.MCEnderChars;
+      const timing = window.TIMING || {};
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const scene = (timing.scenes || []).find((s) => s.id === "s08_sprinting_panic") || { start: 22.8389, duration: 3.5082 };
+      const sStart = Number(scene.start || 22.8389);
+      const dur = Number(scene.duration || 3.5082);
+
+      const wSprint = words.find((w) => w.id === "w73") || { start: 24.708 };
+      const boostAt = Math.max(0.8, Number(wSprint.start) - sStart);
+
+      const canvas = document.getElementById("s08-canvas");
+      const ctx = canvas.getContext("2d");
+      const stage = document.getElementById("s08-stage");
+      const steveWrap = document.getElementById("s08-steve-wrap");
+
+      steveWrap.innerHTML = Chars.buildSteve2D("s08-st");
+      document.getElementById("s08-st-face-calm").setAttribute("opacity", "0");
+      document.getElementById("s08-st-face-panic").setAttribute("opacity", "1");
+      document.getElementById("s08-st-sweat").setAttribute("opacity", "1");
+      const armL = document.getElementById("s08-st-arm-l");
+      const armR = document.getElementById("s08-st-arm-r");
+      const legL = document.getElementById("s08-st-leg-l");
+      const legR = document.getElementById("s08-st-leg-r");
+
+      function buildScrollingForest(scrollZ) {
+        const blocks = [];
+        for (let x = -5; x <= 5; x++) {
+          for (let z = 1; z <= 14; z++) {
+            const gz = z - (scrollZ % 1);
+            blocks.push({ x, y: -1, z: gz, type: Math.abs(x) <= 1 ? "dirt" : "grass_night" });
+          }
+        }
+        // Repeating corridor of torch-lit dark oak trees rushing past behind Steve!
+        for (let row = 0; row < 4; row++) {
+          const tz = ((row * 3.5 + scrollZ) % 14) + 1.5;
+          E3.addDarkOakTree(blocks, -4, 0, tz);
+          E3.addDarkOakTree(blocks, 4, 0, tz);
+          blocks.push({ x: -2.2, y: 0.4, z: tz - 0.5, type: "lamp_glow", sx: 0.35, sy: 0.9, sz: 0.35, emissive: true });
+          blocks.push({ x: 2.2, y: 0.4, z: tz - 0.5, type: "lamp_glow", sx: 0.35, sy: 0.9, sz: 0.35, emissive: true });
+        }
+        return blocks;
+      }
+
+      function render(t) {
+        const p = E3.clamp(t / dur, 0, 1);
+        const boostP = E3.easeOutCubic(E3.clamp((t - boostAt) / 0.30, 0, 1));
+        const speed = 4.6 + boostP * 3.2;
+
+        // Low racing tracking shot + internal speed-boost punch at "sprinting"!
+        const bob = Math.sin(t * 22) * 10;
+        const scale = E3.lerp(1.0, 1.07, p) + boostP * 0.08;
+        stage.style.transform = `translate(0px, ${bob.toFixed(1)}px) scale(${scale.toFixed(4)})`;
+
+        E3.drawSkyBackdrop(ctx, "moonlit_forest", t);
+
+        const cam = { x: Math.sin(t * 9) * 0.14, y: 1.55, z: -2.4, yaw: Math.sin(t * 5) * 0.03, pitch: 0.05, fov: 940, cx: 540, cy: 960 };
+        E3.renderBlocks(ctx, buildScrollingForest(t * speed), cam, { fogStart: 7, fogDist: 9, fogTint: "#1E2A4A" });
+
+        // Warm torch glow streaks left & right
+        E3.drawBloomHalo(ctx, 210, 880, 260, "rgba(252, 211, 77, 0.28)");
+        E3.drawBloomHalo(ctx, 870, 880, 260, "rgba(252, 211, 77, 0.28)");
+
+        // Frantic cartoon wheel-blur behind Steve's spinning legs!
+        ctx.save();
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 10;
+        ctx.globalAlpha = 0.72;
+        const wx = 540;
+        const wy = 1088;
+        ctx.beginPath();
+        ctx.ellipse(wx, wy, 108, 48, 0, t * 24, t * 24 + Math.PI * 1.35);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(wx, wy, 82, 34, 0, -t * 28, -t * 28 + Math.PI * 1.15);
+        ctx.stroke();
+        ctx.restore();
+
+        // Radial speed lines intensify on "sprinting" -> "panic"
+        E3.drawSpeedLines(ctx, 0.38 + boostP * 0.50, 808, "#FFFFFF", 540, 800);
+
+        // Flying cyan sweat drops spraying off Steve's head!
+        ctx.save();
+        ctx.fillStyle = "#64D2FF";
+        ctx.strokeStyle = "#1A1A1A";
+        ctx.lineWidth = 4;
+        for (let i = 0; i < 6; i++) {
+          const ph = (t * 2.8 + i * 0.17) % 1;
+          const side = i % 2 === 0 ? -1 : 1;
+          const sx = 540 + side * (120 + ph * 220);
+          const sy = 690 - Math.sin(ph * Math.PI) * 90 + ph * 60;
+          const r = 10 + (1 - ph) * 8;
+          ctx.globalAlpha = 1 - ph;
+          ctx.beginPath();
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Steve frantically flailing arms & spinning stride!
+        const runSwing = Math.sin(t * 28);
+        steveWrap.style.transform = `translate(${(Math.sin(t * 14) * 14).toFixed(1)}px, ${(-Math.abs(runSwing) * 28).toFixed(1)}px) rotate(${(Math.sin(t * 14) * 6).toFixed(1)}deg)`;
+        armL.setAttribute("transform", `rotate(${(-110 + runSwing * 38).toFixed(1)} 104 190)`);
+        armR.setAttribute("transform", `rotate(${(110 + runSwing * 38).toFixed(1)} 196 190)`);
+        legL.setAttribute("transform", `rotate(${(runSwing * 46).toFixed(1)} 126 262)`);
+        legR.setAttribute("transform", `rotate(${(-runSwing * 46).toFixed(1)} 174 262)`);
+      }
+
+      const proxy = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(proxy, { t: dur, duration: dur, ease: "none", onUpdate: () => render(proxy.t) }, 0);
+
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s08_sprinting_panic"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

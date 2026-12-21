@@ -1,0 +1,205 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #2B324E;
+    }
+    #s04-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 500px 720px;
+    }
+    #s04-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #s04-c418-wrap {
+      position: absolute;
+      left: 165px;
+      top: 430px;
+      width: 590px;
+      height: 700px;
+      transform-origin: 50% 62%;
+      pointer-events: none;
+    }
+    #s04-c418-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #s04-mic-fg {
+      position: absolute;
+      left: 560px;
+      top: 560px;
+      width: 310px;
+      height: 690px;
+      pointer-events: none;
+    }
+    #s04-wave-bubble {
+      position: absolute;
+      left: 690px;
+      top: 455px;
+      width: 148px;
+      height: 148px;
+      transform-origin: 18% 82%;
+      pointer-events: none;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s04_grabbed_mic" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="s04-stage">
+      <canvas id="s04-canvas" width="1080" height="1920"></canvas>
+      <div id="s04-c418-wrap"></div>
+
+      <!-- Blocky voxel condenser mic on boom arm (ZERO text!) -->
+      <svg id="s04-mic-fg" viewBox="0 0 310 690" aria-hidden="true">
+        <path d="M290,680 L230,360 L145,280" fill="none" stroke="#1E293B" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M290,680 L230,360 L145,280" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
+        <!-- Shock mount ring -->
+        <rect x="70" y="185" width="128" height="118" rx="18" fill="none" stroke="#334155" stroke-width="14"/>
+        <!-- Chunky voxel mic capsule -->
+        <rect x="86" y="72" width="96" height="186" rx="16" fill="#334155" stroke="#1A1A1A" stroke-width="10"/>
+        <!-- Silver mesh grille lines -->
+        <rect x="96" y="84" width="76" height="92" rx="10" fill="#64748B" stroke="#1A1A1A" stroke-width="6"/>
+        <line x1="106" y1="104" x2="162" y2="104" stroke="#1A1A1A" stroke-width="6"/>
+        <line x1="106" y1="124" x2="162" y2="124" stroke="#1A1A1A" stroke-width="6"/>
+        <line x1="106" y1="144" x2="162" y2="144" stroke="#1A1A1A" stroke-width="6"/>
+        <line x1="106" y1="162" x2="162" y2="162" stroke="#1A1A1A" stroke-width="6"/>
+        <!-- Live recording LED indicator -->
+        <circle id="s04-mic-led" cx="134" cy="218" r="14" fill="#EF4444" stroke="#1A1A1A" stroke-width="5"/>
+        <!-- Pop filter disc -->
+        <circle cx="52" cy="148" r="56" fill="rgba(17,24,39,0.52)" stroke="#1A1A1A" stroke-width="8"/>
+        <circle cx="52" cy="148" r="42" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="6 6" opacity="0.6"/>
+      </svg>
+
+      <!-- Cute waving-hand bubble icon (ZERO text!) pops on "Hey, what's up?" -->
+      <svg id="s04-wave-bubble" viewBox="0 0 140 140" aria-hidden="true">
+        <path d="M18,22 Q18,12 28,12 L112,12 Q122,12 122,22 L122,86 Q122,96 112,96 L56,96 L28,122 L34,96 L28,96 Q18,96 18,86 Z" fill="#FFF8DC" stroke="#1A1A1A" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M52,72 L52,44 Q52,37 58,37 Q64,37 64,44 L64,56 M64,54 L64,33 Q64,26 70,26 Q76,26 76,33 L76,56 M76,54 L76,38 Q76,31 82,31 Q88,31 88,38 L88,64 Q88,82 70,82 Q52,82 52,72 Z" fill="#F59E0B" stroke="#1A1A1A" stroke-width="4.5" stroke-linejoin="round"/>
+        <circle cx="102" cy="36" r="6" fill="#A855F7"/>
+        <circle cx="38" cy="40" r="5" fill="#22D3EE"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const E3 = window.MCEnder3D;
+      const Chars = window.MCEnderChars;
+      const timing = window.TIMING || {};
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const scene = (timing.scenes || []).find((s) => s.id === "s04_grabbed_mic") || { start: 9.8908, duration: 5.3302 };
+      const sStart = Number(scene.start || 9.8908);
+      const dur = Number(scene.duration || 5.3302);
+
+      // Exact word-driven timings from data/words.json!
+      const wMic = words.find((w) => w.id === "w36") || { start: 11.9604 };
+      const wHey = words.find((w) => w.id === "w42") || { start: 14.0358, end: 14.2599 };
+      const wWhats = words.find((w) => w.id === "w43") || { start: 14.6608, end: 14.8377 };
+      const wUp = words.find((w) => w.id === "w44") || { start: 14.8495, end: 15.05 };
+
+      const grabAt = Math.max(0.5, Number(wMic.start) - sStart);
+      const quoteStart = Number(wHey.start) - sStart;
+      const quoteEnd = Number(wUp.end) - sStart;
+      const sylWindows = [
+        [Number(wHey.start) - sStart, Number(wHey.end) - sStart],
+        [Number(wWhats.start) - sStart, Number(wWhats.end) - sStart],
+        [Number(wUp.start) - sStart, Number(wUp.end) - sStart],
+      ];
+
+      const canvas = document.getElementById("s04-canvas");
+      const ctx = canvas.getContext("2d");
+      const stage = document.getElementById("s04-stage");
+      const c418Wrap = document.getElementById("s04-c418-wrap");
+      const waveBubble = document.getElementById("s04-wave-bubble");
+      const micLed = document.getElementById("s04-mic-led");
+
+      c418Wrap.innerHTML = Chars.buildC4182D("s04-c4");
+
+      const head = document.getElementById("s04-c4-head");
+      const browL = document.getElementById("s04-c4-brow-l");
+      const browR = document.getElementById("s04-c4-brow-r");
+      const armR = document.getElementById("s04-c4-arm-r");
+      const mouthClosed = document.getElementById("s04-c4-mouth-closed");
+      const mouthOpen = document.getElementById("s04-c4-mouth-open");
+
+      // Warm cozy voxel studio wall backdrop
+      const blocks = [];
+      for (let x = -5; x <= 5; x++) {
+        for (let y = 0; y <= 5; y++) {
+          blocks.push({ x, y, z: 7, type: y === 2 || y === 3 ? (Math.abs(x) >= 2 ? "bookshelf" : "studio_wall") : "studio_wall" });
+        }
+      }
+      blocks.push({ x: -3, y: 4, z: 6, type: "lamp_glow", emissive: true });
+      blocks.push({ x: 3, y: 2, z: 6, type: "soundboard_glow", emissive: true });
+
+      function render(t) {
+        // Medium close-up at 12° dutch tilt feel, internal angle punch on "grabbed", push-in on quote
+        const baseDrift = E3.lerp(1.0, 1.07, t / dur);
+        const grabP = E3.easeOutCubic(E3.clamp((t - grabAt) / 0.35, 0, 1));
+        const quoteP = E3.easeOutBack(E3.clamp((t - quoteStart) / 0.30, 0, 1));
+        const scale = baseDrift + grabP * 0.08 + quoteP * 0.07;
+        const rot = E3.lerp(-3.5, 2.5, grabP) + Math.sin(t * 1.4) * 0.6;
+        stage.style.transform = `scale(${scale.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
+
+        E3.drawSkyBackdrop(ctx, "cozy_studio", t);
+        const cam = { x: E3.lerp(-0.35, 0.22, t / dur), y: 2.35, z: -1.7 + grabP * 0.35, yaw: 0.06, pitch: 0.02, fov: 940, cx: 540, cy: 960 };
+        E3.renderBlocks(ctx, blocks, cam, { fogStart: 6.2, fogDist: 8, fogTint: "#3B3654" });
+
+        // Warm rim light behind C418 headphones
+        E3.drawBloomHalo(ctx, 430, 620, 400, "rgba(255, 226, 150, 0.38)");
+        E3.drawBloomHalo(ctx, 700, 740, 220, t >= quoteStart ? "rgba(168, 85, 247, 0.42)" : "rgba(239, 68, 68, 0.20)");
+
+        // Recording LED pulses softly while quoting
+        const ledPulse = t >= quoteStart && t <= quoteEnd ? 1.0 : 0.62 + 0.38 * Math.sin(t * 5);
+        micLed.setAttribute("opacity", ledPulse.toFixed(2));
+
+        // C418 leans deadpan into mic on "grabbed"
+        const leanX = E3.lerp(-24, 54, grabP);
+        const leanDeg = E3.lerp(-2, 7, grabP);
+        c418Wrap.style.transform = `translate(${leanX.toFixed(1)}px, ${(Math.sin(t * 3.1) * 4).toFixed(1)}px) rotate(${leanDeg.toFixed(2)}deg)`;
+        browL.setAttribute("transform", "rotate(4 132 99)");
+        browR.setAttribute("transform", "rotate(-4 188 99)");
+        armR.setAttribute("transform", `translate(${E3.lerp(0, 46, grabP).toFixed(1)}, ${E3.lerp(0, 38, grabP).toFixed(1)}) rotate(${E3.lerp(0, 22, grabP).toFixed(1)} 210 196)`);
+
+        // STRICT MOUTH RULE: animates ONLY during "Hey, what's up?"!
+        let speaking = 0;
+        for (let i = 0; i < sylWindows.length; i++) {
+          const w0 = sylWindows[i][0];
+          const w1 = sylWindows[i][1];
+          if (t >= w0 && t <= w1) {
+            speaking = 0.55 + 0.45 * Math.sin(((t - w0) / Math.max(0.05, w1 - w0)) * Math.PI);
+          }
+        }
+        mouthClosed.setAttribute("opacity", speaking > 0.05 ? "0" : "1");
+        mouthOpen.setAttribute("opacity", speaking > 0.05 ? "1" : "0");
+        mouthOpen.setAttribute("ry", (6 + speaking * 9).toFixed(1));
+        head.setAttribute("transform", `translate(0, ${(speaking * -5 + Math.sin(t * 2.8) * 3).toFixed(1)})`);
+
+        // Cute gentle sound ripples floating out ONLY during quoted line
+        if (t >= quoteStart && t <= quoteEnd + 0.35) {
+          E3.drawSoundwaves(ctx, 645, 695, t, "#22D3EE", 0.65);
+        }
+
+        // Cute wave-hand bubble pops out on "Hey"
+        const bPop = E3.easeOutBack(E3.clamp((t - quoteStart) / 0.28, 0, 1));
+        waveBubble.style.opacity = bPop > 0.02 ? "1" : "0";
+        waveBubble.style.transform = `translate(0px, ${(-Math.sin(t * 7) * 8).toFixed(1)}px) scale(${bPop.toFixed(3)}) rotate(${(Math.sin(t * 10) * 6).toFixed(1)}deg)`;
+      }
+
+      const proxy = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(proxy, { t: dur, duration: dur, ease: "none", onUpdate: () => render(proxy.t) }, 0);
+
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s04_grabbed_mic"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

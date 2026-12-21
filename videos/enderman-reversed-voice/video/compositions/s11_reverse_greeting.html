@@ -1,0 +1,138 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #1C2545;
+    }
+    #s11-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 540px 660px;
+    }
+    #s11-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #s11-ender-wrap {
+      position: absolute;
+      left: 205px;
+      top: 320px;
+      width: 670px;
+      height: 1220px;
+      transform-origin: 50% 24%;
+      pointer-events: none;
+    }
+    #s11-steve-wrap {
+      position: absolute;
+      left: 205px;
+      top: 410px;
+      width: 670px;
+      height: 820px;
+      transform-origin: 50% 34%;
+      pointer-events: none;
+      opacity: 0;
+    }
+    #s11-ender-wrap svg,
+    #s11-steve-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s11_reverse_greeting" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="s11-stage">
+      <canvas id="s11-canvas" width="1080" height="1920"></canvas>
+      <div id="s11-ender-wrap"></div>
+      <div id="s11-steve-wrap"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const E3 = window.MCEnder3D;
+      const Chars = window.MCEnderChars;
+      const timing = window.TIMING || {};
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const scene = (timing.scenes || []).find((s) => s.id === "s11_reverse_greeting") || { start: 33.063, duration: 3.7205 };
+      const sStart = Number(scene.start || 33.063);
+      const dur = Number(scene.duration || 3.7205);
+
+      // Rapid shot/reverse-shot crash-zooms keyed to exact words in data/words.json!
+      const wAnxious = words.find((w) => w.id === "w104") || { start: 34.4368 };
+      const wWhats = words.find((w) => w.id === "w107") || { start: 35.4627 };
+      const wReverse = words.find((w) => w.id === "w110") || { start: 36.1467 };
+
+      const cut1 = Math.max(0.9, Number(wAnxious.start) - sStart);
+      const cut2 = Math.max(cut1 + 0.6, Number(wWhats.start) - sStart);
+      const cut3 = Math.max(cut2 + 0.55, Number(wReverse.start) - sStart);
+
+      const canvas = document.getElementById("s11-canvas");
+      const ctx = canvas.getContext("2d");
+      const stage = document.getElementById("s11-stage");
+      const enderWrap = document.getElementById("s11-ender-wrap");
+      const steveWrap = document.getElementById("s11-steve-wrap");
+
+      enderWrap.innerHTML = Chars.buildEnderman2D("s11-em");
+      steveWrap.innerHTML = Chars.buildSteve2D("s11-st");
+
+      const emJaw = document.getElementById("s11-em-jaw-open");
+      const emSmile = document.getElementById("s11-em-smile-awkward");
+      const emBrowL = document.getElementById("s11-em-brow-l");
+      const emBrowR = document.getElementById("s11-em-brow-r");
+      const emSweat = document.getElementById("s11-em-sweat");
+      const emSkullRage = document.getElementById("s11-em-skull-rage");
+
+      function render(t) {
+        // Alternate shots: Enderman (0..cut1) -> Steve blank stare (cut1..cut2) -> Enderman twitch (cut2..cut3) -> Steve extreme eyes (cut3..end)
+        const shot = t < cut1 ? 0 : t < cut2 ? 1 : t < cut3 ? 2 : 3;
+        const localStart = shot === 0 ? 0 : shot === 1 ? cut1 : shot === 2 ? cut2 : cut3;
+        const localDur = (shot === 0 ? cut1 : shot === 1 ? cut2 - cut1 : shot === 2 ? cut3 - cut2 : dur - cut3);
+        const lp = E3.clamp((t - localStart) / Math.max(0.2, localDur), 0, 1);
+
+        const isSteve = shot === 1 || shot === 3;
+        enderWrap.style.opacity = isSteve ? "0" : "1";
+        steveWrap.style.opacity = isSteve ? "1" : "0";
+
+        // Intense western-standoff crash-zooms!
+        const crash = E3.easeOutBack(Math.min(1, lp * 2.2)) * 0.16;
+        const baseScale = shot === 3 ? 1.48 : shot === 2 ? 1.32 : shot === 1 ? 1.18 : 1.06;
+        const drift = E3.lerp(0, 0.08, lp);
+        const jitterX = shot >= 2 ? Math.sin(t * 62) * (shot === 2 ? 5 : 2) : 0;
+        stage.style.transform = `translate(${jitterX.toFixed(1)}px, 0px) scale(${(baseScale + crash + drift).toFixed(4)})`;
+
+        E3.drawSkyBackdrop(ctx, shot >= 2 ? "rage_climax" : "plains_purple", t);
+
+        // Tense western-standoff letterbox-free radial focus + purple/cyan rim contrast
+        E3.drawBloomHalo(ctx, 540, 620, 440, isSteve ? "rgba(34, 211, 238, 0.34)" : "rgba(192, 132, 252, 0.56)");
+        E3.drawPurpleParticles(ctx, t, isSteve ? 10 : 28, 540, 640, 420, 360, 1111);
+        E3.drawSpeedLines(ctx, shot === 3 ? 0.68 : shot === 2 ? 0.45 : 0.18, 1122, isSteve ? "#E0F2FE" : "#E9D5FF", 540, 620);
+
+        if (!isSteve) {
+          emSweat.setAttribute("opacity", shot === 0 ? "1" : "0");
+          emSmile.setAttribute("opacity", shot === 0 ? "1" : "0");
+          emJaw.setAttribute("opacity", shot === 2 ? "1" : "0");
+          emSkullRage.setAttribute("opacity", shot === 2 ? "0.45" : "0");
+          emBrowL.setAttribute("transform", shot === 2 ? "rotate(18 144 87)" : "rotate(-10 144 87)");
+          emBrowR.setAttribute("transform", shot === 2 ? "rotate(-18 216 87)" : "rotate(10 216 87)");
+          if (shot === 2) {
+            E3.drawSoundwaves(ctx, 540, 660, t, "#E879F9", 0.72);
+          }
+        }
+      }
+
+      const proxy = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(proxy, { t: dur, duration: dur, ease: "none", onUpdate: () => render(proxy.t) }, 0);
+
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s11_reverse_greeting"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>
