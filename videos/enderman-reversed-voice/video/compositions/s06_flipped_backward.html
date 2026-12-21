@@ -31,21 +31,33 @@
       height: 100%;
       display: block;
     }
+    #s06-desk-edge {
+      position: absolute;
+      left: -40px;
+      top: 985px;
+      width: 980px;
+      height: 980px;
+      background: #70492B;
+      border-top: 22px solid #9C6A3E;
+      border-right: 12px solid #1A1A1A;
+      box-shadow: inset 0 10px 0 #1A1A1A;
+      pointer-events: none;
+    }
     #s06-crank-svg {
       position: absolute;
-      left: 560px;
-      top: 790px;
-      width: 280px;
-      height: 280px;
+      left: 480px;
+      top: 745px;
+      width: 240px;
+      height: 240px;
       transform-origin: center;
       pointer-events: none;
     }
     #s06-mug-svg {
       position: absolute;
-      left: 720px;
-      top: 900px;
-      width: 120px;
-      height: 120px;
+      left: 775px;
+      top: 878px;
+      width: 112px;
+      height: 112px;
       transform-origin: center;
       pointer-events: none;
     }
@@ -55,6 +67,7 @@
     <div id="s06-stage">
       <canvas id="s06-canvas" width="1080" height="1920"></canvas>
       <div id="s06-c418-wrap"></div>
+      <div id="s06-desk-edge"></div>
 
       <!-- Spinning rewind crank with double-triangle icon (ZERO text!) -->
       <svg id="s06-crank-svg" viewBox="0 0 260 260" aria-hidden="true">

@@ -75,13 +75,13 @@
       sweat.setAttribute("opacity", "1");
       browL.setAttribute("transform", "rotate(-12 144 87)");
       browR.setAttribute("transform", "rotate(12 216 87)");
-      armL.setAttribute("transform", "translate(140, 198) rotate(-14)");
-      armR.setAttribute("transform", "translate(220, 198) rotate(14)");
+      armL.setAttribute("transform", "translate(140, 198) rotate(12)");
+      armR.setAttribute("transform", "translate(220, 198) rotate(-12)");
 
-      // Wide lonely moonlit plains
+      // Wide lonely moonlit plains (extended for full bleed)
       const blocks = [];
       for (let x = -7; x <= 7; x++) {
-        for (let z = 3; z <= 15; z++) {
+        for (let z = 0; z <= 15; z++) {
           blocks.push({ x, y: -1, z, type: "grass_night" });
         }
       }

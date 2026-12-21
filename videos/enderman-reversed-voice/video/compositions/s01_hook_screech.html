@@ -52,15 +52,18 @@
       <canvas id="s01-canvas" width="1080" height="1920"></canvas>
       <div id="s01-ender-wrap"></div>
       <!-- Foreground dark oak trunk Enderman peeks around on Frame 0 -->
-      <svg id="s01-tree-fg" viewBox="0 0 320 960" aria-hidden="true">
-        <rect x="0" y="0" width="210" height="960" fill="#2A1D16" stroke="#1A1A1A" stroke-width="10"/>
-        <rect x="148" y="0" width="56" height="960" fill="#1E140F" opacity="0.65"/>
-        <rect x="28" y="120" width="22" height="190" fill="#3C2A20"/>
-        <rect x="86" y="420" width="18" height="240" fill="#211611"/>
-        <rect x="44" y="710" width="28" height="180" fill="#3C2A20"/>
-        <!-- Leaf cluster canopy top -->
-        <rect x="0" y="0" width="320" height="165" rx="18" fill="#1E4D39" stroke="#1A1A1A" stroke-width="10"/>
-        <rect x="20" y="20" width="120" height="58" rx="8" fill="#2C6E52" opacity="0.72"/>
+      <svg id="s01-tree-fg" viewBox="0 0 340 960" aria-hidden="true">
+        <rect x="0" y="0" width="205" height="960" fill="#2A1D16" stroke="#1A1A1A" stroke-width="10"/>
+        <rect x="144" y="0" width="56" height="960" fill="#1B120D" opacity="0.68"/>
+        <rect x="26" y="110" width="24" height="190" fill="#3D2B20"/>
+        <rect x="86" y="390" width="20" height="250" fill="#201510"/>
+        <rect x="42" y="690" width="28" height="200" fill="#3D2B20"/>
+        <rect x="108" y="180" width="18" height="160" fill="#4A3528"/>
+        <!-- Stepped voxel leaf canopy cluster -->
+        <rect x="0" y="0" width="320" height="120" fill="#1E4D39" stroke="#1A1A1A" stroke-width="10"/>
+        <rect x="0" y="108" width="250" height="72" fill="#183E2E" stroke="#1A1A1A" stroke-width="10"/>
+        <rect x="20" y="18" width="120" height="46" fill="#2C6E52" opacity="0.82"/>
+        <rect x="180" y="36" width="90" height="40" fill="#2C6E52" opacity="0.68"/>
       </svg>
       <div id="s01-vignette"></div>
     </div>
@@ -91,10 +94,10 @@
       const armL = document.getElementById("s01-em-arm-l");
       const armR = document.getElementById("s01-em-arm-r");
 
-      // Build moonlit 3D voxel forest set
+      // Build moonlit 3D voxel forest set (extended toward camera to eliminate floating slab gap)
       const blocks = [];
       for (let x = -7; x <= 7; x++) {
-        for (let z = 3; z <= 14; z++) {
+        for (let z = 0; z <= 14; z++) {
           blocks.push({ x, y: -1, z, type: (x + z) % 5 === 0 ? "deepslate" : "grass_night" });
         }
       }
@@ -152,7 +155,7 @@
         // Jaw wide open mid-screech
         const jawPulse = 0.88 + 0.12 * Math.sin(t * 36);
         jaw.setAttribute("opacity", "1");
-        jaw.setAttribute("transform", `translate(0, ${(12 * jawPulse).toFixed(1)})`);
+        jaw.setAttribute("transform", `translate(0, ${(16 * jawPulse).toFixed(1)})`);
         head.setAttribute("transform", `translate(0, ${(Math.sin(t * 28) * 3.5).toFixed(1)})`);
         browL.setAttribute("transform", "rotate(16 144 87)");
         browR.setAttribute("transform", "rotate(-16 216 87)");

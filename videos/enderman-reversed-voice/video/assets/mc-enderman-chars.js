@@ -65,11 +65,12 @@
           <!-- Subtle outer aura for silhouette pop -->
           <rect x="108" y="42" width="144" height="142" rx="16" fill="none" stroke="${PURPLE}" stroke-width="6" opacity="0.55"/>
 
-          <!-- Screech lower jaw (slides down on screech/rage) -->
+          <!-- Screech lower jaw (slides down prominently on screech/rage) -->
           <g id="${p}-jaw-open" opacity="0">
-            <rect x="116" y="150" width="128" height="72" rx="10" fill="#0D0D14" stroke="${INK}" stroke-width="6"/>
-            <rect x="128" y="128" width="104" height="66" rx="8" fill="#2A0944"/>
-            <rect x="136" y="138" width="88" height="44" rx="6" fill="#C084FC" opacity="0.62"/>
+            <rect x="116" y="156" width="128" height="92" rx="12" fill="#0D0D14" stroke="${INK}" stroke-width="6"/>
+            <rect x="128" y="138" width="104" height="82" rx="8" fill="#2A0944"/>
+            <rect x="136" y="150" width="88" height="58" rx="6" fill="#C084FC" opacity="0.82"/>
+            <rect x="148" y="170" width="64" height="22" rx="4" fill="#F5D0FE" opacity="0.72"/>
           </g>
 
           <!-- Main square Enderman skull -->
@@ -119,9 +120,8 @@
         <!-- Thin stick-voxel legs -->
         <line id="${p}-leg-l" x1="136" y1="274" x2="124" y2="352" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>
         <line id="${p}-leg-r" x1="184" y1="274" x2="196" y2="352" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>
-        <!-- Arms -->
-        <path id="${p}-arm-l" d="M110,196 Q68,218 64,254" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>
-        <path id="${p}-arm-r" d="M210,196 Q246,184 226,144" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>
+        <!-- Arms (drawn clearly beside hoodie so both read on dark desk shots) -->
+        <path id="${p}-arm-l" d="M108,196 Q64,218 58,256" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>
         <!-- Dark hoodie torso -->
         <rect x="108" y="184" width="104" height="96" rx="18" fill="#2E3440" stroke="${INK}" stroke-width="7"/>
         <path d="M142,186 L160,214 L178,186" fill="none" stroke="#1E232B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -131,29 +131,33 @@
 
         <!-- Rounded square white head -->
         <g id="${p}-head">
-          <rect x="92" y="58" width="136" height="130" rx="16" fill="#F5F5F5" stroke="${INK}" stroke-width="7"/>
-          <rect x="194" y="64" width="28" height="118" rx="6" fill="rgba(42, 36, 92, 0.12)"/>
+          <rect x="92" y="64" width="136" height="124" rx="18" fill="#F5F5F5" stroke="${INK}" stroke-width="7"/>
+          <rect x="194" y="70" width="28" height="112" rx="6" fill="rgba(42, 36, 92, 0.12)"/>
 
-          <!-- Oversized studio headphones (signature item) -->
-          <path d="M84,122 C84,32 236,32 236,122" fill="none" stroke="#1F2937" stroke-width="16" stroke-linecap="round"/>
-          <path d="M84,122 C84,32 236,32 236,122" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+          <!-- Oversized studio headphones (high arch encloses top skull corners cleanly) -->
+          <path d="M78,130 C78,14 242,14 242,130" fill="none" stroke="#1F2937" stroke-width="20" stroke-linecap="round"/>
+          <path d="M78,130 C78,14 242,14 242,130" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+          <path d="M108,52 C136,34 184,34 212,52" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
           <!-- Ear cups -->
-          <rect x="64" y="96" width="34" height="62" rx="12" fill="#334155" stroke="${INK}" stroke-width="6"/>
-          <rect x="70" y="108" width="14" height="38" rx="5" fill="#A855F7"/>
-          <rect x="222" y="96" width="34" height="62" rx="12" fill="#334155" stroke="${INK}" stroke-width="6"/>
-          <rect x="236" y="108" width="14" height="38" rx="5" fill="#A855F7"/>
+          <rect x="60" y="96" width="36" height="64" rx="12" fill="#334155" stroke="${INK}" stroke-width="6"/>
+          <rect x="68" y="108" width="14" height="40" rx="5" fill="#A855F7"/>
+          <rect x="224" y="96" width="36" height="64" rx="12" fill="#334155" stroke="${INK}" stroke-width="6"/>
+          <rect x="238" y="108" width="14" height="40" rx="5" fill="#A855F7"/>
 
           <!-- Dot eyes -->
-          <circle cx="132" cy="116" r="7.5" fill="${INK}"/>
-          <circle cx="188" cy="116" r="7.5" fill="${INK}"/>
+          <circle cx="132" cy="118" r="7.5" fill="${INK}"/>
+          <circle cx="188" cy="118" r="7.5" fill="${INK}"/>
           <!-- Thick expressive eyebrows -->
-          <rect id="${p}-brow-l" x="114" y="94" width="36" height="10" rx="5" fill="${INK}"/>
-          <rect id="${p}-brow-r" x="170" y="94" width="36" height="10" rx="5" fill="${INK}"/>
+          <rect id="${p}-brow-l" x="114" y="96" width="36" height="10" rx="5" fill="${INK}"/>
+          <rect id="${p}-brow-r" x="170" y="96" width="36" height="10" rx="5" fill="${INK}"/>
 
           <!-- Mouth: closed default; open ONLY on quoted line -->
           <line id="${p}-mouth-closed" x1="146" y1="158" x2="174" y2="158" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
           <ellipse id="${p}-mouth-open" cx="160" cy="158" rx="14" ry="10" fill="#B9382C" stroke="${INK}" stroke-width="5" opacity="0"/>
         </g>
+        <!-- Right arm rendered in front so chin-tap / lever-grab always reads clearly -->
+        <path id="${p}-arm-r" d="M212,202 Q252,196 242,158" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>
+        <circle id="${p}-hand-r" cx="242" cy="158" r="9" fill="#F5F5F5" stroke="${INK}" stroke-width="4" opacity="0"/>
       </svg>`;
   }
 
@@ -164,9 +168,9 @@
         <!-- Thin stick-voxel legs -->
         <line id="${p}-leg-l" x1="126" y1="262" x2="112" y2="342" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>
         <line id="${p}-leg-r" x1="174" y1="262" x2="188" y2="342" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>
-        <!-- Arms -->
-        <path id="${p}-arm-l" d="M104,190 Q62,212 58,248" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>
-        <path id="${p}-arm-r" d="M196,190 Q238,212 242,248" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>
+        <!-- Arms (front layer so flailing panic poses never disappear behind torso/head) -->
+        <path id="${p}-arm-l" d="M104,192 Q58,208 48,248" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/>
+        <path id="${p}-arm-r" d="M196,192 Q242,208 252,248" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/>
         <!-- Cyan tunic (#18A8B8 from characters.json) -->
         <rect x="102" y="176" width="96" height="92" rx="15" fill="#18A8B8" stroke="${INK}" stroke-width="7"/>
         <rect x="164" y="182" width="28" height="80" rx="6" fill="rgba(22, 28, 60, 0.22)"/>

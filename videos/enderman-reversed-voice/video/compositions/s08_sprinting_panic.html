@@ -142,11 +142,11 @@
         }
         ctx.restore();
 
-        // Steve frantically flailing arms & spinning stride!
+        // Steve frantically flailing arms UP-OUTWARD in open air & spinning stride!
         const runSwing = Math.sin(t * 28);
         steveWrap.style.transform = `translate(${(Math.sin(t * 14) * 14).toFixed(1)}px, ${(-Math.abs(runSwing) * 28).toFixed(1)}px) rotate(${(Math.sin(t * 14) * 6).toFixed(1)}deg)`;
-        armL.setAttribute("transform", `rotate(${(-110 + runSwing * 38).toFixed(1)} 104 190)`);
-        armR.setAttribute("transform", `rotate(${(110 + runSwing * 38).toFixed(1)} 196 190)`);
+        armL.setAttribute("transform", `rotate(${(98 + runSwing * 32).toFixed(1)} 104 192)`);
+        armR.setAttribute("transform", `rotate(${(-98 + runSwing * 32).toFixed(1)} 196 192)`);
         legL.setAttribute("transform", `rotate(${(runSwing * 46).toFixed(1)} 126 262)`);
         legR.setAttribute("transform", `rotate(${(-runSwing * 46).toFixed(1)} 174 262)`);
       }

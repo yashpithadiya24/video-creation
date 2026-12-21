@@ -104,13 +104,13 @@
 
         band.appendChild(groupEl);
 
-        const nextGroupStart =
-          gIdx + 1 < groups.length
-            ? Number(groups[gIdx + 1][0].start)
-            : totalDuration;
+        const isLast = gIdx + 1 >= groups.length;
+        const nextGroupStart = !isLast
+          ? Number(groups[gIdx + 1][0].start)
+          : Math.max(0, totalDuration - 0.14);
         const gEnd = Math.min(
           nextGroupStart,
-          Number(group[group.length - 1].end) + 0.16
+          Number(group[group.length - 1].end) + (isLast ? 0.06 : 0.16)
         );
 
         tl.set(groupEl, { opacity: 0, visibility: "hidden" }, 0);

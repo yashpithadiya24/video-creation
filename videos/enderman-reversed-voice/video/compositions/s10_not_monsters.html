@@ -70,7 +70,7 @@
 
       const blocks = [];
       for (let x = -7; x <= 7; x++) {
-        for (let z = 3; z <= 14; z++) {
+        for (let z = 0; z <= 14; z++) {
           blocks.push({ x, y: -1, z, type: (x + z) % 6 === 0 ? "portal_violet" : "grass_warm", emissive: (x + z) % 6 === 0 });
         }
       }
@@ -129,8 +129,8 @@
         // Enderman nervously shifts gift block left/right while humming
         const fidget = Math.sin(t * 5.2);
         giftBlock.setAttribute("transform", `translate(${(128 + fidget * 14).toFixed(1)}, ${(326 + Math.abs(fidget) * 6).toFixed(1)}) rotate(${(fidget * 5).toFixed(1)} 52 52)`);
-        armL.setAttribute("transform", `translate(140, 198) rotate(${(-12 + fidget * 5).toFixed(1)})`);
-        armR.setAttribute("transform", `translate(220, 198) rotate(${(12 + fidget * 5).toFixed(1)})`);
+        armL.setAttribute("transform", `translate(140, 198) rotate(${(12 + fidget * 5).toFixed(1)})`);
+        armR.setAttribute("transform", `translate(220, 198) rotate(${(-12 + fidget * 5).toFixed(1)})`);
         enderWrap.style.transform = `translate(${(fidget * 8).toFixed(1)}px, ${(-Math.abs(Math.sin(t * 3.8)) * 12).toFixed(1)}px)`;
 
         // Cute floating purple music note glyphs (ZERO letters!)

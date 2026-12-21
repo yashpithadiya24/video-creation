@@ -70,26 +70,26 @@
       <!-- Music Bed (Track 4, ~-20 dB under voice per style/tokens.json) -->
       <audio id="bgm-enderman" src="assets/sfx/bgm_enderman.wav" data-start="0" data-duration="40.728" data-volume="0.11" data-track-index="4"></audio>
 
-      <!-- Word-Anchored SFX (Tracks 5-6; timestamps synced from data/words.json by scripts/sync_video_data.py) -->
-      <audio id="sfx-hook-boom" src="assets/sfx/sub_boom.wav" data-start="0" data-volume="0.48" data-track-index="5"></audio>
-      <audio id="sfx-hook-whip" src="assets/sfx/whoosh_whip.wav" data-start="0.625" data-volume="0.44" data-track-index="6"></audio>
-      <audio id="sfx-hook-screech" src="assets/sfx/enderman_screech_rev.wav" data-word-index="5" data-word-offset="-0.08" data-start="1.4469" data-volume="0.52" data-track-index="5"></audio>
-      <audio id="sfx-s02-scratch" src="assets/sfx/record_scratch.wav" data-word-index="12" data-word-offset="-0.08" data-start="3.5431" data-volume="0.46" data-track-index="5"></audio>
-      <audio id="sfx-s02-chime" src="assets/sfx/cartoon_chime.wav" data-word-index="16" data-word-offset="-0.12" data-start="4.647" data-volume="0.42" data-track-index="6"></audio>
-      <audio id="sfx-s03-tick" src="assets/sfx/clock_tick.wav" data-word-index="17" data-word-offset="-0.05" data-start="5.4245" data-volume="0.40" data-track-index="5"></audio>
-      <audio id="sfx-s04-mic" src="assets/sfx/mic_click.wav" data-word-index="38" data-word-offset="-0.06" data-start="12.266" data-volume="0.42" data-track-index="5"></audio>
-      <audio id="sfx-s04-hi" src="assets/sfx/cartoon_chime.wav" data-word-index="42" data-word-offset="0" data-start="14.0358" data-volume="0.34" data-track-index="6"></audio>
-      <audio id="sfx-s05-slide" src="assets/sfx/slide_whistle_down.wav" data-word-index="51" data-word-offset="-0.04" data-start="17.1444" data-volume="0.44" data-track-index="5"></audio>
-      <audio id="sfx-s06-rewind" src="assets/sfx/tape_rewind_zip.wav" data-word-index="55" data-word-offset="-0.06" data-start="18.2211" data-volume="0.48" data-track-index="5"></audio>
-      <audio id="sfx-s06-screech" src="assets/sfx/enderman_screech_rev.wav" data-word-index="58" data-word-offset="-0.18" data-start="18.9738" data-volume="0.50" data-track-index="6"></audio>
-      <audio id="sfx-s07-vwoop" src="assets/sfx/teleport_vwoop.wav" data-word-index="65" data-word-offset="-0.08" data-start="21.8568" data-volume="0.48" data-track-index="5"></audio>
-      <audio id="sfx-s08-run" src="assets/sfx/run_patter.wav" data-word-index="73" data-word-offset="-0.05" data-start="24.658" data-volume="0.46" data-track-index="5"></audio>
-      <audio id="sfx-s09-cricket" src="assets/sfx/cricket_chirp.wav" data-word-index="86" data-word-offset="-0.05" data-start="28.3844" data-volume="0.50" data-track-index="5"></audio>
-      <audio id="sfx-s11-standoff" src="assets/sfx/standoff_whistle.wav" data-word-index="103" data-word-offset="0" data-start="34.0712" data-volume="0.42" data-track-index="5"></audio>
-      <audio id="sfx-s11-heart" src="assets/sfx/heartbeat_thump.wav" data-word-index="110" data-word-offset="-0.10" data-start="36.0467" data-volume="0.50" data-track-index="6"></audio>
-      <audio id="sfx-s12-steam" src="assets/sfx/steam_whistle.wav" data-word-index="116" data-word-offset="0" data-start="37.9038" data-volume="0.44" data-track-index="5"></audio>
-      <audio id="sfx-s12-tp" src="assets/sfx/teleport_vwoop.wav" data-word-index="120" data-word-offset="-0.05" data-start="38.8679" data-volume="0.58" data-track-index="6"></audio>
-      <audio id="sfx-s12-slap" src="assets/sfx/slap_pow.wav" data-word-index="123" data-word-offset="-0.14" data-start="39.6506" data-volume="0.72" data-track-index="5"></audio>
+      <!-- Word-Anchored SFX (Tracks 5-6; exact WAV data-duration avoids overlap warnings) -->
+      <audio id="sfx-hook-boom" src="assets/sfx/sub_boom.wav" data-start="0" data-duration="0.55" data-volume="0.48" data-track-index="5"></audio>
+      <audio id="sfx-hook-whip" src="assets/sfx/whoosh_whip.wav" data-start="0.625" data-duration="0.22" data-volume="0.44" data-track-index="6"></audio>
+      <audio id="sfx-hook-screech" src="assets/sfx/enderman_screech_rev.wav" data-word-index="5" data-word-offset="-0.08" data-start="1.4469" data-duration="0.88" data-volume="0.52" data-track-index="5"></audio>
+      <audio id="sfx-s02-scratch" src="assets/sfx/record_scratch.wav" data-word-index="12" data-word-offset="-0.08" data-start="3.5431" data-duration="0.22" data-volume="0.46" data-track-index="5"></audio>
+      <audio id="sfx-s02-chime" src="assets/sfx/cartoon_chime.wav" data-word-index="16" data-word-offset="-0.12" data-start="4.647" data-duration="0.55" data-volume="0.42" data-track-index="6"></audio>
+      <audio id="sfx-s03-tick" src="assets/sfx/clock_tick.wav" data-word-index="17" data-word-offset="-0.05" data-start="5.4245" data-duration="0.09" data-volume="0.40" data-track-index="5"></audio>
+      <audio id="sfx-s04-mic" src="assets/sfx/mic_click.wav" data-word-index="38" data-word-offset="-0.06" data-start="12.266" data-duration="0.11" data-volume="0.42" data-track-index="5"></audio>
+      <audio id="sfx-s04-hi" src="assets/sfx/cartoon_chime.wav" data-word-index="42" data-word-offset="0" data-start="14.0358" data-duration="0.55" data-volume="0.34" data-track-index="6"></audio>
+      <audio id="sfx-s05-slide" src="assets/sfx/slide_whistle_down.wav" data-word-index="51" data-word-offset="-0.04" data-start="17.1444" data-duration="0.68" data-volume="0.44" data-track-index="5"></audio>
+      <audio id="sfx-s06-rewind" src="assets/sfx/tape_rewind_zip.wav" data-word-index="55" data-word-offset="-0.06" data-start="18.2211" data-duration="0.44" data-volume="0.48" data-track-index="5"></audio>
+      <audio id="sfx-s06-screech" src="assets/sfx/enderman_screech_rev.wav" data-word-index="58" data-word-offset="-0.18" data-start="18.9738" data-duration="0.88" data-volume="0.50" data-track-index="6"></audio>
+      <audio id="sfx-s07-vwoop" src="assets/sfx/teleport_vwoop.wav" data-word-index="65" data-word-offset="-0.08" data-start="21.8568" data-duration="0.42" data-volume="0.48" data-track-index="5"></audio>
+      <audio id="sfx-s08-run" src="assets/sfx/run_patter.wav" data-word-index="73" data-word-offset="-0.05" data-start="24.658" data-duration="0.78" data-volume="0.46" data-track-index="5"></audio>
+      <audio id="sfx-s09-cricket" src="assets/sfx/cricket_chirp.wav" data-word-index="86" data-word-offset="-0.05" data-start="28.3844" data-duration="0.92" data-volume="0.50" data-track-index="5"></audio>
+      <audio id="sfx-s11-standoff" src="assets/sfx/standoff_whistle.wav" data-word-index="103" data-word-offset="0" data-start="34.0712" data-duration="0.85" data-volume="0.42" data-track-index="5"></audio>
+      <audio id="sfx-s11-heart" src="assets/sfx/heartbeat_thump.wav" data-word-index="110" data-word-offset="-0.10" data-start="36.0467" data-duration="0.42" data-volume="0.50" data-track-index="6"></audio>
+      <audio id="sfx-s12-steam" src="assets/sfx/steam_whistle.wav" data-word-index="116" data-word-offset="0" data-start="37.9038" data-duration="0.48" data-volume="0.44" data-track-index="5"></audio>
+      <audio id="sfx-s12-tp" src="assets/sfx/teleport_vwoop.wav" data-word-index="120" data-word-offset="-0.05" data-start="38.8679" data-duration="0.42" data-volume="0.58" data-track-index="6"></audio>
+      <audio id="sfx-s12-slap" src="assets/sfx/slap_pow.wav" data-word-index="123" data-word-offset="-0.14" data-start="39.6506" data-duration="0.5" data-volume="0.72" data-track-index="5"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};

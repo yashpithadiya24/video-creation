@@ -41,10 +41,10 @@
       const ctx = canvas.getContext("2d");
       const stage = document.getElementById("s07-stage");
 
-      // Nighttime voxel ridge silhouette below camera as we pan upward into starry sky
+      // Nighttime voxel ridge silhouette below camera (extended for seamless full bleed)
       const blocks = [];
       for (let x = -7; x <= 7; x++) {
-        for (let z = 4; z <= 12; z++) {
+        for (let z = 0; z <= 12; z++) {
           blocks.push({ x, y: -1, z, type: (x + z) % 3 === 0 ? "sculk_accent" : "grass_night" });
         }
       }

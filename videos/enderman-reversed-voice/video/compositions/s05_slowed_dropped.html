@@ -19,10 +19,10 @@
     }
     #s05-c418-wrap {
       position: absolute;
-      left: 110px;
-      top: 560px;
-      width: 440px;
-      height: 520px;
+      left: 85px;
+      top: 635px;
+      width: 410px;
+      height: 485px;
       transform-origin: 50% 80%;
       pointer-events: none;
     }
@@ -31,12 +31,24 @@
       height: 100%;
       display: block;
     }
+    #s05-desk-edge {
+      position: absolute;
+      left: -40px;
+      top: 1040px;
+      width: 1160px;
+      height: 920px;
+      background: #70492B;
+      border-top: 22px solid #9C6A3E;
+      box-shadow: inset 0 10px 0 #1A1A1A;
+      pointer-events: none;
+    }
     #s05-lever-svg {
       position: absolute;
-      left: 515px;
-      top: 515px;
-      width: 390px;
-      height: 590px;
+      left: 475px;
+      top: 560px;
+      width: 460px;
+      height: 550px;
+      overflow: visible;
       pointer-events: none;
     }
   </style>
@@ -45,21 +57,22 @@
     <div id="s05-stage">
       <canvas id="s05-canvas" width="1080" height="1920"></canvas>
       <div id="s05-c418-wrap"></div>
+      <div id="s05-desk-edge"></div>
 
-      <!-- Giant cartoon pitch lever with down-arrow ICON (zero text!) -->
-      <svg id="s05-lever-svg" viewBox="0 0 390 590" aria-hidden="true">
+      <!-- Giant cartoon pitch lever with down-arrow ICON (zero text; widened viewBox prevents knob clip!) -->
+      <svg id="s05-lever-svg" viewBox="0 0 460 550" aria-hidden="true">
         <!-- Chunky console base box -->
-        <rect x="65" y="340" width="260" height="220" rx="22" fill="#334155" stroke="#1A1A1A" stroke-width="10"/>
-        <rect x="92" y="366" width="206" height="84" rx="12" fill="#111827" stroke="#1A1A1A" stroke-width="7"/>
+        <rect x="85" y="300" width="260" height="220" rx="22" fill="#334155" stroke="#1A1A1A" stroke-width="10"/>
+        <rect x="112" y="326" width="206" height="84" rx="12" fill="#111827" stroke="#1A1A1A" stroke-width="7"/>
         <!-- Down-arrow icon ONLY (no text!) -->
-        <path d="M174,384 L216,384 L216,412 L240,412 L195,442 L150,412 L174,412 Z" fill="#22D3EE" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M194,344 L236,344 L236,372 L260,372 L215,402 L170,372 L194,372 Z" fill="#22D3EE" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
         <!-- Track slot -->
-        <rect x="174" y="468" width="42" height="72" rx="10" fill="#0F172A" stroke="#1A1A1A" stroke-width="6"/>
-        <!-- Pivoting lever handle -->
-        <g id="s05-lever-arm" transform="translate(195, 360) rotate(-32)">
-          <rect x="-18" y="-265" width="36" height="265" rx="12" fill="#CBD5E1" stroke="#1A1A1A" stroke-width="9"/>
-          <circle cx="0" cy="-275" r="46" fill="#EF4444" stroke="#1A1A1A" stroke-width="10"/>
-          <circle cx="-14" cy="-290" r="13" fill="#FCA5A5" opacity="0.82"/>
+        <rect x="194" y="428" width="42" height="72" rx="10" fill="#0F172A" stroke="#1A1A1A" stroke-width="6"/>
+        <!-- Pivoting lever handle (shorter so knob always stays inside safe frame!) -->
+        <g id="s05-lever-arm" transform="translate(215, 320) rotate(-32)">
+          <rect x="-17" y="-215" width="34" height="215" rx="12" fill="#CBD5E1" stroke="#1A1A1A" stroke-width="9"/>
+          <circle cx="0" cy="-224" r="42" fill="#EF4444" stroke="#1A1A1A" stroke-width="10"/>
+          <circle cx="-12" cy="-238" r="12" fill="#FCA5A5" opacity="0.82"/>
         </g>
       </svg>
     </div>
@@ -100,7 +113,7 @@
       blocks.push({ x: -2, y: 2, z: 6, type: "soundboard_glow", emissive: true });
 
       function drawWaveformHologram(t, stretchP, dropP) {
-        const cy = E3.lerp(560, 740, dropP);
+        const cy = E3.lerp(455, 535, dropP);
         const w = 780;
         const x0 = 140;
         const bars = 26;
@@ -163,12 +176,12 @@
         E3.renderBlocks(ctx, blocks, cam, { fogStart: 6.2, fogDist: 8, fogTint: "#3B3654" });
 
         // Bloom halo around glowing waveform
-        E3.drawBloomHalo(ctx, 530, E3.lerp(560, 740, dropP), 420, "rgba(34, 211, 238, 0.34)");
+        E3.drawBloomHalo(ctx, 530, E3.lerp(455, 535, dropP), 420, "rgba(34, 211, 238, 0.34)");
         drawWaveformHologram(t, stretchP, dropP);
 
-        // Lever yanks down with overshoot on "dropped"!
-        const leverAngle = E3.lerp(-36, 48, E3.clamp(stretchP * 0.55 + dropP * 0.45, 0, 1));
-        leverArm.setAttribute("transform", `translate(195, 360) rotate(${leverAngle.toFixed(1)})`);
+        // Lever yanks down with overshoot on "dropped" (clamped cleanly inside frame!)
+        const leverAngle = E3.lerp(-32, 34, E3.clamp(stretchP * 0.55 + dropP * 0.45, 0, 1));
+        leverArm.setAttribute("transform", `translate(215, 320) rotate(${leverAngle.toFixed(1)})`);
 
         // C418 leans enthusiastically into the yank (mouth CLOSED — narrator speaking)
         c418Wrap.style.transform = `translate(${E3.lerp(0, 38, stretchP).toFixed(1)}px, ${E3.lerp(0, 26, dropP).toFixed(1)}px) rotate(${E3.lerp(-3, 8, dropP).toFixed(1)}deg)`;

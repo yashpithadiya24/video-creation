@@ -93,6 +93,8 @@
         }
       }
       blocks.push({ x: -3, y: 1, z: 6, type: "soundboard_glow", emissive: true });
+      // Shelf support bracket flush under warm glowstone lamp block
+      blocks.push({ x: 3, y: 3, z: 6, type: "desk_oak" });
       blocks.push({ x: 3, y: 4, z: 6, type: "lamp_glow", emissive: true });
 
       function render(t) {
@@ -116,9 +118,12 @@
         head.setAttribute("transform", `translate(0, ${bob.toFixed(1)}) rotate(${(Math.sin(t * 2.1) * 2.5).toFixed(2)} 160 124)`);
         browL.setAttribute("transform", "rotate(8 132 99)");
         browR.setAttribute("transform", "rotate(-4 188 99)");
-        // Right hand gently taps chin
-        const tap = Math.sin(t * 7.5) * 6;
+        // Right hand gently taps chin (clearly visible beside cheek!)
+        const tap = Math.sin(t * 7.5) * 7;
+        const handR = document.getElementById("s03-c4-hand-r");
+        if (handR) handR.setAttribute("opacity", "1");
         armR.setAttribute("transform", `translate(0, ${tap.toFixed(1)})`);
+        if (handR) handR.setAttribute("transform", `translate(0, ${tap.toFixed(1)})`);
 
         // Live glowing equalizer bars pulsing deterministically
         eqBars.forEach((bar, idx) => {

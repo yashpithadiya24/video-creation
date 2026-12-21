@@ -19,10 +19,10 @@
     }
     #s04-c418-wrap {
       position: absolute;
-      left: 165px;
+      left: 115px;
       top: 430px;
-      width: 590px;
-      height: 700px;
+      width: 560px;
+      height: 665px;
       transform-origin: 50% 62%;
       pointer-events: none;
     }
@@ -31,17 +31,28 @@
       height: 100%;
       display: block;
     }
+    #s04-desk-edge {
+      position: absolute;
+      left: -40px;
+      top: 990px;
+      width: 1160px;
+      height: 980px;
+      background: #70492B;
+      border-top: 22px solid #9C6A3E;
+      box-shadow: inset 0 10px 0 #1A1A1A;
+      pointer-events: none;
+    }
     #s04-mic-fg {
       position: absolute;
-      left: 560px;
-      top: 560px;
-      width: 310px;
-      height: 690px;
+      left: 615px;
+      top: 565px;
+      width: 300px;
+      height: 670px;
       pointer-events: none;
     }
     #s04-wave-bubble {
       position: absolute;
-      left: 690px;
+      left: 695px;
       top: 455px;
       width: 148px;
       height: 148px;
@@ -55,8 +66,9 @@
     <div id="s04-stage">
       <canvas id="s04-canvas" width="1080" height="1920"></canvas>
       <div id="s04-c418-wrap"></div>
+      <div id="s04-desk-edge"></div>
 
-      <!-- Blocky voxel condenser mic on boom arm (ZERO text!) -->
+      <!-- Blocky voxel condenser mic on boom arm (ZERO text; pop filter translucent & offset from mouth!) -->
       <svg id="s04-mic-fg" viewBox="0 0 310 690" aria-hidden="true">
         <path d="M290,680 L230,360 L145,280" fill="none" stroke="#1E293B" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M290,680 L230,360 L145,280" fill="none" stroke="#1A1A1A" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
@@ -72,9 +84,9 @@
         <line x1="106" y1="162" x2="162" y2="162" stroke="#1A1A1A" stroke-width="6"/>
         <!-- Live recording LED indicator -->
         <circle id="s04-mic-led" cx="134" cy="218" r="14" fill="#EF4444" stroke="#1A1A1A" stroke-width="5"/>
-        <!-- Pop filter disc -->
-        <circle cx="52" cy="148" r="56" fill="rgba(17,24,39,0.52)" stroke="#1A1A1A" stroke-width="8"/>
-        <circle cx="52" cy="148" r="42" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="6 6" opacity="0.6"/>
+        <!-- Translucent pop filter shifted slightly right so C418's face & mouth stay 100% unobstructed -->
+        <circle cx="68" cy="148" r="46" fill="rgba(17,24,39,0.28)" stroke="#1A1A1A" stroke-width="7"/>
+        <circle cx="68" cy="148" r="34" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.55"/>
       </svg>
 
       <!-- Cute waving-hand bubble icon (ZERO text!) pops on "Hey, what's up?" -->

@@ -82,10 +82,10 @@
       smile.setAttribute("opacity", "1");
       sweat.setAttribute("opacity", "0.95");
 
-      // Warm cheerful voxel clearing
+      // Warm cheerful voxel clearing (extended toward camera for full bleed)
       const blocks = [];
       for (let x = -7; x <= 7; x++) {
-        for (let z = 3; z <= 14; z++) {
+        for (let z = 0; z <= 14; z++) {
           blocks.push({ x, y: -1, z, type: "grass_warm" });
         }
       }
