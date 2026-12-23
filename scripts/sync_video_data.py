@@ -62,8 +62,8 @@ def update_index_timings(video_dir: Path, timing: dict, words: list[dict]) -> No
         html,
     )
 
-    # Sync voiceover & captions duration
-    for clip_id in ("voiceover", "captions"):
+    # Sync voiceover, captions & vfx duration
+    for clip_id in ("voiceover", "captions", "vfx"):
         html = re.sub(
             rf'(<(?:div|audio)[^>]*id="{clip_id}"[^>]*data-duration=")[^"]*(")',
             rf'\g<1>{_fmt(total)}\g<2>',

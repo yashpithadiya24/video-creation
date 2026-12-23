@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #vfx-speed-lines {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: repeating-conic-gradient(
+        from 0deg at 50% 44%,
+        rgba(255, 255, 255, 0.36) 0deg 2deg,
+        transparent 2deg 12deg
+      );
+      -webkit-mask-image: radial-gradient(circle at 50% 44%, transparent 24%, #000 65%);
+      mask-image: radial-gradient(circle at 50% 44%, transparent 24%, #000 65%);
+    }
+
+    #vfx-flash {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 46%,
+        #ffffff 0%,
+        #fff066 35%,
+        rgba(255, 122, 0, 0.3) 75%,
+        transparent 100%
+      );
+    }
+
+    #vfx-blackout {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: #000000;
+      z-index: 10;
+    }
+  </style>
+
+  <div id="root" data-composition-id="vfx" data-width="1080" data-height="1920" data-layout-ignore="true">
+    <div id="vfx-speed-lines"></div>
+    <div id="vfx-flash"></div>
+    <div id="vfx-blackout"></div>
+  </div>
+
+  <script>
+    (function () {
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const timing = window.TIMING || {};
+      const total = Number(timing.totalDuration || 38.88);
+      const wExplodes = (words[9] && words[9].start) || 1.9986;
+      const wWhile = (words[27] && words[27].start) || 8.4462;
+      const wFlipped = (words[86] && words[86].start) || 26.5948;
+      const wDefeated = (words[117] && words[117].start) || 36.925;
+      const speechEnd = (words[words.length - 1] && words[words.length - 1].end) || 38.5406;
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#vfx-speed-lines", { opacity: 0 }, 0);
+      tl.set("#vfx-flash", { opacity: 0 }, 0);
+      tl.set("#vfx-blackout", { opacity: 0 }, 0);
+
+      // Shot 1 explosion burst
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.85 }, { opacity: 0, duration: 0.42, ease: "power2.out" }, wExplodes);
+      tl.fromTo("#vfx-flash", { opacity: 0.78 }, { opacity: 0, duration: 0.16, ease: "power2.out" }, wExplodes);
+
+      // Shot 3 rage-purple crash-zoom lines
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.72 }, { opacity: 0, duration: 0.36, ease: "power2.out" }, wWhile);
+
+      // Shot 9 sunglasses hero glint flash
+      tl.fromTo("#vfx-flash", { opacity: 0.45 }, { opacity: 0, duration: 0.18, ease: "power2.out" }, wFlipped);
+
+      // Shot 12 mega Ender Dragon bed explosion
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.92 }, { opacity: 0, duration: 0.46, ease: "power2.out" }, wDefeated);
+      tl.fromTo("#vfx-flash", { opacity: 0.88 }, { opacity: 0, duration: 0.18, ease: "power2.out" }, wDefeated);
+
+      // Clean punchline hard cut to black after final caption exits (>= speechEnd + 0.16s)
+      tl.set("#vfx-blackout", { opacity: 1 }, Math.min(total - 0.04, speechEnd + 0.16));
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["vfx"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>
