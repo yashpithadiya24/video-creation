@@ -530,15 +530,15 @@ export function initNetherBedEngine({ canvas, timing, words }) {
   lampGlow.scale.set(2.4, 2.4, 1);
   deskGroup.add(lampGlow);
 
-  // Giant Red Detonator Button on desk
+  // Giant Red Detonator Button on desk (offset right so Markus's arm never crosses his face)
   const btnPedestal = createInkedBox([0.82, 0.22, 0.82], 0x334155, 1.05);
-  btnPedestal.group.position.set(0.42, 1.28, 0.48);
+  btnPedestal.group.position.set(0.86, 1.28, 0.48);
   const btnCap = createInkedBox([0.58, 0.26, 0.58], 0xe10600, 1.06);
-  btnCap.group.position.set(0.42, 1.48, 0.48);
+  btnCap.group.position.set(0.86, 1.48, 0.48);
   deskGroup.add(btnPedestal.group, btnCap.group);
 
   const markusRig = createCharacterRig("markus", "mischievous_smirk");
-  markusRig.root.position.set(0, 0.22, -0.58);
+  markusRig.root.position.set(-0.22, 0.22, -0.58);
   deskGroup.add(markusRig.root);
   studioGroup.add(deskGroup);
 
@@ -806,14 +806,14 @@ export function initNetherBedEngine({ canvas, timing, words }) {
       const whipP = easeInOutCubic(clamp((t - 0.625) / 0.35, 0, 1));
       const drift = clamp(t / s01.end, 0, 1);
       const shake = applyShake(wExplodes, t, 0.35, 0.24);
-      camera.fov = lerp(44, 34, whipP) - drift * 1.5;
+      camera.fov = lerp(46, 38, whipP) - drift * 1.5;
       camera.updateProjectionMatrix();
       camera.position.set(
         lerp(-0.25, 0.15, whipP) + shake.x,
-        lerp(1.95, 1.42, whipP) + shake.y,
-        lerp(4.75, 3.25, whipP) - drift * 0.2
+        lerp(2.15, 1.65, whipP) + shake.y,
+        lerp(5.85, 4.15, whipP) - drift * 0.2
       );
-      camera.lookAt(lerp(-0.25, 0.3, whipP), 0.72, -0.75);
+      camera.lookAt(lerp(-0.25, 0.25, whipP), 1.05, -0.75);
       renderer.render(scene, camera);
       return;
     }
@@ -833,24 +833,26 @@ export function initNetherBedEngine({ canvas, timing, words }) {
       heroBed.visible = true;
       heroBed.scale.set(1, 1, 1);
       heroBed.position.set(0.0, 0, -0.9);
-      heroBed.rotation.set(0, 0, 0);
+      heroBed.rotation.set(0, 0.58, 0);
 
+      // Lie Villager supine on the rotated bed (0.72 scale -> head lands dead-center on pillow zLocal=-0.68)
       const localT = t - s02.start;
       const p = clamp(localT / (s02.end - s02.start), 0, 1);
-      villagerNether.root.position.set(0.0, 0.68, -1.55);
-      villagerNether.root.rotation.set(Math.PI / 2, 0, 0);
-      villagerNether.headPivot.rotation.set(-0.22, Math.sin(localT * 2.5) * 0.04, 0);
+      villagerNether.root.scale.setScalar(0.72);
+      villagerNether.root.position.set(0.575, 0.66, -0.02);
+      villagerNether.root.rotation.set(-Math.PI / 2, 0.58, 0, "YXZ");
+      villagerNether.headPivot.rotation.set(0.18, Math.sin(localT * 2.5) * 0.04, 0);
       villagerNether.leftArmPivot.rotation.set(-0.35, 0, 0.35);
       villagerNether.rightArmPivot.rotation.set(-0.35, 0, -0.35);
 
-      const snotScale = 0.55 + 0.65 * Math.abs(Math.sin(localT * 2.6));
+      const snotScale = 0.72 + 0.68 * Math.abs(Math.sin(localT * 2.6));
       villagerNether.setExpression("sleeping_snore", { snotScale });
 
       const bounce = easeOutBack(clamp(localT / 0.38, 0, 1));
-      camera.fov = lerp(42, 37, bounce) - p * 2.5;
+      camera.fov = lerp(42, 37, bounce) - p * 2.2;
       camera.updateProjectionMatrix();
-      camera.position.set(0.15, lerp(2.85, 2.35, p), lerp(2.85, 2.25, p));
-      camera.lookAt(0, 0.65, -0.95);
+      camera.position.set(1.35, lerp(2.95, 2.55, p), lerp(1.55, 1.25, p));
+      camera.lookAt(-0.37, 0.78, -1.47);
       renderer.render(scene, camera);
       return;
     }
@@ -870,19 +872,20 @@ export function initNetherBedEngine({ canvas, timing, words }) {
         heroBed.visible = true;
         heroBed.scale.set(1, 1, 1);
         heroBed.position.set(0, 0, -0.9);
-        heroBed.rotation.set(0, 0, 0);
+        heroBed.rotation.set(0, 0.58, 0);
 
         const p = clamp((t - s03.start) / (wWhile - s03.start), 0, 1);
-        villagerNether.root.position.set(0, 0.68, -1.55);
-        villagerNether.root.rotation.set(Math.PI / 2, 0, Math.sin(p * Math.PI) * 0.14);
-        villagerNether.headPivot.rotation.set(-0.22, Math.sin(p * Math.PI) * 0.18, 0);
+        villagerNether.root.scale.setScalar(0.72);
+        villagerNether.root.position.set(0.575, 0.66, -0.02);
+        villagerNether.root.rotation.set(-Math.PI / 2, 0.58, Math.sin(p * Math.PI) * 0.10, "YXZ");
+        villagerNether.headPivot.rotation.set(0.18, Math.sin(p * Math.PI) * 0.18, 0);
         villagerNether.setExpression("snug_smile", { snotScale: 0 });
 
-        const ang = lerp(-0.55, 0.55, p);
-        camera.fov = 38;
+        const ang = lerp(-0.35, 0.55, p);
+        camera.fov = 39;
         camera.updateProjectionMatrix();
-        camera.position.set(Math.sin(ang) * 2.5, 2.2, -0.9 + Math.cos(ang) * 2.7);
-        camera.lookAt(0, 0.65, -1.05);
+        camera.position.set(0.85 + Math.sin(ang) * 1.45, 2.55, -1.25 + Math.cos(ang) * 2.65);
+        camera.lookAt(-0.37, 0.78, -1.47);
       } else {
         scene.background.setHex(0x3b134e);
         rimLight.color.setHex(0xc084fc);
@@ -907,10 +910,10 @@ export function initNetherBedEngine({ canvas, timing, words }) {
 
         const shake = applyShake(wWhile, t, 0.35, 0.16);
         const crash = easeOutCubic(clamp(dt / 0.28, 0, 1));
-        camera.fov = lerp(42, 33, crash) - p * 2.0;
+        camera.fov = lerp(45, 38, crash) - p * 2.0;
         camera.updateProjectionMatrix();
-        camera.position.set(shake.x, 1.45 + shake.y, lerp(3.8, 2.45, crash) - p * 0.18);
-        camera.lookAt(0, 1.38, -0.4);
+        camera.position.set(shake.x, 1.85 + shake.y, lerp(5.1, 3.85, crash) - p * 0.18);
+        camera.lookAt(0, 1.72, -0.4);
       }
       renderer.render(scene, camera);
       return;
@@ -937,7 +940,7 @@ export function initNetherBedEngine({ canvas, timing, words }) {
       bedBrows.visible = isMad;
 
       const pokeCycle = Math.sin(localT * 6.5);
-      steveNether.root.position.set(-1.15, 0, -0.35);
+      steveNether.root.position.set(-1.12, 0, -0.35);
       steveNether.root.rotation.set(0, 0.82, 0);
       steveNether.torsoPivot.rotation.set(0.22, 0, 0);
       steveNether.rightArmPivot.rotation.set(-1.32 - pokeCycle * 0.18, 0, -0.15);
@@ -948,14 +951,14 @@ export function initNetherBedEngine({ canvas, timing, words }) {
       });
 
       const growlHop = isMad ? Math.abs(Math.sin((t - wBedHate) * 14)) * 0.14 : 0;
-      heroBed.position.set(0.45, 0.55 + Math.sin(localT * 3) * 0.08 + growlHop, -0.85);
+      heroBed.position.set(0.55, 0.55 + Math.sin(localT * 3) * 0.08 + growlHop, -0.85);
       heroBed.rotation.set(isMad ? 0.14 : 0.04, -0.45, isMad ? Math.sin(t * 26) * 0.07 : 0);
       heroBed.scale.setScalar(isMad ? 1.08 : 1.0);
 
-      camera.fov = lerp(41, 37.5, p);
+      camera.fov = lerp(45, 41, p);
       camera.updateProjectionMatrix();
-      camera.position.set(lerp(-0.2, 0.08, p), 1.68, lerp(4.2, 3.65, p));
-      camera.lookAt(0.05, 0.98, -0.65);
+      camera.position.set(lerp(-0.25, 0.05, p), 1.95, lerp(5.45, 4.75, p));
+      camera.lookAt(-0.05, 1.35, -0.65);
       renderer.render(scene, camera);
       return;
     }
@@ -1067,15 +1070,15 @@ export function initNetherBedEngine({ canvas, timing, words }) {
       if (t < wErrorSwat) {
         errorPopup.position.set(0, 1.55, -0.4);
         errorPopup.rotation.set(0, 0, 0);
-        errorPopup.scale.setScalar(popP);
-        swatHand.position.set(3.2, 1.55, -0.2);
+        errorPopup.scale.setScalar(popP * 0.82);
+        swatHand.position.set(3.4, 1.55, -0.2);
         swatHand.rotation.set(0, 0, 0.2);
       } else {
         const dt = t - wErrorSwat;
         const flyP = easeOutCubic(clamp(dt / 0.45, 0, 1));
         errorPopup.position.set(lerp(0, -4.6, flyP), 1.55 + flyP * 0.85, -0.4);
         errorPopup.rotation.set(0, flyP * 1.1, flyP * 0.9);
-        errorPopup.scale.setScalar(1);
+        errorPopup.scale.setScalar(0.82);
 
         const swingP = clamp(dt / 0.24, 0, 1);
         swatHand.position.set(lerp(2.6, -0.4, swingP), 1.55, -0.15);
@@ -1083,9 +1086,9 @@ export function initNetherBedEngine({ canvas, timing, words }) {
       }
 
       const whip = t >= wErrorSwat ? easeOutCubic(clamp((t - wErrorSwat) / 0.33, 0, 1)) : 0;
-      camera.fov = lerp(41, 38.5, p);
+      camera.fov = lerp(44, 41, p);
       camera.updateProjectionMatrix();
-      camera.position.set(-whip * 0.65, 1.58, 4.1 - p * 0.25);
+      camera.position.set(-whip * 0.65, 1.58, 5.4 - p * 0.25);
       camera.lookAt(-whip * 0.95, 1.55, -0.4);
       renderer.render(scene, camera);
       return;
@@ -1109,42 +1112,47 @@ export function initNetherBedEngine({ canvas, timing, words }) {
       const localT = t - s08.start;
       const p = clamp(localT / (s08.end - s08.start), 0, 1);
 
-      // Mouth animates STRICTLY on quoted words w73..w77 ("Nah, blow them up instead.")
+      // Mouth animates STRICTLY across quoted line w73..w77 ("Nah, blow them up instead.")
       let mouthOpen = 0;
-      for (let wi = 73; wi <= 77; wi++) {
-        const w = words[wi];
-        if (w && t >= w.start && t <= w.end) {
-          const wp = (t - w.start) / Math.max(0.05, w.end - w.start);
-          mouthOpen = Math.sin(wp * Math.PI) * 0.95;
-          break;
+      const quoteStart = (words[73] && words[73].start) || 22.8448;
+      const quoteEnd = (words[77] && words[77].end) || 24.3542;
+      if (t >= quoteStart && t <= quoteEnd) {
+        mouthOpen = 0.28 + 0.68 * Math.abs(Math.sin((t - quoteStart) * 14.0));
+        for (let wi = 73; wi <= 77; wi++) {
+          const w = words[wi];
+          if (w && t >= w.start - 0.03 && t <= w.end + 0.03) {
+            const wp = clamp((t - w.start) / Math.max(0.05, w.end - w.start), 0, 1);
+            mouthOpen = Math.max(0.35, Math.sin(wp * Math.PI) * 0.98);
+            break;
+          }
         }
       }
       markusRig.setExpression("mischievous_smirk", { mouthOpen });
 
-      // Right arm raises then SMASHES big red detonator button at wBlowButton
+      // Right arm swings outward-sideways (z = -0.58) so it NEVER blocks Markus's face, then smashes button at wBlowButton
       const smashDt = t - wBlowButton;
       if (smashDt < -0.25) {
-        markusRig.rightArmPivot.rotation.set(-2.35, 0, -0.22);
+        markusRig.rightArmPivot.rotation.set(-1.65, 0, -0.58);
         btnCap.group.position.y = 1.48;
       } else if (smashDt < 0.08) {
         const sp = clamp((smashDt + 0.25) / 0.33, 0, 1);
-        markusRig.rightArmPivot.rotation.set(lerp(-2.35, -0.82, sp), 0, -0.15);
+        markusRig.rightArmPivot.rotation.set(lerp(-1.65, -0.88, sp), 0, lerp(-0.58, -0.35, sp));
         btnCap.group.position.y = lerp(1.48, 1.36, sp);
       } else {
-        markusRig.rightArmPivot.rotation.set(-0.82, 0, -0.15);
+        markusRig.rightArmPivot.rotation.set(-0.88, 0, -0.35);
         btnCap.group.position.y = 1.36;
       }
       markusRig.leftArmPivot.rotation.set(-0.45, 0, 0.28);
-      markusRig.torsoPivot.rotation.set(smashDt >= 0 ? 0.14 : -0.08, 0, 0);
-      markusRig.headPivot.rotation.set(0.04, 0.12, -0.06);
+      markusRig.torsoPivot.rotation.set(smashDt >= 0 ? 0.14 : -0.06, 0, 0);
+      markusRig.headPivot.rotation.set(0.04, 0.12, -0.04);
 
-      // 15 deg Dutch angle + slow push-in + smash micro-shake
+      // 15 deg Dutch angle + full fedora headroom + slow push-in + smash micro-shake
       const shake = applyShake(wBlowButton, t, 0.26, 0.14);
-      camera.up.set(Math.sin(-0.24), Math.cos(-0.24), 0);
-      camera.fov = lerp(41, 36.5, p);
+      camera.up.set(Math.sin(-0.22), Math.cos(-0.22), 0);
+      camera.fov = lerp(45, 41, p);
       camera.updateProjectionMatrix();
-      camera.position.set(0.18 + shake.x, 2.05 + shake.y, lerp(3.9, 3.35, p));
-      camera.lookAt(0.08, 1.55, -0.15);
+      camera.position.set(0.22 + shake.x, 2.28 + shake.y, lerp(5.15, 4.55, p));
+      camera.lookAt(0.06, 1.88, -0.18);
       renderer.render(scene, camera);
       return;
     }
@@ -1171,7 +1179,7 @@ export function initNetherBedEngine({ canvas, timing, words }) {
       const p = clamp(localT / (s09.end - s09.start), 0, 1);
 
       for (const eb of emberSpecs) {
-        const y = ((localT * eb.sp + eb.ph) % 3.6);
+        const y = (localT * eb.sp + eb.ph) % 3.6;
         eb.group.position.set(eb.sx + Math.sin(localT * 3 + eb.ph) * 0.18, y, eb.sz);
         eb.group.rotation.set(localT * 2, localT * 3, 0);
       }
@@ -1184,10 +1192,10 @@ export function initNetherBedEngine({ canvas, timing, words }) {
       steveNether.setExpression("sunglasses_hero", { mouthOpen: 0 });
 
       const glintZoom = easeInOutCubic(clamp((t - wFlipped) / 0.33, 0, 1));
-      camera.fov = lerp(42, 31, glintZoom);
+      camera.fov = lerp(45, 36, glintZoom);
       camera.updateProjectionMatrix();
-      camera.position.set(lerp(-0.45, 0.22, p), lerp(1.05, 1.55, glintZoom), lerp(3.6, 2.55, glintZoom));
-      camera.lookAt(0, lerp(1.32, 1.65, glintZoom), -0.45);
+      camera.position.set(lerp(-0.45, 0.18, p), lerp(1.35, 1.85, glintZoom), lerp(4.85, 3.65, glintZoom));
+      camera.lookAt(0, lerp(1.52, 1.85, glintZoom), -0.45);
       renderer.render(scene, camera);
       return;
     }
@@ -1210,13 +1218,14 @@ export function initNetherBedEngine({ canvas, timing, words }) {
       const p = clamp(localT / (s10.end - s10.start), 0, 1);
       const morphed = t >= wCheaper - 0.35;
 
+      craftGroup.position.set(-0.35, 0, 0);
+
       if (!morphed) {
         craftBed.visible = false;
         sadTnt.visible = true;
-        sadTnt.position.set(2.15, 0.45, 0.35);
-        sadTnt.scale.setScalar(1);
+        sadTnt.position.set(1.68, 0.45, 0.25);
+        sadTnt.scale.setScalar(0.88);
 
-        // 3 white wool cubes slam into row 1; 3 oak planks slam into row 2
         for (let i = 0; i < 3; i++) {
           const dropW = easeOutBack(clamp((localT - (0.35 + i * 0.28)) / 0.24, 0, 1));
           woolBlocks[i].visible = localT >= 0.35 + i * 0.28;
@@ -1233,19 +1242,19 @@ export function initNetherBedEngine({ canvas, timing, words }) {
         }
         const popB = easeOutBack(clamp((t - (wCheaper - 0.35)) / 0.35, 0, 1));
         craftBed.visible = true;
-        craftBed.scale.setScalar(1.38 * popB);
+        craftBed.scale.setScalar(1.25 * popB);
         craftBed.rotation.y = (t - (wCheaper - 0.35)) * 0.8;
 
         const shrinkP = clamp((t - wCheaper) / 0.55, 0, 1);
         sadTnt.visible = true;
-        sadTnt.position.set(lerp(2.15, 1.35, shrinkP), 0.35, lerp(0.35, 0.55, shrinkP));
-        sadTnt.scale.setScalar(lerp(1.0, 0.32, shrinkP));
+        sadTnt.position.set(lerp(1.68, 1.38, shrinkP), 0.38, lerp(0.25, 0.48, shrinkP));
+        sadTnt.scale.setScalar(lerp(0.88, 0.32, shrinkP));
       }
 
-      camera.fov = lerp(44, 38, p);
+      camera.fov = lerp(47, 42, p);
       camera.updateProjectionMatrix();
-      camera.position.set(0.25, lerp(4.85, 4.35, p), lerp(2.55, 2.25, p));
-      camera.lookAt(0.25, 0.45, -0.65);
+      camera.position.set(0.32, lerp(6.25, 5.55, p), lerp(3.45, 3.05, p));
+      camera.lookAt(0.22, 0.35, -0.65);
       renderer.render(scene, camera);
       return;
     }
@@ -1284,16 +1293,16 @@ export function initNetherBedEngine({ canvas, timing, words }) {
 
       dragonRig.root.visible = true;
       dragonRig.setSpiralEyes(false);
-      dragonRig.root.position.set(lerp(3.2, -1.6, p), 3.3 + Math.sin(localT * 4) * 0.35, -3.6);
+      dragonRig.root.position.set(lerp(2.4, -1.4, p), 2.55 + Math.sin(localT * 4) * 0.25, -2.9);
       dragonRig.root.rotation.set(0.22, -1.25, Math.sin(localT * 6) * 0.12);
-      dragonRig.root.scale.setScalar(0.82);
+      dragonRig.root.scale.setScalar(0.75);
       dragonRig.leftWingPivot.rotation.z = Math.sin(t * 10) * 0.48;
       dragonRig.rightWingPivot.rotation.z = -Math.sin(t * 10) * 0.48;
 
-      camera.fov = lerp(44, 39, p);
+      camera.fov = lerp(46, 42, p);
       camera.updateProjectionMatrix();
-      camera.position.set(sx * 0.55 - 0.5, 1.35, 4.4 - p * 0.4);
-      camera.lookAt(sx * 0.6, 1.15, -1.2);
+      camera.position.set(sx * 0.55 - 0.4, 1.75, 5.95 - p * 0.35);
+      camera.lookAt(sx * 0.55, 1.45, -1.2);
       renderer.render(scene, camera);
       return;
     }
@@ -1339,10 +1348,10 @@ export function initNetherBedEngine({ canvas, timing, words }) {
       dragonRig.leftWingPivot.rotation.z = Math.sin(t * 10) * 0.45;
       dragonRig.rightWingPivot.rotation.z = -Math.sin(t * 10) * 0.45;
 
-      camera.fov = lerp(44, 38, p);
+      camera.fov = lerp(46, 42, p);
       camera.updateProjectionMatrix();
-      camera.position.set(lerp(-0.4, 0.15, p), lerp(1.55, 1.32, p), lerp(4.8, 3.8, p));
-      camera.lookAt(0.1, 1.05, -0.9);
+      camera.position.set(lerp(-0.4, 0.1, p), lerp(1.85, 1.65, p), lerp(5.75, 4.75, p));
+      camera.lookAt(0.05, 1.25, -0.9);
     } else if (!snapPillow) {
       const dt = t - wDefeated;
       endBed.visible = false;
@@ -1363,10 +1372,10 @@ export function initNetherBedEngine({ canvas, timing, words }) {
       dragonRig.root.scale.setScalar(lerp(0.85, 0.25, launchP));
 
       const shake = applyShake(wDefeated, t, 0.35, 0.28);
-      camera.fov = 40;
+      camera.fov = 44;
       camera.updateProjectionMatrix();
-      camera.position.set(shake.x, 1.55 + shake.y, 4.3);
-      camera.lookAt(0.2, 1.25, -1.0);
+      camera.position.set(shake.x, 1.85 + shake.y, 5.25);
+      camera.lookAt(0.2, 1.45, -1.0);
     } else {
       const dtP = t - (wMattress - 0.18);
       endExplosion.update(-1);
@@ -1374,9 +1383,9 @@ export function initNetherBedEngine({ canvas, timing, words }) {
 
       dragonRig.root.visible = true;
       dragonRig.setSpiralEyes(true);
-      dragonRig.root.position.set(1.65, 3.65 + dtP * 1.1, -6.5);
+      dragonRig.root.position.set(1.45, 3.35 + dtP * 0.9, -6.2);
       dragonRig.root.rotation.set(dtP * 6, dtP * 7, 0);
-      dragonRig.root.scale.setScalar(0.18);
+      dragonRig.root.scale.setScalar(0.20);
 
       steveEnd.root.visible = true;
       steveEnd.root.position.set(0, 0, -0.5);
@@ -1391,16 +1400,16 @@ export function initNetherBedEngine({ canvas, timing, words }) {
       fallingPillow.group.visible = true;
       fallingPillow.group.position.set(
         Math.sin(fallP * Math.PI * 2) * 0.16 * (1 - fallP),
-        lerp(3.85, 2.92, easeInOutCubic(fallP)) - landBounce * 0.08,
+        lerp(3.95, 3.12, easeInOutCubic(fallP)) - landBounce * 0.08,
         -0.5
       );
       fallingPillow.group.rotation.set(0, 0.12, Math.sin(fallP * Math.PI * 2) * 0.14 * (1 - fallP));
       fallingPillow.group.scale.set(1 + landBounce * 0.18, 1 - landBounce * 0.22, 1 + landBounce * 0.14);
 
-      camera.fov = 38 - clamp(dtP, 0, 1) * 2.2;
+      camera.fov = 44 - clamp(dtP, 0, 1) * 2.0;
       camera.updateProjectionMatrix();
-      camera.position.set(0, 1.85, 3.65 - clamp(dtP, 0, 1) * 0.25);
-      camera.lookAt(0, 1.72, -0.5);
+      camera.position.set(0, 2.05, 5.55 - clamp(dtP, 0, 1) * 0.25);
+      camera.lookAt(0, 1.92, -0.5);
     }
 
     renderer.render(scene, camera);
