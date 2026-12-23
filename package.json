@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "hyperframes": "0.9.104"
+    "hyperframes": "0.9.104",
+    "three": "^0.172.0"
   }
 }

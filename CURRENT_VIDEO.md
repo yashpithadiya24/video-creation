@@ -4,61 +4,62 @@
 > For every new episode, only this file is edited. Do NOT put YouTube titles, descriptions, or hashtags in this file (those stay in chat only).
 
 ## 1. Episode Metadata
-- **Slug (`<name>`):** `enderman-reversed-voice`
+- **Slug (`<name>`):** `nether-bed-explosion-secret`
 - **Target Duration:** `40s` (Range: `30–45s`, 4 × 10s clips)
-- **Format:** `9:16` (`1080x1920`, `30 fps`, HyperFrames `0.9.104`)
-- **Theme / World Palette:** `ancient_city` (night navy/dark slate) + `#A855F7` neon Enderman purple accent (from `style/tokens.json`)
+- **Format:** `9:16` (`1080x1920`, `30 fps`, HyperFrames `0.9.104` + local Three.js WebGL layer)
+- **Theme / World Palette:** `creeper_neon` (fiery Nether crimson `#8B2328` + lava orange `#FF7A00` + bed red `#E10600`) with `#2DD4BF` / `#FFF1D0` contrast accents (from `style/tokens.json`)
+- **Character Engine:** `threejs_cel_voxel_rig` (3D cel-shaded inked voxel rigs + 2D `CanvasTexture` faces from `style/characters.json`)
 - **Voice Override:** Default (`en-US-AndrewNeural`, rate `+6%`, energetic storytelling)
-- **Music Mood:** Sneaky eerie-comedic mystery beat building to playful chaotic climax (`-14.1 LUFS` mix target)
+- **Music Mood:** Punchy mischievous orchestral-adventure groove that cuts dead on the Villager gag and swells into the dragon-bomb finale (`-14.1 LUFS` mix target)
 - **Caption Mode:** `ref_clean_white` (1–3 words, 4% height, 65% Y, zero big headlines — or `none` for text-free render)
 - **Ending Mode:** `punchline_hard_cut` (hard cut on final comedic sting)
 
-## 2. Active Cast (Locked IDs from `style/characters.json` + 2 Episode Additions)
-- `steve` — Flat 2D square-headed player in cyan tunic (existing in `style/characters.json`)
-- `c418` *(add to `style/characters.json`)* — Flat 2D square-headed sound designer wearing oversized studio headphones + dark hoodie
-- `enderman` *(add to `style/characters.json`)* — Tall skinny pitch-black 2D voxel character with thick `#1A1A1A` ink outline, glowing neon-purple dot eyes, long stick arms holding a grass block
+## 2. Active Cast (All Pre-Locked in `style/characters.json`)
+- `steve` — Cel-shaded voxel player rig in cyan tunic
+- `villager` — Cel-shaded voxel villager rig with oversized nose, unibrow, and brown robe
+- `markus` — Cel-shaded voxel dev rig wearing black fedora
 
 ## 3. Clean Read-Through Script (For `videos/<name>/script.txt` & Edge TTS)
 <!-- Exact spoken text. Numbers spelled out. No brackets, bolding, or stage directions. -->
 
-You know that terrifying alien screech Minecraft Endermen make in the dark? They're actually just saying hello. Back in two thousand eleven, Minecraft's sound designer needed creepy voices fast.
+Touch a Minecraft bed in the Nether, and it explodes harder than TNT. Wait, unless you're this guy. Villagers sleep like babies in the exact same bed while you get deleted.
 
-Instead of buying horror synths, he just grabbed his mic and casually whispered, "Hey, what's up?" Then he slowed the recording down, dropped the pitch, and flipped it completely backward.
+Why does a wooden mattress hate you specifically? Beds skip night and set Overworld spawn. The Nether has no sun and no night, so Mojang had to stop you.
 
-Instantly, a friendly greeting turned into nightmare fuel. Players spent the next fifteen years sprinting away in pure panic, while the Enderman was literally just holding a dirt block trying to say hi.
+A boring game shows a polite error box. Mojang just laughed and said, "Nah, blow them up instead." It was meant to punish you, until players flipped the script.
 
-You see, Endermen aren't cursed void monsters at all. They're awkward, socially anxious giants saying "What's up?" in reverse, and attacking you because you stared straight into their eyes without saying hi back.
+You see, a bed costs three wool and three planks, way cheaper than TNT. So speedrunners turned Mojang's trap into a weapon. Today, the mighty Ender Dragon gets defeated, by a mattress.
 
 ## 4. Beat-by-Beat Scene Blueprint (4 Clips × 10s, Cuts Every 1.5–3s)
 
-### CLIP 1 (0:00–0:10) — Contradiction Hook & Setup
-| Shot | Time | Words Covered | Action & Character Expression | 3D Minecraft World & Camera | Cartoon VFX & SFX |
+### CLIP 1 (0:00–0:10) — Explosive Hook + Re-Hook #1 (Villager Twist)
+| Shot | Time | Words Covered | Action & Character Expression (3D Cel Rig) | 3D Minecraft World & Camera (Three.js) | Cartoon VFX & SFX |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | 0.0–3.0s | "You know that terrifying alien screech Minecraft Endermen make in the dark?" | `enderman` peeks from behind a dark oak tree on frame 0 (no fade-in); jaw drops wide with glowing purple soundwaves. | Moody moonlit 3D voxel forest with purple particle bloom; fast `0.35s` whip-zoom at `0.65s` into glowing purple eyes. | Distorted Enderman warble + sub-bass boom. |
-| 2 | 3.0–6.0s | "They're actually just saying hello." | Enderman's scary jaw snaps shut into an awkward tiny smile; it politely raises one long stick hand to wave. | Lighting flips warm cheerful moonlight; quick bounce-zoom out. | Record scratch + cute cartoon *ding* + cheerful chime. |
-| 3 | 6.0–10.0s | "Back in two thousand eleven, Minecraft's sound designer needed creepy voices fast." | `c418` (oversized studio headphones) sits at a chunky voxel desk tapping his chin beside a blank glowing soundboard. | Cozy warm lamp-lit 3D voxel studio, soft DOF blur on shelves; steady dolly-in (`1.00->1.06`). | Ticking clock + sneaky rhythmic bassline kicks in. |
+| 1 | 0.0–3.0s | "Touch a Minecraft bed in the Nether, and it explodes harder than TNT." | `steve` casually taps a cozy red voxel bed on frame 0 (no fade-in); bed flashes bright white and swells like a balloon before blasting `steve` backward. | Glowing 3D Nether cave with warm lava rim light + soft shadows; fast `0.35s` whip-zoom at `0.625s` onto the swelling red bed + `0.35s` impact shake. | Crisp bed click → fuse zip → punchy TNT *BOOM*! |
+| 2 | 3.0–5.5s | "Wait, unless you're this guy." | Hard cut to `villager` lying completely unbothered in the EXACT same red bed, eyes closed, snoring peacefully with a cartoon snot bubble expanding. | Calm centered medium shot over the bed while molten lava bubbles peacefully behind; gentle bounce-zoom in. | Record scratch → music cuts dead → comical *hrmm-snore*. |
+| 3 | 5.5–10.0s | "Villagers sleep like babies in the exact same bed while you get deleted." | Split-beat reaction: `villager` rolls over smiling snugly; quick cut to soot-covered `steve` staring in **rage-purple** disbelief with steam shooting from his ears. | Smooth orbit around sleeping `villager`, then hard cut crash-zoom onto steaming `steve`. | Soft lullaby chime → steam whistle + bass drop. |
 
-### CLIP 2 (0:10–0:20) — The Trick & Escalation
-| Shot | Time | Words Covered | Action & Character Expression | 3D Minecraft World & Camera | Cartoon VFX & SFX |
+### CLIP 2 (0:10–0:20) — Re-Hook #2 (Curiosity) & The Design Problem
+| Shot | Time | Words Covered | Action & Character Expression (3D Cel Rig) | 3D Minecraft World & Camera (Three.js) | Cartoon VFX & SFX |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 4 | 10.0–13.5s | "Instead of buying horror synths, he just grabbed his mic and casually whispered, 'Hey, what's up?'" | `c418` leans deadpan into a blocky condenser mic; **mouth animates ONLY on "Hey, what's up?"** (cute wave-hand icon floats out). | Medium close-up at slight 12° angle, warm rim light on headphones; slow push-in. | Soft mic click + casual room tone. |
-| 5 | 13.5–17.0s | "Then he slowed the recording down, dropped the pitch," | `c418` yanks a giant cartoon lever labeled with a down-arrow icon; glowing blue waveform stretches wide and sinks low. | Extreme close-up on lever + floating 3D waveform hologram; snappy camera drop tracking the waveform. | Heavy mechanical crank + pitch-down slide whistle. |
-| 6 | 17.0–20.0s | "and flipped it completely backward." | He spins a cartoon rewind crank; the waveform flips 180°, turns jagged neon-purple, and rattles his coffee mug off the desk. | Fast `0.33s` whip-zoom into the glowing purple waveform + `0.35s` screen shake. | Tape-rewind zip + eerie reversed Enderman screech. |
+| 4 | 10.0–13.0s | "Why does a wooden mattress hate you specifically?" | `steve` pokes a floating red voxel bed suspiciously with a stick; the bed sprouts angry cartoon eyebrows and growls. | Dark dramatic spotlight on the floating 3D bed; slow 3D dolly-in (`1.00->1.06`). | Curious pluck bassline kicks in + low comic growl. |
+| 5 | 13.0–16.5s | "Beds skip night and set Overworld spawn." | Sunny Overworld diorama: blocky yellow moon rockets across the sky into a bright golden sun while a glowing spawn-pin icon drops onto a bed. | Sweeping wide 3D Overworld plains shot with golden sunlight bloom; fast camera pan following the sun. | Whoosh + cheerful morning rooster/ding chime. |
+| 6 | 16.5–20.0s | "The Nether has no sun and no night, so Mojang had to stop you." | Camera whips underground into the endless crimson Nether ceiling; a spinning 3D Minecraft clock goes haywire and pops sparks. | Fast `0.33s` whip-pan down into red Nether bedrock sky; tight zoom on the spinning clock. | Crazy clock-tick rattle + electric zap. |
 
-### CLIP 3 (0:20–0:30) — The Twist & Comedy Contrast
-| Shot | Time | Words Covered | Action & Character Expression | 3D Minecraft World & Camera | Cartoon VFX & SFX |
+### CLIP 3 (0:20–0:30) — Comedy Contrast + Quoted Line + Re-Hook #3
+| Shot | Time | Words Covered | Action & Character Expression (3D Cel Rig) | 3D Minecraft World & Camera (Three.js) | Cartoon VFX & SFX |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 7 | 20.0–23.0s | "Instantly, a friendly greeting turned into nightmare fuel." | The purple soundwave morphs into floating Enderman particles drifting into a dark 3D Minecraft night sky. | Sweeping low-angle pan up into starry voxel sky; neon-purple volumetric bloom. | Deep eerie swell + shimmering teleport zap. |
-| 8 | 23.0–26.5s | "Players spent the next fifteen years sprinting away in pure panic," | `steve` (cyan tunic) sprints toward camera screaming silently with sweat drops flying and legs spinning like cartoon wheels. | Low tracking shot racing backward in front of `steve` through a torch-lit voxel forest. | Fast cartoon running patter + frantic swoosh. |
-| 9 | 26.5–30.0s | "while the Enderman was literally just holding a dirt block trying to say hi." | Hard cut to `enderman` standing alone holding a tiny grass block like a gift, awkward blinking dot eyes and a single sweat drop. | Wide lonely shot under moonlight; slow zoom-in on the sad grass block. | Music cuts to awkward solo ukulele/cricket chirp. |
+| 7 | 20.0–23.0s | "A boring game shows a polite error box." | A sterile grey floating UI popup with a tiny red `X` icon (no readable words) politely boops onto screen and gets swatted away by a cartoon hand. | Flat dim studio backdrop; crisp straight-on framing until the swat whip-pans it offscreen. | Polite dull *boop* → crisp paper-swat *WHOOSH*. |
+| 8 | 23.0–26.5s | "Mojang just laughed and said, 'Nah, blow them up instead.'" | `markus` (black fedora) leans back at his voxel desk with a mischievous smirk, smashing a giant red detonator button; **mouth animates ONLY on "Nah, blow them up instead."** | Cozy warm desk-lamp 3D studio, 15° Dutch angle, rim light on fedora; slow push-in. | Mischievous chime + heavy red button *CLACK*. |
+| 9 | 26.5–30.0s | "It was meant to punish you, until players flipped the script." | `steve` drops into frame wearing cartoon sunglasses, holding two red voxel beds like rocket launchers with glowing embers behind him. | Dramatic low-angle hero orbit around `steve`; fast `0.33s` zoom-in on sunglasses glint. | Sunglasses *SHING* + energetic trap/action beat drops. |
 
-### CLIP 4 (0:30–0:40) — "You See..." Reveal + Sting
-| Shot | Time | Words Covered | Action & Character Expression | 3D Minecraft World & Camera | Cartoon VFX & SFX |
+### CLIP 4 (0:30–0:40) — "You See..." Payoff + Ironic Sting
+| Shot | Time | Words Covered | Action & Character Expression (3D Cel Rig) | 3D Minecraft World & Camera (Three.js) | Cartoon VFX & SFX |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 10 | 30.0–33.5s | "You see, Endermen aren't cursed void monsters at all." | Side-by-side POV: `enderman` nervously adjusts its grass block and opens its mouth as tiny purple music notes float out. | Warm-purple lit 3D plains clearing; smooth orbit around `enderman`. | Playful detective bass groove returns. |
-| 11 | 33.5–37.0s | "They're awkward, socially anxious giants saying 'What's up?' in reverse," | Extreme close-up of `steve` freezing deadpan and staring straight into `enderman`'s eyes without blinking or waving back. | Tense shot/reverse-shot crash-zoom between `steve`'s blank eyes and `enderman`'s glowing purple eyes. | Rising western-standoff whistle + heartbeat. |
-| 12 | 37.0–40.0s | "and attacking you because you stared straight into their eyes without saying hi back." | `enderman`'s head flashes **rage-purple** with cartoon steam shooting out its ears, teleports instantly in front of `steve`, and **WHACK**—`steve` rockets into the sky. Hard cut to black. | `0.35s` heavy screen shake + radial speed lines on teleport slap; hard cut on "back." | Teleport *VWOOP* + steam whistle + cartoon slap *POW*! |
+| 10 | 30.0–34.0s | "You see, a bed costs three wool and three planks, way cheaper than TNT." | Top-down 3D crafting table: 3 white wool cubes and 3 oak planks slam down in sync, morphing into a gleaming glowing red bed while a sad expensive TNT block shrinks in the corner. | Overhead 3D diorama push-in (`1.00->1.06`) with crisp block shadows. | Six rapid wood/wool *thunks* + cash-register *ka-ching*. |
+| 11 | 34.0–37.0s | "So speedrunners turned Mojang's trap into a weapon." | `steve` sprints across End-stone pillars placing a row of red beds in rapid motion, grinning wildly as a giant dark blocky dragon swoops down above. | Dynamic low tracking shot racing past obsidian towers; eerie purple End-sky glow. | Rapid block-place clicks + dragon roar riser. |
+| 12 | 37.0–40.0s | "Today, the mighty Ender Dragon gets defeated, by a mattress." | `steve` taps the last red bed—**MEGA CARTOON EXPLOSION!** A tiny spiral-eyed dragon silhouette rockets into the stars while one fluffy white voxel pillow floats gently down onto `steve`'s head. Hard cut to black. | `0.35s` heavy screen shake + HTML radial speed lines on blast, snap-cut to falling pillow; instant hard cut on "mattress." | Massive bass explosion + tiny comic *poof* on pillow landing. |
 
 ## 5. Claims to Fact-Check (`sources.md`)
-1. Minecraft's Enderman sound effects were created by composer/sound designer Daniel Rosenfeld (C418) using recorded English phrases such as "hello," "hi," and "what's up," pitched down and played in reverse.
-2. Endermen were added to Minecraft in 2011 (Beta 1.8) and become hostile when a player makes direct eye contact.
+1. Attempting to sleep in a bed in the Nether or the End triggers an explosion stronger than TNT (explosion power 5 vs. TNT's 4) and ignites nearby blocks, whereas villagers can sleep safely in Nether/End beds without triggering an explosion.
+2. Beds are crafted from 3 wool and 3 wooden planks and are widely used by Minecraft speedrunners as a cheap high-damage explosive weapon against the Ender Dragon.

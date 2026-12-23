@@ -23,10 +23,17 @@ run_checks() {
   python3 scripts/sync_video_data.py "$VIDEO_NAME"
 
   echo ""
-  echo "=== 2. Ensure HyperFrames, FFmpeg, and browser ==="
-  if [ ! -x "$HF" ]; then
-    echo "Installing npm dependencies (hyperframes)..."
+  echo "=== 2. Ensure HyperFrames, Three.js, FFmpeg, and browser ==="
+  if [ ! -x "$HF" ] || [ ! -f "node_modules/three/build/three.module.min.js" ]; then
+    echo "Installing npm dependencies (hyperframes + three)..."
     npm install
+  fi
+  if [ -f "node_modules/three/build/three.module.min.js" ]; then
+    mkdir -p "${VIDEO_DIR}/assets/lib/three" "shared/three/vendor"
+    cp node_modules/three/build/three.module.min.js "${VIDEO_DIR}/assets/lib/three/"
+    cp node_modules/three/build/three.core.min.js "${VIDEO_DIR}/assets/lib/three/"
+    cp node_modules/three/build/three.module.min.js "shared/three/vendor/"
+    cp node_modules/three/build/three.core.min.js "shared/three/vendor/"
   fi
 
   if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then

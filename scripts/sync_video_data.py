@@ -15,6 +15,13 @@ def sync_files(video_dir: Path, data_dir: Path) -> dict:
     (video_dir / "assets").mkdir(parents=True, exist_ok=True)
     (video_dir / "data").mkdir(parents=True, exist_ok=True)
 
+    shared_three = ROOT / "shared" / "three"
+    if shared_three.exists():
+        three_out = video_dir / "assets" / "three"
+        three_out.mkdir(parents=True, exist_ok=True)
+        for js_file in shared_three.glob("*.js"):
+            shutil.copy2(js_file, three_out / js_file.name)
+
     shutil.copy2(data_dir / "timing.json", video_dir / "data" / "timing.json")
     shutil.copy2(data_dir / "timing.js", video_dir / "data" / "timing.js")
     shutil.copy2(data_dir / "words.json", video_dir / "data" / "words.json")

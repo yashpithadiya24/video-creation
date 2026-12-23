@@ -15,7 +15,7 @@ import edge_tts
 
 # Easy-to-change voice settings (one steady speed across the whole script).
 VOICE = os.environ.get("VOICE", "en-US-AndrewNeural")
-RATE = os.environ.get("RATE", "+0%")
+RATE = os.environ.get("RATE", "+6%")
 
 MAX_FIRST_WORD_START = 0.25
 TARGET_FIRST_WORD_START = 0.08

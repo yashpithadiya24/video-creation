@@ -939,6 +939,185 @@ def make_enderman_bgm(timing_path: Path) -> list[float]:
     return out
 
 
+def make_villager_snore() -> list[float]:
+    dur = 0.72
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(701)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        # Nasal Villager "hrmm" snore + rising bubble pop
+        f = 135.0 + 18.0 * math.sin(2.0 * math.pi * 16.0 * t)
+        hum = (
+            math.sin(2.0 * math.pi * f * t) * 0.55
+            + math.sin(2.0 * math.pi * (f * 2.0) * t) * 0.28
+            + rng.uniform(-0.15, 0.15)
+        ) * _envelope(t, 0.04, 0.28, 0.56)
+        pop = 0.0
+        if t >= 0.54:
+            dt = t - 0.54
+            pop = math.sin(2.0 * math.pi * (420.0 + 380.0 * (dt / 0.16)) * dt) * _envelope(dt, 0.004, 0.05, 0.18) * 0.45
+        out.append(hum + pop)
+    return out
+
+
+def make_comic_growl() -> list[float]:
+    dur = 0.48
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(702)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        f = 88.0 + 16.0 * math.sin(2.0 * math.pi * 22.0 * t)
+        sig = math.sin(2.0 * math.pi * f * t) * 0.65 + math.sin(2.0 * math.pi * f * 2.0 * t) * 0.25 + rng.uniform(-0.15, 0.15)
+        out.append(sig * _envelope(t, 0.02, 0.22, dur))
+    return out
+
+
+def make_sunglasses_shing() -> list[float]:
+    dur = 0.36
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        sig = (
+            math.sin(2.0 * math.pi * 1760.0 * t) * 0.45
+            + math.sin(2.0 * math.pi * 2637.0 * t) * 0.35
+            + math.sin(2.0 * math.pi * 3520.0 * t) * 0.25
+        ) * _envelope(t, 0.002, 0.14, dur)
+        out.append(sig)
+    return out
+
+
+def make_kaching() -> list[float]:
+    dur = 0.42
+    n = int(SAMPLE_RATE * dur)
+    out = [0.0] * n
+    for st, freq in [(0.0, 1318.5), (0.09, 1975.5)]:
+        for i in range(int(st * SAMPLE_RATE), n):
+            dt = (i / SAMPLE_RATE) - st
+            sig = (math.sin(2.0 * math.pi * freq * dt) * 0.65 + math.sin(2.0 * math.pi * freq * 2.0 * dt) * 0.25) * _envelope(dt, 0.002, 0.12, dur - st)
+            out[i] += sig
+    return out
+
+
+def make_dragon_roar() -> list[float]:
+    dur = 0.88
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(703)
+    lp = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        p = t / dur
+        lp = 0.52 * lp + 0.48 * rng.uniform(-1.0, 1.0)
+        f = 190.0 - 95.0 * p + 18.0 * math.sin(2.0 * math.pi * 28.0 * t)
+        growl = math.sin(2.0 * math.pi * f * t) * 0.55 + lp * 0.55
+        out.append(growl * _envelope(t, 0.05, 0.42, dur))
+    return out
+
+
+def make_pillow_poof() -> list[float]:
+    dur = 0.24
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(704)
+    lp = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        lp = 0.72 * lp + 0.28 * rng.uniform(-1.0, 1.0)
+        thump = math.sin(2.0 * math.pi * (210.0 * math.exp(-t * 14.0) + 90.0) * t) * _envelope(t, 0.003, 0.06, dur) * 0.65
+        air = lp * _envelope(t, 0.004, 0.08, dur) * 0.45
+        out.append(thump + air)
+    return out
+
+
+def make_nether_bed_bgm(timing_path: Path) -> list[float]:
+    """Mischievous orchestral-adventure groove that cuts dead on Shot 2 Villager gag and swells into Shot 12."""
+    timing = json.loads(timing_path.read_text(encoding="utf-8"))
+    total_dur = float(timing["totalDuration"])
+    scenes = timing.get("scenes", [])
+    n = int(BGM_SAMPLE_RATE * total_dur)
+    out = [0.0] * n
+
+    def scene_at(t: float) -> str:
+        for sc in scenes:
+            if float(sc["start"]) <= t < float(sc["end"]):
+                return sc["id"]
+        return scenes[-1]["id"] if scenes else "s01_hook_explode"
+
+    beat_dur = 0.46  # ~130 BPM punchy groove
+    riff = [196.00, 233.08, 293.66, 261.63]
+    bass_notes = [98.00, 98.00, 116.54, 130.81]
+
+    for i in range(n):
+        t = i / BGM_SAMPLE_RATE
+        sid = scene_at(t)
+        beat_idx = int(t / beat_dur)
+        beat_t = t - beat_idx * beat_dur
+        sub_idx = int(t / (beat_dur * 0.5))
+        sub_t = t - sub_idx * (beat_dur * 0.5)
+
+        val = 0.0
+        if sid == "s02_villager_sleep":
+            # Dead-cut comedic silence on Villager sleeping gag
+            val = 0.0
+        elif sid == "s03_rage_disbelief":
+            # Soft lullaby chime then tension sub
+            note = riff[sub_idx % len(riff)] * 2.0
+            val = math.sin(2.0 * math.pi * note * t) * math.exp(-sub_t * 10.0) * 0.20
+        elif sid in ("s09_flipped_script", "s10_crafting_math", "s11_dragon_trap", "s12_dragon_mattress"):
+            # Swelling energetic action adventure finale
+            if t < total_dur - 0.35:
+                kick = math.sin(2.0 * math.pi * (125.0 * math.exp(-beat_t * 18.0) + 48.0) * beat_t) * math.exp(-beat_t * 10.0) * 0.38
+                note = riff[sub_idx % len(riff)]
+                lead = (math.sin(2.0 * math.pi * note * t) + 0.25 * math.sin(4.0 * math.pi * note * t)) * math.exp(-sub_t * 10.0) * 0.28
+                bass = math.sin(2.0 * math.pi * bass_notes[beat_idx % len(bass_notes)] * t) * 0.22
+                val = kick + lead + bass
+        else:
+            # Mischievous rhythmic pizzicato + bassline
+            note = riff[sub_idx % len(riff)]
+            bass = math.sin(2.0 * math.pi * bass_notes[beat_idx % len(bass_notes)] * t) * math.exp(-beat_t * 8.5) * 0.32
+            pluck = math.sin(2.0 * math.pi * note * t) * math.exp(-sub_t * 14.0) * 0.22
+            val = bass + pluck
+
+        env = 1.0
+        if t < 0.03:
+            env *= t / 0.03
+        elif t > total_dur - 0.20:
+            env *= max(0.0, (total_dur - t) / 0.20)
+        out[i] = val * env
+
+    return out
+
+
+NETHER_BED_GENERATORS = {
+    **BASE_GENERATORS,
+    "bed_click.wav": (make_block_click, 0.58),
+    "fuse_zip.wav": (lambda: make_creeper_hiss(0.75), 0.56),
+    "tnt_boom.wav": (make_mega_explosion, 0.84),
+    "record_scratch.wav": (make_record_scratch, 0.64),
+    "villager_snore.wav": (make_villager_snore, 0.64),
+    "lullaby_chime.wav": (make_chime_swell, 0.56),
+    "steam_whistle.wav": (make_steam_whistle, 0.62),
+    "sub_boom.wav": (make_dark_drop, 0.74),
+    "comic_growl.wav": (make_comic_growl, 0.58),
+    "morning_chime.wav": (make_chime_swell, 0.56),
+    "clock_rattle.wav": (lambda: make_tick(1420.0, 0.14, 705), 0.54),
+    "electric_zap.wav": (make_rift_tear, 0.64),
+    "polite_boop.wav": (make_bonk_pop, 0.56),
+    "swat_whoosh.wav": (lambda: make_whoosh(0.24, 706, 0.52), 0.60),
+    "button_clack.wav": (make_key_thunk, 0.66),
+    "sunglasses_shing.wav": (make_sunglasses_shing, 0.62),
+    "craft_thunk.wav": (make_key_clack, 0.58),
+    "kaching.wav": (make_kaching, 0.62),
+    "dragon_roar.wav": (make_dragon_roar, 0.68),
+    "mega_explosion.wav": (make_mega_explosion, 0.86),
+    "pillow_poof.wav": (make_pillow_poof, 0.62),
+    "whoosh_whip.wav": (lambda: make_whoosh(0.22, 707, 0.54), 0.58),
+}
+
+
 ENDERMAN_GENERATORS = {
     **BASE_GENERATORS,
     "enderman_screech_rev.wav": (make_enderman_screech_rev, 0.72),
@@ -976,6 +1155,8 @@ def main() -> None:
         gens = MCCA_GENERATORS
     elif args.name == "enderman-reversed-voice":
         gens = ENDERMAN_GENERATORS
+    elif args.name == "nether-bed-explosion-secret":
+        gens = NETHER_BED_GENERATORS
     else:
         gens = BASE_GENERATORS
 
@@ -1017,6 +1198,18 @@ def main() -> None:
                 "bgm_enderman.wav",
                 make_enderman_bgm(timing_path),
                 target_peak=0.40,
+                sample_rate=BGM_SAMPLE_RATE,
+            )
+            created.append(bgm_path)
+            print(f"Created {bgm_path} ({bgm_path.stat().st_size} bytes)")
+    elif args.name == "nether-bed-explosion-secret":
+        timing_path = ROOT / "videos" / args.name / "data" / "timing.json"
+        if timing_path.exists():
+            bgm_path = _write_wav(
+                out_dir,
+                "bgm_nether_bed.wav",
+                make_nether_bed_bgm(timing_path),
+                target_peak=0.42,
                 sample_rate=BGM_SAMPLE_RATE,
             )
             created.append(bgm_path)

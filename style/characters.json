@@ -1,30 +1,82 @@
 {
   "meta": {
-    "rule": "Reuse these exact character specs across every shot and episode to prevent face/body drift.",
-    "outlineColor": "#1A1A1A",
-    "outlineWidthPx1080p": 5,
-    "mouthRule": "Static closed/expression line unless speaking a quoted line in CURRENT_VIDEO.md."
+    "engine": "threejs_cel_voxel_rig",
+    "rule": "Build all actors via shared/three/VoxelRigFactory.js + FaceCanvas.js. Never hand-draw character SVGs per scene.",
+    "inkOutlineColor": "#1A1A1A",
+    "inkOutlineScale": 1.06,
+    "mouthRule": "Static unless speaking a quoted line in CURRENT_VIDEO.md."
   },
   "cast": {
+    "steve": {
+      "role": "Survival Player Protagonist",
+      "proportions": {
+        "head": [
+          0.95,
+          0.95,
+          0.95
+        ],
+        "torso": [
+          0.75,
+          0.95,
+          0.42
+        ],
+        "arm": [
+          0.24,
+          0.85,
+          0.24
+        ],
+        "leg": [
+          0.28,
+          0.85,
+          0.28
+        ]
+      },
+      "colors": {
+        "face": "#F5F5F5",
+        "hair": "#3B2618",
+        "torso": "#18A8B8",
+        "legs": "#2B3A67"
+      },
+      "signatureAccessory": "square_hair_cap_and_cyan_tunic",
+      "expressions": [
+        "proud_builder",
+        "deadpan",
+        "confused_blink",
+        "rage_purple_steam",
+        "soot_covered"
+      ]
+    },
     "markus": {
       "role": "Minecraft Creator / Dev",
-      "head": {
-        "shape": "rounded_square",
-        "fill": "#F5F5F5",
-        "scale": 1.35
+      "proportions": {
+        "head": [
+          0.98,
+          0.98,
+          0.98
+        ],
+        "torso": [
+          0.8,
+          0.92,
+          0.46
+        ],
+        "arm": [
+          0.24,
+          0.82,
+          0.24
+        ],
+        "leg": [
+          0.28,
+          0.82,
+          0.28
+        ]
       },
-      "torso": {
-        "shape": "compact_bean_block",
-        "fill": "#2E3440"
+      "colors": {
+        "face": "#F5F5F5",
+        "torso": "#2E3440",
+        "legs": "#1F242D",
+        "accessory": "#111111"
       },
-      "limbs": "thin_dark_stick_voxel",
-      "signatureItem": "black_fedora_hat_with_grey_band",
-      "faceFeatures": [
-        "dot_eyes",
-        "thick_expressive_eyebrows",
-        "subtle_goatee_dash",
-        "tired_eyebag_lines"
-      ],
+      "signatureAccessory": "black_voxel_fedora_with_grey_band",
       "expressions": [
         "deadpan",
         "focused_squint",
@@ -32,48 +84,107 @@
         "mischievous_smirk"
       ]
     },
-    "steve": {
-      "role": "Survival Player Protagonist",
-      "head": {
-        "shape": "rounded_square",
-        "fill": "#F5F5F5",
-        "scale": 1.3
+    "c418": {
+      "role": "Minecraft Sound Designer",
+      "proportions": {
+        "head": [
+          0.95,
+          0.95,
+          0.95
+        ],
+        "torso": [
+          0.76,
+          0.94,
+          0.44
+        ],
+        "arm": [
+          0.23,
+          0.84,
+          0.23
+        ],
+        "leg": [
+          0.27,
+          0.84,
+          0.27
+        ]
       },
-      "torso": {
-        "shape": "compact_bean_block",
-        "fill": "#18A8B8"
+      "colors": {
+        "face": "#F5F5F5",
+        "torso": "#334155",
+        "legs": "#1E293B",
+        "accessory": "#E11D48"
       },
-      "limbs": "thin_dark_stick_voxel",
-      "signatureItem": "cyan_tunic_and_square_hair_cap",
-      "faceFeatures": [
-        "dot_eyes",
-        "thick_expressive_eyebrows",
-        "tiny_smile_line"
-      ],
+      "signatureAccessory": "oversized_studio_headphones_with_glowing_earcups",
       "expressions": [
-        "proud_builder",
-        "confused_blink",
-        "rage_purple_steam",
-        "soot_covered_deadpan"
+        "deadpan",
+        "thinking_tap",
+        "casual_talk_quote",
+        "shocked_sweat"
+      ]
+    },
+    "enderman": {
+      "role": "Tall Socially Anxious Void Mob",
+      "proportions": {
+        "head": [
+          0.82,
+          0.82,
+          0.82
+        ],
+        "torso": [
+          0.58,
+          1.05,
+          0.36
+        ],
+        "arm": [
+          0.16,
+          1.55,
+          0.16
+        ],
+        "leg": [
+          0.18,
+          1.65,
+          0.18
+        ]
+      },
+      "colors": {
+        "face": "#111116",
+        "torso": "#111116",
+        "legs": "#111116",
+        "eyeGlow": "#C084FC"
+      },
+      "signatureAccessory": "glowing_purple_eyes_and_held_grass_block",
+      "expressions": [
+        "scary_open_jaw",
+        "awkward_tiny_smile",
+        "shy_blink_sweat",
+        "rage_purple_steam"
       ]
     },
     "pink_pig": {
       "role": "Harmless Overworld Pig",
-      "head": {
-        "shape": "horizontal_voxel_box",
-        "fill": "#F48FB1",
-        "scale": 1.0
+      "proportions": {
+        "head": [
+          0.7,
+          0.7,
+          0.7
+        ],
+        "torso": [
+          0.75,
+          0.65,
+          1.15
+        ],
+        "leg": [
+          0.22,
+          0.45,
+          0.22
+        ]
       },
-      "torso": {
-        "shape": "chubby_horizontal_block",
-        "fill": "#F48FB1"
+      "colors": {
+        "face": "#F48FB1",
+        "torso": "#F48FB1",
+        "snout": "#F06292"
       },
-      "limbs": "four_stubby_pink_blocks",
-      "signatureItem": "protruding_pink_snout_with_two_dots",
-      "faceFeatures": [
-        "wide_set_dot_eyes",
-        "tiny_happy_eyebrows"
-      ],
+      "signatureAccessory": "protruding_voxel_snout",
       "expressions": [
         "happy_chewing",
         "evil_shadow_frown"
@@ -81,21 +192,29 @@
     },
     "creeper_pig": {
       "role": "Glitched Vertical Pig -> Creeper",
-      "head": {
-        "shape": "tall_vertical_voxel_top",
-        "fill": "#F48FB1_or_2ECC71",
-        "scale": 1.15
+      "proportions": {
+        "head": [
+          0.78,
+          0.78,
+          0.78
+        ],
+        "torso": [
+          0.56,
+          1.2,
+          0.42
+        ],
+        "leg": [
+          0.24,
+          0.48,
+          0.24
+        ]
       },
-      "torso": {
-        "shape": "tall_skinny_vertical_pillar",
-        "fill": "#F48FB1_or_2ECC71"
+      "colors": {
+        "pinkMode": "#F48FB1",
+        "greenMode": "#2ECC71",
+        "camoDark": "#1E6F3D"
       },
-      "limbs": "four_stubby_base_feet",
-      "signatureItem": "pixelated_leafy_green_camo_and_hinged_tnt_head",
-      "faceFeatures": [
-        "classic_square_frown",
-        "blank_stare_eyes"
-      ],
+      "signatureAccessory": "hinged_top_head_lid_for_tnt_gag",
       "expressions": [
         "awkward_pink_blink",
         "blank_green_grin",
@@ -104,21 +223,29 @@
     },
     "villager": {
       "role": "Recurring Side Character / Doubter",
-      "head": {
-        "shape": "tall_rounded_voxel",
-        "fill": "#F5F5F5",
-        "scale": 1.35
+      "proportions": {
+        "head": [
+          0.85,
+          1.05,
+          0.85
+        ],
+        "torso": [
+          0.76,
+          1.0,
+          0.48
+        ],
+        "leg": [
+          0.28,
+          0.82,
+          0.28
+        ]
       },
-      "torso": {
-        "shape": "folded_arms_robe",
-        "fill": "#8C6239"
+      "colors": {
+        "face": "#F5F5F5",
+        "torso": "#8C6239",
+        "legs": "#5C4033"
       },
-      "limbs": "thin_dark_stick_voxel",
-      "signatureItem": "oversized_flat_2d_nose_and_unibrow",
-      "faceFeatures": [
-        "unibrow",
-        "suspicious_half_lids"
-      ],
+      "signatureAccessory": "oversized_voxel_nose_and_unibrow",
       "expressions": [
         "skeptical_hrmm",
         "emerald_greed",
@@ -127,75 +254,32 @@
     },
     "blub": {
       "role": "The Sift Confirmed Mob (2027)",
-      "head": {
-        "shape": "tiny_glowing_voxel_cube",
-        "fill": "#38BDF8",
-        "scale": 0.75
+      "proportions": {
+        "head": [
+          0.55,
+          0.55,
+          0.55
+        ],
+        "torso": [
+          0.5,
+          0.45,
+          0.6
+        ],
+        "leg": [
+          0.16,
+          0.25,
+          0.16
+        ]
       },
-      "torso": {
-        "shape": "round_voxel_puff",
-        "fill": "#38BDF8"
+      "colors": {
+        "face": "#38BDF8",
+        "torso": "#38BDF8",
+        "ears": "#7DD3FC"
       },
-      "limbs": "tiny_hopping_feet",
-      "signatureItem": "long_floppy_glowing_ears",
-      "faceFeatures": [
-        "big_cute_dot_eyes",
-        "tiny_squeak_mouth"
-      ],
+      "signatureAccessory": "long_floppy_glowing_voxel_ears",
       "expressions": [
         "happy_hop",
         "curious_tilt"
-      ]
-    },
-    "c418": {
-      "role": "Minecraft Sound Designer & Composer",
-      "head": {
-        "shape": "rounded_square",
-        "fill": "#F5F5F5",
-        "scale": 1.35
-      },
-      "torso": {
-        "shape": "compact_bean_block",
-        "fill": "#2E3440"
-      },
-      "limbs": "thin_dark_stick_voxel",
-      "signatureItem": "oversized_studio_headphones_and_dark_hoodie",
-      "faceFeatures": [
-        "dot_eyes",
-        "thick_expressive_eyebrows",
-        "tiny_neutral_mouth_line"
-      ],
-      "expressions": [
-        "thinking_chin_tap",
-        "deadpan_whisper",
-        "lever_yank_grin",
-        "startled_rewind"
-      ]
-    },
-    "enderman": {
-      "role": "Socially Anxious Tall Void Mob",
-      "head": {
-        "shape": "tall_narrow_voxel_square",
-        "fill": "#0D0D14",
-        "scale": 1.15
-      },
-      "torso": {
-        "shape": "ultra_skinny_black_pillar",
-        "fill": "#0D0D14"
-      },
-      "limbs": "extra_long_stick_voxel_arms_and_legs",
-      "signatureItem": "glowing_neon_purple_dot_eyes_and_grass_block",
-      "accentRimColor": "#A855F7",
-      "faceFeatures": [
-        "glowing_neon_purple_dot_eyes",
-        "hinged_screech_jaw",
-        "awkward_tiny_smile"
-      ],
-      "expressions": [
-        "peek_screech_jaw",
-        "awkward_smile_wave",
-        "sad_gift_block_blink",
-        "rage_purple_steam_slap"
       ]
     }
   }
