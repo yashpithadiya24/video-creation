@@ -336,8 +336,9 @@ export function createCharacterRig(charId, initialExpression = "deadpan") {
     setExpression(expression, opts = {}) {
       faceCtrl.update(expression, opts);
       if (headBox && headBox.material) {
+        const isSil = expression === "silhouette";
         const isRage = expression === "rage_purple_steam" || opts.rage > 0.5;
-        headBox.material.color.setHex(isRage ? 0x6d2b8c : spec.colors.face);
+        headBox.material.color.setHex(isSil ? 0x090b14 : isRage ? 0x6d2b8c : spec.colors.face);
       }
       if (extras.earSteam) {
         extras.earSteam.visible = Boolean(opts.earSteam || expression === "rage_purple_steam");

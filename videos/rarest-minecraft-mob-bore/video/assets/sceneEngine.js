@@ -289,10 +289,10 @@ export function initRarestMobEngine({ canvas, timing, words }) {
   slotGroup.add(slotFloor);
 
   const slotDefs = [
-    { kind: "zombie", x: -0.32, y: 1.62, z: -0.8, lockOffset: 0.25 },
-    { kind: "chicken", x: 0.32, y: 1.58, z: -2.0, lockOffset: 0.78 },
-    { kind: "diamond", x: -0.28, y: 1.48, z: -3.2, lockOffset: 1.32 },
-    { kind: "sword", x: 0.28, y: 1.56, z: -4.4, lockOffset: 1.85 },
+    { kind: "zombie", x: -0.58, y: 2.18, z: -1.35, lockOffset: 0.25 },
+    { kind: "chicken", x: 0.58, y: 2.12, z: -1.65, lockOffset: 0.78 },
+    { kind: "diamond", x: -0.55, y: 1.08, z: -1.95, lockOffset: 1.32 },
+    { kind: "sword", x: 0.55, y: 1.02, z: -2.25, lockOffset: 1.85 },
   ];
   const slotTokens = slotDefs.map((def) => {
     const built = buildSlotToken(def.kind);
@@ -903,10 +903,10 @@ export function initRarestMobEngine({ canvas, timing, words }) {
         }
       }
 
-      camera.fov = lerp(45, 40, p);
+      camera.fov = lerp(45, 39, p);
       camera.updateProjectionMatrix();
-      camera.position.set(lerp(0, 0.05, p), lerp(1.60, 1.55, p), lerp(4.8, 0.25, p));
-      camera.lookAt(0, 1.52, -5.0);
+      camera.position.set(lerp(-0.18, 0.14, p), lerp(1.62, 1.54, p), lerp(5.45, 4.10, p));
+      camera.lookAt(0, 1.56, -1.85);
       renderer.render(scene, camera);
       return;
     }
@@ -1007,22 +1007,22 @@ export function initRarestMobEngine({ canvas, timing, words }) {
         steveOw.setExpression("confused_blink", { mouthOpen: 0 });
       }
 
-      // Orbit Pink Sheep, Blue Axolotl, Skeleton Horse cleanly behind/around Steve inside frame
+      // Orbit Pink Sheep, Blue Axolotl, Skeleton Horse cleanly behind Steve inside frame
       const orbitA = localT * 0.95;
       pinkSheep.root.visible = true;
-      pinkSheep.root.position.set(Math.cos(orbitA) * 1.65, Math.abs(Math.sin(localT * 4)) * 0.08, -1.75 + Math.sin(orbitA) * 0.85);
+      pinkSheep.root.position.set(Math.cos(orbitA) * 1.55, Math.abs(Math.sin(localT * 4)) * 0.08, -2.35 + Math.sin(orbitA) * 0.72);
       pinkSheep.root.rotation.set(0, -orbitA + Math.PI / 2, 0);
       pinkSheep.setExpression("happy_chewing");
 
       axolotlOw.root.visible = true;
       const a2 = orbitA + (Math.PI * 2) / 3;
-      axolotlOw.root.position.set(Math.cos(a2) * 1.60, 0.25 + Math.sin(localT * 5) * 0.12, -1.75 + Math.sin(a2) * 0.85);
+      axolotlOw.root.position.set(Math.cos(a2) * 1.50, 0.25 + Math.sin(localT * 5) * 0.12, -2.35 + Math.sin(a2) * 0.72);
       axolotlOw.root.rotation.set(0, -a2 + Math.PI / 2, 0);
       axolotlOw.tailPivot.rotation.y = Math.sin(localT * 9) * 0.3;
 
       skelHorseOw.visible = true;
       const a3 = orbitA + (Math.PI * 4) / 3;
-      skelHorseOw.position.set(Math.cos(a3) * 1.70, 0, -1.75 + Math.sin(a3) * 0.85);
+      skelHorseOw.position.set(Math.cos(a3) * 1.62, 0, -2.35 + Math.sin(a3) * 0.72);
       skelHorseOw.rotation.set(0, -a3 + Math.PI / 2, 0);
 
       const camAng = lerp(-0.35, 0.35, p);
