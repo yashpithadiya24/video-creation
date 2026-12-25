@@ -472,12 +472,12 @@ export function createPinkSheepRig() {
   body.group.position.set(0, 0.92, 0);
   root.add(body.group);
 
-  const woolCollar = createInkedBox([0.84, 0.72, 0.24], 0xf9a8d4, 1.05);
-  woolCollar.group.position.set(0, 1.04, 0.68);
+  const woolCollar = createInkedBox([0.84, 0.72, 0.20], 0xf9a8d4, 1.05);
+  woolCollar.group.position.set(0, 1.04, 0.60);
   root.add(woolCollar.group);
 
   const headPivot = new THREE.Group();
-  headPivot.position.set(0, 1.12, 0.78);
+  headPivot.position.set(0, 1.12, 0.86);
   const headBox = createInkedBox([0.74, 0.74, 0.76], 0xf48fb1, 1.06);
   headBox.group.position.set(0, 0.08, 0.28);
   headPivot.add(headBox.group);
@@ -626,6 +626,7 @@ export function createChickenMountRig() {
     leftWingPivot,
     rightWingPivot,
     saddleSocket,
+    facePlane,
     bodyMat: body.material,
     headMat: headBox.material,
     setExpression(expr, opts = {}) {
@@ -641,9 +642,14 @@ export function createUltimateJockeyRig() {
   const chicken = createChickenMountRig();
   root.add(chicken.root);
 
+  // Mount rider independently from chicken.root so chickenVisible=false never hides the rider
+  const riderMount = new THREE.Group();
+  riderMount.position.set(0, 0.94, -0.04);
+  root.add(riderMount);
+
   const rider = createCharacterRig("baby_zombie_villager", "deadpan");
   rider.root.scale.setScalar(0.84);
-  chicken.saddleSocket.add(rider.root);
+  riderMount.add(rider.root);
 
   const bootL = createInkedBox([0.28, 0.28, 0.28], 0x38bdf8, 1.06);
   bootL.group.position.set(0, -0.44, 0);
@@ -694,6 +700,14 @@ export function createUltimateJockeyRig() {
   swordGroup.rotation.x = -0.35;
   rider.leftHandSocket.add(swordGroup);
 
+  // Cache original toon material colors so silhouette mode darkens every visible part uniformly
+  const shadedMats = [];
+  root.traverse((obj) => {
+    if (obj.isMesh && obj.material && obj.material.isMeshToonMaterial && obj.material !== glintTrim.material) {
+      shadedMats.push({ mat: obj.material, hex: obj.material.color.getHex() });
+    }
+  });
+
   const armorParts = {
     boots: [bootL.group, bootR.group],
     leggings: [legPlateL.group, legPlateR.group],
@@ -706,6 +720,7 @@ export function createUltimateJockeyRig() {
     root,
     chicken,
     rider,
+    riderMount,
     armorParts,
     setConfig({
       chickenVisible = true,
@@ -720,6 +735,7 @@ export function createUltimateJockeyRig() {
       sweatPhase = 0,
     } = {}) {
       chicken.root.visible = chickenVisible;
+      riderMount.position.set(0, chickenVisible ? 0.94 : 0, chickenVisible ? -0.04 : 0);
       for (const g of armorParts.boots) g.visible = boots;
       for (const g of armorParts.leggings) g.visible = leggings;
       for (const g of armorParts.chest) g.visible = chest;
@@ -727,15 +743,12 @@ export function createUltimateJockeyRig() {
       for (const g of armorParts.sword) g.visible = sword;
 
       if (silhouette) {
-        chicken.bodyMat.color.setHex(0x090b14);
-        chicken.headMat.color.setHex(0x090b14);
-        rider.headBox.material.color.setHex(0x090b14);
+        for (const item of shadedMats) item.mat.color.setHex(0x090b14);
+        chicken.facePlane.visible = false;
         rider.setExpression("silhouette", {});
-        chicken.setExpression("deadpan", {});
       } else {
-        chicken.bodyMat.color.setHex(0xffffff);
-        chicken.headMat.color.setHex(0xffffff);
-        rider.headBox.material.color.setHex(0x65a30d);
+        for (const item of shadedMats) item.mat.color.setHex(item.hex);
+        chicken.facePlane.visible = true;
         rider.setExpression(riderExpression, {});
         chicken.setExpression(chickenExpression, { sweatPhase });
       }
@@ -747,26 +760,34 @@ export function createBannedMobSilhouette() {
   const root = new THREE.Group();
   root.name = "rig-banned_silhouette";
 
-  const robe = createInkedBox([1.45, 2.35, 0.95], 0x07080f, 1.04);
+  const robe = createInkedBox([1.45, 2.35, 0.95], 0x0b0e1c, 1.04);
   robe.group.position.set(0, 1.18, 0);
-  const armL = createInkedBox([0.42, 1.55, 0.42], 0x07080f, 1.05);
+  const cloakTrim = createInkedBox([1.50, 0.22, 0.98], 0x1e293b, 1.04);
+  cloakTrim.group.position.set(0, 2.26, 0.02);
+  const armL = createInkedBox([0.42, 1.55, 0.42], 0x0b0e1c, 1.05);
   armL.group.position.set(-1.02, 1.65, 0.25);
   armL.group.rotation.set(-0.55, 0, 0.22);
-  const armR = createInkedBox([0.42, 1.55, 0.42], 0x07080f, 1.05);
+  const armR = createInkedBox([0.42, 1.55, 0.42], 0x0b0e1c, 1.05);
   armR.group.position.set(1.02, 1.65, 0.25);
   armR.group.rotation.set(-0.55, 0, -0.22);
 
-  const hood = createInkedBox([1.22, 1.32, 1.22], 0x07080f, 1.04);
+  const hood = createInkedBox([1.22, 1.32, 1.22], 0x0b0e1c, 1.04);
   hood.group.position.set(0, 2.95, 0.08);
-  const hoodPeak = createInkedBox([0.85, 0.45, 0.95], 0x0a0d18, 1.05);
+  const hoodPeak = createInkedBox([0.85, 0.45, 0.95], 0x11172a, 1.05);
   hoodPeak.group.position.set(0, 3.68, 0.02);
 
   const eyeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-  const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.06), eyeMat);
-  eyeL.position.set(-0.26, 2.96, 0.71);
-  const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.06), eyeMat);
-  eyeR.position.set(0.26, 2.96, 0.71);
+  const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 0.06), eyeMat);
+  eyeL.position.set(-0.27, 2.96, 0.71);
+  const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 0.06), eyeMat);
+  eyeR.position.set(0.27, 2.96, 0.71);
 
-  root.add(robe.group, armL.group, armR.group, hood.group, hoodPeak.group, eyeL, eyeR);
-  return { root, eyeMat };
+  const pupilMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const pupilL = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.08, 0.02), pupilMat);
+  pupilL.position.set(-0.27, 2.96, 0.745);
+  const pupilR = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.08, 0.02), pupilMat);
+  pupilR.position.set(0.27, 2.96, 0.745);
+
+  root.add(robe.group, cloakTrim.group, armL.group, armR.group, hood.group, hoodPeak.group, eyeL, eyeR, pupilL, pupilR);
+  return { root, eyeMat, pupilMat };
 }

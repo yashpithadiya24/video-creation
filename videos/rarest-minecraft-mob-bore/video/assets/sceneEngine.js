@@ -289,10 +289,10 @@ export function initRarestMobEngine({ canvas, timing, words }) {
   slotGroup.add(slotFloor);
 
   const slotDefs = [
-    { kind: "zombie", x: -0.78, y: 1.55, z: -0.6, lockOffset: 0.25 },
-    { kind: "chicken", x: 0.78, y: 1.75, z: -1.65, lockOffset: 0.78 },
-    { kind: "diamond", x: -0.65, y: 1.45, z: -2.75, lockOffset: 1.32 },
-    { kind: "sword", x: 0.65, y: 1.68, z: -3.85, lockOffset: 1.85 },
+    { kind: "zombie", x: -0.32, y: 1.62, z: -0.8, lockOffset: 0.25 },
+    { kind: "chicken", x: 0.32, y: 1.58, z: -2.0, lockOffset: 0.78 },
+    { kind: "diamond", x: -0.28, y: 1.48, z: -3.2, lockOffset: 1.32 },
+    { kind: "sword", x: 0.28, y: 1.56, z: -4.4, lockOffset: 1.85 },
   ];
   const slotTokens = slotDefs.map((def) => {
     const built = buildSlotToken(def.kind);
@@ -420,10 +420,10 @@ export function initRarestMobEngine({ canvas, timing, words }) {
 
       const whip = easeInOutCubic(clamp((t - 0.65) / 0.35, 0, 1));
       const drift = clamp(t / s01.end, 0, 1);
-      camera.fov = lerp(45, 36, whip) - drift * 1.8;
+      camera.fov = lerp(45, 39, whip) - drift * 1.4;
       camera.updateProjectionMatrix();
-      camera.position.set(lerp(-0.4, 0.15, whip), lerp(2.15, 2.05, whip), lerp(5.75, 4.15, whip) - drift * 0.25);
-      camera.lookAt(0, lerp(1.55, 1.88, whip), -0.8);
+      camera.position.set(lerp(-0.4, 0.15, whip), lerp(2.15, 2.05, whip), lerp(5.8, 4.65, whip) - drift * 0.2);
+      camera.lookAt(0, lerp(1.55, 1.72, whip), -0.8);
       renderer.render(scene, camera);
       return;
     }
@@ -491,15 +491,15 @@ export function initRarestMobEngine({ canvas, timing, words }) {
       const p = clamp(localT / (s03.end - s03.start), 0, 1);
 
       pinkSheep.root.visible = true;
-      pinkSheep.root.position.set(0.65, Math.abs(Math.sin(localT * 4.5)) * 0.08, -0.9);
+      pinkSheep.root.position.set(0.82, Math.abs(Math.sin(localT * 4.5)) * 0.08, -0.85);
       pinkSheep.root.rotation.set(0, -0.35, 0);
       pinkSheep.headPivot.rotation.set(Math.sin(localT * 7) * 0.1, 0, 0);
       pinkSheep.setExpression("happy_chewing");
 
       steveOw.root.visible = true;
-      steveOw.root.position.set(-0.75, 0, -0.55);
-      steveOw.root.rotation.set(0, 0.55, 0);
-      steveOw.torsoPivot.rotation.set(0.24, 0, 0);
+      steveOw.root.position.set(-0.82, 0, -0.55);
+      steveOw.root.rotation.set(0, 0.45, 0);
+      steveOw.torsoPivot.rotation.set(0.18, 0, 0);
       steveOw.headPivot.rotation.set(0, 0, 0);
       steveOw.rightArmPivot.rotation.set(-1.15, 0, -0.35);
       steveOw.leftArmPivot.rotation.set(0.2, 0, 0.2);
@@ -508,7 +508,7 @@ export function initRarestMobEngine({ canvas, timing, words }) {
       heart1.visible = t >= wDoubleTap;
       if (heart1.visible) {
         const hp = easeOutBack(clamp((t - wDoubleTap) / 0.28, 0, 1));
-        heart1.position.set(-0.35, 2.55 + (t - wDoubleTap) * 0.25, -0.7);
+        heart1.position.set(-0.35, 3.05 + (t - wDoubleTap) * 0.16, -0.55);
         heart1.scale.setScalar(0.82 * hp);
         heart1.rotation.y = Math.sin(localT * 3) * 0.25;
       }
@@ -516,16 +516,16 @@ export function initRarestMobEngine({ canvas, timing, words }) {
       heart2.visible = t >= wFound;
       if (heart2.visible) {
         const hp2 = easeOutBack(clamp((t - wFound) / 0.28, 0, 1));
-        heart2.position.set(0.55, 2.35 + (t - wFound) * 0.25, -0.7);
+        heart2.position.set(0.65, 2.70 + (t - wFound) * 0.16, -0.55);
         heart2.scale.setScalar(0.90 * hp2);
         heart2.rotation.y = -Math.sin(localT * 3) * 0.25;
       }
 
-      const ang = lerp(-0.35, 0.35, p);
-      camera.fov = lerp(45, 41, p);
+      const ang = lerp(-0.32, 0.32, p);
+      camera.fov = lerp(46, 42, p);
       camera.updateProjectionMatrix();
-      camera.position.set(Math.sin(ang) * 1.4, 1.95, 5.25 - p * 0.25);
-      camera.lookAt(0, 1.35, -0.75);
+      camera.position.set(Math.sin(ang) * 1.4, 2.05, 5.95 - p * 0.25);
+      camera.lookAt(0, 1.50, -0.75);
       renderer.render(scene, camera);
       return;
     }
@@ -544,9 +544,9 @@ export function initRarestMobEngine({ canvas, timing, words }) {
       const popP = easeOutBack(clamp((t - wAxolotl) / 0.45, 0, 1));
 
       waterBucket.rotation.z = t < wAxolotl ? Math.sin(localT * 26) * 0.08 : Math.sin(localT * 6) * 0.02;
-      axolotlCave.root.position.set(0, lerp(0.18, 0.78, popP), -0.72);
-      axolotlCave.root.rotation.set(lerp(0.25, -0.08, popP), 0.22 + Math.sin(localT * 2.2) * 0.14, 0);
-      axolotlCave.root.scale.setScalar(lerp(0.65, 1.05, popP));
+      axolotlCave.root.position.set(0, lerp(0.58, 0.96, popP), -0.74);
+      axolotlCave.root.rotation.set(lerp(0.12, -0.08, popP), 0.22 + Math.sin(localT * 2.2) * 0.14, 0);
+      axolotlCave.root.scale.setScalar(lerp(0.72, 1.02, popP));
       axolotlCave.headPivot.rotation.z = Math.sin(localT * 4.5) * 0.14;
       axolotlCave.tailPivot.rotation.y = Math.sin(localT * 10) * 0.35;
       axolotlCave.setExpression("curious_tilt", { mouthOpen: 0 });
@@ -613,7 +613,7 @@ export function initRarestMobEngine({ canvas, timing, words }) {
       const tinyRaise = easeOutCubic(clamp((t - wTiny) / 0.38, 0, 1));
 
       jockey.root.visible = true;
-      jockey.root.position.set(0, -0.94, -0.75);
+      jockey.root.position.set(0, 0, -0.75);
       jockey.root.rotation.set(0, lerp(-0.18, 0.14, p), 0);
       jockey.root.scale.setScalar(0.95);
       jockey.rider.headPivot.rotation.set(0, 0, Math.sin(tinyRaise * Math.PI) * -0.18);
@@ -630,10 +630,10 @@ export function initRarestMobEngine({ canvas, timing, words }) {
         riderExpression: "deadpan",
       });
 
-      camera.fov = lerp(45, 36, p);
+      camera.fov = lerp(45, 37, p);
       camera.updateProjectionMatrix();
-      camera.position.set(0, lerp(1.55, 1.32, p), lerp(5.15, 3.85, p));
-      camera.lookAt(0, 0.96, -0.75);
+      camera.position.set(0, lerp(1.55, 1.32, p), lerp(5.0, 3.75, p));
+      camera.lookAt(0, 0.85, -0.75);
       renderer.render(scene, camera);
       return;
     }
@@ -665,8 +665,8 @@ export function initRarestMobEngine({ canvas, timing, words }) {
       jockey.rider.rightArmPivot.rotation.set(-1.15, 0, -0.14);
 
       if (!landed) {
-        const jumpHeight = Math.sin(clamp(localT / 1.55, 0, 1) * Math.PI) * 1.15;
-        jockey.root.position.set(lerp(-2.8, 0, slideP), 0, -0.8);
+        const jumpHeight = Math.sin(clamp(localT / 1.55, 0, 1) * Math.PI) * 0.55;
+        jockey.root.position.set(lerp(-1.15, 0, slideP), 0, -0.8);
         jockey.rider.root.position.set(0, jumpHeight, 0);
         jockey.root.scale.set(1, 1, 1);
         jockey.chicken.leftWingPivot.rotation.z = Math.sin(localT * 18) * 0.45;
@@ -694,10 +694,10 @@ export function initRarestMobEngine({ canvas, timing, words }) {
       }
 
       const shake = applyShake(wBoom, t, 0.30, 0.20);
-      camera.fov = lerp(45, 41, p);
+      camera.fov = lerp(46, 42, p);
       camera.updateProjectionMatrix();
-      camera.position.set(shake.x, lerp(1.55, 1.08, easeOutCubic(clamp(localT / 0.35, 0, 1))) + shake.y, 4.95 - p * 0.3);
-      camera.lookAt(0, 1.18, -0.8);
+      camera.position.set(shake.x, lerp(1.55, 1.15, easeOutCubic(clamp(localT / 0.35, 0, 1))) + shake.y, 5.45 - p * 0.3);
+      camera.lookAt(0, 1.25, -0.8);
       renderer.render(scene, camera);
       return;
     }
@@ -864,14 +864,14 @@ export function initRarestMobEngine({ canvas, timing, words }) {
       camera.up.set(Math.sin(roll), Math.cos(roll), 0);
       const shake1 = applyShake(wNopeRage.start, t, 0.25, 0.16);
       const shake2 = applyShake(wImpossible.start, t, 0.30, 0.20);
-      camera.fov = lerp(45, 34, zoomP);
+      camera.fov = lerp(46, 41, zoomP);
       camera.updateProjectionMatrix();
       camera.position.set(
-        lerp(-0.2, 0.05, zoomP) + shake1.x + shake2.x,
-        lerp(1.95, 1.82, zoomP) + shake1.y + shake2.y,
-        lerp(5.2, 3.65, zoomP)
+        lerp(-0.25, -0.05, zoomP) + shake1.x + shake2.x,
+        lerp(2.15, 1.95, zoomP) + shake1.y + shake2.y,
+        lerp(6.35, 5.10, zoomP)
       );
-      camera.lookAt(0.05, 1.48, -0.45);
+      camera.lookAt(0.05, 1.72, -0.45);
       renderer.render(scene, camera);
       return;
     }
@@ -903,10 +903,10 @@ export function initRarestMobEngine({ canvas, timing, words }) {
         }
       }
 
-      camera.fov = lerp(45, 39, p);
+      camera.fov = lerp(45, 40, p);
       camera.updateProjectionMatrix();
-      camera.position.set(lerp(0, 0.1, p), lerp(1.65, 1.60, p), lerp(3.4, -0.95, p));
-      camera.lookAt(0, 1.58, -4.8);
+      camera.position.set(lerp(0, 0.05, p), lerp(1.60, 1.55, p), lerp(4.8, 0.25, p));
+      camera.lookAt(0, 1.52, -5.0);
       renderer.render(scene, camera);
       return;
     }
@@ -1007,22 +1007,22 @@ export function initRarestMobEngine({ canvas, timing, words }) {
         steveOw.setExpression("confused_blink", { mouthOpen: 0 });
       }
 
-      // Orbit Pink Sheep, Blue Axolotl, Skeleton Horse cleanly around Steve
+      // Orbit Pink Sheep, Blue Axolotl, Skeleton Horse cleanly behind/around Steve inside frame
       const orbitA = localT * 0.95;
       pinkSheep.root.visible = true;
-      pinkSheep.root.position.set(Math.cos(orbitA) * 2.1, Math.abs(Math.sin(localT * 4)) * 0.08, -0.6 + Math.sin(orbitA) * 1.5);
+      pinkSheep.root.position.set(Math.cos(orbitA) * 1.65, Math.abs(Math.sin(localT * 4)) * 0.08, -1.75 + Math.sin(orbitA) * 0.85);
       pinkSheep.root.rotation.set(0, -orbitA + Math.PI / 2, 0);
       pinkSheep.setExpression("happy_chewing");
 
       axolotlOw.root.visible = true;
       const a2 = orbitA + (Math.PI * 2) / 3;
-      axolotlOw.root.position.set(Math.cos(a2) * 2.05, 0.25 + Math.sin(localT * 5) * 0.12, -0.6 + Math.sin(a2) * 1.45);
+      axolotlOw.root.position.set(Math.cos(a2) * 1.60, 0.25 + Math.sin(localT * 5) * 0.12, -1.75 + Math.sin(a2) * 0.85);
       axolotlOw.root.rotation.set(0, -a2 + Math.PI / 2, 0);
       axolotlOw.tailPivot.rotation.y = Math.sin(localT * 9) * 0.3;
 
       skelHorseOw.visible = true;
       const a3 = orbitA + (Math.PI * 4) / 3;
-      skelHorseOw.position.set(Math.cos(a3) * 2.25, 0, -0.6 + Math.sin(a3) * 1.55);
+      skelHorseOw.position.set(Math.cos(a3) * 1.70, 0, -1.75 + Math.sin(a3) * 0.85);
       skelHorseOw.rotation.set(0, -a3 + Math.PI / 2, 0);
 
       const camAng = lerp(-0.35, 0.35, p);
@@ -1043,24 +1043,27 @@ export function initRarestMobEngine({ canvas, timing, words }) {
     for (const zr of zeroRings) zr.visible = false;
     for (const ep of enchantParticles) ep.visible = false;
 
-    scene.background.setHex(0x04050b);
-    keyLight.intensity = 0.28;
-    fillLight.intensity = 0.22;
-    rimLight.color.setHex(0x38bdf8);
-    rimLight.intensity = 1.6;
-
     const localT = t - s12.start;
-    const flicker = Math.sin(localT * 28) > -0.35;
-    bannedRig.root.visible = flicker;
-    bannedRig.eyeMat.color.setHex(localT > 1.8 ? 0xef4444 : 0x38bdf8);
-    bannedRig.root.position.set(0, 0, -1.5);
-    bannedRig.root.scale.setScalar(1.0 + clamp(localT / 3.2, 0, 0.12));
+    const redPhase = localT > 1.8;
+    const flickerHigh = Math.sin(localT * 24) > 0;
+    scene.background.setHex(redPhase ? 0x090512 : 0x070a14);
+    keyLight.intensity = 0.52;
+    fillLight.intensity = 0.34;
+    rimLight.color.setHex(redPhase ? 0xef4444 : 0x38bdf8);
+    rimLight.intensity = flickerHigh ? 2.4 : 1.3;
 
+    bannedRig.root.visible = true;
+    bannedRig.eyeMat.color.setHex(redPhase ? (flickerHigh ? 0xff453a : 0xdc2626) : (flickerHigh ? 0x7dd3fc : 0x38bdf8));
+    const bannedScale = 1.0 + clamp(localT / 3.2, 0, 0.12);
+    bannedRig.root.position.set(0, 0, -1.5);
+    bannedRig.root.scale.setScalar(bannedScale);
+
+    const eyeY = 2.96 * bannedScale;
     const zoomP = easeInOutCubic(clamp((t - wBanned) / 0.33, 0, 1));
-    camera.fov = lerp(44, 24, zoomP);
+    camera.fov = lerp(44, 28, zoomP);
     camera.updateProjectionMatrix();
-    camera.position.set(0, lerp(2.25, 2.95, zoomP), lerp(5.6, 2.35, zoomP));
-    camera.lookAt(0, lerp(2.25, 2.96, zoomP), -1.5);
+    camera.position.set(0, lerp(2.35, eyeY, zoomP), lerp(5.9, 3.05, zoomP));
+    camera.lookAt(0, lerp(2.25, eyeY, zoomP), -1.5);
     renderer.render(scene, camera);
   }
 
