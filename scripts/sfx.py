@@ -1091,6 +1091,306 @@ def make_nether_bed_bgm(timing_path: Path) -> list[float]:
     return out
 
 
+def make_sheep_baa() -> list[float]:
+    dur = 0.38
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        vib = 1.0 + 0.06 * math.sin(2.0 * math.pi * 24.0 * t)
+        f = (260.0 - 35.0 * (t / dur)) * vib
+        sig = (
+            math.sin(2.0 * math.pi * f * t) * 0.55
+            + math.sin(4.0 * math.pi * f * t) * 0.30
+            + math.sin(6.0 * math.pi * f * t) * 0.15
+        )
+        out.append(sig * _envelope(t, 0.015, 0.22, dur))
+    return out
+
+
+def make_buzzer_nope() -> list[float]:
+    dur = 0.28
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        s1 = math.sin(2.0 * math.pi * 138.0 * t)
+        s2 = math.sin(2.0 * math.pi * 147.0 * t)
+        buzz = math.tanh((s1 + s2) * 1.9) * 0.70
+        out.append(buzz * _envelope(t, 0.005, 0.14, dur))
+    return out
+
+
+def make_water_splash() -> list[float]:
+    dur = 0.34
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(801)
+    lp1 = 0.0
+    lp2 = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        noise = rng.uniform(-1.0, 1.0)
+        lp1 = 0.42 * lp1 + 0.58 * noise
+        lp2 = 0.85 * lp2 + 0.15 * lp1
+        splash = (lp1 - lp2) * _envelope(t, 0.008, 0.13, dur)
+        bloop = math.sin(2.0 * math.pi * (420.0 + 480.0 * (t / dur)) * t) * _envelope(t, 0.01, 0.09, dur) * 0.45
+        out.append(splash + bloop)
+    return out
+
+
+def make_chicken_cluck() -> list[float]:
+    dur = 0.22
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        f = 540.0 + 380.0 * math.exp(-t * 18.0) + 90.0 * math.sin(2.0 * math.pi * 38.0 * t)
+        sig = math.sin(2.0 * math.pi * f * t) * 0.65 + math.sin(4.0 * math.pi * f * t) * 0.25
+        out.append(sig * _envelope(t, 0.003, 0.065, dur))
+    return out
+
+
+def make_armor_clanks() -> list[float]:
+    dur = 1.65
+    n = int(SAMPLE_RATE * dur)
+    out = [0.0] * n
+    hits = [(0.02, 740.0), (0.42, 880.0), (0.82, 1046.5), (1.22, 1318.5)]
+    for st, freq in hits:
+        for i in range(int(st * SAMPLE_RATE), min(n, int((st + 0.34) * SAMPLE_RATE))):
+            dt = (i / SAMPLE_RATE) - st
+            clang = (
+                math.sin(2.0 * math.pi * freq * dt) * 0.55
+                + math.sin(2.0 * math.pi * (freq * 1.48) * dt) * 0.32
+                + math.sin(2.0 * math.pi * (freq * 2.31) * dt) * 0.20
+            ) * _envelope(dt, 0.002, 0.09, 0.34)
+            out[i] += clang
+    return out
+
+
+def make_sword_swish() -> list[float]:
+    dur = 0.26
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(802)
+    lp = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        lp = 0.38 * lp + 0.62 * rng.uniform(-1.0, 1.0)
+        shing = math.sin(2.0 * math.pi * (1480.0 + 780.0 * (t / dur)) * t) * 0.35
+        out.append((lp * 0.6 + shing) * _envelope(t, 0.01, 0.08, dur))
+    return out
+
+
+def make_rarest_mob_bgm(timing_path: Path) -> list[float]:
+    """Story-synced multi-layered orchestral/adventure soundtrack at 22.05 kHz."""
+    timing = json.loads(timing_path.read_text(encoding="utf-8"))
+    total_dur = float(timing["totalDuration"])
+    scenes = timing.get("scenes", [])
+    words_path = timing_path.parent / "words.json"
+    words = json.loads(words_path.read_text(encoding="utf-8")) if words_path.exists() else []
+    sr = BGM_SAMPLE_RATE
+    n = int(sr * total_dur)
+    out = [0.0] * n
+
+    def scene_at(t: float) -> tuple[str, float, float]:
+        for sc in scenes:
+            st = float(sc["start"])
+            en = float(sc["end"])
+            if st <= t < en:
+                return sc["id"], st, en
+        return (scenes[-1]["id"], float(scenes[-1]["start"]), total_dur) if scenes else ("s01_silhouette_hook", 0.0, total_dur)
+
+    mute_windows: list[tuple[float, float]] = []
+    for w in words:
+        txt = w["text"].lower().strip(".,!?\"")
+        if txt == "nope" and 11.5 <= w["start"] <= 15.5:
+            mute_windows.append((w["start"] - 0.04, w["end"] + 0.06))
+        if txt == "nope" and 29.5 <= w["start"] <= 36.0:
+            mute_windows.append((w["start"] - 0.05, w["end"] + 0.90))
+    final_speech_end = float(words[-1]["end"]) if words else total_dur - 0.35
+
+    beat_dur = 0.44  # ~136 BPM
+    rng = random.Random(808)
+
+    # 4-bar chord progressions: [bass_hz, chord_root_hz, third_hz, fifth_hz]
+    dm_prog = [
+        (73.42, 293.66, 349.23, 440.00),  # Dm
+        (58.27, 233.08, 293.66, 349.23),  # Bb
+        (87.31, 349.23, 440.00, 523.25),  # F
+        (65.41, 261.63, 329.63, 392.00),  # C
+    ]
+    ow_prog = [
+        (87.31, 349.23, 440.00, 523.25),  # F
+        (65.41, 261.63, 329.63, 392.00),  # C
+        (73.42, 293.66, 349.23, 440.00),  # Dm
+        (58.27, 233.08, 293.66, 349.23),  # Bb
+    ]
+    lush_prog = [
+        (98.00, 392.00, 493.88, 587.33),  # G
+        (82.41, 329.63, 392.00, 493.88),  # Em
+        (65.41, 261.63, 329.63, 392.00),  # C
+        (73.42, 293.66, 369.99, 440.00),  # D
+    ]
+    boss_prog = [
+        (73.42, 293.66, 349.23, 440.00),  # Dm
+        (58.27, 233.08, 293.66, 349.23),  # Bb
+        (98.00, 392.00, 466.16, 587.33),  # Gm
+        (110.00, 440.00, 554.37, 659.25), # A
+    ]
+    melody_steps = [0, 2, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 3, 1, 2, 0]
+
+    lp_bass = 0.0
+    lp_pad = 0.0
+    shaker_lp = 0.0
+    snare_lp = 0.0
+
+    for i in range(n):
+        t = i / sr
+        sid, s_st, s_en = scene_at(t)
+
+        if t >= final_speech_end + 0.05:
+            out[i] = 0.0
+            continue
+
+        muted = any(ms <= t <= me for ms, me in mute_windows)
+        beat_idx = int(t / beat_dur)
+        beat_t = t - beat_idx * beat_dur
+        bar_idx = beat_idx // 4
+        beat_in_bar = beat_idx % 4
+        eighth_idx = int(t / (beat_dur * 0.5))
+        eighth_t = t - eighth_idx * (beat_dur * 0.5)
+        sixteenth_idx = int(t / (beat_dur * 0.25))
+        sixteenth_t = t - sixteenth_idx * (beat_dur * 0.25)
+
+        if sid in ("s02_pink_sheep_bonk", "s03_pink_sheep_odds", "s11_spyglass_cta"):
+            prog = ow_prog
+        elif sid == "s04_blue_axolotl":
+            prog = lush_prog
+        elif sid in ("s07_diamond_armor", "s08_markus_impossible", "s09_slot_cascade", "s10_thirty_two_zeros"):
+            prog = boss_prog
+        else:
+            prog = dm_prog
+
+        bass_f, c1, c2, c3 = prog[bar_idx % 4]
+        chord_freqs = (c1, c2, c3, c1 * 2.0)
+
+        # Warm filtered bass + pad
+        raw_bass = math.sin(2.0 * math.pi * bass_f * t) + 0.35 * math.sin(4.0 * math.pi * bass_f * t)
+        lp_bass = 0.86 * lp_bass + 0.14 * raw_bass
+        bass = lp_bass * (0.65 + 0.35 * math.exp(-beat_t * 6.5))
+
+        raw_pad = (
+            math.sin(2.0 * math.pi * (c1 * 0.5) * t) * 0.45
+            + math.sin(2.0 * math.pi * (c2 * 0.5) * t) * 0.32
+            + math.sin(2.0 * math.pi * (c3 * 0.5) * t) * 0.28
+        )
+        lp_pad = 0.90 * lp_pad + 0.10 * raw_pad
+
+        # Soft percussion kit: warm kick (beats 0, 2), crisp rim/snare (beats 1, 3), airy shaker
+        noise = rng.uniform(-1.0, 1.0)
+        shaker_lp = 0.52 * shaker_lp + 0.48 * noise
+        shaker = (noise - shaker_lp) * math.exp(-eighth_t * 42.0) * 0.065
+
+        snare_lp = 0.70 * snare_lp + 0.30 * noise
+        snare = (
+            (snare_lp * 0.6 + math.sin(2.0 * math.pi * 195.0 * beat_t) * 0.4)
+            * math.exp(-beat_t * 22.0)
+            * (0.18 if beat_in_bar in (1, 3) else 0.0)
+        )
+        kick = (
+            math.sin(2.0 * math.pi * (112.0 * math.exp(-beat_t * 20.0) + 46.0) * beat_t)
+            * math.exp(-beat_t * 12.0)
+            * (0.34 if beat_in_bar in (0, 2) else 0.10)
+        )
+
+        # Gentle melodic pluck pattern (sparse, supportive under voice)
+        mel_note = chord_freqs[melody_steps[eighth_idx % len(melody_steps)]]
+        pluck_on = 1.0 if (eighth_idx % 2 == 0 or eighth_idx % 8 in (3, 5)) else 0.45
+        pluck = (
+            math.sin(2.0 * math.pi * mel_note * t)
+            + 0.18 * math.sin(4.0 * math.pi * mel_note * t)
+        ) * math.exp(-eighth_t * 11.0) * 0.15 * pluck_on
+
+        val = 0.0
+        if sid == "s01_silhouette_hook":
+            # Intriguing warm mystery pad + subtle marimba pulse
+            val = lp_pad * 0.24 + bass * 0.24 + pluck * 0.75 + shaker * 0.5
+        elif sid in ("s02_pink_sheep_bonk", "s03_pink_sheep_odds"):
+            # Upbeat warm Overworld adventure bounce
+            val = lp_pad * 0.18 + bass * 0.26 + pluck * 1.0 + kick * 0.75 + snare * 0.75 + shaker
+        elif sid == "s04_blue_axolotl":
+            # Lush Cave water-shimmer pad + gentle celesta bells
+            celesta = math.sin(2.0 * math.pi * (mel_note * 2.0) * t) * math.exp(-eighth_t * 9.0) * 0.09
+            val = lp_pad * 0.30 + bass * 0.20 + pluck * 0.65 + celesta + shaker * 0.5
+        elif sid == "s05_baby_zombie_villager":
+            # Darker sneaky minor tension groove
+            val = lp_pad * 0.22 + bass * 0.30 + pluck * 0.65 + kick * 0.7 + shaker * 0.5
+        elif sid in ("s06_chicken_stack", "s07_diamond_armor", "s08_markus_impossible"):
+            # Layered full groove stacking rhythm + shimmering octave harmony
+            layer_boost = 1.0 if sid == "s06_chicken_stack" else 1.22
+            val = (lp_pad * 0.24 + bass * 0.30 + pluck * 1.05 * layer_boost + kick + snare + shaker * 1.2)
+        elif sid == "s09_slot_cascade":
+            # Accelerating 16th-note tension riser
+            s_prog = max(0.0, min(1.0, (t - s_st) / max(0.2, s_en - s_st)))
+            r_note = chord_freqs[sixteenth_idx % 4] * (1.0 + 0.18 * s_prog)
+            arp = math.sin(2.0 * math.pi * r_note * t) * math.exp(-sixteenth_t * 20.0) * 0.18
+            val = lp_pad * 0.26 + bass * 0.32 + arp + kick * 1.1 + snare + shaker * 1.3
+        elif sid == "s10_thirty_two_zeros":
+            # Grand boss chord swell + triumphant brass fifths
+            val = lp_pad * 0.42 + bass * 0.36 + pluck * 1.1 + kick * 1.15 + snare * 1.1
+        elif sid == "s11_spyglass_cta":
+            # Warm uplifting adventure outro
+            val = lp_pad * 0.24 + bass * 0.26 + pluck * 0.9 + kick * 0.75 + snare * 0.7 + shaker * 0.9
+        else:
+            # Shot 12 banned mob dark suspense drone + heartbeat + horror riser
+            s_prog = max(0.0, min(1.0, (t - s_st) / max(0.2, s_en - s_st)))
+            drone = math.sin(2.0 * math.pi * 61.74 * t) * 0.34 + math.sin(2.0 * math.pi * 92.50 * t) * 0.16
+            riser = math.sin(2.0 * math.pi * (185.0 + 360.0 * (s_prog ** 1.7)) * t) * (0.04 + 0.14 * s_prog)
+            hb = kick * 1.1 if (beat_in_bar in (0, 2)) else 0.0
+            val = drone + riser + hb
+
+        if muted:
+            val *= 0.08
+
+        env = 1.0
+        if t < 0.04:
+            env *= t / 0.04
+        elif t > final_speech_end - 0.10:
+            env *= max(0.0, (final_speech_end + 0.05 - t) / 0.15)
+        out[i] = val * env
+
+    return out
+
+
+RAREST_MOB_GENERATORS = {
+    **BASE_GENERATORS,
+    "mystery_swell.wav": (make_chime_swell, 0.54),
+    "sparkle_chime.wav": (make_crystal_chime, 0.56),
+    "sheep_baa.wav": (make_sheep_baa, 0.60),
+    "cartoon_bonk.wav": (make_bonk_pop, 0.72),
+    "buzzer.wav": (make_buzzer_nope, 0.62),
+    "heart_ding.wav": (lambda: make_tick(1568.0, 0.14, 803), 0.56),
+    "heart_ding_2.wav": (lambda: make_tick(1975.5, 0.14, 804), 0.56),
+    "water_splash.wav": (make_water_splash, 0.62),
+    "axolotl_squeak.wav": (make_blub_squeak, 0.58),
+    "heavy_drum.wav": (make_dark_drop, 0.72),
+    "zombie_groan.wav": (make_comic_growl, 0.56),
+    "chicken_cluck.wav": (make_chicken_cluck, 0.60),
+    "heavy_thud.wav": (make_key_thunk, 0.68),
+    "slot_click.wav": (make_block_click, 0.58),
+    "armor_clanks.wav": (make_armor_clanks, 0.68),
+    "sword_swish.wav": (make_sword_swish, 0.64),
+    "pc_spark.wav": (make_rift_tear, 0.66),
+    "dramatic_sting.wav": (make_synth_stab, 0.70),
+    "slot_spin.wav": (make_tape_rewind_zip, 0.58),
+    "massive_bass_drop.wav": (make_mega_explosion, 0.80),
+    "choir_hit.wav": (make_chime_swell, 0.62),
+    "spyglass_click.wav": (make_shutter_snap, 0.58),
+    "horror_riser.wav": (make_standoff_whistle, 0.62),
+}
+
+
 NETHER_BED_GENERATORS = {
     **BASE_GENERATORS,
     "bed_click.wav": (make_block_click, 0.58),
@@ -1157,6 +1457,8 @@ def main() -> None:
         gens = ENDERMAN_GENERATORS
     elif args.name == "nether-bed-explosion-secret":
         gens = NETHER_BED_GENERATORS
+    elif args.name == "rarest-minecraft-mob-bore":
+        gens = RAREST_MOB_GENERATORS
     else:
         gens = BASE_GENERATORS
 
@@ -1210,6 +1512,18 @@ def main() -> None:
                 "bgm_nether_bed.wav",
                 make_nether_bed_bgm(timing_path),
                 target_peak=0.42,
+                sample_rate=BGM_SAMPLE_RATE,
+            )
+            created.append(bgm_path)
+            print(f"Created {bgm_path} ({bgm_path.stat().st_size} bytes)")
+    elif args.name == "rarest-minecraft-mob-bore":
+        timing_path = ROOT / "videos" / args.name / "data" / "timing.json"
+        if timing_path.exists():
+            bgm_path = _write_wav(
+                out_dir,
+                "bgm_rarest_mob.wav",
+                make_rarest_mob_bgm(timing_path),
+                target_peak=0.48,
                 sample_rate=BGM_SAMPLE_RATE,
             )
             created.append(bgm_path)

@@ -1,0 +1,99 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #vfx-speed-lines {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: repeating-conic-gradient(
+        from 0deg at 50% 44%,
+        rgba(255, 255, 255, 0.36) 0deg 2deg,
+        transparent 2deg 12deg
+      );
+      -webkit-mask-image: radial-gradient(circle at 50% 44%, transparent 24%, #000 65%);
+      mask-image: radial-gradient(circle at 50% 44%, transparent 24%, #000 65%);
+    }
+
+    #vfx-flash {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 46%,
+        #ffffff 0%,
+        #38bdf8 35%,
+        rgba(168, 85, 247, 0.35) 75%,
+        transparent 100%
+      );
+    }
+
+    #vfx-blackout {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: #000000;
+      z-index: 10;
+    }
+  </style>
+
+  <div id="root" data-composition-id="vfx" data-width="1080" data-height="1920" data-layout-ignore="true">
+    <div id="vfx-speed-lines"></div>
+    <div id="vfx-flash"></div>
+    <div id="vfx-blackout"></div>
+  </div>
+
+  <script>
+    (function () {
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const timing = window.TIMING || {};
+      const total = Number(timing.totalDuration || 49.2);
+      const wNotBonk = (words[21] && words[21].start) || 6.2542;
+      const wBoom = (words[72] && words[72].start) || 21.268;
+      const wEnchantSword = (words[101] && words[101].start) || 30.7867;
+      const wNopeRage = (words[109] && words[109].start) || 33.748;
+      const wImpossible = (words[110] && words[110].start) || 34.448;
+      const wZeros = (words[120] && words[120].start) || 38.0286;
+      const wBanned = (words[148] && words[148].start) || 47.9465;
+      const speechEnd = (words[words.length - 1] && words[words.length - 1].end) || 49.0142;
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#vfx-speed-lines", { opacity: 0 }, 0);
+      tl.set("#vfx-flash", { opacity: 0 }, 0);
+      tl.set("#vfx-blackout", { opacity: 0 }, 0);
+
+      // Shot 2 Pink Sheep red X bonk impact
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.72 }, { opacity: 0, duration: 0.32, ease: "power2.out" }, wNotBonk);
+
+      // Shot 6 Chicken stack "boom" bounce lines
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.65 }, { opacity: 0, duration: 0.28, ease: "power2.out" }, wBoom);
+
+      // Shot 7 Helmet slam sparkle flash
+      tl.fromTo("#vfx-flash", { opacity: 0.50 }, { opacity: 0, duration: 0.20, ease: "power2.out" }, 26.92);
+
+      // Shot 8A Sword glint & 8B Markus "Nope, impossible." fury bursts
+      tl.fromTo("#vfx-flash", { opacity: 0.42 }, { opacity: 0, duration: 0.18, ease: "power2.out" }, wEnchantSword);
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.78 }, { opacity: 0, duration: 0.32, ease: "power2.out" }, wNopeRage);
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.85 }, { opacity: 0, duration: 0.36, ease: "power2.out" }, wImpossible);
+
+      // Shot 10 32-zeros boss reveal flash + speed lines
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.90 }, { opacity: 0, duration: 0.48, ease: "power2.out" }, wZeros);
+      tl.fromTo("#vfx-flash", { opacity: 0.75 }, { opacity: 0, duration: 0.22, ease: "power2.out" }, wZeros);
+
+      // Shot 12 banned silhouette crash-zoom lines
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.78 }, { opacity: 0, duration: 0.38, ease: "power2.out" }, wBanned);
+
+      // Clean hard cut to black after final caption exits (>= speechEnd + 0.16s)
+      tl.set("#vfx-blackout", { opacity: 1 }, Math.min(total - 0.04, speechEnd + 0.16));
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["vfx"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

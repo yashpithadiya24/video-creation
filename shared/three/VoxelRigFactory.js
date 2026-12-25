@@ -98,6 +98,27 @@ export const CHARACTER_SPECS = {
     leg: [0.22, 0.45, 0.22],
     colors: { face: 0xf48fb1, torso: 0xf48fb1, legs: 0xf06292 },
   },
+  pink_sheep: {
+    head: [0.76, 0.76, 0.82],
+    torso: [0.96, 0.88, 1.28],
+    arm: [0.24, 0.52, 0.24],
+    leg: [0.24, 0.52, 0.24],
+    colors: { face: 0xf48fb1, torso: 0xf48fb1, legs: 0xf9a8d4 },
+  },
+  blue_axolotl: {
+    head: [0.78, 0.56, 0.66],
+    torso: [0.64, 0.42, 0.96],
+    arm: [0.16, 0.26, 0.16],
+    leg: [0.16, 0.26, 0.16],
+    colors: { face: 0x38bdf8, torso: 0x38bdf8, legs: 0x1d4ed8 },
+  },
+  baby_zombie_villager: {
+    head: [0.92, 1.08, 0.92],
+    torso: [0.62, 0.76, 0.38],
+    arm: [0.20, 0.64, 0.20],
+    leg: [0.22, 0.56, 0.22],
+    colors: { face: 0x65a30d, torso: 0x785236, legs: 0x4d7c0f },
+  },
   creeper_pig: {
     head: [0.90, 0.90, 0.90],
     torso: [0.56, 1.2, 0.42],
@@ -273,6 +294,10 @@ export function createCharacterRig(charId, initialExpression = "deadpan") {
     const crown = createInkedBox([hw * 0.90, 0.34, hd * 0.90], 0x111111, 1.04);
     crown.group.position.set(0, hh / 2 + 0.36, 0);
     accessoryGroup.add(brim.group, band.group, crown.group);
+
+    const earSteam = buildEarSteamGroup();
+    accessoryGroup.add(earSteam);
+    extras.earSteam = earSteam;
   }
 
   if (charId === "c418") {
@@ -283,6 +308,13 @@ export function createCharacterRig(charId, initialExpression = "deadpan") {
     const cupR = createInkedBox([0.18, 0.44, 0.36], 0xe11d48, 1.06);
     cupR.group.position.set(hw / 2 + 0.09, 0, 0);
     accessoryGroup.add(arch.group, cupL.group, cupR.group);
+  }
+
+  if (charId === "baby_zombie_villager") {
+    const nose = createInkedBox([0.20, 0.30, 0.22], 0x4d7c0f, 1.08);
+    nose.group.position.set(0, -0.14, hd / 2 + 0.10);
+    accessoryGroup.add(nose.group);
+    extras.nose = nose;
   }
 
   return {
@@ -414,4 +446,327 @@ export function createEnderDragonRig() {
       faceCtrl.update(spiral ? "spiral_eyed" : "angry", {});
     },
   };
+}
+
+export function createPinkSheepRig() {
+  const root = new THREE.Group();
+  root.name = "rig-pink_sheep";
+
+  const legs = [];
+  for (const [lx, lz] of [
+    [-0.30, 0.42],
+    [0.30, 0.42],
+    [-0.30, -0.42],
+    [0.30, -0.42],
+  ]) {
+    const legPivot = new THREE.Group();
+    legPivot.position.set(lx, 0.50, lz);
+    const legBox = createInkedBox([0.24, 0.50, 0.24], 0xfbcfe8, 1.07);
+    legBox.group.position.set(0, -0.25, 0);
+    legPivot.add(legBox.group);
+    root.add(legPivot);
+    legs.push(legPivot);
+  }
+
+  const body = createInkedBox([0.98, 0.86, 1.32], 0xf48fb1, 1.05);
+  body.group.position.set(0, 0.92, 0);
+  root.add(body.group);
+
+  const woolCollar = createInkedBox([0.84, 0.72, 0.24], 0xf9a8d4, 1.05);
+  woolCollar.group.position.set(0, 1.04, 0.68);
+  root.add(woolCollar.group);
+
+  const headPivot = new THREE.Group();
+  headPivot.position.set(0, 1.12, 0.78);
+  const headBox = createInkedBox([0.74, 0.74, 0.76], 0xf48fb1, 1.06);
+  headBox.group.position.set(0, 0.08, 0.28);
+  headPivot.add(headBox.group);
+
+  const faceCtrl = new FaceTextureController("pink_sheep", "happy_chewing");
+  const facePlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.70, 0.70),
+    new THREE.MeshBasicMaterial({ map: faceCtrl.texture, transparent: true })
+  );
+  facePlane.position.set(0, 0.08, 0.28 + 0.38 + 0.004);
+  headPivot.add(facePlane);
+  root.add(headPivot);
+
+  return {
+    root,
+    headPivot,
+    legs,
+    setExpression(expr, opts = {}) {
+      faceCtrl.update(expr, opts);
+    },
+  };
+}
+
+export function createBlueAxolotlRig() {
+  const root = new THREE.Group();
+  root.name = "rig-blue_axolotl";
+
+  const body = createInkedBox([0.62, 0.38, 0.92], 0x38bdf8, 1.06);
+  body.group.position.set(0, 0.34, 0);
+  root.add(body.group);
+
+  const dorsalFin = createInkedBox([0.08, 0.16, 0.85], 0x1d4ed8, 1.08);
+  dorsalFin.group.position.set(0, 0.56, -0.1);
+  root.add(dorsalFin.group);
+
+  const tailPivot = new THREE.Group();
+  tailPivot.position.set(0, 0.34, -0.46);
+  const tailFin = createInkedBox([0.10, 0.32, 0.72], 0x2563eb, 1.07);
+  tailFin.group.position.set(0, 0, -0.36);
+  tailPivot.add(tailFin.group);
+  root.add(tailPivot);
+
+  for (const [lx, lz] of [
+    [-0.36, 0.28],
+    [0.36, 0.28],
+    [-0.36, -0.28],
+    [0.36, -0.28],
+  ]) {
+    const leg = createInkedBox([0.18, 0.24, 0.18], 0x1d4ed8, 1.08);
+    leg.group.position.set(lx, 0.12, lz);
+    root.add(leg.group);
+  }
+
+  const headPivot = new THREE.Group();
+  headPivot.position.set(0, 0.42, 0.54);
+  const headBox = createInkedBox([0.80, 0.54, 0.62], 0x38bdf8, 1.06);
+  headBox.group.position.set(0, 0, 0.24);
+  headPivot.add(headBox.group);
+
+  for (const side of [-1, 1]) {
+    for (let g = 0; g < 3; g++) {
+      const gill = createInkedBox([0.28, 0.11, 0.10], 0x1d4ed8, 1.08);
+      gill.group.position.set(side * 0.50, -0.10 + g * 0.14, 0.20);
+      gill.group.rotation.z = side * (g - 1) * 0.25;
+      headPivot.add(gill.group);
+    }
+  }
+
+  const faceCtrl = new FaceTextureController("blue_axolotl", "curious_tilt");
+  const facePlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.76, 0.50),
+    new THREE.MeshBasicMaterial({ map: faceCtrl.texture, transparent: true })
+  );
+  facePlane.position.set(0, 0, 0.24 + 0.31 + 0.004);
+  headPivot.add(facePlane);
+  root.add(headPivot);
+
+  return {
+    root,
+    headPivot,
+    tailPivot,
+    setExpression(expr, opts = {}) {
+      faceCtrl.update(expr, opts);
+    },
+  };
+}
+
+export function createChickenMountRig() {
+  const root = new THREE.Group();
+  root.name = "rig-chicken";
+
+  for (const lx of [-0.18, 0.18]) {
+    const leg = createInkedBox([0.12, 0.42, 0.12], 0xf59e0b, 1.08);
+    leg.group.position.set(lx, 0.21, 0);
+    const foot = createInkedBox([0.22, 0.08, 0.24], 0xf59e0b, 1.08);
+    foot.group.position.set(lx, 0.04, 0.06);
+    root.add(leg.group, foot.group);
+  }
+
+  const body = createInkedBox([0.66, 0.54, 0.86], 0xffffff, 1.05);
+  body.group.position.set(0, 0.68, 0);
+  root.add(body.group);
+
+  const leftWingPivot = new THREE.Group();
+  leftWingPivot.position.set(-0.36, 0.88, 0);
+  const wingL = createInkedBox([0.12, 0.38, 0.62], 0xf1f5f9, 1.06);
+  wingL.group.position.set(-0.04, -0.16, 0);
+  leftWingPivot.add(wingL.group);
+  root.add(leftWingPivot);
+
+  const rightWingPivot = new THREE.Group();
+  rightWingPivot.position.set(0.36, 0.88, 0);
+  const wingR = createInkedBox([0.12, 0.38, 0.62], 0xf1f5f9, 1.06);
+  wingR.group.position.set(0.04, -0.16, 0);
+  rightWingPivot.add(wingR.group);
+  root.add(rightWingPivot);
+
+  const headPivot = new THREE.Group();
+  headPivot.position.set(0, 0.92, 0.44);
+  const headBox = createInkedBox([0.46, 0.56, 0.44], 0xffffff, 1.06);
+  headBox.group.position.set(0, 0.20, 0.14);
+  headPivot.add(headBox.group);
+
+  const beak = createInkedBox([0.36, 0.18, 0.24], 0xf59e0b, 1.08);
+  beak.group.position.set(0, 0.14, 0.44);
+  const wattle = createInkedBox([0.18, 0.20, 0.16], 0xef4444, 1.08);
+  wattle.group.position.set(0, -0.02, 0.40);
+  headPivot.add(beak.group, wattle.group);
+
+  const faceCtrl = new FaceTextureController("chicken", "deadpan");
+  const facePlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.43, 0.52),
+    new THREE.MeshBasicMaterial({ map: faceCtrl.texture, transparent: true })
+  );
+  facePlane.position.set(0, 0.20, 0.14 + 0.22 + 0.004);
+  headPivot.add(facePlane);
+  root.add(headPivot);
+
+  const saddleSocket = new THREE.Group();
+  saddleSocket.position.set(0, 0.94, -0.04);
+  root.add(saddleSocket);
+
+  return {
+    root,
+    headPivot,
+    leftWingPivot,
+    rightWingPivot,
+    saddleSocket,
+    bodyMat: body.material,
+    headMat: headBox.material,
+    setExpression(expr, opts = {}) {
+      faceCtrl.update(expr, opts);
+    },
+  };
+}
+
+export function createUltimateJockeyRig() {
+  const root = new THREE.Group();
+  root.name = "rig-ultimate_jockey";
+
+  const chicken = createChickenMountRig();
+  root.add(chicken.root);
+
+  const rider = createCharacterRig("baby_zombie_villager", "deadpan");
+  rider.root.scale.setScalar(0.84);
+  chicken.saddleSocket.add(rider.root);
+
+  const bootL = createInkedBox([0.28, 0.28, 0.28], 0x38bdf8, 1.06);
+  bootL.group.position.set(0, -0.44, 0);
+  const bootR = createInkedBox([0.28, 0.28, 0.28], 0x38bdf8, 1.06);
+  bootR.group.position.set(0, -0.44, 0);
+  rider.leftLegPivot.add(bootL.group);
+  rider.rightLegPivot.add(bootR.group);
+
+  const legPlateL = createInkedBox([0.26, 0.34, 0.26], 0x0ea5e9, 1.06);
+  legPlateL.group.position.set(0, -0.18, 0);
+  const legPlateR = createInkedBox([0.26, 0.34, 0.26], 0x0ea5e9, 1.06);
+  legPlateR.group.position.set(0, -0.18, 0);
+  rider.leftLegPivot.add(legPlateL.group);
+  rider.rightLegPivot.add(legPlateR.group);
+
+  const chestGroup = new THREE.Group();
+  const chestPlate = createInkedBox([0.72, 0.80, 0.46], 0x38bdf8, 1.05);
+  chestPlate.group.position.set(0, 0.38, 0);
+  const pauldronL = createInkedBox([0.26, 0.26, 0.26], 0x7dd3fc, 1.06);
+  pauldronL.group.position.set(-0.46, 0.68, 0);
+  const pauldronR = createInkedBox([0.26, 0.26, 0.26], 0x7dd3fc, 1.06);
+  pauldronR.group.position.set(0.46, 0.68, 0);
+  chestGroup.add(chestPlate.group, pauldronL.group, pauldronR.group);
+  rider.torsoPivot.add(chestGroup);
+
+  const helmetGroup = new THREE.Group();
+  const helmTop = createInkedBox([1.02, 0.36, 1.02], 0x38bdf8, 1.05);
+  helmTop.group.position.set(0, 0.96, 0);
+  const helmBack = createInkedBox([1.02, 0.80, 0.24], 0x0ea5e9, 1.05);
+  helmBack.group.position.set(0, 0.62, -0.44);
+  const helmNose = createInkedBox([0.16, 0.24, 0.14], 0x7dd3fc, 1.06);
+  helmNose.group.position.set(0, 0.72, 0.50);
+  helmetGroup.add(helmTop.group, helmBack.group, helmNose.group);
+  rider.headPivot.add(helmetGroup);
+
+  const swordGroup = new THREE.Group();
+  const hilt = createInkedBox([0.12, 0.26, 0.12], 0x785236, 1.08);
+  hilt.group.position.set(0, 0.04, 0.14);
+  const guard = createInkedBox([0.32, 0.10, 0.12], 0x94a3b8, 1.08);
+  guard.group.position.set(0, 0.18, 0.24);
+  const blade = createInkedBox([0.14, 0.14, 0.95], 0xe2e8f0, 1.06);
+  blade.group.position.set(0, 0.20, 0.76);
+  const glintTrim = createInkedBox([0.16, 0.16, 0.92], 0xa855f7, 1.04);
+  glintTrim.material.transparent = true;
+  glintTrim.material.opacity = 0.42;
+  glintTrim.group.position.set(0, 0.20, 0.76);
+  swordGroup.add(hilt.group, guard.group, blade.group, glintTrim.group);
+  swordGroup.rotation.x = -0.35;
+  rider.leftHandSocket.add(swordGroup);
+
+  const armorParts = {
+    boots: [bootL.group, bootR.group],
+    leggings: [legPlateL.group, legPlateR.group],
+    chest: [chestGroup],
+    helmet: [helmetGroup],
+    sword: [swordGroup],
+  };
+
+  return {
+    root,
+    chicken,
+    rider,
+    armorParts,
+    setConfig({
+      chickenVisible = true,
+      boots = false,
+      leggings = false,
+      chest = false,
+      helmet = false,
+      sword = false,
+      silhouette = false,
+      riderExpression = "deadpan",
+      chickenExpression = "deadpan",
+      sweatPhase = 0,
+    } = {}) {
+      chicken.root.visible = chickenVisible;
+      for (const g of armorParts.boots) g.visible = boots;
+      for (const g of armorParts.leggings) g.visible = leggings;
+      for (const g of armorParts.chest) g.visible = chest;
+      for (const g of armorParts.helmet) g.visible = helmet;
+      for (const g of armorParts.sword) g.visible = sword;
+
+      if (silhouette) {
+        chicken.bodyMat.color.setHex(0x090b14);
+        chicken.headMat.color.setHex(0x090b14);
+        rider.headBox.material.color.setHex(0x090b14);
+        rider.setExpression("silhouette", {});
+        chicken.setExpression("deadpan", {});
+      } else {
+        chicken.bodyMat.color.setHex(0xffffff);
+        chicken.headMat.color.setHex(0xffffff);
+        rider.headBox.material.color.setHex(0x65a30d);
+        rider.setExpression(riderExpression, {});
+        chicken.setExpression(chickenExpression, { sweatPhase });
+      }
+    },
+  };
+}
+
+export function createBannedMobSilhouette() {
+  const root = new THREE.Group();
+  root.name = "rig-banned_silhouette";
+
+  const robe = createInkedBox([1.45, 2.35, 0.95], 0x07080f, 1.04);
+  robe.group.position.set(0, 1.18, 0);
+  const armL = createInkedBox([0.42, 1.55, 0.42], 0x07080f, 1.05);
+  armL.group.position.set(-1.02, 1.65, 0.25);
+  armL.group.rotation.set(-0.55, 0, 0.22);
+  const armR = createInkedBox([0.42, 1.55, 0.42], 0x07080f, 1.05);
+  armR.group.position.set(1.02, 1.65, 0.25);
+  armR.group.rotation.set(-0.55, 0, -0.22);
+
+  const hood = createInkedBox([1.22, 1.32, 1.22], 0x07080f, 1.04);
+  hood.group.position.set(0, 2.95, 0.08);
+  const hoodPeak = createInkedBox([0.85, 0.45, 0.95], 0x0a0d18, 1.05);
+  hoodPeak.group.position.set(0, 3.68, 0.02);
+
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+  const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.06), eyeMat);
+  eyeL.position.set(-0.26, 2.96, 0.71);
+  const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.06), eyeMat);
+  eyeR.position.set(0.26, 2.96, 0.71);
+
+  root.add(robe.group, armL.group, armR.group, hood.group, hoodPeak.group, eyeL, eyeR);
+  return { root, eyeMat };
 }

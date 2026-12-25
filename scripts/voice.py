@@ -182,12 +182,21 @@ def trim_leading_audio(raw_bytes: bytes, target_trim: float, out_path: Path) -> 
     return 0.0
 
 
-async def synthesize(full_text: str) -> tuple[bytes, list[dict]]:
+async def synthesize(
+    full_text: str,
+    *,
+    voice: str = VOICE,
+    rate: str = RATE,
+    pitch: str = "+0Hz",
+    volume: str = "+0%",
+) -> tuple[bytes, list[dict]]:
     """Synthesize speech with WordBoundary timestamps using edge-tts."""
     communicate = edge_tts.Communicate(
         full_text,
-        voice=VOICE,
-        rate=RATE,
+        voice=voice,
+        rate=rate,
+        pitch=pitch,
+        volume=volume,
         boundary="WordBoundary",
     )
 
@@ -216,6 +225,88 @@ async def synthesize(full_text: str) -> tuple[bytes, list[dict]]:
         raise RuntimeError("No WordBoundary events returned by edge-tts.")
 
     return b"".join(audio_chunks), words
+
+
+async def synthesize_voice_plan(plan: list[dict]) -> tuple[bytes, list[dict], float, float]:
+    """Synthesize expressive per-beat segments and stitch exact MP3 frames seamlessly."""
+    stitched_chunks: list[bytes] = []
+    all_words: list[dict] = []
+    cursor = 0.0
+    raw_first_start = 0.0
+    trim_applied = 0.0
+
+    for idx, seg in enumerate(plan):
+        seg_text = str(seg["text"]).strip()
+        seg_voice = str(seg.get("voice") or VOICE)
+        seg_rate = str(seg.get("rate") or RATE)
+        seg_pitch = str(seg.get("pitch") or "+0Hz")
+        seg_volume = str(seg.get("volume") or "+0%")
+        lead_pad = float(seg.get("leadPad", 0.05))
+        tail_pad = float(seg.get("tailPad", 0.12))
+
+        seg_bytes, seg_words = await synthesize(
+            seg_text,
+            voice=seg_voice,
+            rate=seg_rate,
+            pitch=seg_pitch,
+            volume=seg_volume,
+        )
+        frames = parse_mp3_frames(seg_bytes)
+        if not frames:
+            raise RuntimeError(f"Failed to parse MP3 frames for voice_plan segment {idx}: {seg_text!r}")
+
+        if idx == 0:
+            raw_first_start = seg_words[0]["start"]
+
+        frame_starts: list[float] = []
+        acc = 0.0
+        for _off, _len, dur in frames:
+            frame_starts.append(acc)
+            acc += dur
+
+        speech_start = seg_words[0]["start"]
+        speech_end = seg_words[-1]["end"]
+        want_start = max(0.0, speech_start - lead_pad)
+        want_end = min(acc, speech_end + tail_pad)
+
+        first_idx = 0
+        for f_i, f_st in enumerate(frame_starts):
+            if f_st + frames[f_i][2] > want_start:
+                first_idx = f_i
+                break
+
+        last_idx = len(frames) - 1
+        for f_i in range(len(frames) - 1, -1, -1):
+            if frame_starts[f_i] < want_end:
+                last_idx = f_i
+                break
+        last_idx = max(first_idx, last_idx)
+
+        kept_start_sec = frame_starts[first_idx]
+        if idx == 0:
+            trim_applied = round(kept_start_sec, 4)
+
+        byte_start = frames[first_idx][0]
+        byte_end = frames[last_idx][0] + frames[last_idx][1]
+        kept_dur = sum(frames[k][2] for k in range(first_idx, last_idx + 1))
+
+        stitched_chunks.append(seg_bytes[byte_start:byte_end])
+
+        for w in seg_words:
+            w_start = max(0.0, w["start"] - kept_start_sec)
+            w_end = max(w_start, w["end"] - kept_start_sec)
+            all_words.append(
+                {
+                    "id": f"w{len(all_words)}",
+                    "text": w["text"],
+                    "start": round(cursor + w_start, 4),
+                    "end": round(cursor + w_end, 4),
+                }
+            )
+
+        cursor += kept_dur
+
+    return b"".join(stitched_chunks), all_words, raw_first_start, trim_applied
 
 
 def align_segments(
@@ -399,20 +490,30 @@ async def run_voice(video_name: str) -> None:
         raise RuntimeError(f"Script is empty: {script_path}")
 
     full_text = " ".join(lines)
-    raw_audio, words = await synthesize(full_text)
-
-    raw_first_start = words[0]["start"]
-    trim_target = 0.0
-    if raw_first_start > MAX_FIRST_WORD_START:
-        trim_target = max(0.0, raw_first_start - TARGET_FIRST_WORD_START)
-
+    voice_plan_path = video_dir / "data" / "voice_plan.json"
     audio_path.parent.mkdir(parents=True, exist_ok=True)
-    trim_applied = trim_leading_audio(raw_audio, trim_target, audio_path)
 
-    if trim_applied > 0.0:
-        for w in words:
-            w["start"] = round(max(0.0, w["start"] - trim_applied), 4)
-            w["end"] = round(max(w["start"], w["end"] - trim_applied), 4)
+    if voice_plan_path.exists():
+        plan = json.loads(voice_plan_path.read_text(encoding="utf-8"))
+        plan_text = " ".join(str(seg["text"]).strip() for seg in plan)
+        if tokenize_words(plan_text) != tokenize_words(full_text):
+            raise RuntimeError("voice_plan.json tokens do not match script.txt verbatim.")
+        final_audio, words, raw_first_start, trim_applied = await synthesize_voice_plan(plan)
+        audio_path.write_bytes(final_audio)
+    else:
+        raw_audio, words = await synthesize(full_text)
+
+        raw_first_start = words[0]["start"]
+        trim_target = 0.0
+        if raw_first_start > MAX_FIRST_WORD_START:
+            trim_target = max(0.0, raw_first_start - TARGET_FIRST_WORD_START)
+
+        trim_applied = trim_leading_audio(raw_audio, trim_target, audio_path)
+
+        if trim_applied > 0.0:
+            for w in words:
+                w["start"] = round(max(0.0, w["start"] - trim_applied), 4)
+                w["end"] = round(max(w["start"], w["end"] - trim_applied), 4)
 
     if words[0]["start"] > MAX_FIRST_WORD_START:
         raise RuntimeError(

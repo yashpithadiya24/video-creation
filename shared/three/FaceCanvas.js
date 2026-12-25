@@ -362,11 +362,13 @@ export function drawFace(ctx, charId, expression = "deadpan", opts = {}) {
     return;
   }
 
-  // Humanoid cartoon face fill
+  // Humanoid & mob cartoon face fill
   const isRage = expression === "rage_purple_steam" || rage > 0.5;
   let baseFill = "#F5F5F5";
-  if (charId === "pink_pig") baseFill = "#F48FB1";
-  if (charId === "blub") baseFill = "#38BDF8";
+  if (charId === "pink_pig" || charId === "pink_sheep") baseFill = "#F48FB1";
+  if (charId === "blue_axolotl" || charId === "blub") baseFill = "#38BDF8";
+  if (charId === "baby_zombie_villager") baseFill = "#65A30D";
+  if (charId === "chicken") baseFill = "#F8FAFC";
   if (charId === "creeper_pig") baseFill = expression === "flashing_white_explode" ? "#FFFFFF" : "#2ECC71";
   if (isRage) baseFill = RAGE_PURPLE;
 
@@ -376,6 +378,88 @@ export function drawFace(ctx, charId, expression = "deadpan", opts = {}) {
   // Subtle Rick's Clips cool shadow band on right edge
   ctx.fillStyle = isRage ? "rgba(30, 10, 45, 0.24)" : "rgba(74, 111, 165, 0.10)";
   ctx.fillRect(FACE_SIZE * 0.78, 0, FACE_SIZE * 0.22, FACE_SIZE);
+
+  if (charId === "pink_sheep") {
+    // Fluffy pink wool tuft along top forehead + wide cute derpy sheep eyes
+    ctx.fillStyle = "#F9A8D4";
+    ctx.fillRect(0, 0, FACE_SIZE, 92);
+    ctx.strokeStyle = DEFAULT_INK;
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(0, 92);
+    ctx.lineTo(FACE_SIZE, 92);
+    ctx.stroke();
+
+    for (const cx of [144, 368]) {
+      ctx.fillStyle = "#FFFFFF";
+      ctx.strokeStyle = DEFAULT_INK;
+      ctx.lineWidth = 12;
+      ctx.fillRect(cx - 52, 198, 104, 72);
+      ctx.strokeRect(cx - 52, 198, 104, 72);
+      ctx.fillStyle = DEFAULT_INK;
+      ctx.fillRect(cx > 256 ? cx - 44 : cx + 4, 212, 40, 46);
+    }
+    ctx.fillStyle = "#FBCFE8";
+    ctx.strokeStyle = DEFAULT_INK;
+    ctx.lineWidth = 10;
+    roundRectPath(ctx, 176, 336, 160, 86, 18);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#1A1A1A";
+    ctx.fillRect(216, 376, 80, 14);
+    if (expression === "shocked_sweat") drawSweatDrop(ctx, 434, 150 + sweatPhase * 70, 1);
+    return;
+  }
+
+  if (charId === "blue_axolotl") {
+    // Bright blue axolotl with cute wide-set dot eyes & tiny grin
+    ctx.fillStyle = "#1D4ED8";
+    ctx.fillRect(0, 0, FACE_SIZE, 64);
+    drawEyes(ctx, "dot", 128, 384, 250);
+    ctx.fillStyle = "#F59E0B";
+    ctx.beginPath();
+    ctx.arc(128, 250, 10, 0, Math.PI * 2);
+    ctx.arc(384, 250, 10, 0, Math.PI * 2);
+    ctx.fill();
+    drawMouth(ctx, "snug_smile", mouthOpen, 344);
+    return;
+  }
+
+  if (charId === "chicken") {
+    // Blocky white chicken face: wide popped eyes when shocked + sweat drop
+    drawBrows(ctx, expression === "chicken_shocked_sweat" ? "wild" : "flat", 150, 362, 152);
+    drawEyes(ctx, expression === "chicken_shocked_sweat" ? "shocked" : "dot", 150, 362, 224);
+    if (expression === "chicken_shocked_sweat") {
+      drawSweatDrop(ctx, 444, 155 + sweatPhase * 75, 0.95);
+    }
+    return;
+  }
+
+  if (charId === "baby_zombie_villager") {
+    // Undead green villager zombie: crossed angry unibrow + piercing red/white eyes
+    if (expression === "silhouette") {
+      ctx.fillStyle = "#090B14";
+      ctx.fillRect(0, 0, FACE_SIZE, FACE_SIZE);
+      ctx.fillStyle = "#A855F7";
+      ctx.fillRect(114, 222, 86, 42);
+      ctx.fillRect(312, 222, 86, 42);
+      ctx.fillStyle = "#F5D0FE";
+      ctx.fillRect(138, 230, 38, 26);
+      ctx.fillRect(336, 230, 38, 26);
+      return;
+    }
+    ctx.fillStyle = "#3F6212";
+    ctx.fillRect(0, 0, FACE_SIZE, 64);
+    drawBrows(ctx, "unibrow", 166, 346, 186);
+    drawEyes(ctx, expression === "wild_grin" ? "wide_rage" : "dot", 166, 346, 250);
+    ctx.fillStyle = "#DC2626";
+    ctx.beginPath();
+    ctx.arc(166, 250, 9, 0, Math.PI * 2);
+    ctx.arc(346, 250, 9, 0, Math.PI * 2);
+    ctx.fill();
+    drawMouth(ctx, expression === "wild_grin" ? "grit" : "deadpan", mouthOpen, 404);
+    return;
+  }
 
   // Soot blast smudges on Steve
   if (soot > 0 || expression === "soot_covered" || isRage) {
