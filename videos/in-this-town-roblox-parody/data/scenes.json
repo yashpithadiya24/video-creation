@@ -3,13 +3,13 @@
     "id": "s01_town_disco_hook",
     "clip": 1,
     "title": "Neon Town Disco to Bedroom Huss Hook",
-    "text": "Why is every video on your feed suddenly yelling, \"In this town,\" HUSS! HUSS! HUSS!",
+    "text": "Why is every video on your feed suddenly yelling, \"In this town,\" [SFX:HUSS]",
     "biome": "toy_town_to_bedroom",
     "cast": ["bacon_partier", "noob_hustler"],
     "speakingCharacter": "noob_hustler",
-    "quotedLine": "In this town, HUSS! HUSS! HUSS!",
+    "quotedLine": "In this town, [SFX:HUSS]",
     "camera": "frame0_disco_whip_zoom_window",
-    "sfx": ["sfx_huss_pant_1", "bass_thump"]
+    "sfx": ["sfx_huss_1", "bass_thump"]
   },
   {
     "id": "s02_view_counter_pillar",
@@ -45,7 +45,7 @@
     "id": "s05_diorama_town_pan",
     "clip": 2,
     "title": "Two-Step Joke Overhead Diorama",
-    "text": "Every viral clip copies the same two-step joke. Step one, invent an absurd town rule with one exception,",
+    "text": "Every viral clip copies the exact same two-step joke. Step one: invent an absurd town rule with one exception,",
     "biome": "toy_town_diorama",
     "cast": ["town_crowd"],
     "camera": "overhead_diorama_pan",
@@ -67,7 +67,7 @@
     "id": "s07_dribble_burger_montage",
     "clip": 3,
     "title": "Speed Dribble and Burger Wrapping",
-    "text": "Step two, cut to a sweating Roblox character locked inside dribbling a basketball or wrapping burgers",
+    "text": "Step two: cut to a sweating Roblox character locked inside, dribbling a basketball or wrapping burgers",
     "biome": "lonely_bedroom",
     "cast": ["noob_hustler"],
     "camera": "rapid_montage_cut",
@@ -77,13 +77,13 @@
     "id": "s08_huss_rage_peak",
     "clip": 3,
     "title": "Rage Purple Huss Punchline",
-    "text": "while panting, HUSS! HUSS! HUSS!",
+    "text": "while going [SFX:HUSS]",
     "biome": "lonely_bedroom",
     "cast": ["noob_hustler"],
     "speakingCharacter": "noob_hustler",
-    "quotedLine": "HUSS! HUSS! HUSS!",
+    "quotedLine": "[SFX:HUSS]",
     "camera": "crash_zoom_033_heavy_shake_035",
-    "sfx": ["sfx_huss_pant_2", "rage_boom"]
+    "sfx": ["sfx_huss_2", "rage_boom"]
   },
   {
     "id": "s09_algorithm_collage",

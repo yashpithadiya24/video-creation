@@ -1,40 +1,32 @@
 === Voice Report ===
-Engine: elevenlabs
-Voice: TX3LPaxmHKxFdv7VOQHJ
-Model: eleven_v3
-Rate: speed=1.16
-Stability: 0.6
-Style: 0.15
-Total length: 56.6596s
-Raw first word start: 0.0000s
-Trim applied: 0.0000s
-Internal gaps trimmed: 11 (6.1910s)
-Final first word start: 0.0000s (limit <= 0.18s)
-Total words: 141
-HUSS SFX slots: 2 (replaced=False)
-API input chars: 901 | char-cost header: 901
-Request ID: MFnLDXD703Xw4qzgLHPh
+Engine: edge-tts
+Voice: en-US-AndrewNeural
+Rate: +15%
+Pitch: +4Hz
+Total length: 39.6480s
+Raw first word start: 0.1000s
+Lead trim applied: 0.0480s
+Internal gaps tightened (> 0.20s -> 0.12s): 16 (-2.8320s)
+Final first word start: 0.0520s (limit <= 0.15s)
+Total words (excluding [SFX]): 136
+SFX splice slots: 2
 
-=== Line Pace (target 2.5 to 3.1 words/sec) ===
-Line 1: 2.55 wps | 144 words | 0.00s-56.47s (56.47s) | OK
-  Why is every video on your feed suddenly yelling, "In this town," HUSS! HUSS! HUSS! One weird Roblox clip pulled thirty-six million views in six days, and double-tap if this sound is already stuck in your head. Here's the crazy part: it's not even a real Roblox game. Every viral clip copies the same two-step joke. Step one, invent an absurd town rule with one exception, like "In this town, everybody goes out partying except me." Step two, cut to a sweating Roblox character locked inside dribbling a basketball or wrapping burgers while panting, HUSS! HUSS! HUSS! That noise started as a shadowboxing meme, got glued onto dreamy music, and hijacked the algorithm. Drop the dumbest "In this town" rule below, and I'll animate the funniest one. Next up, we're back in Minecraft for the secret mob Mojang banned from spawning.
+=== Line Pace ===
+Line 1: 3.52 wps | 139 words | 0.05s-39.58s (39.52s)
 
-=== Optional SFX Slots ===
-sfx_huss_pant_1 (assets/sfx/sfx_huss_pant.mp3): 4.3617s -> 5.9417s (slot 1.5800s)
-sfx_huss_pant_2 (assets/sfx/sfx_huss_pant.mp3): 37.1584s -> 40.1127s (slot 2.9543s)
+=== SFX Splice Slots (not in words.json) ===
+sfx_huss_1 [HUSS]: 2.7600s -> 4.1520s (dur 1.3920s, spliced=False, src=reserved_slot (videos/in-this-town-roblox-parody/video/assets/sfx/huss_huss.wav on Track 4; drop shared/sfx/huss_huss.mp3 to bake into voice.mp3))
+sfx_huss_2 [HUSS]: 26.5200s -> 27.9120s (dur 1.3920s, spliced=False, src=reserved_slot (videos/in-this-town-roblox-parody/video/assets/sfx/huss_huss.wav on Track 4; drop shared/sfx/huss_huss.mp3 to bake into voice.mp3))
 
 === Scenes ===
-s01_town_disco_hook (Neon Town Disco to Bedroom Huss Hook): 0.0000s -> 6.0617s (duration 6.0617s, speech 0.0000s-5.9417s)
-s02_view_counter_pillar (Thirty-Six Million View Pillar): 6.0617s -> 11.0964s (duration 5.0347s, speech 6.1817s-10.9817s)
-s03_double_tap_infected (Sound Stuck Double-Tap Cue): 11.0964s -> 14.4991s (duration 3.4027s, speech 11.2111s-14.3711s)
-s04_play_button_shatter (Fake Game Play Button Shatter): 14.4991s -> 18.1825s (duration 3.6834s, speech 14.6271s-18.0805s)
-s05_diorama_town_pan (Two-Step Joke Overhead Diorama): 18.1825s -> 25.4498s (duration 7.2673s, speech 18.2846s-25.3441s)
-s06_party_vs_blinds (Partying Crowd vs Lonely Blinds): 25.4498s -> 29.2702s (duration 3.8204s, speech 25.5554s-29.1662s)
-s07_dribble_burger_montage (Speed Dribble and Burger Wrapping): 29.2702s -> 36.2262s (duration 6.9560s, speech 29.3742s-36.2062s)
-s08_huss_rage_peak (Rage Purple Huss Punchline): 36.2262s -> 40.2567s (duration 4.0305s, speech 36.2462s-40.1127s)
-s09_algorithm_collage (Shadowboxing Meme Hijacks Algorithm): 40.2567s -> 46.6120s (duration 6.3553s, speech 40.4007s-46.5160s)
-s10_blank_gate_cta (Town Gate Comment Challenge CTA): 46.6120s -> 51.3640s (duration 4.7520s, speech 46.7080s-51.2360s)
-s11_minecraft_deepslate_tease (Cracked Floor to Minecraft Banned Mob): 51.3640s -> 56.6596s (duration 5.2956s, speech 51.4920s-56.4670s)
-
-=== Warnings ===
-None
+s01_town_disco_hook (Neon Town Disco to Bedroom Huss Hook): 0.0000s -> 4.1660s (duration 4.1660s, speech 0.0520s-4.1520s)
+s02_view_counter_pillar (Thirty-Six Million View Pillar): 4.1660s -> 7.7398s (duration 3.5738s, speech 4.1800s-7.6474s)
+s03_double_tap_infected (Sound Stuck Double-Tap Cue): 7.7398s -> 10.1948s (duration 2.4550s, speech 7.8322s-10.1365s)
+s04_play_button_shatter (Fake Game Play Button Shatter): 10.1948s -> 12.8706s (duration 2.6758s, speech 10.2532s-12.8090s)
+s05_diorama_town_pan (Two-Step Joke Overhead Diorama): 12.8706s -> 18.2237s (duration 5.3531s, speech 12.9322s-18.1610s)
+s06_party_vs_blinds (Partying Crowd vs Lonely Blinds): 18.2237s -> 21.0102s (duration 2.7865s, speech 18.2864s-20.9486s)
+s07_dribble_burger_montage (Speed Dribble and Burger Wrapping): 21.0102s -> 25.9546s (duration 4.9444s, speech 21.0718s-25.9491s)
+s08_huss_rage_peak (Rage Purple Huss Punchline): 25.9546s -> 27.9260s (duration 1.9714s, speech 25.9600s-27.9120s)
+s09_algorithm_collage (Shadowboxing Meme Hijacks Algorithm): 27.9260s -> 32.6864s (duration 4.7604s, speech 27.9400s-32.6280s)
+s10_blank_gate_cta (Town Gate Comment Challenge CTA): 32.6864s -> 36.0558s (duration 3.3694s, speech 32.7447s-35.9942s)
+s11_minecraft_deepslate_tease (Cracked Floor to Minecraft Banned Mob): 36.0558s -> 39.6480s (duration 3.5922s, speech 36.1175s-39.5758s)

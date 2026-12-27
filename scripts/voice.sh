@@ -2,9 +2,14 @@
 set -euo pipefail
 
 if [ $# -lt 1 ]; then
-  echo "Usage: bash scripts/voice.sh <video-name> [--generate-huss-sfx] [--replace-huss]"
+  echo "Usage: bash scripts/voice.sh <video-name>"
   exit 1
 fi
+
+# Primary engine: Edge TTS with snappy viral Shorts defaults
+export EDGE_VOICE="${EDGE_VOICE:-en-US-AndrewNeural}"
+export RATE="${RATE:-+15%}"
+export PITCH="${PITCH:-+4Hz}"
 
 if [ ! -x ".venv/bin/python" ]; then
   if ! python3 -c "import ensurepip" >/dev/null 2>&1; then
@@ -20,19 +25,10 @@ if [ ! -x ".venv/bin/python" ]; then
   python3 -m venv .venv
 fi
 
-# Install edge-tts only when ELEVENLABS_API_KEY is unset in env and .env.
-HAS_ELEVEN_KEY=0
-if [ -n "${ELEVENLABS_API_KEY:-}" ]; then
-  HAS_ELEVEN_KEY=1
-elif [ -f ".env" ] && grep -Eq '^[[:space:]]*(export[[:space:]]+)?ELEVENLABS_API_KEY[[:space:]]*=[[:space:]]*[^[:space:]#]+' ".env"; then
-  HAS_ELEVEN_KEY=1
-fi
-
-if [ "$HAS_ELEVEN_KEY" -eq 0 ]; then
-  if ! .venv/bin/python -c "import edge_tts" >/dev/null 2>&1; then
-    .venv/bin/pip install --upgrade pip
-    .venv/bin/pip install edge-tts==7.4.2
-  fi
+if ! .venv/bin/python -c "import edge_tts" >/dev/null 2>&1; then
+  .venv/bin/pip install --upgrade pip
+  # Keeps Bing Sec-MS-GEC compatibility (7.2.8+ API compatible)
+  .venv/bin/pip install edge-tts==7.4.2
 fi
 
 .venv/bin/python scripts/voice.py "$@"

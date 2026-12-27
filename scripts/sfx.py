@@ -1382,29 +1382,48 @@ def make_huss_pant(dur: float = 0.80) -> list[float]:
     return out
 
 
+def make_huss_huss_6beat(dur: float = 1.40) -> list[float]:
+    """Synthesize a snappy 6-beat rhythmic boxing-exhale burst ('huss-huss-huss x2', 1.40s)."""
+    n = int(SAMPLE_RATE * dur)
+    out = [0.0] * n
+    rng = random.Random(910)
+    lp = 0.0
+    for st in (0.02, 0.24, 0.46, 0.68, 0.90, 1.12):
+        burst_len = 0.17
+        for i in range(int(st * SAMPLE_RATE), min(n, int((st + burst_len) * SAMPLE_RATE))):
+            dt = (i / SAMPLE_RATE) - st
+            noise = rng.uniform(-1.0, 1.0)
+            lp = 0.50 * lp + 0.50 * noise
+            hiss = noise - lp
+            chest = math.sin(2.0 * math.pi * (165.0 * math.exp(-dt * 14.0) + 82.0) * dt) * 0.26
+            env = _envelope(dt, 0.006, 0.035, burst_len)
+            out[i] += (hiss * 0.90 + lp * 0.24 + chest) * env
+    return out
+
+
 def make_in_this_town_bgm(timing_path: Path) -> list[float]:
     """3-Act Weirdcore -> Comedy -> Phonk-lite BGM synced to timing.json with 2 hard mutes."""
     timing = json.loads(timing_path.read_text(encoding="utf-8"))
-    total_dur = float(timing.get("totalDuration", 41.0))
+    total_dur = float(timing.get("totalDuration", 39.0))
     scenes = {s["id"]: s for s in timing.get("scenes", [])}
     slots = timing.get("sfxSlots", [])
 
     s04 = scenes.get("s04_play_button_shatter", {"start": 11.0, "speechStart": 11.15, "end": 14.5})
     s08 = scenes.get("s08_huss_rage_peak", {"start": 27.5, "speechStart": 27.7, "end": 29.8})
     s09 = scenes.get("s09_algorithm_collage", {"start": 29.8, "end": 34.5})
-    s11 = scenes.get("s11_minecraft_deepslate_tease", {"start": 37.5, "speechEnd": total_dur - 0.12, "end": total_dur})
+    s11 = scenes.get("s11_minecraft_deepslate_tease", {"start": 35.5, "speechEnd": total_dur - 0.12, "end": total_dur})
 
     final_speech_end = float(s11.get("speechEnd", total_dur - 0.12))
-    # Hard mute #1 right on "Here's the crazy part..." whisper beat (1.1s)
-    m1_start = float(s04.get("speechStart", s04["start"])) - 0.08
-    m1_end = m1_start + 1.15
-    # Hard mute #2 right on the second "HUSS! HUSS! HUSS!" burst (1.0s)
+    # Hard mute #1 (0.85s) right on "Here's the crazy part"
+    m1_start = float(s04.get("speechStart", s04["start"])) - 0.05
+    m1_end = m1_start + 0.85
+    # Hard mute #2 (0.95s) right on the climax reveal / 2nd [SFX:HUSS] burst
     if len(slots) >= 2:
-        m2_start = float(slots[1]["start"]) - 0.05
-        m2_end = max(m2_start + 1.0, float(slots[1]["end"]) + 0.25)
+        m2_start = float(slots[1]["start"]) - 0.04
+        m2_end = m2_start + 0.95
     else:
         m2_start = float(s08.get("speechStart", s08["start"]))
-        m2_end = m2_start + 1.0
+        m2_end = m2_start + 0.95
 
     act2_start = m1_end
     act3_start = float(s09["start"])
@@ -1516,6 +1535,7 @@ def make_in_this_town_bgm(timing_path: Path) -> list[float]:
 ROBLOX_PARODY_GENERATORS = {
     **BASE_GENERATORS,
     "huss_pant.wav": (make_huss_pant, 0.72),
+    "huss_huss.wav": (make_huss_huss_6beat, 0.76),
     "counter_tick.wav": (lambda: make_tick(1480.0, 0.10, 901), 0.56),
     "heart_ding.wav": (lambda: make_tick(1568.0, 0.14, 902), 0.58),
     "heart_ding_2.wav": (lambda: make_tick(1975.5, 0.14, 903), 0.58),
