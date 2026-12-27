@@ -367,6 +367,19 @@ def fetch_elevenlabs_subscription(api_key: str) -> dict | None:
         return None
 
 
+def strip_xing_info_frame(mp3_bytes: bytes) -> tuple[bytes, bool]:
+    """Remove a leading Xing/Info VBR/CBR header frame so players read exact trimmed duration."""
+    frames = parse_mp3_frames(mp3_bytes)
+    if not frames:
+        return mp3_bytes, False
+    off0, len0, _dur0 = frames[0]
+    frame0 = mp3_bytes[off0 : off0 + len0]
+    # Xing/Info tag lives immediately after the 4-byte MPEG header + side info (within bytes 4..48).
+    if b"Xing" in frame0[4:48] or b"Info" in frame0[4:48]:
+        return mp3_bytes[off0 + len0 :], True
+    return mp3_bytes, False
+
+
 def compact_internal_gaps(
     mp3_bytes: bytes,
     words: list[dict],
@@ -376,6 +389,7 @@ def compact_internal_gaps(
     protected_indices: set[int] | None = None,
 ) -> tuple[bytes, list[dict], float, int]:
     """Losslessly cut excess MP3 frames inside internal gaps > max_gap and shift word timings."""
+    mp3_bytes, _stripped_info = strip_xing_info_frame(mp3_bytes)
     frames = parse_mp3_frames(mp3_bytes)
     if not frames or len(words) < 2:
         return mp3_bytes, words, 0.0, 0
@@ -496,6 +510,7 @@ def synthesize_elevenlabs_with_timestamps(text: str) -> tuple[bytes, list[dict],
                 if not audio_b64:
                     raise RuntimeError("ElevenLabs response missing audio_base64.")
                 audio_bytes = base64.b64decode(audio_b64)
+                audio_bytes, _stripped = strip_xing_info_frame(audio_bytes)
                 # Prefer raw alignment so bracketed [audio tags] are stripped deterministically.
                 alignment = parsed.get("alignment") or parsed.get("normalized_alignment")
                 if not alignment:

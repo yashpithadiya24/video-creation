@@ -4,7 +4,7 @@
   "modelId": "eleven_v3",
   "rate": "speed=1.16",
   "fps": 30,
-  "totalDuration": 56.6857,
+  "totalDuration": 56.6596,
   "firstWordStart": 0.0,
   "trimApplied": 0.0,
   "sfxSlots": [
@@ -158,8 +158,8 @@
       "speechStart": 51.492,
       "speechEnd": 56.467,
       "start": 51.364,
-      "end": 56.6857,
-      "duration": 5.3217
+      "end": 56.6596,
+      "duration": 5.2956
     }
   ]
 }
