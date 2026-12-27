@@ -2,919 +2,847 @@
   {
     "id": "w0",
     "text": "Why",
-    "start": 0.0663,
-    "end": 0.0833
+    "start": 0.0,
+    "end": 0.16
   },
   {
     "id": "w1",
     "text": "is",
-    "start": 0.1363,
-    "end": 0.2433
+    "start": 0.24,
+    "end": 0.4
   },
   {
     "id": "w2",
     "text": "every",
-    "start": 0.2833,
-    "end": 0.4833
+    "start": 0.44,
+    "end": 0.64
   },
   {
     "id": "w3",
-    "text": "single",
-    "start": 0.5293,
-    "end": 0.8033
+    "text": "video",
+    "start": 0.707,
+    "end": 1.04
   },
   {
     "id": "w4",
-    "text": "video",
-    "start": 0.8703,
-    "end": 1.2033
+    "text": "on",
+    "start": 1.093,
+    "end": 1.2
   },
   {
     "id": "w5",
-    "text": "on",
-    "start": 1.2303,
-    "end": 1.2833
+    "text": "your",
+    "start": 1.248,
+    "end": 1.44
   },
   {
     "id": "w6",
-    "text": "your",
-    "start": 1.3153,
-    "end": 1.4433
+    "text": "feed",
+    "start": 1.52,
+    "end": 1.84
   },
   {
     "id": "w7",
-    "text": "feed",
-    "start": 1.5073,
-    "end": 1.7633
+    "text": "suddenly",
+    "start": 1.884,
+    "end": 2.24
   },
   {
     "id": "w8",
-    "text": "suddenly",
-    "start": 1.7993,
-    "end": 2.0833
+    "text": "yelling",
+    "start": 2.31,
+    "end": 2.8
   },
   {
     "id": "w9",
-    "text": "yelling",
-    "start": 2.1433,
-    "end": 2.5633
+    "text": "In",
+    "start": 3.04,
+    "end": 3.2
   },
   {
     "id": "w10",
-    "text": "In",
-    "start": 3.1933,
-    "end": 3.2063
+    "text": "this",
+    "start": 3.264,
+    "end": 3.52
   },
   {
     "id": "w11",
-    "text": "this",
-    "start": 3.2703,
-    "end": 3.5263
+    "text": "town",
+    "start": 3.648,
+    "end": 4.16
   },
   {
     "id": "w12",
-    "text": "town",
-    "start": 3.6383,
-    "end": 4.0863
+    "text": "HUSS",
+    "start": 4.3617,
+    "end": 4.9017
   },
   {
     "id": "w13",
     "text": "HUSS",
-    "start": 5.4483,
-    "end": 5.8083
+    "start": 5.0217,
+    "end": 5.2217
   },
   {
     "id": "w14",
     "text": "HUSS",
-    "start": 5.9883,
-    "end": 6.3683
+    "start": 5.4217,
+    "end": 5.9417
   },
   {
     "id": "w15",
-    "text": "HUSS",
-    "start": 6.5483,
-    "end": 7.0083
+    "text": "One",
+    "start": 6.1817,
+    "end": 6.6617
   },
   {
     "id": "w16",
-    "text": "One",
-    "start": 8.1083,
-    "end": 8.2883
+    "text": "weird",
+    "start": 6.7147,
+    "end": 6.9817
   },
   {
     "id": "w17",
-    "text": "weird",
-    "start": 8.3553,
-    "end": 8.6883
+    "text": "Roblox",
+    "start": 7.0617,
+    "end": 7.6217
   },
   {
     "id": "w18",
-    "text": "Roblox",
-    "start": 8.7483,
-    "end": 9.2483
+    "text": "clip",
+    "start": 7.6857,
+    "end": 7.9417
   },
   {
     "id": "w19",
-    "text": "clip",
-    "start": 9.2963,
-    "end": 9.4883
+    "text": "pulled",
+    "start": 7.9987,
+    "end": 8.3417
   },
   {
     "id": "w20",
-    "text": "pulled",
-    "start": 9.5343,
-    "end": 9.8083
+    "text": "thirty-six",
+    "start": 8.3757,
+    "end": 8.9017
   },
   {
     "id": "w21",
-    "text": "thirty-six",
-    "start": 9.8423,
-    "end": 10.3683
+    "text": "million",
+    "start": 8.9517,
+    "end": 9.3017
   },
   {
     "id": "w22",
-    "text": "million",
-    "start": 10.4183,
-    "end": 10.7683
+    "text": "views",
+    "start": 9.3947,
+    "end": 9.8617
   },
   {
     "id": "w23",
-    "text": "views",
-    "start": 10.8483,
-    "end": 11.2483
+    "text": "in",
+    "start": 9.9147,
+    "end": 10.0217
   },
   {
     "id": "w24",
-    "text": "in",
-    "start": 11.2753,
-    "end": 11.3283
+    "text": "six",
+    "start": 10.1417,
+    "end": 10.5017
   },
   {
     "id": "w25",
-    "text": "six",
-    "start": 11.4283,
-    "end": 11.7283
+    "text": "days",
+    "start": 10.5977,
+    "end": 10.9817
   },
   {
     "id": "w26",
-    "text": "days",
-    "start": 11.8403,
-    "end": 12.2883
+    "text": "and",
+    "start": 11.2111,
+    "end": 11.3311
   },
   {
     "id": "w27",
     "text": "double-tap",
-    "start": 13.3053,
-    "end": 13.5683
+    "start": 11.3771,
+    "end": 11.9711
   },
   {
     "id": "w28",
     "text": "if",
-    "start": 13.5953,
-    "end": 13.6483
+    "start": 12.0511,
+    "end": 12.2111
   },
   {
     "id": "w29",
-    "text": "your",
-    "start": 13.6803,
-    "end": 13.8083
+    "text": "this",
+    "start": 12.2591,
+    "end": 12.4511
   },
   {
     "id": "w30",
-    "text": "brain's",
-    "start": 13.8483,
-    "end": 14.2083
+    "text": "sound",
+    "start": 12.5181,
+    "end": 12.8511
   },
   {
     "id": "w31",
-    "text": "already",
-    "start": 14.2283,
-    "end": 14.3683
+    "text": "is",
+    "start": 12.9311,
+    "end": 13.0911
   },
   {
     "id": "w32",
-    "text": "infected",
-    "start": 14.4213,
-    "end": 14.8483
+    "text": "already",
+    "start": 13.1411,
+    "end": 13.4911
   },
   {
     "id": "w33",
-    "text": "by",
-    "start": 14.9013,
-    "end": 15.0083
+    "text": "stuck",
+    "start": 13.5441,
+    "end": 13.8111
   },
   {
     "id": "w34",
-    "text": "this",
-    "start": 15.0563,
-    "end": 15.2483
+    "text": "in",
+    "start": 13.8381,
+    "end": 13.8911
   },
   {
     "id": "w35",
-    "text": "sound",
-    "start": 15.3153,
-    "end": 15.6483
+    "text": "your",
+    "start": 13.9231,
+    "end": 14.0511
   },
   {
     "id": "w36",
-    "text": "Here's",
-    "start": 16.8303,
-    "end": 16.9283
+    "text": "head",
+    "start": 14.1151,
+    "end": 14.3711
   },
   {
     "id": "w37",
-    "text": "the",
-    "start": 16.9483,
-    "end": 17.0083
+    "text": "Here's",
+    "start": 14.6271,
+    "end": 15.3711
   },
   {
     "id": "w38",
-    "text": "crazy",
-    "start": 17.0613,
-    "end": 17.3283
+    "text": "the",
+    "start": 15.3811,
+    "end": 15.4111
   },
   {
     "id": "w39",
-    "text": "part",
-    "start": 17.3923,
-    "end": 17.6483
+    "text": "crazy",
+    "start": 15.4641,
+    "end": 15.7311
   },
   {
     "id": "w40",
-    "text": "it's",
-    "start": 18.5423,
-    "end": 18.7033
+    "text": "part",
+    "start": 15.8111,
+    "end": 16.1311
   },
   {
     "id": "w41",
-    "text": "not",
-    "start": 18.7433,
-    "end": 18.8633
+    "text": "it's",
+    "start": 16.3475,
+    "end": 16.4805
   },
   {
     "id": "w42",
-    "text": "even",
-    "start": 18.9113,
-    "end": 19.1033
+    "text": "not",
+    "start": 16.5005,
+    "end": 16.5605
   },
   {
     "id": "w43",
-    "text": "a",
-    "start": 19.1433,
-    "end": 19.1833
+    "text": "even",
+    "start": 16.6085,
+    "end": 16.8005
   },
   {
     "id": "w44",
-    "text": "real",
-    "start": 19.2313,
-    "end": 19.4233
+    "text": "a",
+    "start": 16.8405,
+    "end": 16.8805
   },
   {
     "id": "w45",
-    "text": "Roblox",
-    "start": 19.5033,
-    "end": 19.9833
+    "text": "real",
+    "start": 16.9285,
+    "end": 17.1205
   },
   {
     "id": "w46",
-    "text": "game",
-    "start": 20.0633,
-    "end": 20.3833
+    "text": "Roblox",
+    "start": 17.1805,
+    "end": 17.6805
   },
   {
     "id": "w47",
-    "text": "Every",
-    "start": 21.8593,
-    "end": 21.9033
+    "text": "game",
+    "start": 17.7605,
+    "end": 18.0805
   },
   {
     "id": "w48",
-    "text": "viral",
-    "start": 21.9703,
-    "end": 22.3033
+    "text": "Every",
+    "start": 18.2846,
+    "end": 18.6176
   },
   {
     "id": "w49",
-    "text": "video",
-    "start": 22.3703,
-    "end": 22.7033
+    "text": "viral",
+    "start": 18.6846,
+    "end": 19.0176
   },
   {
     "id": "w50",
-    "text": "copies",
-    "start": 22.7723,
-    "end": 23.1833
+    "text": "clip",
+    "start": 19.0976,
+    "end": 19.4176
   },
   {
     "id": "w51",
-    "text": "the",
-    "start": 23.2033,
-    "end": 23.2633
+    "text": "copies",
+    "start": 19.4746,
+    "end": 19.8176
   },
   {
     "id": "w52",
-    "text": "exact",
-    "start": 23.3563,
-    "end": 23.8233
+    "text": "the",
+    "start": 19.8376,
+    "end": 19.8976
   },
   {
     "id": "w53",
     "text": "same",
-    "start": 23.9033,
-    "end": 24.2233
+    "start": 19.9936,
+    "end": 20.3776
   },
   {
     "id": "w54",
     "text": "two-step",
-    "start": 24.3033,
-    "end": 24.8633
+    "start": 20.4576,
+    "end": 21.0176
   },
   {
     "id": "w55",
     "text": "joke",
-    "start": 24.9433,
-    "end": 25.2633
+    "start": 21.0976,
+    "end": 21.4176
   },
   {
     "id": "w56",
     "text": "Step",
-    "start": 25.7913,
-    "end": 26.1433
+    "start": 21.6896,
+    "end": 22.1376
   },
   {
     "id": "w57",
     "text": "one",
-    "start": 26.2033,
-    "end": 26.3833
+    "start": 22.1976,
+    "end": 22.3776
   },
   {
     "id": "w58",
     "text": "invent",
-    "start": 26.9203,
-    "end": 27.2633
+    "start": 22.6011,
+    "end": 22.9441
   },
   {
     "id": "w59",
     "text": "an",
-    "start": 27.3163,
-    "end": 27.4233
+    "start": 22.9711,
+    "end": 23.0241
   },
   {
     "id": "w60",
     "text": "absurd",
-    "start": 27.5263,
-    "end": 28.1433
+    "start": 23.1151,
+    "end": 23.6641
   },
   {
     "id": "w61",
     "text": "town",
-    "start": 28.2073,
-    "end": 28.4633
+    "start": 23.7281,
+    "end": 23.9841
   },
   {
     "id": "w62",
     "text": "rule",
-    "start": 28.5273,
-    "end": 28.7833
+    "start": 24.0641,
+    "end": 24.3841
   },
   {
     "id": "w63",
     "text": "with",
-    "start": 28.8313,
-    "end": 29.0233
+    "start": 24.4161,
+    "end": 24.5441
   },
   {
     "id": "w64",
     "text": "one",
-    "start": 29.1233,
-    "end": 29.4233
+    "start": 24.6041,
+    "end": 24.7841
   },
   {
     "id": "w65",
-    "text": "lonely",
-    "start": 29.4803,
-    "end": 29.8233
+    "text": "exception",
+    "start": 24.8401,
+    "end": 25.3441
   },
   {
     "id": "w66",
-    "text": "exception",
-    "start": 29.8953,
-    "end": 30.5433
+    "text": "like",
+    "start": 25.5554,
+    "end": 25.7474
   },
   {
     "id": "w67",
-    "text": "Like",
-    "start": 30.7673,
-    "end": 31.3433
+    "text": "In",
+    "start": 25.9662,
+    "end": 26.0462
   },
   {
     "id": "w68",
-    "text": "In",
-    "start": 32.2133,
-    "end": 32.2233
+    "text": "this",
+    "start": 26.0942,
+    "end": 26.2862
   },
   {
     "id": "w69",
-    "text": "this",
-    "start": 32.2713,
-    "end": 32.4633
+    "text": "town",
+    "start": 26.3662,
+    "end": 26.6862
   },
   {
     "id": "w70",
-    "text": "town",
-    "start": 32.5433,
-    "end": 32.8633
+    "text": "everybody",
+    "start": 26.8302,
+    "end": 27.4062
   },
   {
     "id": "w71",
-    "text": "everybody",
-    "start": 33.0313,
-    "end": 33.8233
+    "text": "goes",
+    "start": 27.4382,
+    "end": 27.5662
   },
   {
     "id": "w72",
-    "text": "goes",
-    "start": 33.8713,
-    "end": 34.0633
+    "text": "out",
+    "start": 27.6062,
+    "end": 27.7262
   },
   {
     "id": "w73",
-    "text": "out",
-    "start": 34.1033,
-    "end": 34.2233
+    "text": "partying",
+    "start": 27.7932,
+    "end": 28.3662
   },
   {
     "id": "w74",
-    "text": "partying",
-    "start": 34.2903,
-    "end": 34.9433
+    "text": "except",
+    "start": 28.4352,
+    "end": 28.8462
   },
   {
     "id": "w75",
-    "text": "except",
-    "start": 35.6743,
-    "end": 36.2233
+    "text": "me",
+    "start": 28.9532,
+    "end": 29.1662
   },
   {
     "id": "w76",
-    "text": "me",
-    "start": 36.3563,
-    "end": 36.6233
+    "text": "Step",
+    "start": 29.3742,
+    "end": 29.8862
   },
   {
     "id": "w77",
-    "text": "Step",
-    "start": 38.0423,
-    "end": 38.0633
+    "text": "two",
+    "start": 29.9662,
+    "end": 30.2062
   },
   {
     "id": "w78",
-    "text": "two",
-    "start": 38.1433,
-    "end": 38.3833
+    "text": "cut",
+    "start": 30.4262,
+    "end": 30.8462
   },
   {
     "id": "w79",
-    "text": "cut",
-    "start": 38.8233,
-    "end": 38.9433
+    "text": "to",
+    "start": 30.8992,
+    "end": 31.0062
   },
   {
     "id": "w80",
-    "text": "to",
-    "start": 38.9963,
-    "end": 39.1033
+    "text": "a",
+    "start": 31.0862,
+    "end": 31.1662
   },
   {
     "id": "w81",
-    "text": "a",
-    "start": 39.1433,
-    "end": 39.1833
+    "text": "sweating",
+    "start": 31.2192,
+    "end": 31.6462
   },
   {
     "id": "w82",
-    "text": "sweating",
-    "start": 39.2273,
-    "end": 39.5833
+    "text": "Roblox",
+    "start": 31.7262,
+    "end": 32.2062
   },
   {
     "id": "w83",
-    "text": "Roblox",
-    "start": 39.6633,
-    "end": 40.1433
+    "text": "character",
+    "start": 32.2542,
+    "end": 32.6862
   },
   {
     "id": "w84",
-    "text": "character",
-    "start": 40.1833,
-    "end": 40.5433
+    "text": "locked",
+    "start": 32.7432,
+    "end": 33.0862
   },
   {
     "id": "w85",
-    "text": "locked",
-    "start": 40.5893,
-    "end": 40.8633
+    "text": "inside",
+    "start": 33.1772,
+    "end": 33.7262
   },
   {
     "id": "w86",
-    "text": "inside",
-    "start": 40.9543,
-    "end": 41.5033
+    "text": "dribbling",
+    "start": 33.7902,
+    "end": 34.2062
   },
   {
     "id": "w87",
-    "text": "aggressively",
-    "start": 41.8053,
-    "end": 42.0633
+    "text": "a",
+    "start": 34.2462,
+    "end": 34.2862
   },
   {
     "id": "w88",
-    "text": "dribbling",
-    "start": 42.1113,
-    "end": 42.4633
+    "text": "basketball",
+    "start": 34.3592,
+    "end": 35.0862
   },
   {
     "id": "w89",
-    "text": "a",
-    "start": 42.5033,
-    "end": 42.5433
+    "text": "or",
+    "start": 35.1392,
+    "end": 35.2462
   },
   {
     "id": "w90",
-    "text": "basketball",
-    "start": 42.6083,
-    "end": 43.2633
+    "text": "wrapping",
+    "start": 35.2992,
+    "end": 35.7262
   },
   {
     "id": "w91",
-    "text": "or",
-    "start": 43.3163,
-    "end": 43.4233
+    "text": "burgers",
+    "start": 35.7862,
+    "end": 36.2062
   },
   {
     "id": "w92",
-    "text": "wrapping",
-    "start": 43.4673,
-    "end": 43.8233
+    "text": "while",
+    "start": 36.2462,
+    "end": 36.4462
   },
   {
     "id": "w93",
-    "text": "burgers",
-    "start": 43.8833,
-    "end": 44.3033
+    "text": "panting",
+    "start": 36.5102,
+    "end": 36.9262
   },
   {
     "id": "w94",
-    "text": "while",
-    "start": 44.5703,
-    "end": 44.7033
+    "text": "HUSS",
+    "start": 37.1584,
+    "end": 37.9984
   },
   {
     "id": "w95",
-    "text": "panting",
-    "start": 44.7673,
-    "end": 45.1833
+    "text": "HUSS",
+    "start": 38.4384,
+    "end": 39.2784
   },
   {
     "id": "w96",
     "text": "HUSS",
-    "start": 45.6633,
-    "end": 45.9233
+    "start": 39.5127,
+    "end": 40.1127
   },
   {
     "id": "w97",
-    "text": "HUSS",
-    "start": 46.1033,
-    "end": 46.4833
+    "text": "That",
+    "start": 40.4007,
+    "end": 40.9127
   },
   {
     "id": "w98",
-    "text": "HUSS",
-    "start": 46.6633,
-    "end": 47.0433
+    "text": "noise",
+    "start": 40.9527,
+    "end": 41.1527
   },
   {
     "id": "w99",
-    "text": "You",
-    "start": 48.2293,
-    "end": 48.2493
+    "text": "started",
+    "start": 41.2027,
+    "end": 41.5527
   },
   {
     "id": "w100",
-    "text": "see",
-    "start": 48.3093,
-    "end": 48.4893
+    "text": "as",
+    "start": 41.6057,
+    "end": 41.7127
   },
   {
     "id": "w101",
-    "text": "that",
-    "start": 48.6973,
-    "end": 48.8893
+    "text": "a",
+    "start": 41.8127,
+    "end": 41.9127
   },
   {
     "id": "w102",
-    "text": "panting",
-    "start": 48.9533,
-    "end": 49.2893
+    "text": "shadowboxing",
+    "start": 41.9417,
+    "end": 42.5127
   },
   {
     "id": "w103",
-    "text": "noise",
-    "start": 49.3693,
-    "end": 49.7693
+    "text": "meme",
+    "start": 42.5767,
+    "end": 42.8327
   },
   {
     "id": "w104",
-    "text": "started",
-    "start": 49.8093,
-    "end": 50.0893
+    "text": "got",
+    "start": 43.0127,
+    "end": 43.3127
   },
   {
     "id": "w105",
-    "text": "as",
-    "start": 50.1423,
-    "end": 50.2493
+    "text": "glued",
+    "start": 43.3797,
+    "end": 43.7127
   },
   {
     "id": "w106",
-    "text": "a",
-    "start": 50.3293,
-    "end": 50.4093
+    "text": "onto",
+    "start": 43.7767,
+    "end": 44.0327
   },
   {
     "id": "w107",
-    "text": "shadowboxing",
-    "start": 50.4553,
-    "end": 51.1293
+    "text": "dreamy",
+    "start": 44.0857,
+    "end": 44.5927
   },
   {
     "id": "w108",
-    "text": "running",
-    "start": 51.1693,
-    "end": 51.4493
+    "text": "music",
+    "start": 44.6327,
+    "end": 44.8327
   },
   {
     "id": "w109",
-    "text": "meme",
-    "start": 51.5133,
-    "end": 51.7693
+    "text": "and",
+    "start": 45.036,
+    "end": 45.156
   },
   {
     "id": "w110",
-    "text": "got",
-    "start": 52.1493,
-    "end": 52.3293
+    "text": "hijacked",
+    "start": 45.236,
+    "end": 45.716
   },
   {
     "id": "w111",
-    "text": "glued",
-    "start": 52.3963,
-    "end": 52.7293
+    "text": "the",
+    "start": 45.756,
+    "end": 45.876
   },
   {
     "id": "w112",
-    "text": "onto",
-    "start": 52.7933,
-    "end": 53.0493
+    "text": "algorithm",
+    "start": 45.94,
+    "end": 46.516
   },
   {
     "id": "w113",
-    "text": "dreamy",
-    "start": 53.0893,
-    "end": 53.4493
+    "text": "Drop",
+    "start": 46.708,
+    "end": 47.156
   },
   {
     "id": "w114",
-    "text": "music",
-    "start": 53.5163,
-    "end": 53.8493
+    "text": "the",
+    "start": 47.196,
+    "end": 47.316
   },
   {
     "id": "w115",
-    "text": "and",
-    "start": 54.2093,
-    "end": 54.3293
+    "text": "dumbest",
+    "start": 47.38,
+    "end": 47.796
   },
   {
     "id": "w116",
-    "text": "accidentally",
-    "start": 54.3843,
-    "end": 55.0493
+    "text": "In",
+    "start": 47.956,
+    "end": 48.036
   },
   {
     "id": "w117",
-    "text": "hijacked",
-    "start": 55.1093,
-    "end": 55.6093
+    "text": "this",
+    "start": 48.084,
+    "end": 48.276
   },
   {
     "id": "w118",
-    "text": "the",
-    "start": 55.6293,
-    "end": 55.6893
+    "text": "town",
+    "start": 48.372,
+    "end": 48.756
   },
   {
     "id": "w119",
-    "text": "whole",
-    "start": 55.7423,
-    "end": 56.0093
+    "text": "rule",
+    "start": 48.948,
+    "end": 49.076
   },
   {
     "id": "w120",
-    "text": "algorithm",
-    "start": 56.0733,
-    "end": 56.6493
+    "text": "below",
+    "start": 49.143,
+    "end": 49.476
   },
   {
     "id": "w121",
-    "text": "Drop",
-    "start": 57.8013,
-    "end": 57.8493
+    "text": "and",
+    "start": 49.636,
+    "end": 49.876
   },
   {
     "id": "w122",
-    "text": "the",
-    "start": 57.8693,
-    "end": 57.9293
+    "text": "I'll",
+    "start": 49.916,
+    "end": 50.036
   },
   {
     "id": "w123",
-    "text": "dumbest",
-    "start": 58.0093,
-    "end": 58.4893
+    "text": "animate",
+    "start": 50.086,
+    "end": 50.436
   },
   {
     "id": "w124",
-    "text": "In",
-    "start": 58.6493,
-    "end": 58.7293
+    "text": "the",
+    "start": 50.456,
+    "end": 50.516
   },
   {
     "id": "w125",
-    "text": "this",
-    "start": 58.7773,
-    "end": 58.9693
+    "text": "funniest",
+    "start": 50.556,
+    "end": 50.916
   },
   {
     "id": "w126",
-    "text": "town",
-    "start": 59.0333,
-    "end": 59.2893
+    "text": "one",
+    "start": 50.996,
+    "end": 51.236
   },
   {
     "id": "w127",
-    "text": "rule",
-    "start": 59.4813,
-    "end": 59.6093
+    "text": "Next",
+    "start": 51.492,
+    "end": 52.196
   },
   {
     "id": "w128",
-    "text": "you",
-    "start": 59.6493,
-    "end": 59.7693
+    "text": "up",
+    "start": 52.249,
+    "end": 52.356
   },
   {
     "id": "w129",
-    "text": "can",
-    "start": 59.8093,
-    "end": 59.9293
+    "text": "we're",
+    "start": 52.574,
+    "end": 52.747
   },
   {
     "id": "w130",
-    "text": "invent",
-    "start": 59.9863,
-    "end": 60.3293
+    "text": "back",
+    "start": 52.771,
+    "end": 52.867
   },
   {
     "id": "w131",
-    "text": "and",
-    "start": 60.5093,
-    "end": 60.5693
+    "text": "in",
+    "start": 52.894,
+    "end": 52.947
   },
   {
     "id": "w132",
-    "text": "I'll",
-    "start": 60.6493,
-    "end": 60.8093
+    "text": "Minecraft",
+    "start": 53.019,
+    "end": 53.667
   },
   {
     "id": "w133",
-    "text": "animate",
-    "start": 60.8593,
-    "end": 61.2093
+    "text": "for",
+    "start": 53.687,
+    "end": 53.747
   },
   {
     "id": "w134",
     "text": "the",
-    "start": 61.2293,
-    "end": 61.2893
+    "start": 53.787,
+    "end": 53.907
   },
   {
     "id": "w135",
-    "text": "funniest",
-    "start": 61.3493,
-    "end": 61.7693
+    "text": "secret",
+    "start": 53.964,
+    "end": 54.307
   },
   {
     "id": "w136",
-    "text": "one",
-    "start": 61.8693,
-    "end": 62.1693
+    "text": "mob",
+    "start": 54.407,
+    "end": 54.707
   },
   {
     "id": "w137",
-    "text": "Next",
-    "start": 63.3483,
-    "end": 63.3693
+    "text": "Mojang",
+    "start": 54.814,
+    "end": 55.347
   },
   {
     "id": "w138",
-    "text": "up",
-    "start": 63.4493,
-    "end": 63.6093
+    "text": "banned",
+    "start": 55.404,
+    "end": 55.747
   },
   {
     "id": "w139",
-    "text": "we",
-    "start": 63.8223,
-    "end": 63.9293
+    "text": "from",
+    "start": 55.779,
+    "end": 55.907
   },
   {
     "id": "w140",
-    "text": "head",
-    "start": 63.9773,
-    "end": 64.1693
-  },
-  {
-    "id": "w141",
-    "text": "back",
-    "start": 64.2173,
-    "end": 64.4093
-  },
-  {
-    "id": "w142",
-    "text": "to",
-    "start": 64.4623,
-    "end": 64.5693
-  },
-  {
-    "id": "w143",
-    "text": "Minecraft",
-    "start": 64.6413,
-    "end": 65.2893
-  },
-  {
-    "id": "w144",
-    "text": "for",
-    "start": 65.3293,
-    "end": 65.4493
-  },
-  {
-    "id": "w145",
-    "text": "the",
-    "start": 65.4693,
-    "end": 65.5293
-  },
-  {
-    "id": "w146",
-    "text": "secret",
-    "start": 65.5863,
-    "end": 65.9293
-  },
-  {
-    "id": "w147",
-    "text": "mob",
-    "start": 66.0293,
-    "end": 66.3293
-  },
-  {
-    "id": "w148",
-    "text": "Mojang",
-    "start": 66.5423,
-    "end": 67.3693
-  },
-  {
-    "id": "w149",
-    "text": "banned",
-    "start": 67.4603,
-    "end": 68.0093
-  },
-  {
-    "id": "w150",
-    "text": "from",
-    "start": 68.0573,
-    "end": 68.2493
-  },
-  {
-    "id": "w151",
-    "text": "ever",
-    "start": 68.3133,
-    "end": 68.5693
-  },
-  {
-    "id": "w152",
     "text": "spawning",
-    "start": 68.6313,
-    "end": 69.1293
+    "start": 55.969,
+    "end": 56.467
   }
 ]

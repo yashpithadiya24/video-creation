@@ -3,7 +3,7 @@
 ## 1. Overview & Technical Lock
 - **Slug:** `in-this-town-roblox-parody`
 - **Style Profile:** `style/STYLE_ROBLOX_PARODY.md` *(isolated add-on; Minecraft `style/STYLE.md` & `style/characters.json` remain untouched)*
-- **Target Duration:** `~38–42s` (`156` spoken words tightened with contractions, 4 clips / 11 shots following the BORE formula)
+- **Target Duration:** `36–42s` (tightened single-line Neutral-Engaging script, 4 clips / 11 shots following the BORE formula)
 - **Format:** `9:16` (`1080×1920`, `30 fps`), HyperFrames `0.9.104` + local Three.js (`hf-seek`, zero CDN Three.js) + paused GSAP HTML overlays (`compositions/vfx.html`, `compositions/captions.html`).
 - **Caption Mode:** `ref_clean_white` (`Nunito`, `74px`, `#FFFFFF` with `#111111` outline, `top: 1110px; height: 96px`, 1–3 words/beat, zero readable text on props — note UI buttons/town gates use icons only, no readable words).
 - **Ending Mode:** `punchline_hard_cut` (toy-town cracks open into dark Minecraft deepslate banned-mob tease → abrupt black cut at `>= speechEnd + 0.16s`).

@@ -31,10 +31,13 @@ RATE = os.environ.get("RATE", "+6%")
 ELEVENLABS_BASE_URL = os.environ.get("ELEVENLABS_BASE_URL", "https://api.elevenlabs.io").rstrip("/")
 DEFAULT_ELEVEN_VOICE_ID = "TX3LPaxmHKxFdv7VOQHJ"
 DEFAULT_ELEVEN_MODEL_ID = "eleven_v3"
-DEFAULT_ELEVEN_SPEED = 1.15
-DEFAULT_ELEVEN_STABILITY = 0.5
+DEFAULT_ELEVEN_SPEED = 1.16
+DEFAULT_ELEVEN_STABILITY = 0.60
 DEFAULT_ELEVEN_SIMILARITY = 0.75
-DEFAULT_ELEVEN_STYLE = 0.25
+DEFAULT_ELEVEN_STYLE = 0.15
+MAX_INTERNAL_GAP_SEC = 0.30
+TRIMMED_INTERNAL_GAP_SEC = 0.22
+TARGET_MAX_DURATION_SEC = 43.0
 
 MAX_FIRST_WORD_START_EDGE = 0.25
 MAX_FIRST_WORD_START_ELEVEN = 0.18
@@ -317,7 +320,13 @@ def elevenlabs_alignment_to_words(alignment: dict) -> list[dict]:
     return words
 
 
-def _http_post_json(url: str, payload: dict, api_key: str, timeout: int = 120) -> bytes:
+def prepare_elevenlabs_single_paragraph(text: str) -> str:
+    """Collapse newlines to single spaces and strip ellipses to avoid theatrical pauses."""
+    single = text.replace("...", " ").replace("\u2026", " ")
+    return re.sub(r"\s+", " ", single).strip()
+
+
+def _http_post_json(url: str, payload: dict, api_key: str, timeout: int = 120) -> tuple[bytes, dict[str, str]]:
     """POST JSON with ElevenLabs xi-api-key header (never logs the key)."""
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
@@ -331,7 +340,102 @@ def _http_post_json(url: str, payload: dict, api_key: str, timeout: int = 120) -
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+        hdrs = {k.lower(): v for k, v in resp.headers.items()}
+        return resp.read(), hdrs
+
+
+def fetch_elevenlabs_subscription(api_key: str) -> dict | None:
+    """Fetch character quota stats via GET /v1/user/subscription (graceful on missing scope)."""
+    url = f"{ELEVENLABS_BASE_URL}/v1/user/subscription"
+    req = urllib.request.Request(
+        url,
+        method="GET",
+        headers={"xi-api-key": api_key, "Accept": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            used = int(data.get("character_count", 0))
+            limit = int(data.get("character_limit", 0))
+            return {
+                "tier": data.get("tier", "unknown"),
+                "characterCount": used,
+                "characterLimit": limit,
+                "remaining": max(0, limit - used),
+            }
+    except Exception:
+        return None
+
+
+def compact_internal_gaps(
+    mp3_bytes: bytes,
+    words: list[dict],
+    *,
+    max_gap: float = MAX_INTERNAL_GAP_SEC,
+    keep_gap: float = TRIMMED_INTERNAL_GAP_SEC,
+    protected_indices: set[int] | None = None,
+) -> tuple[bytes, list[dict], float, int]:
+    """Losslessly cut excess MP3 frames inside internal gaps > max_gap and shift word timings."""
+    frames = parse_mp3_frames(mp3_bytes)
+    if not frames or len(words) < 2:
+        return mp3_bytes, words, 0.0, 0
+
+    protected = protected_indices or set()
+    # Collect cuts as (cut_start_sec, cut_end_sec) inside gaps exceeding max_gap
+    cuts: list[tuple[float, float]] = []
+    for i in range(len(words) - 1):
+        if i in protected:
+            continue
+        w_end = float(words[i]["end"])
+        nxt_start = float(words[i + 1]["start"])
+        gap = nxt_start - w_end
+        if gap > max_gap:
+            half_keep = keep_gap * 0.5
+            cut_s = w_end + half_keep
+            cut_e = nxt_start - half_keep
+            if cut_e > cut_s + 0.03:
+                cuts.append((cut_s, cut_e))
+
+    if not cuts:
+        return mp3_bytes, words, 0.0, 0
+
+    kept_chunks: list[bytes] = []
+    removed_intervals: list[tuple[float, float]] = []
+    t_cursor = 0.0
+    cut_idx = 0
+    for offset, length, dur in frames:
+        f_mid = t_cursor + dur * 0.5
+        while cut_idx < len(cuts) and cuts[cut_idx][1] <= t_cursor:
+            cut_idx += 1
+        if cut_idx < len(cuts) and cuts[cut_idx][0] <= f_mid <= cuts[cut_idx][1]:
+            if removed_intervals and abs(removed_intervals[-1][1] - t_cursor) < 1e-6:
+                removed_intervals[-1] = (removed_intervals[-1][0], t_cursor + dur)
+            else:
+                removed_intervals.append((t_cursor, t_cursor + dur))
+        else:
+            kept_chunks.append(mp3_bytes[offset : offset + length])
+        t_cursor += dur
+
+    total_removed = sum(e - s for s, e in removed_intervals)
+    if total_removed <= 0.0 or not kept_chunks:
+        return mp3_bytes, words, 0.0, 0
+
+    def shift_time(val: float) -> float:
+        delta = 0.0
+        for rs, re_ in removed_intervals:
+            if val >= re_:
+                delta += re_ - rs
+            elif val > rs:
+                delta += val - rs
+        return round(max(0.0, val - delta), 4)
+
+    new_words = []
+    for w in words:
+        ns = shift_time(float(w["start"]))
+        ne = max(ns, shift_time(float(w["end"])))
+        new_words.append({**w, "start": ns, "end": ne})
+
+    return b"".join(kept_chunks), new_words, round(total_removed, 4), len(cuts)
 
 
 def synthesize_elevenlabs_with_timestamps(text: str) -> tuple[bytes, list[dict], dict]:
@@ -365,21 +469,28 @@ def synthesize_elevenlabs_with_timestamps(text: str) -> tuple[bytes, list[dict],
             "speed": speed,
         },
         {
-            "stability": stability,
+            # Fallback to discrete "Natural" preset (0.5) if model rejects 0.60
+            "stability": 0.5,
+            "similarity_boost": similarity,
+            "speed": speed,
+        },
+        {
+            "stability": 0.5,
             "similarity_boost": similarity,
         },
     ]
 
+    prepared_text = prepare_elevenlabs_single_paragraph(text)
     last_err: Exception | None = None
     for settings in settings_candidates:
         payload = {
-            "text": text,
+            "text": prepared_text,
             "model_id": model_id,
             "voice_settings": settings,
         }
         for attempt in range(1, 4):
             try:
-                raw_resp = _http_post_json(url, payload, api_key)
+                raw_resp, resp_headers = _http_post_json(url, payload, api_key)
                 parsed = json.loads(raw_resp.decode("utf-8"))
                 audio_b64 = parsed.get("audio_base64")
                 if not audio_b64:
@@ -398,6 +509,11 @@ def synthesize_elevenlabs_with_timestamps(text: str) -> tuple[bytes, list[dict],
                     "modelId": model_id,
                     "rate": f"speed={settings.get('speed', 1.0):.2f}",
                     "stability": settings.get("stability"),
+                    "style": settings.get("style"),
+                    "charCost": resp_headers.get("character-cost") or resp_headers.get("x-character-count"),
+                    "requestId": resp_headers.get("request-id"),
+                    "inputChars": len(prepared_text),
+                    "spokenCharsNoTags": len(strip_audio_tags(prepared_text)),
                 }
                 return audio_bytes, words, meta
             except urllib.error.HTTPError as exc:
@@ -442,7 +558,7 @@ def generate_elevenlabs_huss_sfx(out_paths: list[Path], duration_seconds: float 
     if sfx_model:
         payload["model_id"] = sfx_model
 
-    audio_bytes = _http_post_json(url, payload, api_key, timeout=90)
+    audio_bytes, _hdrs = _http_post_json(url, payload, api_key, timeout=90)
     for path in out_paths:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(audio_bytes)
@@ -827,15 +943,32 @@ def write_report(
         f"Voice: {meta.get('voice', VOICE)}",
         f"Model: {meta.get('modelId', 'edge-tts')}",
         f"Rate: {meta.get('rate', RATE)}",
+        f"Stability: {meta.get('stability', 'default')}",
+        f"Style: {meta.get('style', 'n/a')}",
         f"Total length: {total_duration:.4f}s",
         f"Raw first word start: {raw_first_start:.4f}s",
         f"Trim applied: {trim_applied:.4f}s",
+        f"Internal gaps trimmed: {meta.get('gapsTrimmedCount', 0)} ({meta.get('gapsTrimmedSec', 0.0):.4f}s)",
         f"Final first word start: {words[0]['start']:.4f}s (limit <= {max_first_word:.2f}s)",
         f"Total words: {len(words)}",
         f"HUSS SFX slots: {len(sfx_slots)} (replaced={huss_replaced})",
+        f"API input chars: {meta.get('inputChars', 'n/a')} | char-cost header: {meta.get('charCost', 'n/a')}",
+        f"Request ID: {meta.get('requestId', 'n/a')}",
         "",
         "=== Line Pace (target 2.5 to 3.1 words/sec) ===",
     ]
+    sub_after = meta.get("subscriptionAfter")
+    sub_before = meta.get("subscriptionBefore")
+    if sub_after:
+        delta = (
+            sub_after["characterCount"] - sub_before["characterCount"]
+            if sub_before
+            else "n/a"
+        )
+        report_lines.insert(
+            15,
+            f"Credits used (subscription delta): {delta} | account: {sub_after['characterCount']}/{sub_after['characterLimit']} (remaining {sub_after['remaining']}, tier={sub_after['tier']})",
+        )
 
     warnings: list[str] = []
     for idx, (line_text, (w_start, w_end)) in enumerate(zip(lines, line_ranges), start=1):
@@ -920,6 +1053,8 @@ async def run_voice(
     use_eleven = bool(os.environ.get("ELEVENLABS_API_KEY", "").strip())
 
     if use_eleven:
+        api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+        sub_before = fetch_elevenlabs_subscription(api_key)
         tagged_text = (
             voice_tagged_path.read_text(encoding="utf-8").strip()
             if voice_tagged_path.exists()
@@ -929,9 +1064,13 @@ async def run_voice(
             f"[voice] Using ElevenLabs single-take API "
             f"(model={os.environ.get('ELEVENLABS_MODEL_ID', DEFAULT_ELEVEN_MODEL_ID)}, "
             f"voice={os.environ.get('ELEVENLABS_VOICE_ID', DEFAULT_ELEVEN_VOICE_ID)}, "
+            f"stability={os.environ.get('ELEVENLABS_STABILITY', DEFAULT_ELEVEN_STABILITY)}, "
+            f"style={os.environ.get('ELEVENLABS_STYLE', DEFAULT_ELEVEN_STYLE)}, "
             f"speed={os.environ.get('ELEVENLABS_SPEED', DEFAULT_ELEVEN_SPEED)})"
         )
         raw_audio, words, meta = synthesize_elevenlabs_with_timestamps(tagged_text)
+        meta["subscriptionBefore"] = sub_before
+        meta["subscriptionAfter"] = fetch_elevenlabs_subscription(api_key)
         max_first_word = MAX_FIRST_WORD_START_ELEVEN
         raw_first_start = words[0]["start"]
         trim_target = max(0.0, raw_first_start - TARGET_FIRST_WORD_START) if raw_first_start > max_first_word else 0.0
@@ -941,6 +1080,30 @@ async def run_voice(
             for w in words:
                 w["start"] = round(max(0.0, w["start"] - trim_applied), 4)
                 w["end"] = round(max(w["start"], w["end"] - trim_applied), 4)
+
+        # Internal gap safety net: if duration > 43s or any internal pause > 0.30s, compact excess dead air.
+        cur_dur = get_audio_duration(audio_path, words[-1]["end"])
+        protected_gap_idx: set[int] = set()
+        for slot in find_huss_windows(words, target_slot_duration=0.8):
+            for k in range(slot["wordStartIndex"], slot["wordEndIndex"]):
+                protected_gap_idx.add(k)
+        has_long_gap = any(
+            (i not in protected_gap_idx) and (words[i + 1]["start"] - words[i]["end"] > MAX_INTERNAL_GAP_SEC)
+            for i in range(len(words) - 1)
+        )
+        if cur_dur > TARGET_MAX_DURATION_SEC or has_long_gap:
+            compacted, words, removed_sec, gap_count = compact_internal_gaps(
+                audio_path.read_bytes(),
+                words,
+                max_gap=MAX_INTERNAL_GAP_SEC,
+                keep_gap=TRIMMED_INTERNAL_GAP_SEC,
+                protected_indices=protected_gap_idx,
+            )
+            if removed_sec > 0.0:
+                audio_path.write_bytes(compacted)
+                meta["gapsTrimmedCount"] = gap_count
+                meta["gapsTrimmedSec"] = removed_sec
+                print(f"[voice] Compacted {gap_count} internal gap(s) > {MAX_INTERNAL_GAP_SEC:.2f}s (-{removed_sec:.3f}s)")
     else:
         print("[voice] ELEVENLABS_API_KEY not set; falling back to local edge-tts.")
         voice_beats_path = video_dir / "data" / "voice_beats.json"
