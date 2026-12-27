@@ -227,6 +227,37 @@ async def synthesize(
     return b"".join(audio_chunks), words
 
 
+def _make_silence_frames(ref_header: bytes, pause_sec: float) -> tuple[bytes, float]:
+    """Build valid zeroed-payload MP3 silence frames matching ref_header format."""
+    if pause_sec <= 0.0 or len(ref_header) < 4:
+        return b"", 0.0
+
+    b0, b1, b2, b3 = ref_header[0], ref_header[1] | 0x01, ref_header[2] & ~0x02, ref_header[3]
+    version_id = (b1 >> 3) & 0x03
+    bitrate_idx = (b2 >> 4) & 0x0F
+    sr_idx = (b2 >> 2) & 0x03
+    if version_id == 1 or bitrate_idx in (0, 15) or sr_idx == 3:
+        return b"", 0.0
+
+    sample_rate = _SAMPLE_RATES[version_id][sr_idx]
+    if version_id == 3:
+        bitrate_kbps = _BITRATES_MPEG1_L3[bitrate_idx]
+        samples_per_frame = 1152
+        coeff = 144
+    else:
+        bitrate_kbps = _BITRATES_MPEG2_L3[bitrate_idx]
+        samples_per_frame = 576
+        coeff = 72
+    if bitrate_kbps == 0 or sample_rate == 0:
+        return b"", 0.0
+
+    frame_len = (coeff * bitrate_kbps * 1000) // sample_rate
+    frame_dur = samples_per_frame / float(sample_rate)
+    count = max(1, round(pause_sec / frame_dur))
+    one_frame = bytes([b0, b1, b2, b3]) + (b"\x00" * (frame_len - 4))
+    return one_frame * count, count * frame_dur
+
+
 async def synthesize_voice_plan(plan: list[dict]) -> tuple[bytes, list[dict], float, float]:
     """Synthesize expressive per-beat segments and stitch exact MP3 frames seamlessly."""
     stitched_chunks: list[bytes] = []
@@ -241,16 +272,28 @@ async def synthesize_voice_plan(plan: list[dict]) -> tuple[bytes, list[dict], fl
         seg_rate = str(seg.get("rate") or RATE)
         seg_pitch = str(seg.get("pitch") or "+0Hz")
         seg_volume = str(seg.get("volume") or "+0%")
-        lead_pad = float(seg.get("leadPad", 0.05))
-        tail_pad = float(seg.get("tailPad", 0.12))
+        has_pause_ms = "pauseAfterMs" in seg
+        lead_pad = float(seg.get("leadPad", 0.03 if idx == 0 else 0.04))
+        tail_pad = float(seg.get("tailPad", 0.05 if has_pause_ms else 0.12))
+        pause_after_sec = max(0.0, float(seg.get("pauseAfterMs", 0)) / 1000.0)
 
-        seg_bytes, seg_words = await synthesize(
-            seg_text,
-            voice=seg_voice,
-            rate=seg_rate,
-            pitch=seg_pitch,
-            volume=seg_volume,
-        )
+        seg_bytes = b""
+        seg_words = []
+        for attempt in range(1, 5):
+            try:
+                seg_bytes, seg_words = await synthesize(
+                    seg_text,
+                    voice=seg_voice,
+                    rate=seg_rate,
+                    pitch=seg_pitch,
+                    volume=seg_volume,
+                )
+                break
+            except Exception as exc:
+                if attempt == 4:
+                    raise
+                print(f"[voice] retry {attempt}/3 for beat {idx + 1}: {exc}")
+                await asyncio.sleep(1.5 * attempt)
         frames = parse_mp3_frames(seg_bytes)
         if not frames:
             raise RuntimeError(f"Failed to parse MP3 frames for voice_plan segment {idx}: {seg_text!r}")
@@ -305,6 +348,14 @@ async def synthesize_voice_plan(plan: list[dict]) -> tuple[bytes, list[dict], fl
             )
 
         cursor += kept_dur
+
+        if pause_after_sec > 0.0:
+            ref_hdr_off = frames[last_idx][0]
+            ref_header = seg_bytes[ref_hdr_off : ref_hdr_off + 4]
+            sil_bytes, sil_dur = _make_silence_frames(ref_header, pause_after_sec)
+            if sil_bytes:
+                stitched_chunks.append(sil_bytes)
+                cursor += sil_dur
 
     return b"".join(stitched_chunks), all_words, raw_first_start, trim_applied
 
@@ -490,14 +541,16 @@ async def run_voice(video_name: str) -> None:
         raise RuntimeError(f"Script is empty: {script_path}")
 
     full_text = " ".join(lines)
+    voice_beats_path = video_dir / "data" / "voice_beats.json"
     voice_plan_path = video_dir / "data" / "voice_plan.json"
+    plan_source = voice_beats_path if voice_beats_path.exists() else (voice_plan_path if voice_plan_path.exists() else None)
     audio_path.parent.mkdir(parents=True, exist_ok=True)
 
-    if voice_plan_path.exists():
-        plan = json.loads(voice_plan_path.read_text(encoding="utf-8"))
+    if plan_source is not None:
+        plan = json.loads(plan_source.read_text(encoding="utf-8"))
         plan_text = " ".join(str(seg["text"]).strip() for seg in plan)
         if tokenize_words(plan_text) != tokenize_words(full_text):
-            raise RuntimeError("voice_plan.json tokens do not match script.txt verbatim.")
+            raise RuntimeError(f"{plan_source.name} tokens do not match script.txt verbatim.")
         final_audio, words, raw_first_start, trim_applied = await synthesize_voice_plan(plan)
         audio_path.write_bytes(final_audio)
     else:

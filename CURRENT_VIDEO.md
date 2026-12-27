@@ -4,66 +4,66 @@
 > For every new episode, only this file is edited. Do NOT put YouTube titles, descriptions, or hashtags in this file (those stay in chat only).
 
 ## 1. Episode Metadata
-- **Slug (`<name>`):** `rarest-minecraft-mob-bore`
+- **Slug (`<name>`):** `in-this-town-roblox-parody`
+- **Style Profile:** `style/STYLE_ROBLOX_PARODY.md` *(isolated add-on; do NOT modify Minecraft `style/STYLE.md`)*
 - **Target Duration:** `42s` (Range: `30–45s`, 4 clips)
 - **Format:** `9:16` (`1080x1920`, `30 fps`, HyperFrames `0.9.104` + local Three.js WebGL layer)
-- **Theme / World Palette:** `overworld_plains` transitioning into `ancient_city` midnight dramatic spotlight + `#38BDF8` enchanted diamond cyan & `#A855F7` enchantment glint (from `style/tokens.json`)
-- **Character Engine:** `threejs_cel_voxel_rig` (3D cel-shaded inked voxel rigs + 2D `CanvasTexture` faces from `style/characters.json`)
-- **Voice Override:** Default (`en-US-AndrewNeural`, rate `+6%`, energetic storytelling)
-- **Music Mood:** Curious ticking mystery beat that stacks one new instrument layer on every rarity tier, peaking on the diamond jockey reveal (`-14.1 LUFS` mix target)
-- **Caption Mode:** `ref_clean_white` (1–3 words, 4% height, 65% Y, zero big headlines — or `none` for text-free render)
-- **Ending Mode:** `punchline_hard_cut` (hard cut on the Part 2 silhouette tease)
+- **Character Engine:** `threejs_cel_roblox_rig` (cel-shaded R6/R15 plastic toy rigs + `#1A1A1A` ink outlines + `512×512` 2D `CanvasTexture` faces)
+- **Voice Engine:** Beat-segmented `edge-tts` (`en-US-AndrewNeural`) using `data/voice_beats.json` per `style/VOICE_AND_BGM_GUIDE.md`
+- **BGM Plan (3-Act Weirdcore → Comedy):**
+  - *Act 1 (0:00–0:11):* Dreamy liminal weirdcore synth pad (nostalgic toy-town vibe, `-19 dB`).
+  - *Drop-Out #1 (0:11–0:12.2):* Hard record-scratch silence right before the `"HUSS!"` reveal.
+  - *Act 2 (0:12.2–0:29):* Bouncy comedic bassline + light drum groove (`-20 dB`).
+  - *Drop-Out #2 (0:29–0:30.2):* Abrupt silence before `"You see..."` punchline.
+  - *Act 3 (0:30.2–0:42):* Upbeat cheeky phonk-lite synth swell → hard cut on Part 2 Minecraft tease.
+- **Caption Mode:** `ref_clean_white` (1–3 words, 4% height, 65% Y, zero big headlines)
+- **Ending Mode:** `punchline_hard_cut`
 
-## 2. Active Cast (Locked IDs from `style/characters.json` + Episode Props/Mobs)
-- `steve` — Cel-shaded voxel player rig in cyan tunic (existing)
-- `markus` — Cel-shaded voxel dev rig wearing black fedora (existing)
-- `pink_sheep` *(reuse `pink_pig` base mesh with fluffy voxel wool)* — Cute pink voxel sheep
-- `blue_axolotl` *(small cel-shaded voxel prop mob)* — Tiny glowing blue axolotl
-- `ultimate_jockey` *(stackable 3D cel-shaded rig)* — Tiny green baby villager zombie rig mounting a blocky white chicken, progressively snapping on enchanted diamond armor pieces + left-hand iron sword
+## 2. Active Cast (Episode Roblox Toy Rigs — Keep in `videos/<name>/rigs/`, Do NOT Edit Minecraft `characters.json`)
+- `noob_hustler` — Classic yellow-head/blue-torso/green-legs cel-shaded R6 rig wearing a red sweatband, furious eyebrows, holding a basketball / burger wrapper
+- `bacon_partier` — Spiky brown bacon-hair R6 rig wearing neon shades + party hat
+- `town_crowd` — 5–6 background pastel R6 toy characters bouncing rhythmically under disco lights
 
-## 3. Clean Read-Through Script (For `videos/<name>/script.txt` & Edge TTS)
+## 3. Clean Read-Through Script (For `videos/<name>/script.txt` & Beat-Split TTS)
 <!-- Exact spoken text. Numbers spelled out. No brackets, bolding, or stage directions. -->
 
-There is a Minecraft mob so rare, math says it has probably never spawned once in human history. And no, it's not the Pink Sheep. Pink Sheep are one in six hundred ten, double-tap if you've actually found one in survival.
+Why is every single video on your feed suddenly yelling, "In this town, huss, huss, huss"? One weird Roblox clip pulled thirty-six million views in six days, and double-tap if your brain is already infected by this sound.
 
-Think the Blue Axolotl wins? Nope. That's one in twelve hundred, and only by breeding. The real king starts with a tiny baby zombie villager. Now stack a chicken underneath it, boom, one in one hundred sixty thousand.
+Here is the crazy part. It is not even a real Roblox game. Every single viral video copies the exact same two-step joke. Step one, invent an absurd town rule with one lonely exception. Like, "In this town, everybody goes out partying, except me."
 
-Hold on, we're not even close. Slap on full enchanted diamond armor, another one in thirty-three thousand. Make it left-handed with an enchanted sword, and the game code basically screams, "Nope, impossible."
+Step two, cut to a sweating Roblox character locked inside, aggressively dribbling a basketball or wrapping burgers while panting, "Huss, huss, huss!"
 
-Multiply every roll together, and the odds drop to thirty-two zeros after the decimal point. Nobody alive has proof of seeing it naturally, so drop the rarest mob you've actually spotted. Next up, the secret mob Mojang banned from ever spawning.
+You see, that panting noise started as a shadowboxing running meme, got glued onto dreamy music, and accidentally hijacked the whole algorithm. Drop the dumbest "In this town" rule you can invent, and I will animate the funniest one. Next up, we head back to Minecraft for the secret mob Mojang banned from ever spawning.
 
-## 4. Beat-by-Beat Scene Blueprint (BORE Formula — Cuts Every 1.5–3s)
+## 4. Beat-by-Beat Scene, Voice Prosody & BGM Blueprint (BORE Formula)
 
-### CLIP 1 (0:00–0:10) — [B] Build Curiosity + [O] Open Loop + Native Like Trigger
-| Shot | Time | Words Covered | Action & Character Expression (3D Cel Rig) | 3D Minecraft World & Camera (Three.js) | Cartoon VFX & SFX |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | 0.0–3.5s | "There is a Minecraft mob so rare, math says it has probably never spawned once in human history." | On frame 0 (no fade-in), a pitch-black shadowed silhouette of a tiny rider on a chicken stands on a lit voxel pedestal surrounded by orbiting purple enchantment particles. | Moody spotlight 3D dungeon pedestal, volumetric rim light; fast `0.35s` whip-zoom at `0.65s` toward the glowing silhouette eyes. | Deep mystery synth swell + crisp sparkle chime. |
-| 2 | 3.5–6.0s | "And no, it's not the Pink Sheep." | `pink_sheep` bounces proudly into frame chewing grass—then a giant red cartoon `X` stamp bonks it sideways offscreen. | Bright sunlit 3D Overworld plains; snappy hard cut + `0.25s` micro-shake on bonk. | Cheerful *baa* → cartoon *BONK* + buzzer. |
-| 3 | 6.0–10.0s | "Pink Sheep are one in six hundred ten, double-tap if you've actually found one in survival." | `steve` kneels beside a glowing `pink_sheep` pointing excitedly as a tiny stylized Minecraft red heart icon pops twice above their heads (subtle visual Like cue). | Warm golden-hour 3D meadow; gentle `1.00->1.06` orbit around `steve` and sheep. | Two crisp heart-pop *dings* + upbeat plucky bass starts. |
+### CLIP 1 (0:00–0:11) — [B] Build Curiosity + [O] Open Loop + Native Like Flex
+| Shot | Time | Voice Beat (Emotion / Rate / Pitch / Pause) | Action & Visual (Three.js Toy-Town) | BGM & SFX Cue |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | 0.0–3.5s | `hook_urgent` (`+10%`, `+3Hz`, `120ms`) → quote `"In this town, huss, huss, huss"` (`+14%`, `+6Hz`) | Frame 0 (no fade-in): neon pastel Roblox town square; `bacon_partier` dances under a giant disco ball, then `0.35s` whip-zoom crashes through a bedroom window onto sweating `noob_hustler` furiously shadowboxing (**mouth animates on "huss, huss, huss"**). | Dreamy weirdcore synth starts at `-19 dB` + comical rhythmic panting *HUSS* + bass thump. |
+| 2 | 3.5–7.0s | `curious_lean_in` (`+4%`, `+2Hz`, `150ms`) — *"One weird Roblox clip pulled thirty-six million views in six days,"* | Towering 3D toy-block view-counter pillar shoots violently up through the clouds, knocking `bacon_partier`'s sunglasses off. | Rising synth arpeggio + rapid counter-tick *ding-ding-ding*. |
+| 3 | 7.0–11.0s | `deadpan_sarcasm` (`-2%`, `-3Hz`, `200ms`) — *"and double-tap if your brain is already infected by this sound."* | Close-up on `noob_hustler` holding his head as two floating red cartoon heart icons pop cleanly above him (subtle native Like cue) while tiny glowing musical waves orbit his head. | Two crisp heart-pop *dings* → **Record-scratch hard BGM mute**. |
 
-### CLIP 2 (0:10–0:20) — [R] Reveal Slowly (Layers 1 & 2) + Re-Hooks
-| Shot | Time | Words Covered | Action & Character Expression (3D Cel Rig) | 3D Minecraft World & Camera (Three.js) | Cartoon VFX & SFX |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 4 | 10.0–13.5s | "Think the Blue Axolotl wins? Nope. That's one in twelve hundred, and only by breeding." | Tiny cel-shaded `blue_axolotl` pops out of a glowing voxel water bucket surrounded by floating heart particles, then slides aside as a dark curtain drops behind it. | Lush cave turquoise 3D pool with glowing berry vines; fast whip-pan down to bucket. | Water splash + cute squeak → whoosh transition. |
-| 5 | 13.5–17.0s | "The real king starts with a tiny baby zombie villager." | Spotlight snaps onto a tiny green baby villager zombie (oversized villager nose + dark `#1A1A1A` ink outline) glaring deadpan with crossed eyebrows. | Dark stone 3D arena with dramatic overhead beam; slow ominous push-in. | Heavy drum hit + tiny angry zombie groan. |
-| 6 | 17.0–20.0s | "Now stack a chicken underneath it, boom, one in one hundred sixty thousand." | A wide-eyed blocky white chicken slides underneath and catches the baby zombie on its back; chicken's eyebrows shoot up with a sliding sweat drop. | Snappy low-angle camera drop + `0.30s` squash-and-stretch bounce on landing. | Cartoon *cluck* + heavy *THUD* + slot-machine click. |
+### CLIP 2 (0:11–0:21) — [R] Reveal Slowly (Step 1 of the Viral Formula)
+| Shot | Time | Voice Beat (Emotion / Rate / Pitch / Pause) | Action & Visual (Three.js Toy-Town) | BGM & SFX Cue |
+| :--- | :--- | :--- | :--- | :--- |
+| 4 | 11.0–14.5s | `whisper_twist` (`-6%`, `-5Hz`, `220ms`) — *"Here is the crazy part. It is not even a real Roblox game."* | Glowing green "PLAY" button icon drops in front of `noob_hustler` and immediately shatters into plastic studs when he taps it. | **Silent beat (0.8s)** → plastic shatter *CLATTER* → bouncy comedic bassline kicks in (`-20 dB`). |
+| 5 | 14.5–17.5s | `curious_lean_in` (`+6%`, `+2Hz`, `120ms`) — *"Every single viral video copies the exact same two-step joke. Step one, invent an absurd town rule with one lonely exception."* | Fast overhead diorama pan of the pastel studded town: everyone floats upside-down or dances in sync while one tiny house sits dark with a spotlight. | Whoosh pan + crisp comic *pop*. |
+| 6 | 17.5–21.0s | `quoted_acting` (`+4%`, `+4Hz`, `180ms`) — *"Like, 'In this town, everybody goes out partying, except me.'"* | Split-beat contrast: `town_crowd` raves under rainbow lights → hard cut to `noob_hustler` peering deadpan through window blinds (**mouth animates on quote**) with a single sweat drop. | Muffled distant club beat → awkward blind-click *snick*. |
 
-### CLIP 3 (0:20–0:30) — [R] Reveal Slowly (Layers 3 & 4) + Quoted Line
-| Shot | Time | Words Covered | Action & Character Expression (3D Cel Rig) | 3D Minecraft World & Camera (Three.js) | Cartoon VFX & SFX |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 7 | 20.0–24.0s | "Hold on, we're not even close. Slap on full enchanted diamond armor, another one in thirty-three thousand." | Four gleaming cyan diamond armor pieces (boots, leggings, chestplate, helmet) slam onto the baby zombie one-by-one in rapid beat sync, radiating purple enchantment shimmer. | Fast 360° hero orbit tightening in on each armor snap; cool cyan rim light. | Four rapid metallic *CLANK-CLANK-CLANK-SHING* hits. |
-| 8 | 24.0–27.0s | "Make it left-handed with an enchanted sword, and the game code basically screams, 'Nope, impossible.'" | An enchanted iron sword pops into the zombie's **left** hand; hard cut to `markus` (black fedora) at his smoking voxel PC slamming his desk in **rage-purple** disbelief—**mouth animates ONLY on "Nope, impossible."** | Hard cut from sword glint to 15° Dutch-angle crash-zoom on `markus`'s face + ear steam. | Sword *SWISH* → PC spark + dramatic sting. |
-| 9 | 27.0–30.0s | "Multiply every roll together, and the odds drop..." | Rapid visual slot-machine cascade of glowing 3D icons (baby zombie × chicken × diamond × left hand) spinning furiously and locking with sparks. | Tight macro 3D camera push through floating glowing icons; rising intensity. | Rapid slot-reel spin → rising orchestral tension. |
+### CLIP 3 (0:21–0:30) — [R] Reveal Slowly (Step 2 Comedy Peak)
+| Shot | Time | Voice Beat (Emotion / Rate / Pitch / Pause) | Action & Visual (Three.js Toy-Town) | BGM & SFX Cue |
+| :--- | :--- | :--- | :--- | :--- |
+| 7 | 21.0–26.0s | `hype_payoff` (`+10%`, `+3Hz`, `140ms`) — *"Step two, cut to a sweating Roblox character locked inside, aggressively dribbling a basketball or wrapping burgers"* | Rapid 1.2s gag montage: `noob_hustler` dribbling a glowing orange basketball at 100mph until sparks fly → snap cut to him furiously speed-wrapping blocky burgers into a mountain. | Fast cartoon basketball *boing-boing-boing* + paper crinkle zip. |
+| 8 | 26.0–30.0s | `quoted_acting` (`+14%`, `+6Hz`, `250ms`) — *"while panting, 'Huss, huss, huss!'"* | Crash-zoom (`0.33s`) onto `noob_hustler`'s face turning **rage-purple** with ear steam and speed lines (**mouth animates strictly on "Huss, huss, huss!"**), shaking the whole bedroom. | `0.35s` heavy screen shake + **BGM hard drops out** for 1.0s punchline silence. |
 
-### CLIP 4 (0:30–0:42) — [E] End Strong + Native Comment & Subscribe Bridge
-| Shot | Time | Words Covered | Action & Character Expression (3D Cel Rig) | 3D Minecraft World & Camera (Three.js) | Cartoon VFX & SFX |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 10 | 30.0–34.0s | "...to thirty-two zeros after the decimal point." | Dramatic low-angle god-shot of the completed `ultimate_jockey` gleaming like a final boss while a golden chain of tiny floating `0` voxel rings stretches endlessly into the night sky behind it. | Grand sweeping crane-up (`1.00->1.08`) with purple-cyan sky bloom + `0.35s` bass shake. | Massive cinematic bass drop + angelic choir hit. |
-| 11 | 34.0–38.0s | "Nobody alive has proof of seeing it naturally, so drop the rarest mob you've actually spotted." | `steve` shrugs with a playful grin holding a spyglass, surrounded by tiny floating silhouettes of Pink Sheep, Blue Axolotl, and Skeleton Horse orbiting him. | Warm sunlit clearing; smooth medium orbit around `steve`. | Playful bouncy beat + spyglass *click*. |
-| 12 | 38.0–42.0s | "Next up, the secret mob Mojang banned from ever spawning." | Lighting snaps pitch-dark; a colossal shadowy voxel silhouette (hooded Illusioner / towering Giant outline) flickers into view for 1.2s with two piercing glowing eyes → instant hard cut to black. | Fast `0.33s` crash-zoom into the glowing silhouette eyes; hard cut on "spawning." | Sharp horror-synth riser + abrupt silence cut. |
+### CLIP 4 (0:30–0:42) — [E] End Strong + Native Comment & Minecraft Subscribe Bridge
+| Shot | Time | Voice Beat (Emotion / Rate / Pitch / Pause) | Action & Visual (Three.js Toy-Town) | BGM & SFX Cue |
+| :--- | :--- | :--- | :--- | :--- |
+| 9 | 30.0–34.5s | `curious_lean_in` (`+5%`, `+1Hz`, `140ms`) — *"You see, that panting noise started as a shadowboxing running meme, got glued onto dreamy music, and accidentally hijacked the whole algorithm."* | Sleek 3D visual collage: boxing glove icon + dreamy glowing musical note slam together in mid-air, blasting a glowing algorithm arrow straight into orbit. | Upbeat cheeky phonk-lite synth swells (`-17 dB`) + impact *BOOM*. |
+| 10 | 34.5–38.5s | `hype_payoff` (`+8%`, `+3Hz`, `160ms`) — *"Drop the dumbest 'In this town' rule you can invent, and I will animate the funniest one."* | `noob_hustler` wipes his forehead, grins warmly, and points toward a glowing blank town-gate arch waiting for a rule (native Comment challenge). | Cheerful chime + confident rhythmic groove. |
+| 11 | 38.5–42.0s | `whisper_twist` (`-4%`, `-4Hz`, `0ms`) — *"Next up, we head back to Minecraft for the secret mob Mojang banned from ever spawning."* | Toy-town floor cracks open into dark Minecraft deepslate; shadowy Illusioner/Giant silhouette flashes for 1.0s with piercing glowing eyes → instant hard cut to black. | Sharp Minecraft cave-ambience riser → abrupt hard cut on "spawning." |
 
 ## 5. Claims to Fact-Check (`sources.md`)
-1. Naturally spawned adult Pink Sheep have ~0.164% (~1 in 610) spawn odds; Blue Axolotls can only be obtained via breeding at ~0.083% (1 in 1,200).
-2. A baby zombie villager chicken jockey spawns at roughly ~1 in 160,000, and a zombie spawning in full diamond armor is ~0.003% (~1 in 33,000).
-3. Combining baby zombie villager + chicken jockey + full enchanted diamond armor + left-handed + enchanted iron sword yields ~1.99 × 10^-33% (32 zeros after the decimal point), making it widely cited as Minecraft's rarest theoretical natural mob spawn.
-4. Mobs like the Giant and Illusioner exist in Java Edition game code but are disabled from natural survival spawning (summonable only via commands).
+1. The "In This Town" Roblox story animation trend surged across TikTok and YouTube Shorts in November–December 2026 (including viral clips reaching 36M+ views in under a week) using a "town rule + one exception" opener.
+2. The "Huss, huss, huss" audio originated as a running/shadowboxing heavy-breathing meme before pairing with "In this town, everybody goes out partying except me" Roblox animations and dreamcore background music.
