@@ -46,6 +46,29 @@ TICKS_PER_SECOND = 10_000_000.0
 
 ROOT = Path(__file__).resolve().parent.parent
 
+
+def load_dotenv(env_path: Path) -> None:
+    """Safely load KEY=value (or KEY = value) entries from .env without echoing secrets."""
+    if not env_path.exists():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):].strip()
+        if "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip()
+        if not key or not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", key):
+            continue
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
+            val = val[1:-1]
+        if key not in os.environ or not os.environ[key].strip():
+            os.environ[key] = val
+
 _BITRATES_MPEG1_L3 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0]
 _BITRATES_MPEG2_L3 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0]
 _SAMPLE_RATES = {
@@ -862,6 +885,7 @@ async def run_voice(
     generate_huss_sfx: bool = False,
     replace_huss: bool = False,
 ) -> None:
+    load_dotenv(ROOT / ".env")
     video_dir = ROOT / "videos" / video_name
     script_path = video_dir / "script.txt"
     voice_tagged_path = video_dir / "data" / "voice_tagged.txt"

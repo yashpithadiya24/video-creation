@@ -6,14 +6,6 @@ if [ $# -lt 1 ]; then
   exit 1
 fi
 
-# Load local .env secrets without echoing values (.env is gitignored).
-if [ -f ".env" ]; then
-  set -a
-  # shellcheck disable=SC1091
-  source ".env"
-  set +a
-fi
-
 if [ ! -x ".venv/bin/python" ]; then
   if ! python3 -c "import ensurepip" >/dev/null 2>&1; then
     if [ "$(id -u)" -eq 0 ]; then
@@ -28,8 +20,15 @@ if [ ! -x ".venv/bin/python" ]; then
   python3 -m venv .venv
 fi
 
-# Install edge-tts only when ElevenLabs API key is unset (fallback path).
-if [ -z "${ELEVENLABS_API_KEY:-}" ]; then
+# Install edge-tts only when ELEVENLABS_API_KEY is unset in env and .env.
+HAS_ELEVEN_KEY=0
+if [ -n "${ELEVENLABS_API_KEY:-}" ]; then
+  HAS_ELEVEN_KEY=1
+elif [ -f ".env" ] && grep -Eq '^[[:space:]]*(export[[:space:]]+)?ELEVENLABS_API_KEY[[:space:]]*=[[:space:]]*[^[:space:]#]+' ".env"; then
+  HAS_ELEVEN_KEY=1
+fi
+
+if [ "$HAS_ELEVEN_KEY" -eq 0 ]; then
   if ! .venv/bin/python -c "import edge_tts" >/dev/null 2>&1; then
     .venv/bin/pip install --upgrade pip
     .venv/bin/pip install edge-tts==7.4.2

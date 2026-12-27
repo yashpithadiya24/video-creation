@@ -1,35 +1,49 @@
 === Voice Report ===
-Voice: en-US-AndrewNeural
-Rate: +6%
-Total length: 54.7200s
-Raw first word start: 0.1000s
-Trim applied: 0.0480s
-Final first word start: 0.0520s (limit <= 0.25s)
-Total words: 159
+Engine: elevenlabs
+Voice: TX3LPaxmHKxFdv7VOQHJ
+Model: eleven_v3
+Rate: speed=1.15
+Total length: 69.2767s
+Raw first word start: 0.2230s
+Trim applied: 0.1567s
+Final first word start: 0.0663s (limit <= 0.18s)
+Total words: 153
+HUSS SFX slots: 2 (replaced=False)
 
 === Line Pace (target 2.5 to 3.1 words/sec) ===
-Line 1: 3.15 wps | 40 words | 0.05s-12.76s (12.71s) | WARNING (outside 2.5-3.1 wps)
-  Why is every single video on your feed suddenly yelling, "In this town, huss, huss, huss"? One weird Roblox clip pulled thirty-six million views in six days, and double-tap if your brain is already infected by this sound.
-Line 2: 3.04 wps | 45 words | 13.30s-28.10s (14.80s) | OK
-  Here is the crazy part. It is not even a real Roblox game. Every single viral video copies the exact same two-step joke. Step one, invent an absurd town rule with one lonely exception. Like, "In this town, everybody goes out partying, except me."
-Line 3: 2.56 wps | 22 words | 28.42s-37.02s (8.60s) | OK
-  Step two, cut to a sweating Roblox character locked inside, aggressively dribbling a basketball or wrapping burgers while panting, "Huss, huss, huss!"
-Line 4: 3.21 wps | 55 words | 37.49s-54.65s (17.16s) | WARNING (outside 2.5-3.1 wps)
-  You see, that panting noise started as a shadowboxing running meme, got glued onto dreamy music, and accidentally hijacked the whole algorithm. Drop the dumbest "In this town" rule you can invent, and I will animate the funniest one. Next up, we head back to Minecraft for the secret mob Mojang banned from ever spawning.
+Line 1: 2.30 wps | 16 words | 0.07s-7.01s (6.94s) | WARNING (outside 2.5-3.1 wps)
+  Why is every single video on your feed suddenly yelling— "In this town..." HUSS! HUSS! HUSS!
+Line 2: 2.92 wps | 22 words | 8.11s-15.65s (7.54s) | OK
+  One weird Roblox clip pulled thirty-six million views in six days— double-tap if your brain's already infected by this sound.
+Line 3: 3.10 wps | 11 words | 16.83s-20.38s (3.55s) | OK
+  Here's the crazy part... it's not even a real Roblox game.
+Line 4: 2.10 wps | 31 words | 21.86s-36.62s (14.76s) | WARNING (outside 2.5-3.1 wps)
+  Every viral video copies the exact same two-step joke. Step one: invent an absurd town rule with one lonely exception. Like— "In this town, everybody goes out partying... except me."
+Line 5: 2.44 wps | 22 words | 38.04s-47.04s (9.00s) | WARNING (outside 2.5-3.1 wps)
+  Step two: cut to a sweating Roblox character locked inside, aggressively dribbling a basketball or wrapping burgers, while panting— HUSS! HUSS! HUSS!
+Line 6: 2.61 wps | 22 words | 48.23s-56.65s (8.42s) | OK
+  You see, that panting noise started as a shadowboxing running meme, got glued onto dreamy music, and accidentally hijacked the whole algorithm.
+Line 7: 2.82 wps | 32 words | 57.80s-69.13s (11.33s) | OK
+  Drop the dumbest "In this town" rule you can invent, and I'll animate the funniest one. Next up, we head back to Minecraft for the secret mob Mojang banned from ever spawning.
+
+=== Optional SFX Slots ===
+sfx_huss_pant_1 (assets/sfx/sfx_huss_pant.mp3): 5.4483s -> 7.0083s (slot 1.5600s)
+sfx_huss_pant_2 (assets/sfx/sfx_huss_pant.mp3): 45.6633s -> 47.0433s (slot 1.3800s)
 
 === Scenes ===
-s01_town_disco_hook (Neon Town Disco to Bedroom Huss Hook): 0.0000s -> 5.2933s (duration 5.2933s, speech 0.0520s-5.1345s)
-s02_view_counter_pillar (Thirty-Six Million View Pillar): 5.2933s -> 9.3310s (duration 4.0377s, speech 5.4520s-9.2020s)
-s03_double_tap_infected (Brain Infected Double-Tap Cue): 9.3310s -> 13.0318s (duration 3.7008s, speech 9.4600s-12.7636s)
-s04_play_button_shatter (Fake Game Play Button Shatter): 13.0318s -> 17.1473s (duration 4.1155s, speech 13.3000s-16.9867s)
-s05_diorama_town_pan (Two-Step Joke Overhead Diorama): 17.1473s -> 24.3325s (duration 7.1852s, speech 17.3080s-24.1810s)
-s06_party_vs_blinds (Partying Crowd vs Lonely Blinds): 24.3325s -> 28.2609s (duration 3.9284s, speech 24.4840s-28.1018s)
-s07_dribble_burger_montage (Speed Dribble and Burger Wrapping): 28.2609s -> 34.5987s (duration 6.3378s, speech 28.4200s-34.4655s)
-s08_huss_rage_peak (Rage Purple Huss Punchline): 34.5987s -> 37.2546s (duration 2.6559s, speech 34.7320s-37.0173s)
-s09_algorithm_collage (Shadowboxing Meme Hijacks Algorithm): 37.2546s -> 45.4826s (duration 8.2280s, speech 37.4920s-45.3372s)
-s10_blank_gate_cta (Town Gate Comment Challenge CTA): 45.4826s -> 49.9198s (duration 4.4372s, speech 45.6280s-49.7715s)
-s11_minecraft_deepslate_tease (Cracked Floor to Minecraft Banned Mob): 49.9198s -> 54.7200s (duration 4.8002s, speech 50.0680s-54.6513s)
+s01_town_disco_hook (Neon Town Disco to Bedroom Huss Hook): 0.0000s -> 7.5583s (duration 7.5583s, speech 0.0663s-7.0083s)
+s02_view_counter_pillar (Thirty-Six Million View Pillar): 7.5583s -> 12.7968s (duration 5.2385s, speech 8.1083s-12.2883s)
+s03_double_tap_infected (Brain Infected Double-Tap Cue): 12.7968s -> 16.2393s (duration 3.4425s, speech 13.3053s-15.6483s)
+s04_play_button_shatter (Fake Game Play Button Shatter): 16.2393s -> 21.1213s (duration 4.8820s, speech 16.8303s-20.3833s)
+s05_diorama_town_pan (Two-Step Joke Overhead Diorama): 21.1213s -> 30.6553s (duration 9.5340s, speech 21.8593s-30.5433s)
+s06_party_vs_blinds (Partying Crowd vs Lonely Blinds): 30.6553s -> 37.3328s (duration 6.6775s, speech 30.7673s-36.6233s)
+s07_dribble_burger_montage (Speed Dribble and Burger Wrapping): 37.3328s -> 44.4368s (duration 7.1040s, speech 38.0423s-44.3033s)
+s08_huss_rage_peak (Rage Purple Huss Punchline): 44.4368s -> 47.6363s (duration 3.1995s, speech 44.5703s-47.0433s)
+s09_algorithm_collage (Shadowboxing Meme Hijacks Algorithm): 47.6363s -> 57.2253s (duration 9.5890s, speech 48.2293s-56.6493s)
+s10_blank_gate_cta (Town Gate Comment Challenge CTA): 57.2253s -> 62.7588s (duration 5.5335s, speech 57.8013s-62.1693s)
+s11_minecraft_deepslate_tease (Cracked Floor to Minecraft Banned Mob): 62.7588s -> 69.2767s (duration 6.5179s, speech 63.3483s-69.1293s)
 
 === Warnings ===
-Line 1: 3.15 wps
-Line 4: 3.21 wps
+Line 1: 2.30 wps
+Line 4: 2.10 wps
+Line 5: 2.44 wps
