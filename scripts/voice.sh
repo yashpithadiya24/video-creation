@@ -2,11 +2,17 @@
 set -euo pipefail
 
 if [ $# -lt 1 ]; then
-  echo "Usage: bash scripts/voice.sh <video-name>"
+  echo "Usage: bash scripts/voice.sh <video-name> [--generate-huss-sfx] [--replace-huss]"
   exit 1
 fi
 
-VIDEO_NAME="$1"
+# Load local .env secrets without echoing values (.env is gitignored).
+if [ -f ".env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  source ".env"
+  set +a
+fi
 
 if [ ! -x ".venv/bin/python" ]; then
   if ! python3 -c "import ensurepip" >/dev/null 2>&1; then
@@ -22,9 +28,12 @@ if [ ! -x ".venv/bin/python" ]; then
   python3 -m venv .venv
 fi
 
-if ! .venv/bin/python -c "import edge_tts" >/dev/null 2>&1; then
-  .venv/bin/pip install --upgrade pip
-  .venv/bin/pip install edge-tts==7.4.2
+# Install edge-tts only when ElevenLabs API key is unset (fallback path).
+if [ -z "${ELEVENLABS_API_KEY:-}" ]; then
+  if ! .venv/bin/python -c "import edge_tts" >/dev/null 2>&1; then
+    .venv/bin/pip install --upgrade pip
+    .venv/bin/pip install edge-tts==7.4.2
+  fi
 fi
 
-.venv/bin/python scripts/voice.py "$VIDEO_NAME"
+.venv/bin/python scripts/voice.py "$@"

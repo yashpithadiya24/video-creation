@@ -1363,6 +1363,175 @@ def make_rarest_mob_bgm(timing_path: Path) -> list[float]:
     return out
 
 
+def make_huss_pant(dur: float = 0.80) -> list[float]:
+    """Synthesize 3 sharp rapid breathy boxing-exhale bursts ('huss, huss, huss')."""
+    n = int(SAMPLE_RATE * dur)
+    out = [0.0] * n
+    rng = random.Random(909)
+    lp = 0.0
+    for st in (0.02, 0.28, 0.54):
+        burst_len = 0.20
+        for i in range(int(st * SAMPLE_RATE), min(n, int((st + burst_len) * SAMPLE_RATE))):
+            dt = (i / SAMPLE_RATE) - st
+            noise = rng.uniform(-1.0, 1.0)
+            lp = 0.55 * lp + 0.45 * noise
+            hiss = noise - lp
+            chest = math.sin(2.0 * math.pi * (145.0 * math.exp(-dt * 12.0) + 75.0) * dt) * 0.22
+            env = _envelope(dt, 0.008, 0.04, burst_len)
+            out[i] += (hiss * 0.85 + lp * 0.25 + chest) * env
+    return out
+
+
+def make_in_this_town_bgm(timing_path: Path) -> list[float]:
+    """3-Act Weirdcore -> Comedy -> Phonk-lite BGM synced to timing.json with 2 hard mutes."""
+    timing = json.loads(timing_path.read_text(encoding="utf-8"))
+    total_dur = float(timing.get("totalDuration", 41.0))
+    scenes = {s["id"]: s for s in timing.get("scenes", [])}
+    slots = timing.get("sfxSlots", [])
+
+    s04 = scenes.get("s04_play_button_shatter", {"start": 11.0, "speechStart": 11.15, "end": 14.5})
+    s08 = scenes.get("s08_huss_rage_peak", {"start": 27.5, "speechStart": 27.7, "end": 29.8})
+    s09 = scenes.get("s09_algorithm_collage", {"start": 29.8, "end": 34.5})
+    s11 = scenes.get("s11_minecraft_deepslate_tease", {"start": 37.5, "speechEnd": total_dur - 0.12, "end": total_dur})
+
+    final_speech_end = float(s11.get("speechEnd", total_dur - 0.12))
+    # Hard mute #1 right on "Here's the crazy part..." whisper beat (1.1s)
+    m1_start = float(s04.get("speechStart", s04["start"])) - 0.08
+    m1_end = m1_start + 1.15
+    # Hard mute #2 right on the second "HUSS! HUSS! HUSS!" burst (1.0s)
+    if len(slots) >= 2:
+        m2_start = float(slots[1]["start"]) - 0.05
+        m2_end = max(m2_start + 1.0, float(slots[1]["end"]) + 0.25)
+    else:
+        m2_start = float(s08.get("speechStart", s08["start"]))
+        m2_end = m2_start + 1.0
+
+    act2_start = m1_end
+    act3_start = float(s09["start"])
+    tease_start = float(s11["start"])
+
+    sr = BGM_SAMPLE_RATE
+    n = int(sr * total_dur)
+    out = [0.0] * n
+    rng = random.Random(2026)
+
+    # Dreamy weirdcore chords (Fmaj7 - Em7 - Dm7 - Cmaj7)
+    weird_chords = [
+        (174.61, 220.00, 261.63, 329.63),
+        (164.81, 196.00, 246.94, 293.66),
+        (146.83, 174.61, 220.00, 261.63),
+        (130.81, 164.81, 196.00, 246.94),
+    ]
+    # Bouncy comedy bass roots
+    comedy_roots = [130.81, 146.83, 164.81, 174.61]
+    bpm = 122.0
+    beat_sec = 60.0 / bpm
+    eighth_sec = beat_sec * 0.5
+
+    pad_lp = 0.0
+    snare_lp = 0.0
+    hat_lp = 0.0
+
+    for i in range(n):
+        t = i / float(sr)
+        if t > final_speech_end + 0.05:
+            out[i] = 0.0
+            continue
+
+        # True hard mute (-inf dB) on the two comedy/whisper drop-out beats
+        if (m1_start <= t <= m1_end) or (m2_start <= t <= m2_end):
+            out[i] = 0.0
+            continue
+
+        beat_idx = int(t / beat_sec)
+        beat_t = t - beat_idx * beat_sec
+        beat_in_bar = beat_idx % 4
+        bar_idx = beat_idx // 4
+        eighth_idx = int(t / eighth_sec)
+        eighth_t = t - eighth_idx * eighth_sec
+
+        noise = rng.uniform(-1.0, 1.0)
+        hat_lp = 0.45 * hat_lp + 0.55 * noise
+        hat = (noise - hat_lp) * math.exp(-eighth_t * 48.0) * 0.08
+        snare_lp = 0.68 * snare_lp + 0.32 * noise
+        snare = (
+            (snare_lp * 0.6 + math.sin(2.0 * math.pi * 210.0 * beat_t) * 0.4)
+            * math.exp(-beat_t * 24.0)
+            * (0.20 if beat_in_bar in (1, 3) else 0.0)
+        )
+        kick = (
+            math.sin(2.0 * math.pi * (120.0 * math.exp(-beat_t * 22.0) + 48.0) * beat_t)
+            * math.exp(-beat_t * 13.0)
+            * (0.36 if beat_in_bar in (0, 2) else 0.08)
+        )
+
+        val = 0.0
+        if t < act2_start:
+            # Act 1: Dreamy liminal weirdcore synth pad + subtle vibrato (-19 dB mix)
+            chord = weird_chords[bar_idx % len(weird_chords)]
+            vib = 1.0 + 0.004 * math.sin(2.0 * math.pi * 5.2 * t)
+            pad_raw = sum(math.sin(2.0 * math.pi * (f * vib) * t) for f in chord) * 0.11
+            pad_lp = 0.90 * pad_lp + 0.10 * pad_raw
+            pulse = 0.65 + 0.35 * math.sin(2.0 * math.pi * (t / beat_sec) - math.pi / 2)
+            spark = math.sin(2.0 * math.pi * chord[eighth_idx % 4] * 2.0 * t) * math.exp(-eighth_t * 10.0) * 0.06
+            val = pad_lp * 1.45 * pulse + spark + kick * 0.45 + hat * 0.45
+        elif t < act3_start:
+            # Act 2: Bouncy comedic bassline + light drum groove (-20 dB mix)
+            root = comedy_roots[bar_idx % len(comedy_roots)]
+            step_mult = (1.0, 1.5, 1.25, 2.0)[eighth_idx % 4]
+            bass = (
+                math.sin(2.0 * math.pi * (root * 0.5) * t) * 0.55
+                + math.sin(2.0 * math.pi * root * t) * 0.25
+            ) * math.exp(-eighth_t * 7.5) * 0.42
+            pluck = math.sin(2.0 * math.pi * (root * step_mult * 2.0) * t) * math.exp(-eighth_t * 13.0) * 0.13
+            val = bass + pluck + kick * 0.85 + snare * 0.80 + hat * 0.95
+        elif t < tease_start:
+            # Act 3: Cheeky phonk-lite cowbell + energetic swell (-17 dB mix)
+            root = comedy_roots[(bar_idx + 1) % len(comedy_roots)]
+            cow_f = (540.0, 800.0, 540.0, 960.0)[eighth_idx % 4]
+            cowbell = (
+                math.sin(2.0 * math.pi * cow_f * t) * 0.55
+                + math.sin(2.0 * math.pi * (cow_f * 1.48) * t) * 0.30
+            ) * math.exp(-eighth_t * 18.0) * (0.14 if eighth_idx % 2 == 0 else 0.08)
+            sub = math.tanh(math.sin(2.0 * math.pi * (root * 0.5) * t) * 1.8) * 0.24
+            val = sub + cowbell + kick * 1.15 + snare * 0.95 + hat * 1.1
+        else:
+            # Part 2 Minecraft deepslate tease: dark cave drone + riser -> hard cutoff on "spawning"
+            prog = max(0.0, min(1.0, (t - tease_start) / max(0.2, final_speech_end - tease_start)))
+            drone = math.sin(2.0 * math.pi * 61.74 * t) * 0.30 + math.sin(2.0 * math.pi * 92.50 * t) * 0.14
+            riser = math.sin(2.0 * math.pi * (165.0 + 380.0 * (prog ** 1.8)) * t) * (0.04 + 0.16 * prog)
+            val = drone + riser
+
+        # Short micro-fades right around hard drop-outs so zero audio click occurs
+        env = 1.0
+        if t < 0.03:
+            env *= t / 0.03
+        elif t > final_speech_end - 0.08:
+            env *= max(0.0, (final_speech_end + 0.05 - t) / 0.13)
+        out[i] = val * env
+
+    return out
+
+
+ROBLOX_PARODY_GENERATORS = {
+    **BASE_GENERATORS,
+    "huss_pant.wav": (make_huss_pant, 0.72),
+    "counter_tick.wav": (lambda: make_tick(1480.0, 0.10, 901), 0.56),
+    "heart_ding.wav": (lambda: make_tick(1568.0, 0.14, 902), 0.58),
+    "heart_ding_2.wav": (lambda: make_tick(1975.5, 0.14, 903), 0.58),
+    "record_scratch.wav": (make_record_scratch, 0.68),
+    "plastic_shatter.wav": (make_armor_clanks, 0.70),
+    "comic_pop.wav": (make_bonk_pop, 0.66),
+    "blind_snick.wav": (make_block_click, 0.58),
+    "basketball_boing.wav": (make_bonk_pop, 0.70),
+    "paper_crinkle.wav": (make_paper_flick, 0.62),
+    "rage_boom.wav": (make_dark_drop, 0.76),
+    "algorithm_boom.wav": (make_mega_explosion, 0.78),
+    "cta_chime.wav": (make_crystal_chime, 0.60),
+    "cave_riser.wav": (make_standoff_whistle, 0.66),
+}
+
+
 RAREST_MOB_GENERATORS = {
     **BASE_GENERATORS,
     "mystery_swell.wav": (make_chime_swell, 0.54),
@@ -1459,6 +1628,8 @@ def main() -> None:
         gens = NETHER_BED_GENERATORS
     elif args.name == "rarest-minecraft-mob-bore":
         gens = RAREST_MOB_GENERATORS
+    elif args.name == "in-this-town-roblox-parody":
+        gens = ROBLOX_PARODY_GENERATORS
     else:
         gens = BASE_GENERATORS
 
@@ -1524,6 +1695,18 @@ def main() -> None:
                 "bgm_rarest_mob.wav",
                 make_rarest_mob_bgm(timing_path),
                 target_peak=0.48,
+                sample_rate=BGM_SAMPLE_RATE,
+            )
+            created.append(bgm_path)
+            print(f"Created {bgm_path} ({bgm_path.stat().st_size} bytes)")
+    elif args.name == "in-this-town-roblox-parody":
+        timing_path = ROOT / "videos" / args.name / "data" / "timing.json"
+        if timing_path.exists():
+            bgm_path = _write_wav(
+                out_dir,
+                "bgm_in_this_town.wav",
+                make_in_this_town_bgm(timing_path),
+                target_peak=0.46,
                 sample_rate=BGM_SAMPLE_RATE,
             )
             created.append(bgm_path)

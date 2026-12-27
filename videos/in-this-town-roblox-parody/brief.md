@@ -3,7 +3,7 @@
 ## 1. Overview & Technical Lock
 - **Slug:** `in-this-town-roblox-parody`
 - **Style Profile:** `style/STYLE_ROBLOX_PARODY.md` *(isolated add-on; Minecraft `style/STYLE.md` & `style/characters.json` remain untouched)*
-- **Target Duration:** `~42–48s` (`162` spoken words, 4 clips / 11 shots following the BORE formula)
+- **Target Duration:** `~38–42s` (`156` spoken words tightened with contractions, 4 clips / 11 shots following the BORE formula)
 - **Format:** `9:16` (`1080×1920`, `30 fps`), HyperFrames `0.9.104` + local Three.js (`hf-seek`, zero CDN Three.js) + paused GSAP HTML overlays (`compositions/vfx.html`, `compositions/captions.html`).
 - **Caption Mode:** `ref_clean_white` (`Nunito`, `74px`, `#FFFFFF` with `#111111` outline, `top: 1110px; height: 96px`, 1–3 words/beat, zero readable text on props — note UI buttons/town gates use icons only, no readable words).
 - **Ending Mode:** `punchline_hard_cut` (toy-town cracks open into dark Minecraft deepslate banned-mob tease → abrupt black cut at `>= speechEnd + 0.16s`).
@@ -16,14 +16,15 @@
 - `banned_minecraft_silhouette` *(Shot 11)* — Imported dark hooded silhouette cue with glowing eyes flashing inside the cracked deepslate void.
 
 ## 3. Expressive Voice & 3-Act BGM Audio Plan
-- **Voiceover:** Local beat-segmented `edge-tts` (`en-US-AndrewNeural`) driven by `data/voice_beats.json` (`14` emotional beats using the 6-Emotion Prosody Matrix in `style/VOICE_AND_BGM_GUIDE.md`, `firstWordStart <= 0.25s`, intentional `120ms–250ms` comedic pauses).
+- **Voiceover (Primary — ElevenLabs Single-Take Audio Tags):** `scripts/voice.sh` reads `ELEVENLABS_API_KEY` from gitignored `.env` and calls `/v1/text-to-speech/{voice_id}/with-timestamps` (`eleven_v3` / `eleven_v4`, `speed` `1.12–1.18`, default `1.15`, Liam `TX3LPaxmHKxFdv7VOQHJ`) using `data/voice_tagged.txt` (with `"Mo-jang"` pronunciation cue; normalized to `"Mojang"` in `words.json`). Bracketed `[audio tags]` are stripped from `words.json` and `timing.json`, leading silence trimmed so Word 1 lands at **`<= 0.18s`**. Falls back to `edge-tts` (`data/voice_beats.json`) only when `ELEVENLABS_API_KEY` is unset.
+- **Optional Panting SFX Slot (`sfx_huss_pant.mp3`):** `timing.json` exports `sfxSlots` for both `"HUSS! HUSS! HUSS!"` bursts (`0.8s`). Run `bash scripts/voice.sh in-this-town-roblox-parody --generate-huss-sfx --replace-huss` (or place `shared/sfx/huss_pant.mp3`) to splice real boxing-exhale SFX over both timestamps while keeping `timing.json` synced.
 - **BGM (`bgm_in_this_town.wav`, procedural 3-Act Weirdcore → Comedy):**
-  - *Act 1 (`0:00` → Drop-Out #1):* Dreamy liminal weirdcore synth pad + soft pulse (`-19 dB` under voice).
-  - *Drop-Out #1 (~`11s`, `0.8s–1.2s` silent beat):* Hard record-scratch mute right after `"infected by this sound"` before `"Here is the crazy part."`
-  - *Act 2 (`~12.2s` → Drop-Out #2):* Bouncy comedic bassline + light drum groove (`-20 dB`).
-  - *Drop-Out #2 (`~29s`, `1.0s` silent punchline):* BGM snaps dead right on/after `"Huss, huss, huss!"`
-  - *Act 3 (`~30.2s` → end):* Upbeat cheeky phonk-lite synth swell (`-17 dB`) → cave riser → hard cutoff on `"spawning."`
-- **Mastering Target:** `-14.1 LUFS` integrated, `<= -2.0 dBFS` true peak (`TP=-2.5` pre-AAC), `1.5–3.2 LU` LRA.
+  - *Act 1 (`0:00–0:11`):* Dreamy liminal weirdcore synth pad + soft pulse (`-19 dB` under voice).
+  - *Drop-Out #1 (`"Here's the crazy part..."` whisper beat, `1.15s`):* **True `-inf dB` hard mute**.
+  - *Act 2 (`~0:12–0:29`):* Bouncy comedic bassline + light drum groove (`-20 dB`).
+  - *Drop-Out #2 (2nd `"HUSS! HUSS! HUSS!"` burst, `>= 1.0s`):* **True `-inf dB` hard mute**.
+  - *Act 3 (`~0:30–0:41`):* Upbeat cheeky phonk-lite synth swell (`-17 dB`) → cave riser → hard cutoff on `"spawning."`
+- **Mastering Target:** `-14.1 LUFS` integrated, **`<= -2.2 dBFS`** true peak (`TP=-2.5` pre-AAC in `scripts/render.sh`), `1.5–3.2 LU` LRA.
 - **SFX Cues (unique WAV sources, zero Track 4 overlaps):** rhythmic *huss* breath bursts, bass thump, rising counter-tick dings, 2× heart-pop dings, record scratch, plastic stud shatter clatter, whoosh pan, comic pop, muffled club pulse, blind-click snick, fast basketball boings, paper-crinkle zip, screen-shake boom, algorithm impact boom, cheerful chime, cave ambience riser.
 
 ## 4. Shot-by-Shot Plan (11 Shots)

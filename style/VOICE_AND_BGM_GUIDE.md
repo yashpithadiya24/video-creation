@@ -1,75 +1,65 @@
 # Expressive Voice Narration & Story-Matched BGM Guide
 
-> **Why past narrations felt flat:** Running one single `edge-tts` call on the entire `script.txt` forces every sentence into the exact same speed, pitch, and energy. Real viral creators (like Rick's Clips) shift speed, pitch, volume, and micro-pauses on EVERY emotional beat—and their BGM reacts to those exact shifts.
+> **Primary Engine (ElevenLabs Audio Tags, Single Take):** Use `POST /v1/text-to-speech/{voice_id}/with-timestamps` (`eleven_v3`, or `eleven_v4` if enabled on your account) with inline `[audio tags]` inside `videos/<name>/data/voice_tagged.txt` so the entire Short records as **ONE continuous, emotionally dynamic take** (zero robotic beat-stitching gaps!). Keep `edge-tts` (`data/voice_beats.json`) strictly as automatic fallback when `ELEVENLABS_API_KEY` is unset.
 
 ---
 
-## 1. Beat-Segmented Expressive TTS (`videos/<name>/data/voice_beats.json`)
+## 1. ElevenLabs Single-Take Audio-Tag Workflow (`scripts/voice.sh`)
 
-Never generate a flat one-shot MP3 for the whole script. Instead, Antigravity splits `script.txt` into **8–14 emotional beats** in `data/voice_beats.json`, renders each beat separately with `edge-tts` (`en-US-AndrewNeural` or `en-US-BrianNeural`), trims dead air, inserts intentional comedic micro-pauses, stitches them with FFmpeg, and shifts all `WordBoundary` timestamps into `data/timing.json`.
+1. **Secrets in `.env` (gitignored, never committed):**
+   - `ELEVENLABS_API_KEY` — Enables ElevenLabs `/with-timestamps` (if unset, `voice.sh` falls back to `edge-tts`).
+   - `ELEVENLABS_VOICE_ID` — Optional override (default: `TX3LPaxmHKxFdv7VOQHJ` / Liam, punchy youthful male storyteller).
+   - `ELEVENLABS_MODEL_ID` — Default `eleven_v3` (set `eleven_v4` if enabled on your account).
+   - `ELEVENLABS_SPEED` — Default `1.15` (target `1.12–1.18` so ~120–150 word Shorts land cleanly at **`38–42s`**).
+   - `ELEVENLABS_STABILITY` — Default `0.5` (`0.0` = max expressiveness, `0.5` = balanced, `1.0` = robust).
+2. **Audio-Tagged Script (`videos/<name>/data/voice_tagged.txt`):**
+   - Keep inline bracketed tags like `[excited, fast-paced]`, `[deadpan, flat]`, `[whispers, conspiratorial]`, `[sarcastically]`, `[out of breath, sharp rapid boxing exhales]`, `[low, suspenseful]`.
+   - Use phonetic hyphenation for tricky names inside `voice_tagged.txt` (e.g., `Mo-jang`); `scripts/voice.py` normalizes display tokens (`Mojang`) cleanly in `words.json`.
+   - Keep clean tag-stripped text in `videos/<name>/script.txt` and `videos/<name>/data/scenes.json`.
+3. **Strict Tag-Stripping & Leading-Silence Trim:**
+   - `scripts/voice.py` parses ElevenLabs raw `alignment` character timings and strips **all bracketed `[...]` audio tags** so tags NEVER appear in `words.json`, `timing.json`, or on-screen captions.
+   - Leading silence is trimmed frame-losslessly so **Word 1 lands at `<= 0.18s`** (shifting all word and SFX timestamps identically).
+4. **Optional Non-Verbal SFX Replacement (`sfx_huss_pant.mp3`):**
+   - `timing.json` automatically exports `sfxSlots` for consecutive `"HUSS! HUSS! HUSS!"` panting bursts.
+   - If spoken TTS `"HUSS"` sounds like words instead of real panting, generate or supply `shared/sfx/huss_pant.mp3` (`0.8s`) via:
+     ```bash
+     bash scripts/voice.sh <name> --generate-huss-sfx --replace-huss
+     ```
+     (Calls `POST /v1/sound-generation` and splices `sfx_huss_pant.mp3` over both bursts while preserving exact `timing.json` sync.)
 
-### The 6-Emotion Prosody Matrix (`edge-tts` Parameters)
+---
+
+## 2. Automatic Fallback: Beat-Segmented `edge-tts` (`data/voice_beats.json`)
+
+When `ELEVENLABS_API_KEY` is unset, `scripts/voice.sh` falls back to `data/voice_beats.json` using the 6-Emotion Prosody Matrix (`en-US-AndrewNeural`):
 
 | Emotion Tag | When to Use | `rate` | `pitch` | `volume` | Pause After (`ms`) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `hook_urgent` | Opening 0–3s contradiction or shock hook | `+10%` | `+3Hz` | `+6%` | `90ms` |
-| `curious_lean_in` | Open-loop questions & re-hooks ("Wait...", "So why...") | `+4%` | `+2Hz` | `+0%` | `160ms` |
+| `curious_lean_in` | Open-loop questions & re-hooks | `+4%` | `+2Hz` | `+0%` | `160ms` |
 | `deadpan_sarcasm` | Dry comedic setups & absurd facts | `-2%` | `-3Hz` | `-2%` | `200ms` |
-| `whisper_twist` | Secret reveals, dark pivots, conspiratorial tone | `-6%` | `-5Hz` | `-6%` | `240ms` |
+| `whisper_twist` | Secret reveals, dark pivots, conspiratorial tone | `-6%` | `-5Hz` | `-6%` | `220ms` |
 | `quoted_acting` | Spoken character quotes (mouth animates on screen!) | `+8%` | `+6Hz` | `+8%` | `180ms` |
-| `hype_payoff` | Climax reveal, punchline, & final sting | `+12%` | `+4Hz` | `+8%` | `0ms` (hard cut) |
-
-### Beat-Level JSON Schema (`videos/<name>/data/voice_beats.json`)
-```json
-[
-  {
-    "id": "b1",
-    "text": "Why is every single video on your feed suddenly yelling, In this town?",
-    "emotion": "hook_urgent",
-    "rate": "+10%",
-    "pitch": "+3Hz",
-    "volume": "+6%",
-    "pauseAfterMs": 140
-  },
-  {
-    "id": "b2",
-    "text": "Huss! Huss! Huss!",
-    "emotion": "quoted_acting",
-    "rate": "+14%",
-    "pitch": "+6Hz",
-    "volume": "+10%",
-    "pauseAfterMs": 220
-  }
-]
-```
-
-### Micro-Crafting Rules for Human-Sounding Delivery
-1. **Punctuation = Breath Control:** Use em-dashes (`—`) and short clauses instead of long run-on sentences; commas force natural micro-inflections in neural TTS.
-2. **Comedic Pause Before Punchlines:** Insert `180ms–260ms` of silence right before an ironic punchline or quoted line—this single gap makes jokes hit twice as hard.
-3. **Word Emphasis Trick:** Break a high-impact punch word into its own micro-beat with `+4Hz` pitch and `+6%` volume so it pops naturally.
-4. **First Word Rule:** Trim leading silence on Beat 1 so spoken audio hits at `<= 0.20s` (never dead air at `0.000s`).
-5. **Optional Open-Source Upgrade (Codespaces):** If you later want natural laughs, gasps, or deeper vocal acting beyond `edge-tts`, `voice.sh` can swap to local open-source **Kokoro-82M** (fast CPU) while keeping the exact same `voice_beats.json` + FFmpeg stitch pipeline.
+| `hype_payoff` | Climax reveal, punchline, & final sting | `+12%` | `+4Hz` | `+8%` | `0ms` |
 
 ---
 
-## 2. Dynamic 3-Act Story-Matched BGM System
+## 3. Dynamic 3-Act Story-Matched BGM System
 
-Never loop one static track at constant volume from `0:00` to `0:40`. Every video's BGM must follow a **3-Act Emotional Curve** synced to `data/timing.json`:
+Never loop one static track at constant volume. Every video's BGM follows a **3-Act Emotional Curve** synced dynamically to `data/timing.json`:
 
 | Act | Timing | Musical Role | Mix Level Under Voice |
 | :--- | :--- | :--- | :--- |
-| **Act 1 — Hook & Setup** | `0:00–0:12` | Immediate rhythmic pulse on Frame 0 (zero slow fade-in). | `-19 dB` |
-| **Comedy Drop-Out** | `1–2× per video` (`0.6s–1.4s`) | **Complete music mute** on record-scratch, deadpan twist, or quoted gag so the voice + SFX land alone. | `-inf dB` (hard mute) |
-| **Act 2 — Slow Reveal** | `0:12–0:30` | Adds percussive tension or switches to sneaky/curious groove as layers stack. | `-20 dB` (rises to `-13 dB` in `>180ms` gaps) |
-| **Act 3 — Climax & Sting** | `0:30–0:42` | Energy peaks with riser into the payoff, then **hard-cuts cleanly** on the final word/explosion. | `-17 dB` → instant cut |
+| **Act 1 — Hook & Setup** | `0:00–0:11` | Immediate rhythmic pulse on Frame 0 (zero slow fade-in). | `-19 dB` |
+| **Hard Drop-Out(s)** | `1–2× per video` (`0.8s–1.2s`) | **True `-inf dB` hard mute** on whisper twist & comedic peak (e.g., `"Here's the crazy part..."` and 2nd `"HUSS! HUSS! HUSS!"`). | `-inf dB` |
+| **Act 2 — Slow Reveal** | `0:12–0:29` | Bouncy comedic bassline & light percussion groove. | `-20 dB` |
+| **Act 3 — Climax & Sting** | `0:30–0:41` | Cheeky phonk-lite / triumphant swell → **hard cutoff** on final word (`"spawning."`). | `-17 dB` → instant cut |
 
-### Story-to-BGM Mood Matrix (Pick by Episode Genre)
-- **Weirdcore / Roblox Trend Parody:** Dreamy retro lo-fi synth pad (nodding to dreamcore meme energy) → sudden record-scratch → bouncy comedic bassline / playful phonk-lite groove on the punchline.
-- **Minecraft Mystery / Lore / Secrets:** Curious plucked marimba + ticking percussion → deep sub-bass pad during reveal → triumphant orchestral-synth swell.
-- **Minecraft Slapstick / Glitches / Pranks:** Upbeat mischievous pizzicato strings + snare bounce → dead silence before explosion/fail → punchy bass drop.
-- **High-Stakes Countdown / Rarest Facts:** Ticking clock percussion that layers one new synth/drum stem on each rarity tier until the final drop.
+### Story-to-BGM Mood Matrix
+- **Weirdcore / Roblox Trend Parody:** Dreamy retro lo-fi synth pad → hard mute on whisper → bouncy comedic bassline → hard mute on `"HUSS!"` → cheeky phonk-lite swell → cave-riser cutoff.
+- **Minecraft Mystery / Lore / Secrets:** Curious plucked marimba + ticking percussion → deep sub-bass pad → triumphant synth swell.
+- **Minecraft Slapstick / Glitches / Pranks:** Mischievous pizzicato strings + snare bounce → dead silence before fail → punchy bass drop.
+- **High-Stakes Countdown / Rarest Facts:** Ticking percussion layering a new synth/drum stem on each rarity tier.
 
-### Final Audio Mastering Target (FFmpeg `loudnorm`)
-- **Integrated Loudness:** `-14.1 LUFS`
-- **True Peak:** `<= -2.2 dBFS`
-- **Loudness Range (LRA):** `1.5–3.2 LU`
+### Final Audio Mastering Target (`scripts/render.sh`)
+- FFmpeg `loudnorm=I=-14.1:TP=-2.5:LRA=2.5` (targeting **`-14.1 LUFS` integrated** and strictly **`<= -2.2 dBFS` true peak** post-AAC, `1.5–3.2 LU` LRA).

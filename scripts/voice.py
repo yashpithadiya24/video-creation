@@ -1,7 +1,15 @@
-"""Generate voiceover audio, word timings, scene timings, and pace report for a named video."""
+"""Generate voiceover audio, word timings, scene timings, and pace report for a named video.
+
+Primary engine (when ELEVENLABS_API_KEY is set):
+  ElevenLabs single-take /v1/text-to-speech/{voice_id}/with-timestamps (eleven_v3 / eleven_v4)
+  with inline [audio tags] stripped cleanly from words.json and timing.json.
+Fallback engine (when ELEVENLABS_API_KEY is unset):
+  Local edge-tts (data/voice_beats.json -> data/voice_plan.json -> script.txt).
+"""
 
 import argparse
 import asyncio
+import base64
 import difflib
 import json
 import os
@@ -9,16 +17,28 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
-import edge_tts
-
-# Easy-to-change voice settings (one steady speed across the whole script).
+# Edge TTS fallback defaults
 VOICE = os.environ.get("VOICE", "en-US-AndrewNeural")
 RATE = os.environ.get("RATE", "+6%")
 
-MAX_FIRST_WORD_START = 0.25
-TARGET_FIRST_WORD_START = 0.08
+# ElevenLabs primary defaults (youthful, energetic male storytelling voice: Liam)
+ELEVENLABS_BASE_URL = os.environ.get("ELEVENLABS_BASE_URL", "https://api.elevenlabs.io").rstrip("/")
+DEFAULT_ELEVEN_VOICE_ID = "TX3LPaxmHKxFdv7VOQHJ"
+DEFAULT_ELEVEN_MODEL_ID = "eleven_v3"
+DEFAULT_ELEVEN_SPEED = 1.15
+DEFAULT_ELEVEN_STABILITY = 0.5
+DEFAULT_ELEVEN_SIMILARITY = 0.75
+DEFAULT_ELEVEN_STYLE = 0.25
+
+MAX_FIRST_WORD_START_EDGE = 0.25
+MAX_FIRST_WORD_START_ELEVEN = 0.18
+TARGET_FIRST_WORD_START = 0.05
 WPS_MIN = 2.5
 WPS_MAX = 3.1
 FPS = 30
@@ -34,10 +54,32 @@ _SAMPLE_RATES = {
     0: [11025, 12000, 8000, 0],   # MPEG 2.5
 }
 
+_STRIP_EDGE_CHARS = "\"'\u201c\u201d\u2018\u2019.,!?;:()[]{}\u2014\u2013-…"
+_DISPLAY_WORD_FIXES = {
+    "mo-jang": "Mojang",
+}
+
+
+def strip_audio_tags(text: str) -> str:
+    """Remove bracketed ElevenLabs [audio tags] while collapsing extra spaces."""
+    cleaned = re.sub(r"\[[^\]]*\]", " ", text)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
 
 def tokenize_words(text: str) -> list[str]:
     """Split text into normalized word tokens for alignment."""
-    return re.findall(r"[A-Za-z0-9']+", text.lower())
+    return re.findall(r"[A-Za-z0-9']+", strip_audio_tags(text).lower())
+
+
+def _normalize_display_word(raw_word: str) -> str:
+    """Clean edge punctuation and apply pronunciation-to-caption display fixes."""
+    word = raw_word.strip(_STRIP_EDGE_CHARS)
+    if not word:
+        return ""
+    if not re.search(r"[A-Za-z0-9]", word):
+        return ""
+    fixed = _DISPLAY_WORD_FIXES.get(word.lower())
+    return fixed if fixed is not None else word
 
 
 def _skip_id3v2(data: bytes) -> int:
@@ -130,59 +172,343 @@ def get_audio_duration(mp3_path: Path, fallback_end: float) -> float:
     return round(fallback_end, 4)
 
 
-def trim_leading_audio(raw_bytes: bytes, target_trim: float, out_path: Path) -> float:
+def trim_leading_audio(raw_bytes: bytes, target_trim: float, out_path: Path, *, lossless_frames: bool = False) -> float:
     """Trim up to target_trim seconds from start of MP3 and return actual shift."""
     if target_trim <= 0.0:
         out_path.write_bytes(raw_bytes)
         return 0.0
 
-    if shutil.which("ffmpeg"):
-        with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tmp:
-            tmp.write(raw_bytes)
-            tmp_path = Path(tmp.name)
-        try:
-            cmd = [
-                "ffmpeg",
-                "-y",
-                "-i",
-                str(tmp_path),
-                "-ss",
-                f"{target_trim:.6f}",
-                "-c:a",
-                "libmp3lame",
-                "-b:a",
-                "48k",
-                str(out_path),
-            ]
-            result = subprocess.run(cmd, capture_output=True, text=True, check=False)
-            if result.returncode == 0 and out_path.exists() and out_path.stat().st_size > 0:
-                return target_trim
-        finally:
-            tmp_path.unlink(missing_ok=True)
+    # Frame-exact MP3 slicing avoids re-encoding loss on ElevenLabs 128k output.
+    if lossless_frames or not shutil.which("ffmpeg"):
+        frames = parse_mp3_frames(raw_bytes)
+        if not frames:
+            out_path.write_bytes(raw_bytes)
+            return 0.0
 
-    frames = parse_mp3_frames(raw_bytes)
-    if not frames:
+        trimmed = 0.0
+        cut_offset = frames[0][0]
+        for offset, length, duration in frames:
+            if trimmed + duration <= target_trim + 1e-6:
+                trimmed += duration
+                cut_offset = offset + length
+            else:
+                break
+
+        if cut_offset < len(raw_bytes):
+            out_path.write_bytes(raw_bytes[cut_offset:])
+            return round(trimmed, 4)
+
         out_path.write_bytes(raw_bytes)
         return 0.0
 
-    trimmed = 0.0
-    cut_offset = frames[0][0]
-    for offset, _length, duration in frames:
-        if trimmed + duration <= target_trim + 1e-6:
-            trimmed += duration
-            cut_offset = offset + _length
-        else:
-            break
-
-    if cut_offset < len(raw_bytes):
-        out_path.write_bytes(raw_bytes[cut_offset:])
-        return trimmed
+    with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tmp:
+        tmp.write(raw_bytes)
+        tmp_path = Path(tmp.name)
+    try:
+        cmd = [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(tmp_path),
+            "-ss",
+            f"{target_trim:.6f}",
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "128k",
+            str(out_path),
+        ]
+        result = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if result.returncode == 0 and out_path.exists() and out_path.stat().st_size > 0:
+            return round(target_trim, 4)
+    finally:
+        tmp_path.unlink(missing_ok=True)
 
     out_path.write_bytes(raw_bytes)
     return 0.0
 
 
-async def synthesize(
+def elevenlabs_alignment_to_words(alignment: dict) -> list[dict]:
+    """Convert ElevenLabs character-level alignment into word timestamps, stripping [audio tags]."""
+    chars = alignment.get("characters") or []
+    starts = alignment.get("character_start_times_seconds") or []
+    ends = alignment.get("character_end_times_seconds") or []
+    n = min(len(chars), len(starts), len(ends))
+
+    words: list[dict] = []
+    bracket_depth = 0
+    buf_chars: list[str] = []
+    buf_starts: list[float] = []
+    buf_ends: list[float] = []
+
+    def flush() -> None:
+        if not buf_chars:
+            return
+        # Trim edge punctuation while keeping timestamps tied to the actual word characters.
+        lo = 0
+        hi = len(buf_chars) - 1
+        while lo <= hi and buf_chars[lo] in _STRIP_EDGE_CHARS:
+            lo += 1
+        while hi >= lo and buf_chars[hi] in _STRIP_EDGE_CHARS:
+            hi -= 1
+        if lo <= hi:
+            raw_word = "".join(buf_chars[lo : hi + 1])
+            clean_word = _normalize_display_word(raw_word)
+            if clean_word:
+                w_start = round(float(buf_starts[lo]), 4)
+                w_end = round(max(w_start, float(buf_ends[hi])), 4)
+                words.append(
+                    {
+                        "id": f"w{len(words)}",
+                        "text": clean_word,
+                        "start": w_start,
+                        "end": w_end,
+                    }
+                )
+        buf_chars.clear()
+        buf_starts.clear()
+        buf_ends.clear()
+
+    for i in range(n):
+        ch = str(chars[i])
+        if ch == "[":
+            flush()
+            bracket_depth += 1
+            continue
+        if ch == "]":
+            if bracket_depth > 0:
+                bracket_depth -= 1
+            continue
+        if bracket_depth > 0:
+            continue
+
+        if ch.isspace() or ch in ("\u2014", "\u2013"):
+            flush()
+            continue
+
+        buf_chars.append(ch)
+        buf_starts.append(float(starts[i]))
+        buf_ends.append(float(ends[i]))
+
+    flush()
+    return words
+
+
+def _http_post_json(url: str, payload: dict, api_key: str, timeout: int = 120) -> bytes:
+    """POST JSON with ElevenLabs xi-api-key header (never logs the key)."""
+    body = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        method="POST",
+        headers={
+            "xi-api-key": api_key,
+            "Content-Type": "application/json",
+            "Accept": "application/json, audio/mpeg",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read()
+
+
+def synthesize_elevenlabs_with_timestamps(text: str) -> tuple[bytes, list[dict], dict]:
+    """Generate a single expressive take via ElevenLabs /with-timestamps API."""
+    api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("ELEVENLABS_API_KEY is not set.")
+
+    voice_id = os.environ.get("ELEVENLABS_VOICE_ID", DEFAULT_ELEVEN_VOICE_ID).strip() or DEFAULT_ELEVEN_VOICE_ID
+    model_id = os.environ.get("ELEVENLABS_MODEL_ID", DEFAULT_ELEVEN_MODEL_ID).strip() or DEFAULT_ELEVEN_MODEL_ID
+    speed = float(os.environ.get("ELEVENLABS_SPEED", str(DEFAULT_ELEVEN_SPEED)))
+    stability = float(os.environ.get("ELEVENLABS_STABILITY", str(DEFAULT_ELEVEN_STABILITY)))
+    similarity = float(os.environ.get("ELEVENLABS_SIMILARITY_BOOST", str(DEFAULT_ELEVEN_SIMILARITY)))
+    style = float(os.environ.get("ELEVENLABS_STYLE", str(DEFAULT_ELEVEN_STYLE)))
+    output_format = os.environ.get("ELEVENLABS_OUTPUT_FORMAT", "mp3_44100_128").strip() or "mp3_44100_128"
+
+    query = urllib.parse.urlencode({"output_format": output_format})
+    url = f"{ELEVENLABS_BASE_URL}/v1/text-to-speech/{urllib.parse.quote(voice_id)}/with-timestamps?{query}"
+
+    settings_candidates = [
+        {
+            "stability": stability,
+            "similarity_boost": similarity,
+            "style": style,
+            "use_speaker_boost": True,
+            "speed": speed,
+        },
+        {
+            "stability": stability,
+            "similarity_boost": similarity,
+            "speed": speed,
+        },
+        {
+            "stability": stability,
+            "similarity_boost": similarity,
+        },
+    ]
+
+    last_err: Exception | None = None
+    for settings in settings_candidates:
+        payload = {
+            "text": text,
+            "model_id": model_id,
+            "voice_settings": settings,
+        }
+        for attempt in range(1, 4):
+            try:
+                raw_resp = _http_post_json(url, payload, api_key)
+                parsed = json.loads(raw_resp.decode("utf-8"))
+                audio_b64 = parsed.get("audio_base64")
+                if not audio_b64:
+                    raise RuntimeError("ElevenLabs response missing audio_base64.")
+                audio_bytes = base64.b64decode(audio_b64)
+                # Prefer raw alignment so bracketed [audio tags] are stripped deterministically.
+                alignment = parsed.get("alignment") or parsed.get("normalized_alignment")
+                if not alignment:
+                    raise RuntimeError("ElevenLabs response missing alignment data.")
+                words = elevenlabs_alignment_to_words(alignment)
+                if not words:
+                    raise RuntimeError("No spoken words extracted from ElevenLabs alignment.")
+                meta = {
+                    "engine": "elevenlabs",
+                    "voice": voice_id,
+                    "modelId": model_id,
+                    "rate": f"speed={settings.get('speed', 1.0):.2f}",
+                    "stability": settings.get("stability"),
+                }
+                return audio_bytes, words, meta
+            except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="replace")[:400]
+                last_err = RuntimeError(f"ElevenLabs HTTP {exc.code}: {err_body}")
+                if exc.code == 400 and settings is not settings_candidates[-1]:
+                    print(f"[voice] ElevenLabs HTTP 400 with voice_settings keys {list(settings.keys())}; retrying minimal settings...")
+                    break
+                if exc.code in (429, 500, 502, 503, 504) and attempt < 3:
+                    wait_s = 2.0 * attempt
+                    print(f"[voice] ElevenLabs HTTP {exc.code}; retry {attempt}/2 in {wait_s:.1f}s...")
+                    time.sleep(wait_s)
+                    continue
+                raise last_err from exc
+            except Exception as exc:
+                last_err = exc
+                if attempt < 3:
+                    wait_s = 1.5 * attempt
+                    print(f"[voice] ElevenLabs retry {attempt}/2: {exc}")
+                    time.sleep(wait_s)
+                    continue
+                raise
+
+    if last_err:
+        raise last_err
+    raise RuntimeError("ElevenLabs synthesis failed unexpectedly.")
+
+
+def generate_elevenlabs_huss_sfx(out_paths: list[Path], duration_seconds: float = 0.8) -> None:
+    """Generate a rapid boxing-exhale 'huss huss huss' panting SFX via ElevenLabs Sound Effects API."""
+    api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("ELEVENLABS_API_KEY is required to generate sfx_huss_pant.mp3.")
+
+    url = f"{ELEVENLABS_BASE_URL}/v1/sound-generation"
+    payload: dict = {
+        "text": "Rapid sharp rhythmic boxing exhale panting sounds, huss huss huss, dry close-mic male breath bursts, no music",
+        "duration_seconds": duration_seconds,
+        "prompt_influence": 0.65,
+    }
+    sfx_model = os.environ.get("ELEVENLABS_SFX_MODEL_ID", "").strip()
+    if sfx_model:
+        payload["model_id"] = sfx_model
+
+    audio_bytes = _http_post_json(url, payload, api_key, timeout=90)
+    for path in out_paths:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(audio_bytes)
+        print(f"Saved SFX {path} ({len(audio_bytes)} bytes)")
+
+
+def find_huss_windows(words: list[dict], target_slot_duration: float = 0.8) -> list[dict]:
+    """Locate consecutive 'huss' panting bursts for optional sfx_huss_pant.mp3 replacement."""
+    windows: list[dict] = []
+    i = 0
+    while i < len(words):
+        norm = re.sub(r"[^a-z]+", "", words[i]["text"].lower())
+        if norm != "huss":
+            i += 1
+            continue
+        j = i
+        while j + 1 < len(words):
+            nxt_norm = re.sub(r"[^a-z]+", "", words[j + 1]["text"].lower())
+            if nxt_norm == "huss" and (words[j + 1]["start"] - words[j]["end"]) <= 0.55:
+                j += 1
+            else:
+                break
+        if j > i:
+            w_start = round(float(words[i]["start"]), 4)
+            w_end = round(float(words[j]["end"]), 4)
+            dur = round(max(target_slot_duration, w_end - w_start), 4)
+            windows.append(
+                {
+                    "id": f"sfx_huss_pant_{len(windows) + 1}",
+                    "file": "assets/sfx/sfx_huss_pant.mp3",
+                    "wordStartIndex": i,
+                    "wordEndIndex": j,
+                    "start": w_start,
+                    "end": w_end,
+                    "duration": dur,
+                }
+            )
+        i = j + 1
+    return windows
+
+
+def splice_huss_sfx_into_voice(voice_path: Path, sfx_path: Path, windows: list[dict]) -> bool:
+    """Mute spoken 'HUSS' windows inside voice.mp3 and overlay sfx_huss_pant.mp3 via ffmpeg."""
+    if not windows or not sfx_path.exists() or not shutil.which("ffmpeg"):
+        return False
+
+    mute_expr = "+".join(f"between(t,{w['start']:.4f},{w['end']:.4f})" for w in windows)
+    filter_parts = [f"[0:a]volume=0:enable='{mute_expr}'[vo]"]
+    mix_inputs = ["[vo]"]
+    cmd = ["ffmpeg", "-y", "-i", str(voice_path)]
+
+    for idx, w in enumerate(windows, start=1):
+        cmd.extend(["-i", str(sfx_path)])
+        delay_ms = max(0, int(round(w["start"] * 1000)))
+        filter_parts.append(f"[{idx}:a]adelay={delay_ms}|{delay_ms},volume=1.0[h{idx}]")
+        mix_inputs.append(f"[h{idx}]")
+
+    filter_parts.append(
+        f"{''.join(mix_inputs)}amix=inputs={len(mix_inputs)}:duration=first:dropout_transition=0:normalize=0[out]"
+    )
+
+    with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tmp:
+        tmp_path = Path(tmp.name)
+    try:
+        cmd.extend(
+            [
+                "-filter_complex",
+                ";".join(filter_parts),
+                "-map",
+                "[out]",
+                "-c:a",
+                "libmp3lame",
+                "-b:a",
+                "128k",
+                str(tmp_path),
+            ]
+        )
+        res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if res.returncode == 0 and tmp_path.exists() and tmp_path.stat().st_size > 0:
+            shutil.move(str(tmp_path), str(voice_path))
+            print(f"[voice] Replaced {len(windows)} HUSS burst(s) with {sfx_path.name}")
+            return True
+        print(f"[voice] WARNING: failed to splice {sfx_path.name}: {res.stderr[-300:]}")
+        return False
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
+async def synthesize_edge(
     full_text: str,
     *,
     voice: str = VOICE,
@@ -190,7 +516,9 @@ async def synthesize(
     pitch: str = "+0Hz",
     volume: str = "+0%",
 ) -> tuple[bytes, list[dict]]:
-    """Synthesize speech with WordBoundary timestamps using edge-tts."""
+    """Synthesize speech with WordBoundary timestamps using edge-tts (fallback)."""
+    import edge_tts  # Lazy import so ElevenLabs-only setups don't need edge-tts installed.
+
     communicate = edge_tts.Communicate(
         full_text,
         voice=voice,
@@ -259,7 +587,7 @@ def _make_silence_frames(ref_header: bytes, pause_sec: float) -> tuple[bytes, fl
 
 
 async def synthesize_voice_plan(plan: list[dict]) -> tuple[bytes, list[dict], float, float]:
-    """Synthesize expressive per-beat segments and stitch exact MP3 frames seamlessly."""
+    """Synthesize expressive per-beat edge-tts segments and stitch exact MP3 frames."""
     stitched_chunks: list[bytes] = []
     all_words: list[dict] = []
     cursor = 0.0
@@ -281,7 +609,7 @@ async def synthesize_voice_plan(plan: list[dict]) -> tuple[bytes, list[dict], fl
         seg_words = []
         for attempt in range(1, 5):
             try:
-                seg_bytes, seg_words = await synthesize(
+                seg_bytes, seg_words = await synthesize_edge(
                     seg_text,
                     voice=seg_voice,
                     rate=seg_rate,
@@ -294,9 +622,10 @@ async def synthesize_voice_plan(plan: list[dict]) -> tuple[bytes, list[dict], fl
                     raise
                 print(f"[voice] retry {attempt}/3 for beat {idx + 1}: {exc}")
                 await asyncio.sleep(1.5 * attempt)
+
         frames = parse_mp3_frames(seg_bytes)
         if not frames:
-            raise RuntimeError(f"Failed to parse MP3 frames for voice_plan segment {idx}: {seg_text!r}")
+            raise RuntimeError(f"Failed to parse MP3 frames for voice plan segment {idx}: {seg_text!r}")
 
         if idx == 0:
             raw_first_start = seg_words[0]["start"]
@@ -341,7 +670,7 @@ async def synthesize_voice_plan(plan: list[dict]) -> tuple[bytes, list[dict], fl
             all_words.append(
                 {
                     "id": f"w{len(all_words)}",
-                    "text": w["text"],
+                    "text": _normalize_display_word(w["text"]) or w["text"],
                     "start": round(cursor + w_start, 4),
                     "end": round(cursor + w_end, 4),
                 }
@@ -379,7 +708,7 @@ def align_segments(
         for w in tts_words
     ]
 
-    if len(flat_expected) == len(tts_words):
+    if len(flat_expected) == len(tts_tokens):
         return seg_ranges
 
     matcher = difflib.SequenceMatcher(None, flat_expected, tts_tokens)
@@ -461,19 +790,26 @@ def write_report(
     total_duration: float,
     raw_first_start: float,
     trim_applied: float,
+    meta: dict,
+    max_first_word: float,
+    sfx_slots: list[dict],
+    huss_replaced: bool,
 ) -> None:
-    """Write pace and timing summary to reports/voice.txt."""
+    """Write pace, audio engine, SFX slots, and timing summary to reports/voice.txt."""
     line_ranges = align_segments(lines, words)
 
     report_lines = [
         "=== Voice Report ===",
-        f"Voice: {VOICE}",
-        f"Rate: {RATE}",
+        f"Engine: {meta.get('engine', 'edge-tts')}",
+        f"Voice: {meta.get('voice', VOICE)}",
+        f"Model: {meta.get('modelId', 'edge-tts')}",
+        f"Rate: {meta.get('rate', RATE)}",
         f"Total length: {total_duration:.4f}s",
         f"Raw first word start: {raw_first_start:.4f}s",
         f"Trim applied: {trim_applied:.4f}s",
-        f"Final first word start: {words[0]['start']:.4f}s (limit <= {MAX_FIRST_WORD_START:.2f}s)",
+        f"Final first word start: {words[0]['start']:.4f}s (limit <= {max_first_word:.2f}s)",
         f"Total words: {len(words)}",
+        f"HUSS SFX slots: {len(sfx_slots)} (replaced={huss_replaced})",
         "",
         "=== Line Pace (target 2.5 to 3.1 words/sec) ===",
     ]
@@ -496,6 +832,13 @@ def write_report(
         )
         report_lines.append(f"  {line_text}")
 
+    if sfx_slots:
+        report_lines.extend(["", "=== Optional SFX Slots ==="])
+        for slot in sfx_slots:
+            report_lines.append(
+                f"{slot['id']} ({slot['file']}): {slot['start']:.4f}s -> {slot['end']:.4f}s (slot {slot['duration']:.4f}s)"
+            )
+
     report_lines.extend(["", "=== Scenes ==="])
     for sc in scenes:
         report_lines.append(
@@ -513,11 +856,19 @@ def write_report(
     report_path.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
 
 
-async def run_voice(video_name: str) -> None:
+async def run_voice(
+    video_name: str,
+    *,
+    generate_huss_sfx: bool = False,
+    replace_huss: bool = False,
+) -> None:
     video_dir = ROOT / "videos" / video_name
     script_path = video_dir / "script.txt"
+    voice_tagged_path = video_dir / "data" / "voice_tagged.txt"
     scenes_path = video_dir / "data" / "scenes.json"
     audio_path = video_dir / "video" / "assets" / "voice.mp3"
+    local_huss_sfx = video_dir / "video" / "assets" / "sfx" / "sfx_huss_pant.mp3"
+    shared_huss_sfx = ROOT / "shared" / "sfx" / "huss_pant.mp3"
     words_path = video_dir / "data" / "words.json"
     timing_json_path = video_dir / "data" / "timing.json"
     timing_js_path = video_dir / "data" / "timing.js"
@@ -541,37 +892,84 @@ async def run_voice(video_name: str) -> None:
         raise RuntimeError(f"Script is empty: {script_path}")
 
     full_text = " ".join(lines)
-    voice_beats_path = video_dir / "data" / "voice_beats.json"
-    voice_plan_path = video_dir / "data" / "voice_plan.json"
-    plan_source = voice_beats_path if voice_beats_path.exists() else (voice_plan_path if voice_plan_path.exists() else None)
     audio_path.parent.mkdir(parents=True, exist_ok=True)
+    use_eleven = bool(os.environ.get("ELEVENLABS_API_KEY", "").strip())
 
-    if plan_source is not None:
-        plan = json.loads(plan_source.read_text(encoding="utf-8"))
-        plan_text = " ".join(str(seg["text"]).strip() for seg in plan)
-        if tokenize_words(plan_text) != tokenize_words(full_text):
-            raise RuntimeError(f"{plan_source.name} tokens do not match script.txt verbatim.")
-        final_audio, words, raw_first_start, trim_applied = await synthesize_voice_plan(plan)
-        audio_path.write_bytes(final_audio)
-    else:
-        raw_audio, words = await synthesize(full_text)
-
+    if use_eleven:
+        tagged_text = (
+            voice_tagged_path.read_text(encoding="utf-8").strip()
+            if voice_tagged_path.exists()
+            else full_text
+        )
+        print(
+            f"[voice] Using ElevenLabs single-take API "
+            f"(model={os.environ.get('ELEVENLABS_MODEL_ID', DEFAULT_ELEVEN_MODEL_ID)}, "
+            f"voice={os.environ.get('ELEVENLABS_VOICE_ID', DEFAULT_ELEVEN_VOICE_ID)}, "
+            f"speed={os.environ.get('ELEVENLABS_SPEED', DEFAULT_ELEVEN_SPEED)})"
+        )
+        raw_audio, words, meta = synthesize_elevenlabs_with_timestamps(tagged_text)
+        max_first_word = MAX_FIRST_WORD_START_ELEVEN
         raw_first_start = words[0]["start"]
-        trim_target = 0.0
-        if raw_first_start > MAX_FIRST_WORD_START:
-            trim_target = max(0.0, raw_first_start - TARGET_FIRST_WORD_START)
-
-        trim_applied = trim_leading_audio(raw_audio, trim_target, audio_path)
+        trim_target = max(0.0, raw_first_start - TARGET_FIRST_WORD_START) if raw_first_start > max_first_word else 0.0
+        trim_applied = trim_leading_audio(raw_audio, trim_target, audio_path, lossless_frames=True)
 
         if trim_applied > 0.0:
             for w in words:
                 w["start"] = round(max(0.0, w["start"] - trim_applied), 4)
                 w["end"] = round(max(w["start"], w["end"] - trim_applied), 4)
-
-    if words[0]["start"] > MAX_FIRST_WORD_START:
-        raise RuntimeError(
-            f"First word starts at {words[0]['start']:.4f}s, exceeding {MAX_FIRST_WORD_START:.2f}s"
+    else:
+        print("[voice] ELEVENLABS_API_KEY not set; falling back to local edge-tts.")
+        voice_beats_path = video_dir / "data" / "voice_beats.json"
+        voice_plan_path = video_dir / "data" / "voice_plan.json"
+        plan_source = (
+            voice_beats_path
+            if voice_beats_path.exists()
+            else (voice_plan_path if voice_plan_path.exists() else None)
         )
+        max_first_word = MAX_FIRST_WORD_START_EDGE
+        meta = {"engine": "edge-tts", "voice": VOICE, "modelId": "edge-tts", "rate": RATE}
+
+        if plan_source is not None:
+            plan = json.loads(plan_source.read_text(encoding="utf-8"))
+            plan_text = " ".join(str(seg["text"]).strip() for seg in plan)
+            if tokenize_words(plan_text) != tokenize_words(full_text):
+                raise RuntimeError(f"{plan_source.name} tokens do not match script.txt verbatim.")
+            final_audio, words, raw_first_start, trim_applied = await synthesize_voice_plan(plan)
+            audio_path.write_bytes(final_audio)
+        else:
+            raw_audio, words = await synthesize_edge(full_text)
+            raw_first_start = words[0]["start"]
+            trim_target = (
+                max(0.0, raw_first_start - TARGET_FIRST_WORD_START)
+                if raw_first_start > max_first_word
+                else 0.0
+            )
+            trim_applied = trim_leading_audio(raw_audio, trim_target, audio_path)
+            if trim_applied > 0.0:
+                for w in words:
+                    w["start"] = round(max(0.0, w["start"] - trim_applied), 4)
+                    w["end"] = round(max(w["start"], w["end"] - trim_applied), 4)
+
+    if words[0]["start"] > max_first_word:
+        raise RuntimeError(
+            f"First word starts at {words[0]['start']:.4f}s, exceeding {max_first_word:.2f}s"
+        )
+
+    sfx_slots = find_huss_windows(words, target_slot_duration=0.8)
+    if generate_huss_sfx and sfx_slots:
+        generate_elevenlabs_huss_sfx([shared_huss_sfx, local_huss_sfx], duration_seconds=0.8)
+    elif shared_huss_sfx.exists() and not local_huss_sfx.exists() and sfx_slots:
+        local_huss_sfx.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(shared_huss_sfx, local_huss_sfx)
+
+    huss_replaced = False
+    want_replace = replace_huss or os.environ.get("REPLACE_HUSS_WITH_SFX", "").strip() in ("1", "true", "yes")
+    if want_replace and sfx_slots:
+        src_sfx = local_huss_sfx if local_huss_sfx.exists() else shared_huss_sfx
+        if src_sfx.exists():
+            huss_replaced = splice_huss_sfx_into_voice(audio_path, src_sfx, sfx_slots)
+        else:
+            print(f"[voice] WARNING: {src_sfx} not found; leaving TTS HUSS audio unchanged.")
 
     total_duration = get_audio_duration(audio_path, words[-1]["end"])
     scenes = build_scene_timings(scenes_config, words, total_duration)
@@ -580,12 +978,16 @@ async def run_voice(video_name: str) -> None:
     words_path.write_text(json.dumps(words, indent=2) + "\n", encoding="utf-8")
 
     timing_data = {
-        "voice": VOICE,
-        "rate": RATE,
+        "engine": meta.get("engine"),
+        "voice": meta.get("voice"),
+        "modelId": meta.get("modelId"),
+        "rate": meta.get("rate"),
         "fps": FPS,
         "totalDuration": total_duration,
         "firstWordStart": words[0]["start"],
         "trimApplied": round(trim_applied, 4),
+        "sfxSlots": sfx_slots,
+        "hussReplaced": huss_replaced,
         "scenes": scenes,
     }
 
@@ -596,15 +998,43 @@ async def run_voice(video_name: str) -> None:
         encoding="utf-8",
     )
 
-    write_report(report_path, lines, words, scenes, total_duration, raw_first_start, trim_applied)
+    write_report(
+        report_path,
+        lines,
+        words,
+        scenes,
+        total_duration,
+        raw_first_start,
+        trim_applied,
+        meta,
+        max_first_word,
+        sfx_slots,
+        huss_replaced,
+    )
     print(f"Saved {audio_path}, {words_path}, {timing_json_path}, {timing_js_path}, {report_path}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate voiceover and timings for a video.")
     parser.add_argument("name", help="Video folder name under videos/")
+    parser.add_argument(
+        "--generate-huss-sfx",
+        action="store_true",
+        help="Generate shared/sfx/huss_pant.mp3 (0.8s) via ElevenLabs Sound Effects API.",
+    )
+    parser.add_argument(
+        "--replace-huss",
+        action="store_true",
+        help="Splice sfx_huss_pant.mp3 over detected 'HUSS! HUSS! HUSS!' bursts in voice.mp3.",
+    )
     args = parser.parse_args()
-    asyncio.run(run_voice(args.name))
+    asyncio.run(
+        run_voice(
+            args.name,
+            generate_huss_sfx=args.generate_huss_sfx,
+            replace_huss=args.replace_huss,
+        )
+    )
 
 
 if __name__ == "__main__":

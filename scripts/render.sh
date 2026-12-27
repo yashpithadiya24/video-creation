@@ -32,8 +32,8 @@ echo "=== Rendering ${VIDEO_NAME} -> ${OUT_MP4} ==="
 "$HF" render "$VIDEO_DIR" --fps 30 --quality high --workers 1 --output "$RAW_MP4"
 
 echo ""
-echo "=== Loudness Normalization (-14.1 LUFS / -2.2 dBFS) ==="
-ffmpeg -y -i "$RAW_MP4" -c:v copy -af "loudnorm=I=-14.1:TP=-2.2:LRA=2.5" -c:a aac -b:a 192k -ar 48000 "$OUT_MP4"
+echo "=== Loudness Normalization (-14.1 LUFS / <= -2.2 dBFS post-AAC) ==="
+ffmpeg -y -i "$RAW_MP4" -c:v copy -af "loudnorm=I=-14.1:TP=-2.5:LRA=2.5" -c:a aac -b:a 192k -ar 48000 "$OUT_MP4"
 rm -f "$RAW_MP4"
 
 echo ""
