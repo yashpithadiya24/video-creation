@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { createInkedToyBox, createInkedCylinder, createRobloxToonMat } from "./rigs/RobloxRigFactory.js";
 
-function mulberry32(seed) {
+export function mulberry32(seed) {
   let a = seed >>> 0;
   return function () {
     a |= 0;
@@ -184,7 +184,6 @@ export function buildDiscoBall() {
   );
   ball.add(mesh, out);
 
-  // Sparkling neon stud patches on ball
   const tileColors = [0xff5ea8, 0x38bdf8, 0xfacc15, 0xa855f7];
   for (let i = 0; i < 16; i++) {
     const phi = Math.acos(1 - (2 * (i + 0.5)) / 16);
@@ -203,7 +202,6 @@ export function buildDiscoBall() {
   }
   group.add(ball);
 
-  // Additive rotating light cones (CPU SwiftShader safe)
   const beams = new THREE.Group();
   const beamColors = [0xff5ea8, 0x38bdf8, 0xfacc15, 0xa855f7];
   for (let i = 0; i < 4; i++) {
@@ -242,37 +240,8 @@ export function buildViewCounterPillar() {
     group.add(seg.group);
   });
 
-  // Glowing upward chevron icon crown (zero text / zero numbers!)
-  const crown = new THREE.Group();
-  crown.position.y = colors.length * segH + 0.35;
-  const arrowShape = new THREE.Shape();
-  arrowShape.moveTo(0, 1.35);
-  arrowShape.lineTo(1.15, 0.15);
-  arrowShape.lineTo(0.45, 0.15);
-  arrowShape.lineTo(0.45, -0.35);
-  arrowShape.lineTo(-0.45, -0.35);
-  arrowShape.lineTo(-0.45, 0.15);
-  arrowShape.lineTo(-1.15, 0.15);
-  arrowShape.closePath();
-
-  const arrowGeo = new THREE.ExtrudeGeometry(arrowShape, {
-    depth: 0.42,
-    bevelEnabled: true,
-    bevelThickness: 0.06,
-    bevelSize: 0.06,
-    bevelSegments: 2,
-  });
-  arrowGeo.center();
-  const arrowMesh = new THREE.Mesh(
-    arrowGeo,
-    createRobloxToonMat(0xfacc15, { emissive: 0xf59e0b, emissiveIntensity: 0.45 })
-  );
-  const arrowOut = new THREE.Mesh(
-    arrowGeo,
-    new THREE.MeshBasicMaterial({ color: 0x1a1a1a, side: THREE.BackSide })
-  );
-  arrowOut.scale.setScalar(1.09);
-  crown.add(arrowMesh, arrowOut);
+  const crown = buildUpArrowProp(1.0);
+  crown.position.y = colors.length * segH + 0.55;
   group.add(crown);
 
   const glow = new THREE.Sprite(
@@ -284,10 +253,88 @@ export function buildViewCounterPillar() {
     })
   );
   glow.scale.set(4.8, 4.8, 1);
-  glow.position.y = colors.length * segH + 0.45;
+  glow.position.y = colors.length * segH + 0.55;
   group.add(glow);
 
-  return { group, height: colors.length * segH + 1.2 };
+  return { group, height: colors.length * segH + 1.4 };
+}
+
+export function buildUpArrowProp(scale = 1) {
+  const arrowShape = new THREE.Shape();
+  arrowShape.moveTo(0, 1.28);
+  arrowShape.lineTo(1.08, 0.14);
+  arrowShape.lineTo(0.42, 0.14);
+  arrowShape.lineTo(0.42, -0.78);
+  arrowShape.lineTo(-0.42, -0.78);
+  arrowShape.lineTo(-0.42, 0.14);
+  arrowShape.lineTo(-1.08, 0.14);
+  arrowShape.closePath();
+
+  const arrowGeo = new THREE.ExtrudeGeometry(arrowShape, {
+    depth: 0.38,
+    bevelEnabled: true,
+    bevelThickness: 0.06,
+    bevelSize: 0.06,
+    bevelSegments: 2,
+  });
+  arrowGeo.center();
+  const group = new THREE.Group();
+  const arrowMesh = new THREE.Mesh(
+    arrowGeo,
+    createRobloxToonMat(0xfacc15, { emissive: 0xf59e0b, emissiveIntensity: 0.45 })
+  );
+  const arrowOut = new THREE.Mesh(
+    arrowGeo,
+    new THREE.MeshBasicMaterial({ color: 0x1a1a1a, side: THREE.BackSide })
+  );
+  arrowOut.scale.setScalar(1.09);
+  group.add(arrowMesh, arrowOut);
+  group.scale.setScalar(scale);
+  return group;
+}
+
+export function buildBoxingGloveProp(scale = 1) {
+  const g = new THREE.Group();
+  const fist = createInkedToyBox([1.15, 0.96, 1.12], 0xef4444, 1.07, {
+    emissive: 0xb91c1c,
+    emissiveIntensity: 0.18,
+  });
+  const thumb = createInkedToyBox([0.42, 0.46, 0.48], 0xdc2626, 1.08);
+  thumb.group.position.set(0.62, -0.05, 0.18);
+  const cuff = createInkedToyBox([0.92, 0.38, 0.92], 0xf8fafc, 1.07);
+  cuff.group.position.set(0, -0.62, 0);
+  g.add(fist.group, thumb.group, cuff.group);
+  g.scale.setScalar(scale);
+  return g;
+}
+
+export function buildMusicNoteProp(scale = 1) {
+  const g = new THREE.Group();
+  const mat = createRobloxToonMat(0x22d3ee, {
+    emissive: 0x0891b2,
+    emissiveIntensity: 0.42,
+  });
+  const outMat = new THREE.MeshBasicMaterial({ color: 0x1a1a1a, side: THREE.BackSide });
+
+  const addInked = (geo, pos, rot = [0, 0, 0]) => {
+    const m = new THREE.Mesh(geo, mat);
+    const o = new THREE.Mesh(geo, outMat);
+    m.position.set(...pos);
+    m.rotation.set(...rot);
+    o.position.set(...pos);
+    o.rotation.set(...rot);
+    o.scale.setScalar(1.12);
+    g.add(m, o);
+  };
+
+  // Double beamed eighth note (classic icon, zero text!)
+  addInked(new THREE.SphereGeometry(0.32, 14, 12), [-0.46, -0.58, 0]);
+  addInked(new THREE.SphereGeometry(0.32, 14, 12), [0.44, -0.42, 0]);
+  addInked(new THREE.BoxGeometry(0.18, 1.32, 0.18), [-0.24, 0.04, 0]);
+  addInked(new THREE.BoxGeometry(0.18, 1.32, 0.18), [0.66, 0.20, 0]);
+  addInked(new THREE.BoxGeometry(1.12, 0.24, 0.20), [0.21, 0.72, 0], [0, 0, 0.18]);
+  g.scale.setScalar(scale);
+  return g;
 }
 
 export function buildHeartIcon(scale = 1) {
@@ -340,7 +387,7 @@ export function buildBasketballProp() {
   const geo = new THREE.SphereGeometry(0.42, 16, 14);
   const mesh = new THREE.Mesh(
     geo,
-    createRobloxToonMat(0xf97316, { emissive: 0xea580c, emissiveIntensity: 0.25 })
+    createRobloxToonMat(0xf97316, { emissive: 0xea580c, emissiveIntensity: 0.28 })
   );
   mesh.castShadow = true;
   const out = new THREE.Mesh(
@@ -357,8 +404,35 @@ export function buildBasketballProp() {
   return g;
 }
 
-export function buildBurgerProp() {
+export function buildSparkBurst(count = 10, colorHex = 0xfacc15) {
+  const rng = mulberry32(414);
+  const items = [];
+  const group = new THREE.Group();
+  for (let i = 0; i < count; i++) {
+    const s = 0.08 + rng() * 0.09;
+    const m = new THREE.Mesh(
+      new THREE.BoxGeometry(s, s, s),
+      new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? colorHex : 0xf97316 })
+    );
+    const angle = (i / count) * Math.PI * 2 + rng() * 0.35;
+    const speed = 1.1 + rng() * 1.4;
+    const up = 1.4 + rng() * 1.2;
+    group.add(m);
+    items.push({ mesh: m, angle, speed, up });
+  }
+  return { group, items };
+}
+
+export function buildBurgerProp(wrapped = false) {
   const g = new THREE.Group();
+  if (wrapped) {
+    const wrap = createInkedToyBox([0.74, 0.42, 0.74], 0xfef3c7, 1.07);
+    wrap.group.position.y = 0.21;
+    const stripe = createInkedToyBox([0.76, 0.12, 0.76], 0xef4444, 1.04);
+    stripe.group.position.y = 0.21;
+    g.add(wrap.group, stripe.group);
+    return g;
+  }
   const bunB = createInkedCylinder(0.40, 0.36, 0.16, 14, 0xd97706, 1.07);
   bunB.group.position.y = 0.08;
   const patty = createInkedCylinder(0.42, 0.42, 0.14, 14, 0x5c3419, 1.07);
@@ -375,9 +449,9 @@ export function buildBurgerProp() {
 
 export function buildPlayTriangleButton() {
   const g = new THREE.Group();
-  const tile = createInkedToyBox([1.7, 1.2, 0.36], 0x22c55e, 1.06, {
+  const tile = createInkedToyBox([1.75, 1.24, 0.38], 0x22c55e, 1.06, {
     emissive: 0x16a34a,
-    emissiveIntensity: 0.35,
+    emissiveIntensity: 0.38,
   });
   const triShape = new THREE.Shape();
   triShape.moveTo(-0.26, -0.32);
@@ -390,6 +464,31 @@ export function buildPlayTriangleButton() {
   tri.position.z = 0.22;
   g.add(tile.group, tri);
   return g;
+}
+
+export function buildPlasticShatterShards(count = 18) {
+  const rng = mulberry32(2027);
+  const group = new THREE.Group();
+  const colors = [0x22c55e, 0x4ade80, 0x16a34a, 0xffffff];
+  const shards = [];
+  for (let i = 0; i < count; i++) {
+    const isStud = i % 3 === 0;
+    const col = colors[i % colors.length];
+    const obj = isStud
+      ? createInkedCylinder(0.14, 0.14, 0.12, 10, col, 1.12).group
+      : createInkedToyBox([0.24 + rng() * 0.22, 0.22 + rng() * 0.18, 0.18], col, 1.09).group;
+    group.add(obj);
+    shards.push({
+      mesh: obj,
+      vx: (rng() - 0.5) * 5.6,
+      vy: 2.0 + rng() * 3.8,
+      vz: (rng() - 0.35) * 4.2,
+      rx: (rng() - 0.5) * 14,
+      ry: (rng() - 0.5) * 14,
+      rz: (rng() - 0.5) * 14,
+    });
+  }
+  return { group, shards };
 }
 
 export function buildTownGateArch() {
@@ -406,14 +505,36 @@ export function buildTownGateArch() {
   // Blank pastel panel inside arch header (zero text per QA rule!)
   const blank = createInkedToyBox([3.8, 0.48, 0.92], 0xf8fafc, 1.03);
   blank.group.position.set(0, 3.9, 0);
-  g.add(postL.group, postR.group, top.group, blank.group);
-  return g;
+
+  // Subtle floating sparkle star gems above arch
+  const starGeo = new THREE.OctahedronGeometry(0.24, 0);
+  const starMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+  const sL = new THREE.Mesh(starGeo, starMat);
+  sL.position.set(-2.4, 4.7, 0.2);
+  const sR = new THREE.Mesh(starGeo, starMat);
+  sR.position.set(2.4, 4.7, 0.2);
+  g.add(postL.group, postR.group, top.group, blank.group, sL, sR);
+  return { group: g, sL, sR };
+}
+
+export function buildSpotlightCone(colorHex = 0xfff1d0) {
+  const cone = new THREE.Mesh(
+    new THREE.ConeGeometry(2.1, 6.2, 18, 1, true),
+    new THREE.MeshBasicMaterial({
+      color: colorHex,
+      transparent: true,
+      opacity: 0.16,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    })
+  );
+  return cone;
 }
 
 export function buildBedroomSet() {
   const group = new THREE.Group();
 
-  // Warm dark plank floor extending forward to z = +6 (zero bottom slab gap!)
   const floor = buildStuddedBaseplate({
     cols: 12,
     rows: 12,
@@ -427,7 +548,6 @@ export function buildBedroomSet() {
   });
   group.add(floor);
 
-  // Back wall framing a wide party window overlooking the neon town
   const wallColor = 0x26294a;
   const leftWall = createInkedToyBox([3.6, 6.4, 0.4], wallColor, 1.02);
   leftWall.group.position.set(-4.2, 3.2, -3.2);
@@ -444,7 +564,6 @@ export function buildBedroomSet() {
 
   group.add(leftWall.group, rightWall.group, lowerWall.group, upperWall.group, sideL.group, sideR.group);
 
-  // Glowing pink/cyan window frame
   const sill = createInkedToyBox([5.0, 0.22, 0.65], 0xe2e8f0, 1.04);
   sill.group.position.set(0, 1.62, -3.15);
   const windowGlow = new THREE.Mesh(
@@ -458,7 +577,7 @@ export function buildBedroomSet() {
   windowGlow.position.set(0, 3.05, -3.22);
   group.add(sill.group, windowGlow);
 
-  // Venetian blind slats (pulled up in Shot 1/3/8, lowered in Shot 6)
+  // Venetian blind slats behind window plane (lowered cleanly on Shot 6B)
   const blinds = new THREE.Group();
   blinds.position.set(0, 4.45, -3.02);
   for (let i = 0; i < 8; i++) {
@@ -469,7 +588,6 @@ export function buildBedroomSet() {
   blinds.scale.y = 0.22;
   group.add(blinds);
 
-  // Hanging warm overhead lamp (#FFF1D0 cone + additive halo)
   const lampGroup = new THREE.Group();
   lampGroup.position.set(0, 5.2, 0.1);
   const cord = new THREE.Mesh(
@@ -502,7 +620,6 @@ export function buildBedroomSet() {
   lampGroup.add(cord, shade, bulb, lampCone);
   group.add(lampGroup);
 
-  // Side toy bed silhouette grounded cleanly on floor
   const bedFrame = createInkedToyBox([2.1, 0.55, 2.8], 0x475569, 1.03);
   bedFrame.group.position.set(-3.4, 0.275, -1.3);
   const blanket = createInkedToyBox([2.0, 0.28, 2.0], 0x3b82f6, 1.03);
@@ -511,7 +628,6 @@ export function buildBedroomSet() {
   pillow.group.position.set(-3.4, 0.68, -2.25);
   group.add(bedFrame.group, blanket.group, pillow.group);
 
-  // Small red gym mat / dumbbell prop on right
   const mat = createInkedToyBox([2.4, 0.08, 1.8], 0x1e293b, 1.03);
   mat.group.position.set(0, 0.04, 0.0);
   const dbBar = createInkedCylinder(0.06, 0.06, 0.86, 8, 0x94a3b8, 1.04);

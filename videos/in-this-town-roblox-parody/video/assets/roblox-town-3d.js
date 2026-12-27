@@ -1,5 +1,5 @@
-// Deterministic Three.js Cel-Shaded Roblox Toy-Town Engine
-// Prototype focuses on Clip 1 (s01-s03) + Climax (s08) with clean non-blank staging on remaining beats.
+// Full 11-Shot Deterministic Three.js Cel-Shaded Roblox Toy-Town Engine
+// for `in-this-town-roblox-parody`.
 // Strict hf-seek contract: zero requestAnimationFrame, zero THREE.Clock, zero Date.now(), zero Math.random().
 
 import * as THREE from "three";
@@ -18,12 +18,18 @@ import {
   buildToyHouse,
   buildDiscoBall,
   buildViewCounterPillar,
+  buildUpArrowProp,
+  buildBoxingGloveProp,
+  buildMusicNoteProp,
   buildHeartIcon,
   buildSoundWaveRing,
   buildBasketballProp,
+  buildSparkBurst,
   buildBurgerProp,
   buildPlayTriangleButton,
+  buildPlasticShatterShards,
   buildTownGateArch,
+  buildSpotlightCone,
   buildBedroomSet,
 } from "./props.js";
 
@@ -52,10 +58,10 @@ function easeOutBack(t) {
   return 1 + c3 * x * x * x + c1 * x * x;
 }
 
-// 6-beat rhythmic pulse helper matching [SFX:HUSS] (3 beats + short pause + 3 beats)
+// 6-beat rhythmic pulse helper matching real viral `huss_huss.mp3` (3 beats + short gap + 3 beats)
 function hussBeatPulse(localT, dur) {
   const p = clamp(localT / Math.max(0.1, dur), 0, 1);
-  const centers = [0.08, 0.23, 0.38, 0.62, 0.77, 0.92];
+  const centers = [0.08, 0.22, 0.36, 0.62, 0.76, 0.90];
   let best = 0;
   for (let i = 0; i < centers.length; i++) {
     const d = Math.abs(p - centers[i]);
@@ -86,16 +92,11 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1080 / 1920, 0.1, 100);
 
-  // Build scene & word lookup tables (100% data-driven from timing.json / words.json)
-  const scMap = {};
-  (timing.scenes || []).forEach((s) => {
-    scMap[s.id] = s;
-  });
   const slots = Array.isArray(timing.sfxSlots) ? timing.sfxSlots : [];
   const wStart = (idx, fallback) => (words[idx] ? Number(words[idx].start) : fallback);
   const wEnd = (idx, fallback) => (words[idx] ? Number(words[idx].end) : fallback);
 
-  // 3-Point Cel Lighting (warm key + cool sky fill + colored rim)
+  // 3-Point Cel Lighting
   const keyLight = new THREE.DirectionalLight(0xfff1d0, 1.45);
   keyLight.position.set(4.5, 9.5, 6.5);
   keyLight.castShadow = true;
@@ -120,7 +121,6 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
   roomLampLight.position.set(0, 4.4, 0.5);
   scene.add(roomLampLight);
 
-  // Sky backdrops (CPU-safe textured planes instead of heavy sky shaders)
   const partySkyTex = makeSkyGradientTexture("#FF85C0", "#A855F7", "#38BDF8");
   const sunsetSkyTex = makeSkyGradientTexture("#FB7185", "#FBBF24", "#38BDF8");
   const skyPlane = new THREE.Mesh(
@@ -147,7 +147,6 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
   });
   townGroup.add(townFloor);
 
-  // Pastel toy-town plaza houses flanking the neon disco square (zero text!)
   const houseL = buildToyHouse({
     wallHex: 0xffb3d9,
     roofHex: 0xff5ea8,
@@ -180,31 +179,44 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
   });
   clubCenter.position.set(0, 0, -7.2);
 
-  townGroup.add(houseL, houseR, clubCenter);
+  // Lonely dark outlier house + spotlight cone (Shot 5 "one exception")
+  const lonelyHouse = buildToyHouse({
+    wallHex: 0x1e293b,
+    roofHex: 0x0f172a,
+    trimHex: 0x64748b,
+    winHex: 0xfff1d0,
+    width: 2.6,
+    height: 2.4,
+    depth: 2.4,
+  });
+  lonelyHouse.position.set(3.4, 0, -1.5);
+  lonelyHouse.rotation.y = -0.45;
+  lonelyHouse.visible = false;
+  const lonelySpot = buildSpotlightCone(0xfff1d0);
+  lonelySpot.position.set(3.4, 3.6, -1.5);
+  lonelySpot.visible = false;
 
-  // Disco ball hanging high over square
+  townGroup.add(houseL, houseR, clubCenter, lonelyHouse, lonelySpot);
+
   const disco = buildDiscoBall();
   disco.group.position.set(0, 4.9, -1.6);
   townGroup.add(disco.group);
 
-  // Towering 3D toy-block view-counter pillar (Shot 2)
   const viewPillar = buildViewCounterPillar();
   viewPillar.group.position.set(1.25, 0, -1.65);
   viewPillar.group.visible = false;
   townGroup.add(viewPillar.group);
 
-  // Blank town-gate arch (Shot 10 CTA)
   const townGate = buildTownGateArch();
-  townGate.position.set(1.35, 0, -2.5);
-  townGate.visible = false;
-  townGroup.add(townGate);
+  townGate.group.position.set(1.35, 0, -2.5);
+  townGate.group.visible = false;
+  townGroup.add(townGate.group);
 
   // ===== 2. LONELY MOODY BEDROOM (Shots 1B, 3, 4, 6B, 7, 8) =====
   const bedroom = buildBedroomSet();
   bedroom.group.visible = false;
   scene.add(bedroom.group);
 
-  // Shot 3: 2 floating red hearts + orbiting sound wave rings
   const heart1 = buildHeartIcon(0.95);
   const heart2 = buildHeartIcon(0.82);
   heart1.visible = false;
@@ -217,52 +229,67 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
   waveRing2.visible = false;
   bedroom.group.add(waveRing1, waveRing2);
 
-  // Shot 4/7 props inside bedroom
+  // Shot 4: Play triangle + shattering plastic stud shards
   const playBtn = buildPlayTriangleButton();
   playBtn.visible = false;
-  bedroom.group.add(playBtn);
+  const shatter = buildPlasticShatterShards(18);
+  shatter.group.visible = false;
+  bedroom.group.add(playBtn, shatter.group);
 
+  // Shot 7: Glowing orange basketball + bounce sparks + prep counter + burger mountain
   const basketball = buildBasketballProp();
   basketball.visible = false;
-  bedroom.group.add(basketball);
+  const dribbleSparks = buildSparkBurst(12, 0xfacc15);
+  dribbleSparks.group.visible = false;
+  bedroom.group.add(basketball, dribbleSparks.group);
 
-  const burgerStack = new THREE.Group();
-  for (let i = 0; i < 4; i++) {
-    const b = buildBurgerProp();
-    b.position.set((i % 2) * 0.14 - 0.07, i * 0.44, 0);
-    burgerStack.add(b);
-  }
-  burgerStack.visible = false;
-  bedroom.group.add(burgerStack);
+  const burgerStation = new THREE.Group();
+  const counterTop = createInkedToyBox([2.5, 0.95, 1.35], 0x94a3b8, 1.03);
+  counterTop.group.position.set(0.85, 0.475, 0.15);
+  burgerStation.add(counterTop.group);
+  const mountainBurgers = [];
+  const burgerCoords = [
+    [0.2, 0.96, 0.1, false],
+    [0.85, 0.96, 0.25, true],
+    [1.45, 0.96, 0.05, false],
+    [0.52, 1.40, 0.16, true],
+    [1.18, 1.40, 0.15, false],
+    [0.85, 1.84, 0.12, true],
+    [0.85, 2.28, 0.12, false],
+    [1.35, 1.40, 0.35, true],
+  ];
+  burgerCoords.forEach(([bx, by, bz, wrap], idx) => {
+    const b = buildBurgerProp(wrap);
+    b.position.set(bx, by, bz);
+    b.rotation.y = idx * 0.55;
+    burgerStation.add(b);
+    mountainBurgers.push(b);
+  });
+  burgerStation.visible = false;
+  bedroom.group.add(burgerStation);
 
-  // ===== 3. NEON ALGORITHM COLLAGE STAGE (Shot 9) =====
+  // ===== 3. NEON ALGORITHM COLLAGE STAGE (Shot 9 — staggered 2x2 depth cluster) =====
   const algoGroup = new THREE.Group();
   algoGroup.visible = false;
   scene.add(algoGroup);
 
-  const algoGlove = createInkedToyBox([1.1, 1.0, 1.0], 0xef4444, 1.07);
-  algoGlove.group.position.set(-1.3, 2.2, -1.0);
-  const algoNoteRing = buildSoundWaveRing(0x38bdf8);
-  algoNoteRing.position.set(1.2, 2.2, -1.2);
-  algoNoteRing.scale.setScalar(0.85);
-  const algoArrow = createInkedToyBox([0.65, 2.4, 0.45], 0xfacc15, 1.06, {
-    emissive: 0xf59e0b,
-    emissiveIntensity: 0.35,
-  });
-  algoArrow.group.position.set(0, 1.8, -1.8);
+  const algoGlove = buildBoxingGloveProp(0.95);
+  const algoNote = buildMusicNoteProp(1.0);
+  const algoArrow = buildUpArrowProp(1.18);
+  const algoRing = buildSoundWaveRing(0xfacc15);
   const algoHalo = new THREE.Sprite(
     new THREE.SpriteMaterial({
-      map: makeGlowTexture("rgba(255,94,168,0.8)", "rgba(56,189,248,0.28)"),
+      map: makeGlowTexture("rgba(255,94,168,0.85)", "rgba(56,189,248,0.28)"),
       blending: THREE.AdditiveBlending,
       transparent: true,
       depthWrite: false,
     })
   );
-  algoHalo.position.set(0, 2.2, -2.6);
-  algoHalo.scale.set(7.5, 7.5, 1);
-  algoGroup.add(algoGlove.group, algoNoteRing, algoArrow.group, algoHalo);
+  algoHalo.position.set(0, 2.2, -2.8);
+  algoHalo.scale.set(8.0, 8.0, 1);
+  algoGroup.add(algoHalo, algoRing, algoGlove, algoNote, algoArrow);
 
-  // ===== 4. DEEPSLATE MINECRAFT TEASE STAGE (Shot 11) =====
+  // ===== 4. CRACKED STUDDED FLOOR -> DEEPSLATE MINECRAFT TEASE (Shot 11) =====
   const teaseGroup = new THREE.Group();
   teaseGroup.visible = false;
   scene.add(teaseGroup);
@@ -273,26 +300,48 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
     tileSize: 1.0,
     startX: -6,
     startZ: -7,
-    yTop: 0,
+    yTop: -0.05,
     colors: [0x1e293b, 0x0f172a, 0x334155, 0x1e293b],
     seed: 911,
     withStuds: false,
+  });
+  const crackLeft = buildStuddedBaseplate({
+    cols: 6,
+    rows: 10,
+    tileSize: 1.0,
+    startX: -6,
+    startZ: -6,
+    yTop: 0.25,
+    colors: [0x60a5fa, 0x38bdf8, 0x7dd3fc],
+    seed: 31,
+    withStuds: true,
+  });
+  const crackRight = buildStuddedBaseplate({
+    cols: 6,
+    rows: 10,
+    tileSize: 1.0,
+    startX: 0,
+    startZ: -6,
+    yTop: 0.25,
+    colors: [0x60a5fa, 0x38bdf8, 0x7dd3fc],
+    seed: 32,
+    withStuds: true,
   });
   const bannedMob = createBannedSilhouetteCue();
   bannedMob.root.position.set(0, 0, -2.2);
   const teaseHalo = new THREE.Sprite(
     new THREE.SpriteMaterial({
-      map: makeGlowTexture("rgba(34,211,238,0.65)", "rgba(15,23,42,0.1)"),
+      map: makeGlowTexture("rgba(34,211,238,0.68)", "rgba(15,23,42,0.08)"),
       blending: THREE.AdditiveBlending,
       transparent: true,
       depthWrite: false,
     })
   );
   teaseHalo.position.set(0, 2.4, -3.2);
-  teaseHalo.scale.set(5.5, 5.5, 1);
-  teaseGroup.add(deepFloor, bannedMob.root, teaseHalo);
+  teaseHalo.scale.set(5.8, 5.8, 1);
+  teaseGroup.add(deepFloor, bannedMob.root, teaseHalo, crackLeft, crackRight);
 
-  // ===== 5. ACTORS (Isolated Roblox R6 Toy Rigs) =====
+  // ===== 5. ACTORS =====
   const noob = createNoobHustlerRig();
   scene.add(noob.root);
 
@@ -324,7 +373,9 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
     skyPlane.material.needsUpdate = true;
     viewPillar.group.visible = false;
     viewPillar.group.scale.set(1, 1, 1);
-    townGate.visible = false;
+    lonelyHouse.visible = false;
+    lonelySpot.visible = false;
+    townGate.group.visible = false;
     disco.group.visible = true;
     bedroom.blinds.scale.y = 0.22;
     heart1.visible = false;
@@ -332,8 +383,16 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
     waveRing1.visible = false;
     waveRing2.visible = false;
     playBtn.visible = false;
+    shatter.group.visible = false;
     basketball.visible = false;
-    burgerStack.visible = false;
+    dribbleSparks.group.visible = false;
+    burgerStation.visible = false;
+    algoRing.visible = false;
+    crackLeft.position.set(0, 0, 0);
+    crackRight.position.set(0, 0, 0);
+    crackLeft.rotation.set(0, 0, 0);
+    crackRight.rotation.set(0, 0, 0);
+    bannedMob.root.position.set(0, 0, -2.2);
 
     noob.reset();
     noob.root.visible = false;
@@ -344,7 +403,6 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
       c.root.visible = false;
     });
 
-    // Default warm-party lighting
     scene.background = new THREE.Color(0x2d1b4e);
     keyLight.color.setHex(0xfff1d0);
     keyLight.intensity = 1.45;
@@ -385,7 +443,7 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
     return list[list.length - 1] || { id: "s01_town_disco_hook", start: 0, end: 4 };
   }
 
-  function animateDiscoAndCrowd(t, bounceBoost = 1.0) {
+  function animateDiscoAndCrowd(t, bounceBoost = 1.0, upsideDownIndices = []) {
     disco.ball.rotation.y = t * 1.1;
     disco.beams.rotation.y = t * 0.9;
     crowd.forEach((c, idx) => {
@@ -393,8 +451,14 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
       const [sx, sz] = crowdSlots[idx];
       const phase = t * 5.2 + idx * 1.1;
       const hop = Math.abs(Math.sin(phase)) * 0.24 * bounceBoost;
-      c.root.position.set(sx, hop, sz);
-      c.root.rotation.y = Math.sin(t * 2.0 + idx) * 0.25;
+      if (upsideDownIndices.includes(idx)) {
+        // Absurd town rule gag: floating upside-down!
+        c.root.position.set(sx, 3.45 + Math.sin(t * 2.8 + idx) * 0.25, sz);
+        c.root.rotation.set(0, Math.sin(t * 1.5 + idx) * 0.5, Math.PI);
+      } else {
+        c.root.position.set(sx, hop, sz);
+        c.root.rotation.set(0, Math.sin(t * 2.0 + idx) * 0.25, 0);
+      }
       c.leftArmPivot.rotation.z = 2.5 + Math.sin(phase * 2) * 0.45;
       c.rightArmPivot.rotation.z = -2.5 - Math.sin(phase * 2) * 0.45;
       c.leftLegPivot.rotation.x = Math.sin(phase) * 0.35;
@@ -404,7 +468,7 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
   }
 
   function renderFrame(rawT) {
-    const t = clamp(rawT, 0, Number(timing.totalDuration || 41.088));
+    const t = clamp(rawT, 0, Number(timing.totalDuration || 41.5));
     resetAll();
     const sc = activeSceneAt(t);
     const sid = sc.id;
@@ -414,14 +478,13 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
     const localT = t - sStart;
     const prog = clamp(localT / sDur, 0, 1);
 
-    // ===== CLIP 1, SHOT 1: Neon Disco Square -> 0.35s Whip-Zoom -> Bedroom Shadowbox HUSS =====
+    // ===== SHOT 1: Neon Disco Square -> 0.35s Whip-Zoom -> Bedroom Shadowbox HUSS =====
     if (sid === "s01_town_disco_hook") {
-      const slot1 = slots[0] || { start: 2.88, end: 4.272, duration: 1.392 };
+      const slot1 = slots[0] || { start: 2.88, end: 4.5, duration: 1.62 };
       const whipStart = Math.max(1.2, wStart(9, 2.29) - 0.12);
       const whipDur = 0.35;
 
       if (t < whipStart + whipDur * 0.52) {
-        // Exterior vibrant neon toy-town party (Frame 0 full brightness, mid-action!)
         townGroup.visible = true;
         animateDiscoAndCrowd(t, 1.15);
 
@@ -436,16 +499,13 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
         bacon.rightLegPivot.rotation.x = -Math.sin(bPhase) * 0.35;
         bacon.setExpression("party_hype", 0, 0, 0, t);
 
-        // Continuous push + fast whip-zoom dive into club window
         const whipP = t > whipStart ? easeInOutCubic((t - whipStart) / (whipDur * 0.52)) : 0;
         const camZ = lerp(7.3, 6.45, clamp(t / whipStart, 0, 1)) - whipP * 4.4;
-        const camY = lerp(2.45, 2.25, whipP);
-        camera.position.set(Math.sin(t * 1.1) * 0.35, camY, camZ);
+        camera.position.set(Math.sin(t * 1.1) * 0.35, lerp(2.45, 2.25, whipP), camZ);
         camera.fov = 42 + whipP * 14;
         camera.updateProjectionMatrix();
         camera.lookAt(0, 1.9, -1.6);
       } else {
-        // Bedroom moody spotlight: Noob Hustler furiously shadowboxing on "In this town," [SFX:HUSS]
         setBedroomMood(false);
         noob.root.visible = true;
         noob.setGlovesVisible(true);
@@ -456,7 +516,6 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
         const hPulse = inHuss ? hussBeatPulse(t - Number(slot1.start), Number(slot1.duration)) : 0;
         const isQuoteTown = t >= wStart(9, 2.29) && t <= wEnd(11, 2.83);
         const quoteMouth = isQuoteTown ? 0.35 + 0.45 * Math.abs(Math.sin(t * 22.0)) : 0;
-        const mouthOpen = inHuss ? hPulse : quoteMouth;
 
         noob.torsoPivot.rotation.y = Math.sin(punchPhase) * 0.32;
         noob.torsoPivot.rotation.x = 0.14;
@@ -466,14 +525,15 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
         noob.rightArmPivot.rotation.z = -0.18;
         noob.root.position.y = Math.abs(Math.sin(punchPhase * 0.5)) * 0.14;
         noob.headPivot.rotation.y = -Math.sin(punchPhase) * 0.16;
-        noob.setExpression("sweat_grind", mouthOpen, 0, (t * 1.4) % 1, t);
+        noob.setExpression("sweat_grind", inHuss ? hPulse : quoteMouth, 0, (t * 1.4) % 1, t);
 
         const whipOut = easeOutCubic(clamp((t - (whipStart + whipDur * 0.52)) / 0.22, 0, 1));
         const shake = inHuss ? hPulse * 0.10 : 0;
-        const sx = Math.sin(t * 62.0) * shake;
-        const sy = Math.cos(t * 54.0) * shake;
-        const pushZ = lerp(6.8, 4.95, whipOut) - clamp((t - Number(slot1.start)) * 0.18, 0, 0.3);
-        camera.position.set(sx, 2.05 + sy, pushZ);
+        camera.position.set(
+          Math.sin(t * 62.0) * shake,
+          2.05 + Math.cos(t * 54.0) * shake,
+          lerp(6.8, 4.95, whipOut) - clamp((t - Number(slot1.start)) * 0.18, 0, 0.3)
+        );
         camera.fov = lerp(54, 42, whipOut);
         camera.updateProjectionMatrix();
         camera.lookAt(0, 1.85, -0.2);
@@ -482,18 +542,16 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
       return;
     }
 
-    // ===== CLIP 1, SHOT 2: Towering 36M View-Counter Pillar Knocks Bacon's Shades Off =====
+    // ===== SHOT 2: Towering 36M View-Counter Pillar Knocks Bacon's Shades Off =====
     if (sid === "s02_view_counter_pillar") {
       townGroup.visible = true;
       disco.group.visible = false;
       skyPlane.material.map = sunsetSkyTex;
       skyPlane.material.needsUpdate = true;
 
-      // Towering pillar shoots up starting around "pulled"
       const riseT = clamp((t - (sStart + 0.35)) / 1.45, 0, 1);
-      const riseScale = Math.max(0.06, easeOutBack(riseT));
       viewPillar.group.visible = true;
-      viewPillar.group.scale.set(1, riseScale, 1);
+      viewPillar.group.scale.set(1, Math.max(0.06, easeOutBack(riseT)), 1);
 
       bacon.root.visible = true;
       bacon.root.position.set(-1.35, 0, -0.75);
@@ -506,51 +564,44 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
         bacon.headPivot.rotation.x = -0.35 * Math.min(1, hitT * 2.0);
         bacon.leftArmPivot.rotation.z = 1.9 + Math.sin(t * 14) * 0.15;
         bacon.rightArmPivot.rotation.z = -1.9 - Math.sin(t * 14) * 0.15;
-        // Shades fly off spinning upward!
         bacon.shadesGroup.position.set(-hitT * 2.4, 0.04 + hitT * 3.8 - hitT * hitT * 1.6, 0.49 + hitT * 1.8);
         bacon.shadesGroup.rotation.set(hitT * 8.5, hitT * 6.0, hitT * 5.2);
       } else {
         bacon.setExpression("party_hype", 0, 0, 0, t);
       }
 
-      // Micro-shake on pillar launch + fast upward tilt following the rising bar
       const shakeAmt = hitT > 0 && hitT < 0.25 ? (1 - hitT / 0.25) * 0.14 : 0;
-      const sx = Math.sin(t * 68) * shakeAmt;
-      const sy = Math.cos(t * 59) * shakeAmt;
-      const camLift = lerp(2.1, 6.2, easeInOutCubic(prog));
-      const lookY = lerp(2.0, 5.8, easeInOutCubic(prog));
-      camera.position.set(-0.2 + sx, camLift + sy, lerp(7.8, 9.8, easeOutCubic(prog)));
-      camera.lookAt(0.15, lookY, -1.2);
+      camera.position.set(
+        -0.2 + Math.sin(t * 68) * shakeAmt,
+        lerp(2.1, 6.2, easeInOutCubic(prog)) + Math.cos(t * 59) * shakeAmt,
+        lerp(7.8, 9.8, easeOutCubic(prog))
+      );
+      camera.lookAt(0.15, lerp(2.0, 5.8, easeInOutCubic(prog)), -1.2);
       renderer.render(scene, camera);
       return;
     }
 
-    // ===== CLIP 1, SHOT 3: Double-Tap Sound Stuck In Your Head (2 Hearts + Wave Rings) =====
+    // ===== SHOT 3: Double-Tap Sound Stuck In Your Head (2 Hearts + Wave Rings) =====
     if (sid === "s03_double_tap_infected") {
       setBedroomMood(false);
       noob.root.visible = true;
       noob.root.position.set(0, 0, -0.1);
       noob.setExpression("headache_infected", 0, 0, (t * 1.1) % 1, t);
 
-      // Hands clutching both sides of head + trembling bob
       noob.torsoPivot.rotation.z = Math.sin(t * 16) * 0.045;
       noob.headPivot.rotation.z = Math.sin(t * 12) * 0.08;
       noob.leftArmPivot.rotation.set(-0.6, 0, 2.35);
       noob.rightArmPivot.rotation.set(-0.6, 0, -2.35);
 
-      // Glowing musical sound wave rings pulsing & orbiting head
       waveRing1.visible = true;
       waveRing2.visible = true;
-      const r1 = 0.72 + ((t * 1.6) % 1) * 0.65;
-      const r2 = 0.72 + ((t * 1.6 + 0.5) % 1) * 0.65;
       waveRing1.position.set(0, 2.42, -0.1);
       waveRing1.rotation.set(Math.PI * 0.42, t * 2.2, 0.35);
-      waveRing1.scale.setScalar(r1);
+      waveRing1.scale.setScalar(0.72 + ((t * 1.6) % 1) * 0.65);
       waveRing2.position.set(0, 2.42, -0.1);
       waveRing2.rotation.set(-Math.PI * 0.38, -t * 1.9, -0.4);
-      waveRing2.scale.setScalar(r2);
+      waveRing2.scale.setScalar(0.72 + ((t * 1.6 + 0.5) % 1) * 0.65);
 
-      // 2 chunky cartoon red hearts pop cleanly above head right on "double-tap"
       const tapT = wStart(24, sStart + 0.14);
       const h1p = clamp((t - tapT) / 0.28, 0, 1);
       const h2p = clamp((t - (tapT + 0.20)) / 0.28, 0, 1);
@@ -567,17 +618,164 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
         heart2.rotation.y = -Math.sin(t * 3.2) * 0.28;
       }
 
-      // Smooth 1.00 -> 1.06 close-up push
       camera.position.set(Math.sin(t * 0.9) * 0.12, 2.55, lerp(5.1, 4.45, prog));
       camera.lookAt(0, 2.38, 0);
       renderer.render(scene, camera);
       return;
     }
 
-    // ===== CLIMAX SHOT 8: Rage-Purple Crash-Zoom + Ear Steam + Heavy 0.35s Shake =====
+    // ===== SHOT 4: Green PLAY Icon Drops & Shatters Into Plastic Studs =====
+    if (sid === "s04_play_button_shatter") {
+      setBedroomMood(false);
+      const hitAt = wStart(38, sStart + 1.15);
+      const dt = t - hitAt;
+      noob.root.visible = true;
+      noob.root.position.set(-0.95, 0, -0.25);
+      noob.root.rotation.y = 0.35;
+
+      if (dt < 0) {
+        const drop = easeOutBack(clamp(localT / 0.45, 0, 1));
+        playBtn.visible = true;
+        playBtn.position.set(0.85, lerp(4.6, 1.55, drop), 0.2);
+        playBtn.rotation.y = Math.sin(t * 2.1) * 0.22;
+        noob.rightArmPivot.rotation.set(-1.1 * clamp((localT - 0.5) / 0.4, 0, 1), 0, -0.35);
+        noob.setExpression("deadpan", 0, blinkAt(t), 0, t);
+      } else {
+        shatter.group.visible = true;
+        shatter.group.position.set(0.85, 1.55, 0.2);
+        shatter.shards.forEach((sh) => {
+          const yRaw = sh.vy * dt - 6.8 * dt * dt;
+          const y = Math.max(-1.42, yRaw);
+          sh.mesh.position.set(sh.vx * dt, y, sh.vz * dt);
+          sh.mesh.rotation.set(sh.rx * dt, sh.ry * dt, sh.rz * dt);
+        });
+        noob.leftArmPivot.rotation.z = 2.0;
+        noob.rightArmPivot.rotation.z = -2.0;
+        noob.torsoPivot.rotation.x = -0.14;
+        noob.setExpression("shocked_sweat", 0, 0, (t * 1.4) % 1, t);
+      }
+
+      const shAmp = dt >= 0 && dt < 0.28 ? (1 - dt / 0.28) * 0.16 : 0;
+      camera.position.set(Math.sin(t * 64) * shAmp, lerp(2.25, 2.0, prog) + Math.cos(t * 58) * shAmp, lerp(6.8, 5.9, prog));
+      camera.lookAt(0.1, 1.7, 0);
+      renderer.render(scene, camera);
+      return;
+    }
+
+    // ===== SHOT 5: Overhead Diorama Pan (Upside-down rule + 1 dark spotlight house) =====
+    if (sid === "s05_diorama_town_pan") {
+      townGroup.visible = true;
+      lonelyHouse.visible = true;
+      lonelySpot.visible = true;
+      animateDiscoAndCrowd(t, 1.0, [0, 3]);
+      bacon.root.visible = true;
+      bacon.root.position.set(-0.9, Math.abs(Math.sin(t * 5.2)) * 0.22, -0.4);
+      bacon.leftArmPivot.rotation.z = 2.5;
+      bacon.rightArmPivot.rotation.z = -2.5;
+      bacon.setExpression("party_hype", 0, 0, 0, t);
+
+      const focusLonely = easeInOutCubic(clamp((prog - 0.58) / 0.35, 0, 1));
+      camera.position.set(lerp(-3.6, 2.2, prog), lerp(6.4, 5.0, focusLonely), lerp(9.4, 7.6, focusLonely));
+      camera.lookAt(lerp(-0.4, 2.2, focusLonely), 1.35, lerp(-2.6, -1.5, focusLonely));
+      renderer.render(scene, camera);
+      return;
+    }
+
+    // ===== SHOT 6: Raving Crowd -> Hard Cut on "except me" (w72) Behind Venetian Blinds =====
+    if (sid === "s06_party_vs_blinds") {
+      const splitT = wStart(72, sEnd - 0.55);
+      if (t < splitT) {
+        townGroup.visible = true;
+        animateDiscoAndCrowd(t, 1.25);
+        bacon.root.visible = true;
+        bacon.root.position.set(0, Math.abs(Math.sin(t * 6.5)) * 0.28, -0.45);
+        bacon.leftArmPivot.rotation.z = 2.6 + Math.sin(t * 9) * 0.35;
+        bacon.rightArmPivot.rotation.z = -2.6 - Math.sin(t * 9) * 0.35;
+        bacon.setExpression("party_hype", 0, 0, 0, t);
+        camera.position.set(Math.sin(t * 1.4) * 0.65, 2.55, lerp(7.7, 7.1, clamp(localT / 2.2, 0, 1)));
+        camera.lookAt(0, 1.85, -1.8);
+      } else {
+        setBedroomMood(false);
+        // Blinds lowered behind window frame, unobstructed view of Noob's deadpan face!
+        bedroom.blinds.scale.y = 0.88;
+        noob.root.visible = true;
+        noob.root.position.set(0, 0, -0.35);
+        noob.leftArmPivot.rotation.z = 0.14;
+        noob.rightArmPivot.rotation.z = -0.14;
+        const quoteMouth = 0.35 + 0.45 * Math.abs(Math.sin(t * 20));
+        noob.setExpression("deadpan", quoteMouth, 0, 0, t);
+        // Tiny side sweat drop feel via head tilt
+        noob.headPivot.rotation.z = -0.06;
+        camera.position.set(0, 2.38, lerp(4.95, 4.45, clamp((t - splitT) / 0.6, 0, 1)));
+        camera.lookAt(0, 2.32, -0.35);
+      }
+      renderer.render(scene, camera);
+      return;
+    }
+
+    // ===== SHOT 7: Speed-Dribble Sparks Montage -> Snap Cut Burger-Mountain Wrapping =====
+    if (sid === "s07_dribble_burger_montage") {
+      setBedroomMood(false);
+      noob.root.visible = true;
+      const burgerT = wStart(88, sStart + 4.35);
+
+      if (t < burgerT) {
+        noob.root.position.set(-0.65, 0, -0.2);
+        noob.torsoPivot.rotation.x = 0.22;
+        noob.torsoPivot.rotation.z = Math.sin(t * 18) * 0.05;
+        noob.setExpression("sweat_grind", 0, 0, (t * 2.2) % 1, t);
+
+        const cycle = (t * 6.5) % 1;
+        const height = Math.abs(Math.sin(cycle * Math.PI));
+        basketball.visible = true;
+        basketball.position.set(0.75, 0.42 + height * 1.25, 0.2);
+        const sq = height < 0.12 ? 1.25 : 1.0;
+        basketball.scale.set(sq, 1 / sq, sq);
+        basketball.rotation.x = t * 18;
+        noob.rightArmPivot.rotation.x = -1.05 + height * 0.55;
+        noob.rightArmPivot.rotation.z = -0.28;
+
+        // Cartoon sparks fly off floor every bounce
+        dribbleSparks.group.visible = true;
+        dribbleSparks.group.position.set(0.75, 0.12, 0.2);
+        const burst = (cycle + 0.04) % 1;
+        dribbleSparks.items.forEach((it) => {
+          const r = burst * it.speed * 0.9;
+          it.mesh.position.set(Math.cos(it.angle) * r, burst * it.up * 0.7 - burst * burst * 0.9, Math.sin(it.angle) * r);
+          it.mesh.scale.setScalar(Math.max(0.01, 1 - burst * 1.4));
+        });
+
+        camera.position.set(lerp(-0.1, 0.35, clamp(localT / 4.0, 0, 1)), 2.05, lerp(6.6, 5.5, clamp(localT / 4.0, 0, 1)));
+        camera.lookAt(0.15, 1.55, 0.05);
+      } else {
+        // Snap cut: frantic speed-wrapping burger mountain!
+        noob.root.position.set(-0.65, 0, -0.35);
+        noob.torsoPivot.rotation.x = 0.18;
+        noob.leftArmPivot.rotation.x = -1.35 + Math.sin(t * 28) * 0.35;
+        noob.rightArmPivot.rotation.x = -1.35 - Math.sin(t * 28) * 0.35;
+        noob.leftArmPivot.rotation.z = 0.32;
+        noob.rightArmPivot.rotation.z = -0.32;
+        noob.setExpression("sweat_grind", 0, 0, (t * 2.5) % 1, t);
+
+        burgerStation.visible = true;
+        const bt = clamp((t - burgerT) / 0.75, 0, 1);
+        mountainBurgers.forEach((b, idx) => {
+          const appear = clamp((bt * mountainBurgers.length - idx * 0.65) * 1.4, 0, 1);
+          b.visible = appear > 0.01;
+          b.scale.setScalar(easeOutBack(appear));
+        });
+
+        camera.position.set(0.35, 2.35, lerp(5.8, 5.1, bt));
+        camera.lookAt(0.35, 1.75, 0.0);
+      }
+      renderer.render(scene, camera);
+      return;
+    }
+
+    // ===== SHOT 8 CLIMAX: Rage-Purple Crash-Zoom + Ear Steam + 0.35s Heavy Shake =====
     if (sid === "s08_huss_rage_peak") {
       setBedroomMood(true);
-      const slot2 = slots[1] || { start: sStart + 0.59, end: sEnd, duration: 1.392 };
+      const slot2 = slots[1] || { start: sStart + 0.59, end: sEnd, duration: 1.62 };
       const inHuss = t >= Number(slot2.start) && t <= Number(slot2.end);
       const hPulse = inHuss ? hussBeatPulse(t - Number(slot2.start), Number(slot2.duration)) : 0;
 
@@ -586,7 +784,6 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
       noob.root.position.set(0, 0, -0.1);
       noob.setExpression("rage_purple_steam", inHuss ? hPulse : 0.25, 0, (t * 2.4) % 1, t);
 
-      // Violent rage shaking posture + ear steam clouds pulsing outward
       noob.torsoPivot.rotation.x = 0.16;
       noob.torsoPivot.rotation.z = Math.sin(t * 36) * 0.06;
       noob.leftArmPivot.rotation.set(-1.35 + hPulse * 0.4, 0, 0.55 + hPulse * 0.35);
@@ -595,17 +792,16 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
       const steamScale = 0.85 + Math.sin(t * 24) * 0.22 + hPulse * 0.35;
       noob.earSteam.scale.set(steamScale, steamScale, steamScale);
 
-      // 0.33s crash-zoom straight onto face + 0.35s heavy damped impact shake
       const crashP = easeOutCubic(clamp(localT / 0.33, 0, 1));
-      const shakeDur = 0.35;
       const shakeT = t >= Number(slot2.start) ? t - Number(slot2.start) : -1;
-      const shakeDecay = shakeT >= 0 && shakeT < shakeDur ? 1 - shakeT / shakeDur : 0;
-      const microShake = inHuss ? 0.055 * hPulse : 0;
-      const amp = shakeDecay * 0.22 + microShake;
-      const sx = Math.sin(t * 78) * amp;
-      const sy = Math.cos(t * 67) * amp;
+      const shakeDecay = shakeT >= 0 && shakeT < 0.35 ? 1 - shakeT / 0.35 : 0;
+      const amp = shakeDecay * 0.22 + (inHuss ? 0.055 * hPulse : 0);
 
-      camera.position.set(sx, lerp(2.35, 2.42, crashP) + sy, lerp(5.4, 3.15, crashP) - prog * 0.2);
+      camera.position.set(
+        Math.sin(t * 78) * amp,
+        lerp(2.35, 2.42, crashP) + Math.cos(t * 67) * amp,
+        lerp(5.4, 3.15, crashP) - prog * 0.2
+      );
       camera.fov = lerp(42, 36, crashP);
       camera.updateProjectionMatrix();
       camera.lookAt(0, 2.34, 0);
@@ -613,98 +809,92 @@ export function initRobloxParodyEngine({ canvas, timing, words }) {
       return;
     }
 
-    // ===== CLEAN NON-BLANK STAGING FOR REMAINING SHOTS (Full choreography after "Go") =====
-    if (sid === "s04_play_button_shatter") {
-      setBedroomMood(false);
-      noob.root.visible = true;
-      noob.root.position.set(-0.9, 0, -0.2);
-      noob.root.rotation.y = 0.24;
-      noob.setExpression("deadpan", 0, blinkAt(t), 0, t);
-      playBtn.visible = true;
-      const drop = easeOutBack(clamp(localT / 0.55, 0, 1));
-      playBtn.position.set(0.95, lerp(4.2, 1.55, drop) + Math.sin(t * 3) * 0.08, 0.2);
-      playBtn.rotation.y = Math.sin(t * 1.4) * 0.25;
-      camera.position.set(0, 2.25, lerp(6.8, 6.2, prog));
-      camera.lookAt(0, 1.85, 0);
-    } else if (sid === "s05_diorama_town_pan") {
-      townGroup.visible = true;
-      animateDiscoAndCrowd(t, 0.9);
-      camera.position.set(lerp(-3.8, 3.8, prog), 6.2, 9.2);
-      camera.lookAt(0, 1.2, -3.2);
-    } else if (sid === "s06_party_vs_blinds") {
-      const splitT = wStart(70, sStart + 1.1);
-      if (t < splitT) {
-        townGroup.visible = true;
-        animateDiscoAndCrowd(t, 1.2);
-        camera.position.set(Math.sin(t * 1.4) * 0.6, 2.6, 7.6);
-        camera.lookAt(0, 1.8, -2.0);
-      } else {
-        setBedroomMood(false);
-        bedroom.blinds.scale.y = 1.0;
-        noob.root.visible = true;
-        noob.root.position.set(0, 0, -0.4);
-        const quoteMouth = 0.35 + 0.45 * Math.abs(Math.sin(t * 18));
-        noob.setExpression("deadpan", quoteMouth, 0, 0, t);
-        camera.position.set(0, 2.35, lerp(5.4, 4.9, clamp((t - splitT) / 1.5, 0, 1)));
-        camera.lookAt(0, 2.25, -0.4);
-      }
-    } else if (sid === "s07_dribble_burger_montage") {
-      setBedroomMood(false);
-      noob.root.visible = true;
-      noob.root.position.set(-0.6, 0, -0.2);
-      const burgerT = wStart(88, sStart + 3.2);
-      noob.setExpression("sweat_grind", 0, 0, (t * 1.5) % 1, t);
-      if (t < burgerT) {
-        basketball.visible = true;
-        const b = Math.abs(Math.sin(t * 14));
-        basketball.position.set(0.95, 0.42 + b * 1.15, 0.15);
-        basketball.rotation.x = t * 12;
-        noob.rightArmPivot.rotation.x = -0.9 + b * 0.4;
-      } else {
-        burgerStack.visible = true;
-        burgerStack.position.set(1.0, 0.0, 0.1);
-        noob.leftArmPivot.rotation.x = -1.2;
-        noob.rightArmPivot.rotation.x = -1.2;
-      }
-      camera.position.set(0.2, 2.2, lerp(6.6, 5.7, prog));
-      camera.lookAt(0.1, 1.75, 0);
-    } else if (sid === "s09_algorithm_collage") {
+    // ===== SHOT 9: Slam-Together 3D Algorithm Collage (Staggered Depth, Zero Occlusion) =====
+    if (sid === "s09_algorithm_collage") {
       skyPlane.material.map = partySkyTex;
       algoGroup.visible = true;
-      algoGlove.group.rotation.y = t * 1.6;
-      algoNoteRing.rotation.x = t * 1.4;
-      algoNoteRing.rotation.y = t * 2.1;
-      algoArrow.group.position.y = 1.6 + prog * 1.2;
       scene.background = new THREE.Color(0x1f1147);
-      camera.position.set(Math.sin(prog * 1.2) * 1.4, 2.35, lerp(7.8, 6.4, prog));
-      camera.lookAt(0, 2.1, -1.5);
-    } else if (sid === "s10_blank_gate_cta") {
-      townGroup.visible = true;
-      disco.group.visible = false;
-      townGate.visible = true;
-      noob.root.visible = true;
-      noob.root.position.set(-0.95, 0, -0.45);
-      noob.root.rotation.y = 0.25;
-      noob.rightArmPivot.rotation.z = -1.4;
-      noob.setExpression("warm_grin", 0, blinkAt(t), 0, t);
-      camera.position.set(lerp(-0.8, 0.8, prog), 2.35, 7.6);
-      camera.lookAt(0.25, 2.0, -1.2);
-    } else {
-      // s11_minecraft_deepslate_tease (flicker emissive eyes/rim ONLY, never root.visible = false!)
-      skyPlane.visible = false;
-      teaseGroup.visible = true;
-      scene.background = new THREE.Color(0x040710);
-      keyLight.intensity = 0.18;
-      fillLight.intensity = 0.16;
-      rimLight.color.setHex(0x22d3ee);
-      rimLight.intensity = 2.4;
-      const flicker = Math.sin(t * 28) > -0.25 ? 1.0 : 0.28;
-      bannedMob.eyeMat.color.setRGB(0.13 * flicker, 0.83 * flicker, 0.93 * flicker);
-      const eyeZoom = easeInOutCubic(clamp((localT - 1.2) / 1.8, 0, 1));
-      camera.position.set(0, lerp(2.3, 2.55, eyeZoom), lerp(6.8, 2.1, eyeZoom));
-      camera.lookAt(0, 2.52, -2.2);
+
+      const slamT = wStart(100, sStart + 2.2);
+      const launchT = wStart(105, sStart + 3.6);
+      const slamP = easeInOutCubic(clamp((t - (slamT - 0.5)) / 0.6, 0, 1));
+      const launchP = easeOutCubic(clamp((t - launchT) / 1.1, 0, 1));
+
+      algoGlove.position.set(lerp(-2.3, -0.78, slamP), 2.15 + Math.sin(t * 3.5) * 0.14, -1.0);
+      algoGlove.rotation.set(0.15, lerp(0.55, 0.25, slamP), Math.sin(t * 4) * 0.12);
+
+      algoNote.position.set(lerp(2.2, 0.85, slamP), 2.2 + Math.cos(t * 3.5) * 0.14, -1.45);
+      algoNote.rotation.set(0, lerp(-0.4, -0.15, slamP), Math.sin(t * 2.5) * 0.1);
+
+      algoRing.visible = slamP > 0.72;
+      if (algoRing.visible) {
+        const rp = clamp((t - slamT) / 0.85, 0, 1);
+        algoRing.position.set(0, 2.2, -1.9);
+        algoRing.scale.setScalar(0.55 + rp * 2.1);
+      }
+
+      algoArrow.position.set(0, lerp(1.0, 5.2, launchP) + (launchP === 0 ? Math.sin(t * 4) * 0.08 : 0), -2.25);
+      algoArrow.scale.setScalar(0.7 + clamp(slamP, 0, 1) * 0.55);
+
+      const shakeA = t >= launchT && t < launchT + 0.30 ? (1 - (t - launchT) / 0.30) * 0.14 : 0;
+      camera.position.set(Math.sin(prog * 1.1) * 1.1 + Math.sin(t * 65) * shakeA, lerp(2.2, 2.9, launchP), lerp(7.8, 6.4, prog));
+      camera.lookAt(0, lerp(2.15, 2.6, launchP), -1.6);
+      renderer.render(scene, camera);
+      return;
     }
 
+    // ===== SHOT 10: Sunlit Pastel Town Gate CTA (Warm Grin + Blank Arch) =====
+    if (sid === "s10_blank_gate_cta") {
+      townGroup.visible = true;
+      disco.group.visible = false;
+      townGate.group.visible = true;
+      townGate.sL.rotation.y = t * 2.4;
+      townGate.sR.rotation.y = -t * 2.4;
+      townGate.sL.position.y = 4.7 + Math.sin(t * 3.8) * 0.14;
+      townGate.sR.position.y = 4.7 + Math.cos(t * 3.8) * 0.14;
+
+      noob.root.visible = true;
+      noob.root.position.set(-1.15, 0, -0.35);
+      noob.root.rotation.y = 0.22;
+      const wipe = localT < 0.7;
+      if (wipe) {
+        noob.rightArmPivot.rotation.set(-1.8, 0, -0.45 + Math.sin(t * 14) * 0.2);
+      } else {
+        noob.rightArmPivot.rotation.set(-0.2, 0, -1.45);
+      }
+      noob.leftArmPivot.rotation.z = 0.22;
+      noob.setExpression("warm_grin", 0, blinkAt(t), 0, t);
+
+      camera.position.set(lerp(-0.95, 0.85, prog), 2.35, lerp(7.8, 7.1, prog));
+      camera.lookAt(0.25, 2.15, -1.35);
+      renderer.render(scene, camera);
+      return;
+    }
+
+    // ===== SHOT 11: Cracking Toy-Town Floor -> Deepslate Banned Mob Eyes Zoom =====
+    skyPlane.visible = false;
+    teaseGroup.visible = true;
+    scene.background = new THREE.Color(0x040710);
+    keyLight.intensity = 0.22;
+    fillLight.intensity = 0.18;
+    rimLight.color.setHex(0x22d3ee);
+    rimLight.intensity = 2.6;
+
+    const crackP = easeInOutCubic(clamp((localT - 0.2) / 0.85, 0, 1));
+    crackLeft.position.set(-crackP * 4.4, -crackP * 0.35, 0);
+    crackLeft.rotation.z = crackP * 0.22;
+    crackRight.position.set(crackP * 4.4, -crackP * 0.35, 0);
+    crackRight.rotation.z = -crackP * 0.22;
+
+    bannedMob.root.position.set(0, lerp(-1.8, 0.0, easeOutCubic(clamp(localT / 0.9, 0, 1))), -2.2);
+    // Flicker emissive eyes & rim ONLY (never root.visible = false!)
+    const flicker = Math.sin(t * 28) > -0.25 ? 1.0 : 0.28;
+    bannedMob.eyeMat.color.setRGB(0.13 * flicker, 0.83 * flicker, 0.93 * flicker);
+    bannedMob.rimMat.color.setRGB(0.08 * flicker, 0.65 * flicker, 0.82 * flicker);
+
+    const eyeZoom = easeInOutCubic(clamp((localT - 1.35) / 1.9, 0, 1));
+    camera.position.set(0, lerp(2.35, 2.55, eyeZoom), lerp(7.0, 2.05, eyeZoom));
+    camera.lookAt(0, 2.52, -2.2);
     renderer.render(scene, camera);
   }
 

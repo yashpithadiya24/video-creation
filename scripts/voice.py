@@ -30,7 +30,7 @@ TRIMMED_INTERNAL_GAP_SEC = 0.12
 DEFAULT_SFX_DURATION_SEC = 1.40
 SFX_MARKER_RE = re.compile(r"(\[SFX:([A-Za-z0-9_-]+)\])")
 SFX_MAP = {
-    "HUSS": ("huss_huss.mp3", "huss_huss.wav", 1.40),
+    "HUSS": ("huss_huss.mp3", "huss_huss.wav", 1.62),
 }
 DISPLAY_WORD_FIXES = {
     "mo-jang": "Mojang",

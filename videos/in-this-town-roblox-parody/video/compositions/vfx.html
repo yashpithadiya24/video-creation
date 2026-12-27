@@ -74,9 +74,12 @@
       const s1Huss = (slots[0] && slots[0].start) || (words[11] && words[11].end) || 2.88;
       const s2Pull = (words[16] && words[16].start) || 5.62;
       const s3Tap = (words[24] && words[24].start) || 8.25;
+      const s4Hit = (words[38] && words[38].start) || 11.77;
+      const s7Burger = (words[88] && words[88].start) || 26.2;
       const s8Start = (scenes.s08_huss_rage_peak && scenes.s08_huss_rage_peak.start) || 26.94;
       const s8Huss = (slots[1] && slots[1].start) || 27.53;
       const s8End = (scenes.s08_huss_rage_peak && scenes.s08_huss_rage_peak.end) || 28.93;
+      const s9Launch = (words[105] && words[105].start) || 32.65;
       const speechEnd = (words[words.length - 1] && words[words.length - 1].end) || (total - 0.16);
 
       const tl = gsap.timeline({ paused: true });
@@ -95,12 +98,22 @@
       // Shot 3 subtle double-tap pulse
       tl.fromTo("#vfx-flash", { opacity: 0.24 }, { opacity: 0, duration: 0.14, ease: "power2.out" }, s3Tap);
 
+      // Shot 4 green play-button shatter flash
+      tl.fromTo("#vfx-flash", { opacity: 0.44 }, { opacity: 0, duration: 0.16, ease: "power2.out" }, s4Hit);
+
+      // Shot 7 snap cut flash into burger wrapping mountain
+      tl.fromTo("#vfx-flash", { opacity: 0.30 }, { opacity: 0, duration: 0.12, ease: "power2.out" }, s7Burger);
+
       // Shot 8 CLIMAX: Rage-purple vignette + radial speed lines + crash-zoom flash
       tl.set("#vfx-rage-vignette", { opacity: 0.92 }, s8Start);
       tl.set("#vfx-rage-vignette", { opacity: 0 }, s8End);
       tl.fromTo("#vfx-speed-lines", { opacity: 0.95 }, { opacity: 0.25, duration: 0.95, ease: "power2.out" }, s8Huss);
       tl.set("#vfx-speed-lines", { opacity: 0 }, s8End);
       tl.fromTo("#vfx-flash", { opacity: 0.76 }, { opacity: 0, duration: 0.18, ease: "power2.out" }, s8Huss);
+
+      // Shot 9 algorithm launch burst
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.65 }, { opacity: 0, duration: 0.45, ease: "power2.out" }, s9Launch);
+      tl.fromTo("#vfx-flash", { opacity: 0.48 }, { opacity: 0, duration: 0.18, ease: "power2.out" }, s9Launch);
 
       // Clean punchline hard cut to black after final caption exits (never dangles over blackout)
       const blackoutAt = Math.min(total - 0.045, Math.max(speechEnd + 0.01, total - 0.05));
