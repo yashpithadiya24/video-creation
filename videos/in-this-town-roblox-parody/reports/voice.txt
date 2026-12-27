@@ -1,32 +1,32 @@
 === Voice Report ===
 Engine: edge-tts
 Voice: en-US-AndrewNeural
-Rate: +15%
+Rate: +10%
 Pitch: +4Hz
-Total length: 39.6480s
+Total length: 41.0880s
 Raw first word start: 0.1000s
 Lead trim applied: 0.0480s
-Internal gaps tightened (> 0.20s -> 0.12s): 16 (-2.8320s)
+Internal gaps tightened (> 0.20s -> 0.12s): 16 (-3.1680s)
 Final first word start: 0.0520s (limit <= 0.15s)
 Total words (excluding [SFX]): 136
 SFX splice slots: 2
 
 === Line Pace ===
-Line 1: 3.52 wps | 139 words | 0.05s-39.58s (39.52s)
+Line 1: 3.39 wps | 139 words | 0.05s-41.04s (40.98s)
 
 === SFX Splice Slots (not in words.json) ===
-sfx_huss_1 [HUSS]: 2.7600s -> 4.1520s (dur 1.3920s, spliced=False, src=reserved_slot (videos/in-this-town-roblox-parody/video/assets/sfx/huss_huss.wav on Track 4; drop shared/sfx/huss_huss.mp3 to bake into voice.mp3))
-sfx_huss_2 [HUSS]: 26.5200s -> 27.9120s (dur 1.3920s, spliced=False, src=reserved_slot (videos/in-this-town-roblox-parody/video/assets/sfx/huss_huss.wav on Track 4; drop shared/sfx/huss_huss.mp3 to bake into voice.mp3))
+sfx_huss_1 [HUSS]: 2.8800s -> 4.2720s (dur 1.3920s, spliced=False, src=reserved_slot (videos/in-this-town-roblox-parody/video/assets/sfx/huss_huss.wav on Track 4; drop shared/sfx/huss_huss.mp3 to bake into voice.mp3))
+sfx_huss_2 [HUSS]: 27.5280s -> 28.9200s (dur 1.3920s, spliced=False, src=reserved_slot (videos/in-this-town-roblox-parody/video/assets/sfx/huss_huss.wav on Track 4; drop shared/sfx/huss_huss.mp3 to bake into voice.mp3))
 
 === Scenes ===
-s01_town_disco_hook (Neon Town Disco to Bedroom Huss Hook): 0.0000s -> 4.1660s (duration 4.1660s, speech 0.0520s-4.1520s)
-s02_view_counter_pillar (Thirty-Six Million View Pillar): 4.1660s -> 7.7398s (duration 3.5738s, speech 4.1800s-7.6474s)
-s03_double_tap_infected (Sound Stuck Double-Tap Cue): 7.7398s -> 10.1948s (duration 2.4550s, speech 7.8322s-10.1365s)
-s04_play_button_shatter (Fake Game Play Button Shatter): 10.1948s -> 12.8706s (duration 2.6758s, speech 10.2532s-12.8090s)
-s05_diorama_town_pan (Two-Step Joke Overhead Diorama): 12.8706s -> 18.2237s (duration 5.3531s, speech 12.9322s-18.1610s)
-s06_party_vs_blinds (Partying Crowd vs Lonely Blinds): 18.2237s -> 21.0102s (duration 2.7865s, speech 18.2864s-20.9486s)
-s07_dribble_burger_montage (Speed Dribble and Burger Wrapping): 21.0102s -> 25.9546s (duration 4.9444s, speech 21.0718s-25.9491s)
-s08_huss_rage_peak (Rage Purple Huss Punchline): 25.9546s -> 27.9260s (duration 1.9714s, speech 25.9600s-27.9120s)
-s09_algorithm_collage (Shadowboxing Meme Hijacks Algorithm): 27.9260s -> 32.6864s (duration 4.7604s, speech 27.9400s-32.6280s)
-s10_blank_gate_cta (Town Gate Comment Challenge CTA): 32.6864s -> 36.0558s (duration 3.3694s, speech 32.7447s-35.9942s)
-s11_minecraft_deepslate_tease (Cracked Floor to Minecraft Banned Mob): 36.0558s -> 39.6480s (duration 3.5922s, speech 36.1175s-39.5758s)
+s01_town_disco_hook (Neon Town Disco to Bedroom Huss Hook): 0.0000s -> 4.2860s (duration 4.2860s, speech 0.0520s-4.2720s)
+s02_view_counter_pillar (Thirty-Six Million View Pillar): 4.2860s -> 8.0216s (duration 3.7356s, speech 4.3000s-7.9250s)
+s03_double_tap_infected (Sound Stuck Double-Tap Cue): 8.0216s -> 10.5817s (duration 2.5601s, speech 8.1182s-10.5272s)
+s04_play_button_shatter (Fake Game Play Button Shatter): 10.5817s -> 13.3747s (duration 2.7930s, speech 10.6363s-13.3180s)
+s05_diorama_town_pan (Two-Step Joke Overhead Diorama): 13.3747s -> 18.9521s (duration 5.5774s, speech 13.4315s-18.8947s)
+s06_party_vs_blinds (Partying Crowd vs Lonely Blinds): 18.9521s -> 21.8124s (duration 2.8603s, speech 19.0095s-21.7556s)
+s07_dribble_burger_montage (Speed Dribble and Burger Wrapping): 21.8124s -> 26.9379s (duration 5.1255s, speech 21.8692s-26.9322s)
+s08_huss_rage_peak (Rage Purple Huss Punchline): 26.9379s -> 28.9340s (duration 1.9961s, speech 26.9435s-28.9200s)
+s09_algorithm_collage (Shadowboxing Meme Hijacks Algorithm): 28.9340s -> 33.8698s (duration 4.9358s, speech 28.9480s-33.8153s)
+s10_blank_gate_cta (Town Gate Comment Challenge CTA): 33.8698s -> 37.3837s (duration 3.5139s, speech 33.9243s-37.3270s)
+s11_minecraft_deepslate_tease (Cracked Floor to Minecraft Banned Mob): 37.3837s -> 41.0880s (duration 3.7043s, speech 37.4405s-41.0365s)

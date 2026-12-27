@@ -1,21 +1,21 @@
 window.TIMING = {
   "engine": "edge-tts",
   "voice": "en-US-AndrewNeural",
-  "rate": "+15%",
+  "rate": "+10%",
   "pitch": "+4Hz",
   "fps": 30,
-  "totalDuration": 39.648,
+  "totalDuration": 41.088,
   "firstWordStart": 0.052,
   "trimApplied": 0.048,
   "gapsTrimmedCount": 16,
-  "gapsTrimmedSec": 2.832,
+  "gapsTrimmedSec": 3.168,
   "sfxSlots": [
     {
       "id": "sfx_huss_1",
       "tag": "HUSS",
       "file": "assets/sfx/huss_huss.wav",
-      "start": 2.76,
-      "end": 4.152,
+      "start": 2.88,
+      "end": 4.272,
       "duration": 1.392,
       "splicedInVoice": false,
       "source": "reserved_slot (videos/in-this-town-roblox-parody/video/assets/sfx/huss_huss.wav on Track 4; drop shared/sfx/huss_huss.mp3 to bake into voice.mp3)"
@@ -24,8 +24,8 @@ window.TIMING = {
       "id": "sfx_huss_2",
       "tag": "HUSS",
       "file": "assets/sfx/huss_huss.wav",
-      "start": 26.52,
-      "end": 27.912,
+      "start": 27.528,
+      "end": 28.92,
       "duration": 1.392,
       "splicedInVoice": false,
       "source": "reserved_slot (videos/in-this-town-roblox-parody/video/assets/sfx/huss_huss.wav on Track 4; drop shared/sfx/huss_huss.mp3 to bake into voice.mp3)"
@@ -39,10 +39,10 @@ window.TIMING = {
       "wordStartIndex": 0,
       "wordEndIndex": 11,
       "speechStart": 0.052,
-      "speechEnd": 4.152,
+      "speechEnd": 4.272,
       "start": 0.0,
-      "end": 4.166,
-      "duration": 4.166
+      "end": 4.286,
+      "duration": 4.286
     },
     {
       "id": "s02_view_counter_pillar",
@@ -50,11 +50,11 @@ window.TIMING = {
       "text": "One weird Roblox clip pulled thirty-six million views in six days,",
       "wordStartIndex": 12,
       "wordEndIndex": 22,
-      "speechStart": 4.18,
-      "speechEnd": 7.6474,
-      "start": 4.166,
-      "end": 7.7398,
-      "duration": 3.5738
+      "speechStart": 4.3,
+      "speechEnd": 7.925,
+      "start": 4.286,
+      "end": 8.0216,
+      "duration": 3.7356
     },
     {
       "id": "s03_double_tap_infected",
@@ -62,11 +62,11 @@ window.TIMING = {
       "text": "and double-tap if this sound is already stuck in your head.",
       "wordStartIndex": 23,
       "wordEndIndex": 33,
-      "speechStart": 7.8322,
-      "speechEnd": 10.1365,
-      "start": 7.7398,
-      "end": 10.1948,
-      "duration": 2.455
+      "speechStart": 8.1182,
+      "speechEnd": 10.5272,
+      "start": 8.0216,
+      "end": 10.5817,
+      "duration": 2.5601
     },
     {
       "id": "s04_play_button_shatter",
@@ -74,11 +74,11 @@ window.TIMING = {
       "text": "Here's the crazy part: it's not even a real Roblox game.",
       "wordStartIndex": 34,
       "wordEndIndex": 44,
-      "speechStart": 10.2532,
-      "speechEnd": 12.809,
-      "start": 10.1948,
-      "end": 12.8706,
-      "duration": 2.6758
+      "speechStart": 10.6363,
+      "speechEnd": 13.318,
+      "start": 10.5817,
+      "end": 13.3747,
+      "duration": 2.793
     },
     {
       "id": "s05_diorama_town_pan",
@@ -86,11 +86,11 @@ window.TIMING = {
       "text": "Every viral clip copies the exact same two-step joke. Step one: invent an absurd town rule with one exception,",
       "wordStartIndex": 45,
       "wordEndIndex": 63,
-      "speechStart": 12.9322,
-      "speechEnd": 18.161,
-      "start": 12.8706,
-      "end": 18.2237,
-      "duration": 5.3531
+      "speechStart": 13.4315,
+      "speechEnd": 18.8947,
+      "start": 13.3747,
+      "end": 18.9521,
+      "duration": 5.5774
     },
     {
       "id": "s06_party_vs_blinds",
@@ -98,11 +98,11 @@ window.TIMING = {
       "text": "like \"In this town, everybody goes out partying except me.\"",
       "wordStartIndex": 64,
       "wordEndIndex": 73,
-      "speechStart": 18.2864,
-      "speechEnd": 20.9486,
-      "start": 18.2237,
-      "end": 21.0102,
-      "duration": 2.7865
+      "speechStart": 19.0095,
+      "speechEnd": 21.7556,
+      "start": 18.9521,
+      "end": 21.8124,
+      "duration": 2.8603
     },
     {
       "id": "s07_dribble_burger_montage",
@@ -110,11 +110,11 @@ window.TIMING = {
       "text": "Step two: cut to a sweating Roblox character locked inside, dribbling a basketball or wrapping burgers",
       "wordStartIndex": 74,
       "wordEndIndex": 89,
-      "speechStart": 21.0718,
-      "speechEnd": 25.9491,
-      "start": 21.0102,
-      "end": 25.9546,
-      "duration": 4.9444
+      "speechStart": 21.8692,
+      "speechEnd": 26.9322,
+      "start": 21.8124,
+      "end": 26.9379,
+      "duration": 5.1255
     },
     {
       "id": "s08_huss_rage_peak",
@@ -122,11 +122,11 @@ window.TIMING = {
       "text": "while going [SFX:HUSS]",
       "wordStartIndex": 90,
       "wordEndIndex": 91,
-      "speechStart": 25.96,
-      "speechEnd": 27.912,
-      "start": 25.9546,
-      "end": 27.926,
-      "duration": 1.9714
+      "speechStart": 26.9435,
+      "speechEnd": 28.92,
+      "start": 26.9379,
+      "end": 28.934,
+      "duration": 1.9961
     },
     {
       "id": "s09_algorithm_collage",
@@ -134,11 +134,11 @@ window.TIMING = {
       "text": "That noise started as a shadowboxing meme, got glued onto dreamy music, and hijacked the algorithm.",
       "wordStartIndex": 92,
       "wordEndIndex": 107,
-      "speechStart": 27.94,
-      "speechEnd": 32.628,
-      "start": 27.926,
-      "end": 32.6864,
-      "duration": 4.7604
+      "speechStart": 28.948,
+      "speechEnd": 33.8153,
+      "start": 28.934,
+      "end": 33.8698,
+      "duration": 4.9358
     },
     {
       "id": "s10_blank_gate_cta",
@@ -146,11 +146,11 @@ window.TIMING = {
       "text": "Drop the dumbest \"In this town\" rule below, and I'll animate the funniest one.",
       "wordStartIndex": 108,
       "wordEndIndex": 121,
-      "speechStart": 32.7447,
-      "speechEnd": 35.9942,
-      "start": 32.6864,
-      "end": 36.0558,
-      "duration": 3.3694
+      "speechStart": 33.9243,
+      "speechEnd": 37.327,
+      "start": 33.8698,
+      "end": 37.3837,
+      "duration": 3.5139
     },
     {
       "id": "s11_minecraft_deepslate_tease",
@@ -158,11 +158,11 @@ window.TIMING = {
       "text": "Next up, we're back in Minecraft for the secret mob Mojang banned from spawning.",
       "wordStartIndex": 122,
       "wordEndIndex": 135,
-      "speechStart": 36.1175,
-      "speechEnd": 39.5758,
-      "start": 36.0558,
-      "end": 39.648,
-      "duration": 3.5922
+      "speechStart": 37.4405,
+      "speechEnd": 41.0365,
+      "start": 37.3837,
+      "end": 41.088,
+      "duration": 3.7043
     }
   ]
 };

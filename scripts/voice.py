@@ -1,7 +1,7 @@
 """Generate snappy viral-Shorts voiceover audio, word timings, scene timings, and SFX splice slots.
 
 Primary engine:
-  Edge TTS (en-US-AndrewNeural, rate=+15%, pitch=+4Hz) in ONE continuous pass split ONLY around
+  Edge TTS (en-US-AndrewNeural, rate=+10%, pitch=+4Hz) in ONE continuous pass split ONLY around
   [SFX:NAME] markers, with <= 0.15s leading trim and internal pauses > 0.20s tightened to 0.12s.
   Dedicated [SFX:HUSS] markers splice shared/sfx/huss_huss.mp3 (or reserve a 1.40s slot for
   video/assets/sfx/huss_huss.wav) without ever appearing as caption words in words.json.
@@ -20,7 +20,7 @@ from pathlib import Path
 
 # Primary snappy viral-Shorts Edge TTS defaults
 EDGE_VOICE = os.environ.get("EDGE_VOICE") or os.environ.get("VOICE") or "en-US-AndrewNeural"
-RATE = os.environ.get("RATE", "+15%")
+RATE = os.environ.get("RATE", "+10%")
 PITCH = os.environ.get("PITCH", "+4Hz")
 
 MAX_FIRST_WORD_START = 0.15
