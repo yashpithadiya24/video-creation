@@ -1,0 +1,114 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #vfx-speed-lines {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: repeating-conic-gradient(
+        from 0deg at 50% 42%,
+        rgba(255, 255, 255, 0.42) 0deg 2.2deg,
+        transparent 2.2deg 11deg
+      );
+      -webkit-mask-image: radial-gradient(circle at 50% 42%, transparent 22%, #000 66%);
+      mask-image: radial-gradient(circle at 50% 42%, transparent 22%, #000 66%);
+    }
+
+    #vfx-flash {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 42%,
+        #ffffff 0%,
+        #ff85c0 40%,
+        rgba(109, 43, 140, 0.35) 78%,
+        transparent 100%
+      );
+    }
+
+    #vfx-rage-vignette {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 44%,
+        transparent 35%,
+        rgba(109, 43, 140, 0.55) 100%
+      );
+    }
+
+    #vfx-blackout {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: #000000;
+      z-index: 10;
+    }
+  </style>
+
+  <div id="root" data-composition-id="vfx" data-width="1080" data-height="1920" data-layout-ignore="true">
+    <div id="vfx-speed-lines"></div>
+    <div id="vfx-flash"></div>
+    <div id="vfx-rage-vignette"></div>
+    <div id="vfx-blackout"></div>
+  </div>
+
+  <script>
+    (function () {
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const timing = window.TIMING || {};
+      const total = Number(timing.totalDuration || 41.088);
+      const slots = Array.isArray(timing.sfxSlots) ? timing.sfxSlots : [];
+      const scenes = {};
+      (timing.scenes || []).forEach((s) => {
+        scenes[s.id] = s;
+      });
+
+      const s1Huss = (slots[0] && slots[0].start) || (words[11] && words[11].end) || 2.88;
+      const s2Pull = (words[16] && words[16].start) || 5.62;
+      const s3Tap = (words[24] && words[24].start) || 8.25;
+      const s8Start = (scenes.s08_huss_rage_peak && scenes.s08_huss_rage_peak.start) || 26.94;
+      const s8Huss = (slots[1] && slots[1].start) || 27.53;
+      const s8End = (scenes.s08_huss_rage_peak && scenes.s08_huss_rage_peak.end) || 28.93;
+      const speechEnd = (words[words.length - 1] && words[words.length - 1].end) || (total - 0.16);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#vfx-speed-lines", { opacity: 0 }, 0);
+      tl.set("#vfx-flash", { opacity: 0 }, 0);
+      tl.set("#vfx-rage-vignette", { opacity: 0 }, 0);
+      tl.set("#vfx-blackout", { opacity: 0 }, 0);
+
+      // Shot 1 whip-zoom into bedroom huss burst
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.72 }, { opacity: 0, duration: 0.48, ease: "power2.out" }, s1Huss);
+      tl.fromTo("#vfx-flash", { opacity: 0.42 }, { opacity: 0, duration: 0.16, ease: "power2.out" }, s1Huss);
+
+      // Shot 2 towering pillar slam flash
+      tl.fromTo("#vfx-flash", { opacity: 0.36 }, { opacity: 0, duration: 0.18, ease: "power2.out" }, s2Pull);
+
+      // Shot 3 subtle double-tap pulse
+      tl.fromTo("#vfx-flash", { opacity: 0.24 }, { opacity: 0, duration: 0.14, ease: "power2.out" }, s3Tap);
+
+      // Shot 8 CLIMAX: Rage-purple vignette + radial speed lines + crash-zoom flash
+      tl.set("#vfx-rage-vignette", { opacity: 0.92 }, s8Start);
+      tl.set("#vfx-rage-vignette", { opacity: 0 }, s8End);
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.95 }, { opacity: 0.25, duration: 0.95, ease: "power2.out" }, s8Huss);
+      tl.set("#vfx-speed-lines", { opacity: 0 }, s8End);
+      tl.fromTo("#vfx-flash", { opacity: 0.76 }, { opacity: 0, duration: 0.18, ease: "power2.out" }, s8Huss);
+
+      // Clean punchline hard cut to black after final caption exits (never dangles over blackout)
+      const blackoutAt = Math.min(total - 0.045, Math.max(speechEnd + 0.01, total - 0.05));
+      tl.set("#vfx-blackout", { opacity: 1 }, blackoutAt);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["vfx"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>
