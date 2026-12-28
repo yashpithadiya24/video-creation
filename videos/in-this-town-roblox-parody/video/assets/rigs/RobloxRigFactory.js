@@ -447,9 +447,11 @@ export function createBannedSilhouetteCue() {
   };
 
   addPart([1.2, 1.25, 1.15], [0, 2.55, 0]);
-  addPart([1.1, 1.5, 0.72], [0, 1.25, 0]);
-  addPart([0.36, 1.45, 0.36], [-0.78, 1.25, 0]);
-  addPart([0.36, 1.45, 0.36], [0.78, 1.25, 0]);
+  addPart([1.1, 1.35, 0.72], [0, 1.35, 0]);
+  addPart([0.36, 1.35, 0.36], [-0.78, 1.35, 0]);
+  addPart([0.36, 1.35, 0.36], [0.78, 1.35, 0]);
+  addPart([0.42, 0.75, 0.44], [-0.28, 0.38, 0]);
+  addPart([0.42, 0.75, 0.44], [0.28, 0.38, 0]);
 
   const eyeMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
   const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.08), eyeMat);
