@@ -56,7 +56,8 @@ run_checks() {
     echo "HyperFrames browser already installed at: $BROWSER_PATH"
   fi
 
-  if [ -n "$BROWSER_PATH" ] && ldd "$BROWSER_PATH" 2>/dev/null | grep -q "not found"; then
+  if ! dpkg -s libnspr4 libnss3 libpango-1.0-0 libcairo2 libexpat1 >/dev/null 2>&1 \
+    || { [ -n "$BROWSER_PATH" ] && ldd "$BROWSER_PATH" 2>/dev/null | grep -q "not found"; }; then
     echo "Installing missing Chrome shared libraries..."
     if [ "$(id -u)" -eq 0 ]; then
       apt-get update && apt-get install -y libnspr4 libnss3 libpango-1.0-0 libcairo2 libexpat1
