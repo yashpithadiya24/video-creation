@@ -412,9 +412,9 @@ export function buildDevStudio() {
 
 export function buildSplitLightStage() {
   const group = new THREE.Group();
-  // Left gold sunlit floor & wall vs Right midnight navy floor & wall
-  const floorL = buildInstancedGrid(8, 16, -9.5, -10, -0.5, [0xf5c428, 0xfde047, 0xeab308], 601, 1.5);
-  const floorR = buildInstancedGrid(8, 16, 2.5, -10, -0.5, [0x0f172a, 0x1e293b, 0x172554], 602, 1.5);
+  // Exact x = 0 seam alignment so gold floor & midnight floor match the back wall pixel-for-pixel
+  const floorL = buildInstancedGrid(8, 16, -11.25, -10, -0.5, [0xf5c428, 0xfde047, 0xeab308], 601, 1.5);
+  const floorR = buildInstancedGrid(8, 16, 0.75, -10, -0.5, [0x0f172a, 0x1e293b, 0x172554], 602, 1.5);
   group.add(floorL, floorR);
 
   const wallL = new THREE.Mesh(
@@ -458,24 +458,37 @@ export function buildSplitLightStage() {
   torch.add(handle.group, flameOuter.group, flameCore, torchHalo);
   group.add(torch);
 
-  // Right dark midnight Moon block
+  // Right dark midnight glowing voxel Moon crescent (crisp iconic C-crescent blocks)
   const moon = new THREE.Group();
-  const moonBody = createInkedBox([1.75, 1.75, 1.1], 0x1e3a8a, 1.05);
-  const crescent = createInkedBox([1.1, 1.35, 0.25], 0x93c5fd, 1.04);
-  crescent.group.position.set(-0.22, 0.08, 0.56);
-  const craterCut = createInkedBox([0.75, 0.95, 0.26], 0x1e3a8a, 1.02);
-  craterCut.group.position.set(0.18, 0.14, 0.62);
+  const moonAura = createInkedBox([1.72, 1.72, 0.65], 0x172554, 1.05);
+  moonAura.group.position.set(0, 0, -0.18);
+  const mCol = 0xbae6fd;
+  const moonPixels = [
+    [-0.22, 0.56, 0.76, 0.30],
+    [-0.48, 0.28, 0.44, 0.32],
+    [-0.52, 0.0, 0.38, 0.32],
+    [-0.48, -0.28, 0.44, 0.32],
+    [-0.22, -0.56, 0.76, 0.30],
+    [0.24, 0.44, 0.32, 0.26],
+    [0.24, -0.44, 0.32, 0.26],
+  ];
+  moon.add(moonAura.group);
+  for (const [mx, my, mw, mh] of moonPixels) {
+    const blk = createInkedBox([mw, mh, 0.30], mCol, 1.05);
+    blk.group.position.set(mx + 0.08, my, 0.26);
+    moon.add(blk.group);
+  }
   const moonHalo = new THREE.Sprite(
     new THREE.SpriteMaterial({
-      map: makeGlowTexture("rgba(147,197,253,0.75)", "rgba(30,58,138,0.35)"),
+      map: makeGlowTexture("rgba(186,230,253,0.82)", "rgba(56,189,248,0.34)"),
       blending: THREE.AdditiveBlending,
       transparent: true,
       depthWrite: false,
     })
   );
-  moonHalo.scale.set(4.6, 4.6, 1);
-  moonHalo.position.z = 0.35;
-  moon.add(moonBody.group, crescent.group, craterCut.group, moonHalo);
+  moonHalo.scale.set(4.8, 4.8, 1);
+  moonHalo.position.z = 0.42;
+  moon.add(moonHalo);
   group.add(moon);
 
   // Floating chunky voxel '?' icon (no letters, pure icon paradox symbol)

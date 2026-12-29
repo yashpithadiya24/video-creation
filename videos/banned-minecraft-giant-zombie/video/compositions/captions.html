@@ -7,11 +7,11 @@
       pointer-events: none;
     }
 
-    /* Ref-clean white captions: 4% height (~74px at 1920h), #cap-band clears Shorts bottom safe zone */
+    /* Ref-clean white captions: strictly clear Shorts right 12% & bottom 28% safe zones */
     #cap-band {
       position: absolute;
-      left: 96px;
-      width: 856px;
+      left: 72px;
+      width: 820px;
       top: 1110px;
       height: 96px;
       overflow: visible;
@@ -37,11 +37,11 @@
       display: inline-block;
       font-family: "Nunito", "Inter", sans-serif;
       font-weight: 800;
-      font-size: 74px;
+      font-size: 66px;
       line-height: 1.08;
       letter-spacing: -0.02em;
       color: #ffffff;
-      -webkit-text-stroke: 11px #111111;
+      -webkit-text-stroke: 10px #111111;
       paint-order: stroke fill;
       text-shadow: 0 5px 12px rgba(0, 0, 0, 0.85);
       white-space: nowrap;
@@ -75,6 +75,8 @@
           : 999;
         if (
           current.length >= 3 ||
+          current.some((w) => w.text.length >= 13) ||
+          (next && next.text.length >= 13) ||
           (current.length >= 2 && nextChars > 14) ||
           sceneEndWordIndices.has(i) ||
           gap >= 0.14 ||

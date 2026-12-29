@@ -220,16 +220,17 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
 
   const dustRng = mulberry32(777);
   const dustMotes = [];
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 14; i++) {
     const m = new THREE.Mesh(
-      new THREE.BoxGeometry(0.14, 0.14, 0.14),
-      new THREE.MeshBasicMaterial({ color: 0xfff3a1, transparent: true, opacity: 0.7 })
+      new THREE.BoxGeometry(0.12, 0.12, 0.12),
+      new THREE.MeshBasicMaterial({ color: 0xfff3a1, transparent: true, opacity: 0.65 })
     );
+    const side = i % 2 === 0 ? -1 : 1;
     const data = {
       mesh: m,
-      x: (dustRng() - 0.5) * 9,
-      y: 0.8 + dustRng() * 7.8,
-      z: -6 + dustRng() * 6,
+      x: side * (2.6 + dustRng() * 3.2),
+      y: 1.2 + dustRng() * 7.8,
+      z: -6.5 + dustRng() * 5.0,
       speed: 0.4 + dustRng() * 0.6,
       phase: dustRng() * Math.PI * 2,
     };
@@ -508,13 +509,13 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
       const whipU = easeOutCubic(clamp((t - tWhipHook) / 0.35, 0, 1));
       const driftU = easeInOutCubic(u);
       camPos.set(
-        lerp(1.1, 0.2, whipU) - driftU * 0.35,
-        lerp(1.75, 3.35, whipU) + driftU * 0.35,
-        lerp(6.4, 15.2, whipU) - driftU * 0.75
+        lerp(1.0, 0.2, whipU) - driftU * 0.35,
+        lerp(2.2, 3.35, whipU) + driftU * 0.35,
+        lerp(7.9, 15.6, whipU) - driftU * 0.65
       );
       lookTarget.set(
-        lerp(-0.22, 0.0, whipU),
-        lerp(2.25, 3.05, whipU) + driftU * 0.15,
+        lerp(-0.18, 0.0, whipU),
+        lerp(2.7, 3.25, whipU) + driftU * 0.15,
         -3.8
       );
     }
@@ -551,9 +552,10 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
       const u = clamp((t - s03.start) / Math.max(0.01, s03.end - s03.start), 0, 1);
 
       giant.root.position.set(-1.15, 0, -3.8);
-      steve.root.position.set(-2.35, 0, -2.05);
-      steve.root.rotation.y = 0.25;
+      steve.root.position.set(-2.58, 0, -2.1);
+      steve.root.rotation.y = 0.28;
 
+      heartTower.position.set(2.05, 0.38, -3.35);
       heartTower.visible = true;
       const fillProg = clamp((t - tHeartsStart) / Math.max(0.15, tHeartsFull - tHeartsStart), 0, 1);
       for (const item of heartItems) {
@@ -575,20 +577,20 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
         const p2 = easeOutBack(clamp((dtElapsed - 0.14) / 0.24, 0, 1));
         const beat = 1 + Math.sin(dtElapsed * 14) * 0.1;
         likeHeart1.visible = true;
-        likeHeart1.position.set(-2.35, 2.05 + clamp(p1, 0, 1) * 0.35, -1.7);
-        likeHeart1.scale.setScalar(0.95 * p1 * beat);
+        likeHeart1.position.set(-2.68, 2.05 + clamp(p1, 0, 1) * 0.35, -1.65);
+        likeHeart1.scale.setScalar(0.88 * p1 * beat);
         if (dtElapsed >= 0.14) {
           likeHeart2.visible = true;
-          likeHeart2.position.set(-1.72, 2.85 + clamp(p2, 0, 1) * 0.35, -1.55);
-          likeHeart2.scale.setScalar(0.75 * p2 * beat);
+          likeHeart2.position.set(-2.15, 2.85 + clamp(p2, 0, 1) * 0.35, -1.5);
+          likeHeart2.scale.setScalar(0.68 * p2 * beat);
         }
         steve.root.position.y = Math.max(0, Math.sin(clamp(dtElapsed / 0.36, 0, 1) * Math.PI)) * 0.55;
         steve.leftArmPivot.rotation.z = -1.15 * clamp(p1, 0, 1);
       }
 
       const panU = easeInOutCubic(u);
-      camPos.set(lerp(0.2, -0.35, panU), lerp(2.8, 3.85, panU), lerp(15.6, 14.8, panU));
-      lookTarget.set(lerp(0.25, 0.05, panU), lerp(2.9, 3.45, panU), -3.5);
+      camPos.set(lerp(0.15, -0.35, panU), lerp(2.9, 3.85, panU), lerp(16.2, 15.2, panU));
+      lookTarget.set(lerp(0.15, 0.0, panU), lerp(3.0, 3.45, panU), -3.5);
     }
     // ===== SHOT 4: Cozy Dev Studio — Markus Watches Swipe & Smashes Keyboard =====
     else if (t < s04.end) {
@@ -640,14 +642,14 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
         studio.keycaps.forEach((k) => k.group.position.set(k.baseX, k.baseY, k.baseZ));
       }
 
-      // Whip-pan from monitor + desk wide shot to Markus wide-eyed reaction
+      // Whip-pan from monitor + desk wide shot to Markus wide-eyed reaction (keep monitor in view)
       const wpU = easeOutCubic(clamp((t - tOverpowered) / 0.33, 0, 1));
       camPos.set(
-        lerp(1.45, -0.25, wpU),
-        lerp(2.75, 2.55, wpU),
-        lerp(9.2, 6.9, wpU) - u * 0.35
+        lerp(1.45, 0.2, wpU),
+        lerp(2.75, 2.6, wpU),
+        lerp(9.9, 8.2, wpU) - u * 0.35
       );
-      lookTarget.set(lerp(0.45, -0.2, wpU), lerp(1.95, 2.25, wpU), -1.1);
+      lookTarget.set(lerp(0.42, 0.15, wpU), lerp(1.98, 2.15, wpU), -1.1);
     }
     // ===== SHOT 5: Split-Light Paradox (Torch >11 vs Moon <8) =====
     else if (t < s05.end) {
@@ -667,14 +669,14 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
       const clashElapsed = t - tSameTime;
       const smash = clashElapsed >= 0 ? easeOutCubic(clamp(clashElapsed / 0.14, 0, 1)) : 0;
 
-      splitStage.torch.position.set(lerp(-2.6, -1.35, tProg) + smash * 0.9, 0.2, -1.6);
-      splitStage.torch.rotation.z = -0.18 * tProg - smash * 0.2;
+      splitStage.torch.position.set(lerp(-1.95, -1.25, tProg) + smash * 0.72, 0.2, -1.6);
+      splitStage.torch.rotation.z = -0.14 * tProg - smash * 0.22;
       splitStage.flameOuter.group.scale.setScalar(0.92 + Math.sin(t * 22) * 0.14);
 
-      splitStage.moon.position.set(lerp(2.6, 1.35, mProg) - smash * 0.9, 2.0, -1.6);
-      splitStage.moon.rotation.z = 0.14 * mProg + smash * 0.2;
+      splitStage.moon.position.set(lerp(1.95, 1.25, mProg) - smash * 0.72, 1.95, -1.6);
+      splitStage.moon.rotation.z = 0.12 * mProg + smash * 0.22;
 
-      splitStage.qMark.position.y = 4.15 + Math.sin(t * 5) * 0.14;
+      splitStage.qMark.position.y = 4.25 + Math.sin(t * 5) * 0.14;
       splitStage.qMark.rotation.y = Math.sin(t * 2.5) * 0.28;
       splitStage.qMark.scale.setScalar(1.0 + smash * 0.24);
 
@@ -693,8 +695,8 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
       }
 
       const zU = clashElapsed >= 0 ? easeOutCubic(clamp(clashElapsed / 0.33, 0, 1)) : 0;
-      camPos.set(lerp(-0.2, 0.2, u), 2.55, lerp(11.4, 9.9, u) - zU * 1.1);
-      lookTarget.set(0, 2.5, -1.6);
+      camPos.set(lerp(-0.15, 0.15, u), 2.75, lerp(15.2, 13.8, u) - zU * 1.1);
+      lookTarget.set(0, 2.55, -1.6);
       applyShake(camPos, clashElapsed, 0.36);
     }
     // ===== SHOT 6: Tight Macro Dungeon Monster Spawner Fail =====
@@ -714,30 +716,30 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
 
       if (failElapsed < 0) {
         const rattle = Math.sin(t * 48) * 0.08;
-        dungeon.cage.position.set(rattle, 2.25 + Math.abs(rattle) * 0.5, -1.6);
-        dungeon.cage.rotation.set(rattle * 0.5, 0, rattle * 1.2);
+        dungeon.cage.position.set(rattle, 2.18 + Math.abs(rattle) * 0.8, -1.6);
+        dungeon.cage.rotation.set(rattle * 0.4, 0, rattle * 1.0);
         dungeon.mini.rotation.y = t * 14.0;
         dungeon.smokePuffs.forEach((p) => (p.group.visible = false));
       } else {
-        // Gives up with awkward droop & sad grey smoke puff
+        // Lift cage cleanly above plinth when tilting so corner never clips through cobblestone
         const droop = easeOutCubic(clamp(failElapsed / 0.3, 0, 1));
-        dungeon.cage.position.set(0, 2.25 - droop * 0.14, -1.6);
-        dungeon.cage.rotation.set(0.08 * droop, 0, -0.22 * droop);
+        dungeon.cage.position.set(0, 2.18 + droop * 0.24, -1.6);
+        dungeon.cage.rotation.set(0.06 * droop, 0, -0.2 * droop);
         dungeon.mini.rotation.y = tSpawnFail * 14.0 + droop * 1.2;
         dungeon.smokePuffs.forEach((p) => {
           p.group.visible = true;
           p.group.position.set(
             p.vx * failElapsed,
-            2.9 + p.vy * failElapsed,
+            3.35 + p.vy * failElapsed,
             -1.4 + p.vz * failElapsed
           );
-          const sc = 0.65 + failElapsed * 1.4;
+          const sc = 0.58 + failElapsed * 1.15;
           p.group.scale.setScalar(sc);
         });
       }
 
-      camPos.set(lerp(-0.25, 0.25, u), lerp(2.85, 2.6, u), lerp(8.2, 6.8, u));
-      lookTarget.set(0, 2.35, -1.6);
+      camPos.set(lerp(-0.2, 0.2, u), lerp(3.0, 2.85, u), lerp(9.6, 8.4, u));
+      lookTarget.set(0, 2.45, -1.6);
     }
     // ===== SHOT 7: Brain Erased Reveal (BGM HARD MUTE!) =====
     else if (t < s07.end) {
@@ -746,11 +748,11 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
       steve.root.visible = false;
 
       const lidProg = easeOutBack(clamp((t - tLidOpen) / 0.36, 0, 1));
-      giant.root.position.set(-0.6, 0, -3.8);
+      giant.root.position.set(-0.55, 0, -3.8);
       giant.setExpression("blank_stare", { lidOpen: clamp(lidProg, 0, 1) });
 
       brainProps.trashGroup.visible = true;
-      brainProps.trashGroup.position.set(2.35, 5.1, -3.4);
+      brainProps.trashGroup.position.set(2.15, 5.1, -3.4);
 
       const grabProg = easeInOutCubic(clamp((t - tErased) / 0.55, 0, 1));
       const dropElapsed = t - tBrainDrop;
@@ -759,7 +761,7 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
         brainProps.claw.visible = true;
         brainProps.brain.visible = true;
 
-        const clawX = lerp(-0.6, 2.35, grabProg);
+        const clawX = lerp(-0.55, 2.15, grabProg);
         const dropDip = t < tErased ? lerp(11.4, 8.1, easeOutCubic(clamp((t - tLidOpen) / 0.35, 0, 1))) : lerp(8.1, 9.2, Math.sin(grabProg * Math.PI));
         brainProps.claw.position.set(clawX, dropDip, -3.6);
 
@@ -768,9 +770,8 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
         brainProps.prongR.group.rotation.z = 0.25 + pincerOpen;
 
         if (dropElapsed >= 0) {
-          // Pink brain plops straight down into the trash can!
           const fallY = Math.max(6.2, 8.95 - dropElapsed * 9.5);
-          brainProps.brain.position.set(2.35, fallY, -3.4);
+          brainProps.brain.position.set(2.15, fallY, -3.4);
           brainProps.brain.rotation.z = dropElapsed * 5.0;
         } else {
           brainProps.brain.position.set(clawX, dropDip - 0.45, -3.6);
@@ -779,8 +780,8 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
       }
 
       const u = clamp((t - s07.start) / Math.max(0.01, s07.end - s07.start), 0, 1);
-      camPos.set(lerp(0.95, 0.45, u), lerp(10.8, 9.8, u), lerp(11.6, 10.6, u));
-      lookTarget.set(0.75, 6.25, -3.6);
+      camPos.set(lerp(0.85, 0.4, u), lerp(10.8, 9.8, u), lerp(12.8, 11.6, u));
+      lookTarget.set(0.65, 6.25, -3.6);
     }
     // ===== SHOT 8: Lightning Summon + Frozen South Statue + Bird =====
     else if (t < s08.end) {
@@ -795,7 +796,8 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
       giant.root.position.set(0, 0, -3.8);
       giant.root.rotation.y = 0;
 
-      // Tiny Steve frantically waves, then hops onto Giant's brow/nose area!
+      // Giant top-of-lid exact world Y = (0.85+0.95+0.02+1.08+0.16) * 2.6 = 7.956
+      const GIANT_TOP_Y = 7.96;
       steve.root.visible = true;
       if (t < tFreezes) {
         const hop = Math.abs(Math.sin(t * 9.0)) * 0.65;
@@ -805,34 +807,34 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
         steve.rightArmPivot.rotation.z = 1.35 - Math.sin(t * 18) * 0.25;
       } else {
         const tap = Math.sin(t * 14) * 0.35;
-        steve.root.position.set(0.15, 7.52, -3.55); // standing right on Giant's head!
+        steve.root.position.set(0.45, GIANT_TOP_Y, -3.55); // full body grounded right on top of Giant's lid
         steve.root.rotation.y = 0.15;
         steve.rightArmPivot.rotation.set(-0.9 + tap, 0, 0.2);
         steve.leftArmPivot.rotation.set(0.1, 0, -0.4);
       }
       steve.setExpression("confused_blink", {});
 
-      // Cute voxel bird swoops in and perches on Giant's forehead edge
+      // Cute voxel bird swoops in and perches visibly beside Steve on Giant's head
       const bElapsed = t - tSouth;
       if (bElapsed >= -0.3) {
         const bProg = easeOutCubic(clamp((bElapsed + 0.3) / 0.45, 0, 1));
         voxelBird.bird.visible = true;
         voxelBird.bird.position.set(
-          lerp(5.2, -0.82, bProg),
-          lerp(9.8, 7.72, bProg) + (bProg < 1 ? Math.sin(bProg * Math.PI) * 0.6 : 0),
-          -3.65
+          lerp(4.8, -0.78, bProg),
+          lerp(10.6, GIANT_TOP_Y + 0.22, bProg) + (bProg < 1 ? Math.sin(bProg * Math.PI) * 0.65 : 0),
+          -3.45
         );
-        voxelBird.bird.rotation.y = bProg < 1 ? -1.4 : 0.2;
+        voxelBird.bird.rotation.y = bProg < 1 ? -1.4 : 0.35;
         const flap = bProg < 1 ? Math.sin(t * 32) * 0.6 : 0.05;
         voxelBird.wingL.group.rotation.z = flap;
         voxelBird.wingR.group.rotation.z = -flap;
       }
 
-      // Wide comedic orbit around frozen Giant
+      // Wide comedic orbit around frozen Giant with generous top headroom for Steve + bird
       const ang = lerp(-0.36, 0.34, easeInOutCubic(u));
-      const dist = 17.6;
-      camPos.set(Math.sin(ang) * dist, 3.6 + u * 0.5, -3.8 + Math.cos(ang) * dist);
-      lookTarget.set(0, 3.55, -3.8);
+      const dist = 19.8;
+      camPos.set(Math.sin(ang) * dist, 4.1 + u * 0.45, -3.8 + Math.cos(ang) * dist);
+      lookTarget.set(0, 4.1, -3.8);
     }
     // ===== SHOT 9: Markus Dutch Angle Sunglasses + Quoted Line ONLY Mouth Anim =====
     else if (t < s09.end) {
@@ -928,11 +930,11 @@ export function initGiantZombieEngine({ canvas, timing, words }) {
       if (stompElapsed >= 0) {
         const flyU = stompElapsed;
         steve.root.position.set(
-          -1.75 - flyU * 6.5,
-          flyU * 7.8 - 2.2 * flyU * flyU,
-          -2.0 + flyU * 8.2
+          -1.75 - flyU * 2.8,
+          0.3 + flyU * 6.8 - 2.2 * flyU * flyU,
+          -2.0 + flyU * 3.8
         );
-        steve.root.rotation.set(-flyU * 4.2, flyU * 2.1, flyU * 3.8);
+        steve.root.rotation.set(-flyU * 3.8, flyU * 2.1, flyU * 3.4);
         steve.leftArmPivot.rotation.z = -1.55;
         steve.rightArmPivot.rotation.z = 1.55;
       } else {
