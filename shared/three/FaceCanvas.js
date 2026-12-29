@@ -362,6 +362,63 @@ export function drawFace(ctx, charId, expression = "deadpan", opts = {}) {
     return;
   }
 
+  if (charId === "giant_zombie") {
+    // Cel-shaded zombie-green face (#4C9A2A / #2ECC71 highlight) with blank staring dot eyes
+    // or blazing red awake eyes for the climax.
+    const isRedAwake = expression === "red_eyes_awake" || opts.redEyes > 0.5;
+    ctx.fillStyle = "#52A832";
+    ctx.fillRect(0, 0, FACE_SIZE, FACE_SIZE);
+
+    // Subtle Rick's Clips cool shadow band on right edge & sunlit top-left pixel rim
+    ctx.fillStyle = "rgba(30, 56, 24, 0.24)";
+    ctx.fillRect(FACE_SIZE * 0.78, 0, FACE_SIZE * 0.22, FACE_SIZE);
+    ctx.fillStyle = "rgba(46, 204, 113, 0.35)";
+    ctx.fillRect(0, 0, FACE_SIZE * 0.65, 36);
+
+    // Darker zombie forehead brow patch (gives unmistakable Minecraft zombie read)
+    ctx.fillStyle = "#2E6A1E";
+    ctx.fillRect(0, 0, FACE_SIZE, 64);
+    ctx.fillRect(0, 64, 52, 44);
+    ctx.fillRect(FACE_SIZE - 52, 64, 52, 44);
+    ctx.fillRect(198, 64, 116, 26);
+
+    // Subtle zombie pixel cheek speckles (minimal, crisp)
+    ctx.fillStyle = "#3F8226";
+    ctx.fillRect(68, 304, 34, 24);
+    ctx.fillRect(410, 290, 38, 28);
+    ctx.fillRect(228, 316, 56, 20);
+
+    // Blank staring dot eyes vs glowing red climax eyes
+    if (isRedAwake) {
+      drawBrows(ctx, "angry", 162, 350, 194);
+      for (const cx of [162, 350]) {
+        ctx.fillStyle = "#3B0A0A";
+        ctx.fillRect(cx - 52, 232, 104, 62);
+        ctx.fillStyle = "#FF1A1A";
+        ctx.fillRect(cx - 42, 242, 84, 42);
+        ctx.fillStyle = "#FFF0A8";
+        ctx.fillRect(cx - 18, 252, 36, 22);
+      }
+      drawMouth(ctx, "grit", 0, 392);
+    } else {
+      // Iconic unbothered blank staring dots (zero brows for deadpan statue comedy)
+      ctx.fillStyle = "#121810";
+      ctx.fillRect(118, 236, 86, 58);
+      ctx.fillRect(308, 236, 86, 58);
+      // Tiny blank staring highlight dot inside dark sockets
+      ctx.fillStyle = "#E8F5E9";
+      ctx.fillRect(150, 252, 18, 18);
+      ctx.fillRect(340, 252, 18, 18);
+      // Static deadpan flat mouth (never animates — narrator only)
+      ctx.fillStyle = "#1F4D16";
+      ctx.fillRect(190, 378, 132, 26);
+      ctx.strokeStyle = DEFAULT_INK;
+      ctx.lineWidth = 10;
+      ctx.strokeRect(190, 378, 132, 26);
+    }
+    return;
+  }
+
   // Humanoid & mob cartoon face fill
   const isRage = expression === "rage_purple_steam" || rage > 0.5;
   let baseFill = "#F5F5F5";
@@ -592,6 +649,7 @@ export class FaceTextureController {
       opts.blink > 0.5 ? 1 : 0,
       Math.round((opts.soot || 0) * 10),
       opts.rage > 0.5 ? 1 : 0,
+      opts.redEyes > 0.5 ? 1 : 0,
     ]);
     if (key === this._lastKey) return;
     this._lastKey = key;

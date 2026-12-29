@@ -1,0 +1,220 @@
+[
+  {
+    "id": "s01",
+    "title": "Twelve-Block Giant Hook",
+    "clip": 1,
+    "prototype": true,
+    "estStart": 0.0,
+    "estEnd": 3.5,
+    "text": "Look at this twelve-block-tall Minecraft zombie standing in broad daylight without burning.",
+    "environment": "overworld_plains_village_daylight",
+    "actors": [
+      { "id": "giant_zombie", "expression": "blank_stare", "action": "frozen_towering_in_sunlight" },
+      { "id": "steve", "expression": "confused_blink", "action": "poking_giant_ankle_with_stick_looking_up" }
+    ],
+    "camera": {
+      "move": "ultra_low_crane_tilt_up_with_whip_zoom",
+      "frame0FullBrightness": true,
+      "whipZoomAtSec": 0.7,
+      "whipZoomDurationSec": 0.35,
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "vfx": ["sun_glow_sprite", "dust_motes"],
+    "sfx": ["colossus_bass_boom", "bgm_marimba_start"]
+  },
+  {
+    "id": "s02",
+    "title": "Banned Cage Slam",
+    "clip": 1,
+    "prototype": true,
+    "estStart": 3.5,
+    "estEnd": 6.5,
+    "text": "It's not a mod. It's a real mob Mojang banned from ever spawning.",
+    "environment": "overworld_plains_village_daylight",
+    "actors": [
+      { "id": "giant_zombie", "expression": "blank_stare", "action": "trapped_behind_transparent_icon_cage" }
+    ],
+    "props": ["floating_transparent_red_cage", "icon_only_red_x_stamp_no_text"],
+    "camera": {
+      "move": "crash_zoom_and_impact_shake",
+      "whipZoomDurationSec": 0.33,
+      "impactShakeSec": 0.35,
+      "driftScale": [1.0, 1.05]
+    },
+    "mouthAnimated": false,
+    "vfx": ["stamp_impact_flash", "radial_speed_lines_brief"],
+    "sfx": ["metallic_slam", "buzzer_sting"]
+  },
+  {
+    "id": "s03",
+    "title": "Fifty Hearts and Like Cue",
+    "clip": 1,
+    "prototype": true,
+    "estStart": 6.5,
+    "estEnd": 10.0,
+    "text": "Added in twenty-ten, the Giant has fifty hearts, and double-tap if you never knew it existed.",
+    "environment": "overworld_plains_village_daylight",
+    "actors": [
+      { "id": "giant_zombie", "expression": "blank_stare", "action": "standing_beside_heart_tower" },
+      { "id": "steve", "expression": "deadpan", "action": "double_heart_like_cue_above_head" }
+    ],
+    "props": ["voxel_heart_stack_50_rising_position_y", "steve_double_pulse_hearts"],
+    "camera": {
+      "move": "upward_tracking_pan_wide_framing",
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "vfx": ["warm_sun_bloom_sprites", "heart_pop_sparkles"],
+    "sfx": ["heart_stack_ding_rapid", "double_heart_pop_chime"]
+  },
+  {
+    "id": "s04",
+    "title": "Markus Overpowered Math Trap",
+    "clip": 2,
+    "prototype": false,
+    "estStart": 10.0,
+    "estEnd": 14.0,
+    "text": "Notch realized it was too overpowered, so he coded an impossible math trap.",
+    "environment": "cozy_dev_studio_warm_desk",
+    "actors": [
+      { "id": "markus", "expression": "shocked_sweat", "action": "watching_monitor_then_smashing_keyboard_outward_clearance" }
+    ],
+    "props": ["voxel_desk", "warm_desk_lamp", "icon_only_monitor_showing_giant_swipe", "voxel_keyboard"],
+    "camera": {
+      "move": "whip_pan_monitor_to_markus_face",
+      "whipZoomDurationSec": 0.33,
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "vfx": ["cyan_sweat_drop", "keycap_pop_cubes"],
+    "sfx": ["launch_whistle", "keyboard_clacks_frantic"]
+  },
+  {
+    "id": "s05",
+    "title": "Split Light Paradox",
+    "clip": 2,
+    "prototype": false,
+    "estStart": 14.0,
+    "estEnd": 18.0,
+    "text": "It needs light above eleven and below eight at the same time,",
+    "environment": "split_light_gold_vs_midnight_stage",
+    "actors": [],
+    "props": ["voxel_torch_gold_left", "voxel_moon_navy_right", "floating_question_mark_icon"],
+    "camera": {
+      "move": "symmetric_push_then_zoom_on_spark_collision",
+      "whipZoomDurationSec": 0.33,
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "vfx": ["split_lighting_flip", "electric_spark_burst", "impact_flash"],
+    "sfx": ["torch_crackle", "electric_short_circuit"]
+  },
+  {
+    "id": "s06",
+    "title": "Failed Monster Spawner",
+    "clip": 2,
+    "prototype": false,
+    "estStart": 18.0,
+    "estEnd": 21.0,
+    "text": "so it can never spawn naturally.",
+    "environment": "dark_cobble_dungeon_spawner_niche",
+    "actors": [],
+    "props": ["monster_spawner_cage_spinning", "mini_zombie_inside_spawner", "grey_smoke_cubes"],
+    "camera": {
+      "move": "tight_macro_push_in",
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "vfx": ["violent_cage_rattle", "sad_smoke_puff"],
+    "sfx": ["spawner_rattle", "sad_cartoon_pffft"]
+  },
+  {
+    "id": "s07",
+    "title": "Brain Erased Reveal",
+    "clip": 3,
+    "prototype": false,
+    "estStart": 21.0,
+    "estEnd": 24.5,
+    "text": "Even weirder, Mojang erased its entire brain.",
+    "environment": "overworld_plains_overhead_stage",
+    "actors": [
+      { "id": "giant_zombie", "expression": "hollow_lid_open", "action": "top_head_lid_hinged_open_blank_stare" }
+    ],
+    "props": ["cartoon_claw_arm", "glowing_pink_voxel_brain", "voxel_trash_can"],
+    "camera": {
+      "move": "fast_overhead_drop_into_open_head",
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "bgmMute": true,
+    "vfx": ["pink_brain_glow_sprite", "lid_pop_rings"],
+    "sfx": ["record_scratch_mute", "hollow_lid_pop", "cartoon_plop"]
+  },
+  {
+    "id": "s08",
+    "title": "Frozen Statue Facing South",
+    "clip": 3,
+    "prototype": false,
+    "estStart": 24.5,
+    "estEnd": 28.0,
+    "text": "Summon it on Java today, and it just freezes facing south like a statue.",
+    "environment": "overworld_plains_village_daylight",
+    "actors": [
+      { "id": "giant_zombie", "expression": "blank_stare", "action": "frozen_facing_south_with_bird_on_head" },
+      { "id": "steve", "expression": "confused_blink", "action": "waving_hopping_on_nose_poking" }
+    ],
+    "props": ["summon_lightning_bolt", "voxel_bird_perched", "village_houses_background"],
+    "camera": {
+      "move": "wide_comedic_orbit_around_frozen_giant",
+      "driftScale": [1.0, 1.05]
+    },
+    "mouthAnimated": false,
+    "vfx": ["lightning_flash_frame", "dust_puff"],
+    "sfx": ["summon_zap", "cricket_chirp", "wooden_knock_knock"]
+  },
+  {
+    "id": "s09",
+    "title": "Too Cool To Remove Quote",
+    "clip": 3,
+    "prototype": false,
+    "estStart": 28.0,
+    "estEnd": 31.0,
+    "text": "Notch still kept it, calling it \"too cool to remove.\"",
+    "environment": "cozy_dev_studio_golden_rim",
+    "actors": [
+      { "id": "markus", "expression": "mischievous_smirk", "action": "leaning_back_wearing_voxel_sunglasses" }
+    ],
+    "props": ["voxel_sunglasses", "dev_chair"],
+    "camera": {
+      "move": "medium_closeup_15deg_dutch_angle_push",
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": true,
+    "mouthQuote": "too cool to remove",
+    "vfx": ["golden_rim_light", "sunglasses_glint_sprite"],
+    "sfx": ["sunglasses_shing", "mischievous_chime"]
+  },
+  {
+    "id": "s10",
+    "title": "Boss Wake-Up Climax",
+    "clip": 4,
+    "prototype": true,
+    "estStart": 31.0,
+    "estEnd": 38.0,
+    "text": "Comment \"BOSS\" if Mojang should wake it up.",
+    "environment": "overworld_plains_village_dramatic_sunset",
+    "actors": [
+      { "id": "giant_zombie", "expression": "red_eyes_awake", "action": "eyes_ignite_red_then_massive_foot_stomp" },
+      { "id": "steve", "expression": "shocked_sweat", "action": "rocketing_backward_from_stomp" }
+    ],
+    "camera": {
+      "move": "low_angle_hero_push_in_with_heavy_stomp_shake",
+      "impactShakeSec": 0.35,
+      "driftScale": [1.0, 1.08]
+    },
+    "mouthAnimated": false,
+    "vfx": ["red_eye_glow_sprites", "radial_speed_lines_stomp", "ground_shockwave_ring", "punchline_hard_cut_blackout"],
+    "sfx": ["eyes_powerup_bwooom", "massive_ground_stomp", "cinematic_synth_hit"]
+  }
+]

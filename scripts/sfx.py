@@ -1628,6 +1628,108 @@ ENDERMAN_GENERATORS = {
 }
 
 
+def make_giant_zombie_bgm(timing_path: Path) -> list[float]:
+    """3-act Minecraft mystery -> Shot 7 hard silence -> quirky bass -> climax synth swell."""
+    timing = json.loads(timing_path.read_text(encoding="utf-8"))
+    total_dur = float(timing["totalDuration"])
+    scenes = {s["id"]: s for s in timing["scenes"]}
+    sr = BGM_SAMPLE_RATE
+    n = int(sr * total_dur)
+    out = [0.0] * n
+
+    s07 = scenes.get("s07", {"start": 19.866, "end": 22.317})
+    s08 = scenes.get("s08", {"start": 22.317, "end": 25.846})
+    s10 = scenes.get("s10", {"start": 28.437, "end": total_dur})
+    mute_start = float(s07["start"])
+    mute_end = min(float(s07["end"]), mute_start + 1.15)
+    act2_start = float(s08["start"])
+    act3_start = float(s10["start"])
+    hard_cut_at = max(0.0, total_dur - 0.04)
+
+    # C-minor curious marimba pulse (Act 1), quirky bassline (Act 2), heroic synth swell (Act 3)
+    act1_notes = [261.63, 311.13, 392.00, 311.13, 233.08, 293.66, 349.23, 293.66]
+    act2_bass = [130.81, 130.81, 155.56, 130.81, 116.54, 116.54, 146.83, 123.47]
+    beat_sec = 0.25  # 120 BPM upbeat 8th-note groove
+
+    for i in range(n):
+        t = i / sr
+        if t >= hard_cut_at:
+            continue
+        # Hard -inf dB silence mute right on "Even weirder, Mojang erased its entire brain."
+        if mute_start <= t < mute_end:
+            continue
+
+        sample = 0.0
+        step = int(t / beat_sec)
+        local_t = t - step * beat_sec
+
+        if t < mute_start:
+            # Act 1: curious playful marimba-mystery pulse
+            freq = act1_notes[step % len(act1_notes)]
+            env = math.exp(-local_t * 14.0) * min(1.0, local_t / 0.005)
+            marimba = math.sin(2.0 * math.pi * freq * t) + 0.28 * math.sin(4.0 * math.pi * freq * t)
+            sub_pulse = 0.35 * math.sin(2.0 * math.pi * (freq * 0.5) * t) * math.exp(-local_t * 9.0)
+            tick = (0.06 if step % 2 == 0 else 0.03) * math.sin(2.0 * math.pi * 880.0 * t) * math.exp(-local_t * 50.0)
+            sample = (0.28 * marimba * env + sub_pulse * 0.45 + tick) * 0.72
+        elif t < act3_start:
+            # Act 2: quirky deadpan bassline (quiet fill between s07 mute and climax)
+            if t < act2_start:
+                # Sparse hollow tick during end of brain-removal gag
+                sample = 0.06 * math.sin(2.0 * math.pi * 392.0 * t) * math.exp(-local_t * 28.0)
+            else:
+                freq = act2_bass[step % len(act2_bass)]
+                env = math.exp(-local_t * 10.0) * min(1.0, local_t / 0.006)
+                bass = math.sin(2.0 * math.pi * freq * t) + 0.35 * math.sin(4.0 * math.pi * freq * t)
+                pluck = 0.22 * math.sin(2.0 * math.pi * (freq * 4.0) * t) * math.exp(-local_t * 22.0)
+                sample = (0.36 * bass * env + pluck) * 0.65
+        else:
+            # Act 3: energetic cinematic synth swell building into stomp climax
+            prog = min(1.0, (t - act3_start) / max(0.2, hard_cut_at - act3_start))
+            gain = 0.58 + 0.44 * prog
+            f1 = 65.41  # C2
+            f2 = 130.81  # C3
+            f3 = 196.00  # G3
+            f4 = 261.63 * (1.0 + 0.02 * prog)
+            swell = (
+                0.38 * math.sin(2.0 * math.pi * f1 * t)
+                + 0.28 * math.sin(2.0 * math.pi * f2 * t)
+                + 0.18 * math.sin(2.0 * math.pi * f3 * t)
+                + 0.14 * math.sin(2.0 * math.pi * f4 * t)
+            )
+            pulse = 0.20 * math.sin(2.0 * math.pi * 130.81 * t) * math.exp(-local_t * 11.0)
+            sample = (swell + pulse) * gain * 0.85
+
+        out[i] = _clamp(sample)
+
+    return out
+
+
+GIANT_ZOMBIE_GENERATORS = {
+    **BASE_GENERATORS,
+    "colossus_boom.wav": (make_dark_drop, 0.78),
+    "metallic_slam.wav": (make_key_thunk, 0.82),
+    "buzzer_sting.wav": (make_buzzer_nope, 0.66),
+    "heart_ding_1.wav": (lambda: make_tick(1568.0, 0.14, 901), 0.58),
+    "heart_ding_2.wav": (lambda: make_tick(1975.5, 0.14, 902), 0.58),
+    "heart_pop_chime.wav": (make_crystal_chime, 0.62),
+    "launch_whistle.wav": (make_slide_whistle_down, 0.60),
+    "keyboard_clacks.wav": (make_key_clack, 0.62),
+    "electric_short.wav": (make_rift_tear, 0.68),
+    "spawner_rattle.wav": (lambda: make_tick(880.0, 0.12, 903), 0.56),
+    "record_scratch.wav": (make_record_scratch, 0.66),
+    "hollow_lid_pop.wav": (make_lid_pop_tnt, 0.64),
+    "cartoon_plop.wav": (make_bonk_pop, 0.62),
+    "summon_zap.wav": (make_rift_tear, 0.68),
+    "cricket_chirp.wav": (make_cricket_chirp, 0.56),
+    "wooden_knock.wav": (make_block_click, 0.60),
+    "sunglasses_shing.wav": (make_sunglasses_shing, 0.64),
+    "mischievous_chime.wav": (make_chime_swell, 0.58),
+    "eyes_powerup.wav": (make_standoff_whistle, 0.68),
+    "ground_stomp.wav": (make_mega_explosion, 0.84),
+    "synth_hit.wav": (make_synth_stab, 0.72),
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate WAV sound effects for a video.")
     parser.add_argument("name", nargs="?", default=None, help="Video folder name under videos/")
@@ -1650,6 +1752,8 @@ def main() -> None:
         gens = RAREST_MOB_GENERATORS
     elif args.name == "in-this-town-roblox-parody":
         gens = ROBLOX_PARODY_GENERATORS
+    elif args.name == "banned-minecraft-giant-zombie":
+        gens = GIANT_ZOMBIE_GENERATORS
     else:
         gens = BASE_GENERATORS
 
@@ -1727,6 +1831,18 @@ def main() -> None:
                 "bgm_in_this_town.wav",
                 make_in_this_town_bgm(timing_path),
                 target_peak=0.46,
+                sample_rate=BGM_SAMPLE_RATE,
+            )
+            created.append(bgm_path)
+            print(f"Created {bgm_path} ({bgm_path.stat().st_size} bytes)")
+    elif args.name == "banned-minecraft-giant-zombie":
+        timing_path = ROOT / "videos" / args.name / "data" / "timing.json"
+        if timing_path.exists():
+            bgm_path = _write_wav(
+                out_dir,
+                "bgm_giant_zombie.wav",
+                make_giant_zombie_bgm(timing_path),
+                target_peak=0.44,
                 sample_rate=BGM_SAMPLE_RATE,
             )
             created.append(bgm_path)

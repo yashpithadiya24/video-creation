@@ -1,0 +1,27 @@
+=== Voice Report ===
+Engine: edge-tts
+Voice: en-US-AndrewNeural
+Rate: +10%
+Pitch: +4Hz
+Total length: 30.9120s
+Raw first word start: 0.1000s
+Lead trim applied: 0.0480s
+Internal gaps tightened (> 0.20s -> 0.12s): 15 (-2.7120s)
+Final first word start: 0.0520s (limit <= 0.15s)
+Total words (excluding [SFX]): 111
+SFX splice slots: 0
+
+=== Line Pace ===
+Line 1: 3.73 wps | 115 words | 0.05s-30.86s (30.81s)
+
+=== Scenes ===
+s01 (Twelve-Block Giant Hook): 0.0000s -> 4.0276s (duration 4.0276s, speech 0.0520s-3.9611s)
+s02 (Banned Cage Slam): 4.0276s -> 7.2530s (duration 3.2254s, speech 4.0941s-7.1962s)
+s03 (Fifty Hearts and Like Cue): 7.2530s -> 11.6847s (duration 4.4317s, speech 7.3098s-11.6279s)
+s04 (Markus Overpowered Math Trap): 11.6847s -> 15.5709s (duration 3.8862s, speech 11.7415s-15.5141s)
+s05 (Split Light Paradox): 15.5709s -> 18.3094s (duration 2.7385s, speech 15.6276s-18.2526s)
+s06 (Failed Monster Spawner): 18.3094s -> 19.8661s (duration 1.5567s, speech 18.3662s-19.8093s)
+s07 (Brain Erased Reveal): 19.8661s -> 22.3174s (duration 2.4513s, speech 19.9229s-22.2486s)
+s08 (Frozen Statue Facing South): 22.3174s -> 25.8457s (duration 3.5283s, speech 22.3862s-25.7889s)
+s09 (Too Cool To Remove Quote): 25.8457s -> 28.4371s (duration 2.5914s, speech 25.9025s-28.3683s)
+s10 (Boss Wake-Up Climax): 28.4371s -> 30.9120s (duration 2.4749s, speech 28.5059s-30.8582s)

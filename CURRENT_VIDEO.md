@@ -4,66 +4,60 @@
 > For every new episode, only this file is edited. Do NOT put YouTube titles, descriptions, or hashtags in this file (those stay in chat only).
 
 ## 1. Episode Metadata
-- **Slug (`<name>`):** `in-this-town-roblox-parody`
-- **Style Profile:** `style/STYLE_ROBLOX_PARODY.md` *(isolated add-on; do NOT modify Minecraft `style/STYLE.md`)*
-- **Target Duration:** `42s` (Range: `30–45s`, 4 clips)
+- **Slug (`<name>`):** `banned-minecraft-giant-zombie`
+- **Style Profile:** `style/STYLE.md` *(back to locked Rick's Clips × Minecraft 3D Cel-Shaded Voxel style)*
+- **Target Duration:** `38s` (Range: `35–41s`, 4 clips)
 - **Format:** `9:16` (`1080x1920`, `30 fps`, HyperFrames `0.9.104` + local Three.js WebGL layer)
-- **Character Engine:** `threejs_cel_roblox_rig` (cel-shaded R6/R15 plastic toy rigs + `#1A1A1A` ink outlines + `512×512` 2D `CanvasTexture` faces)
-- **Voice Engine:** Beat-segmented `edge-tts` (`en-US-AndrewNeural`) using `data/voice_beats.json` per `style/VOICE_AND_BGM_GUIDE.md`
-- **BGM Plan (3-Act Weirdcore → Comedy):**
-  - *Act 1 (0:00–0:11):* Dreamy liminal weirdcore synth pad (nostalgic toy-town vibe, `-19 dB`).
-  - *Drop-Out #1 (0:11–0:12.2):* Hard record-scratch silence right before the `"HUSS!"` reveal.
-  - *Act 2 (0:12.2–0:29):* Bouncy comedic bassline + light drum groove (`-20 dB`).
-  - *Drop-Out #2 (0:29–0:30.2):* Abrupt silence before `"You see..."` punchline.
-  - *Act 3 (0:30.2–0:42):* Upbeat cheeky phonk-lite synth swell → hard cut on Part 2 Minecraft tease.
+- **Theme / World Palette:** `overworld_plains` (bright sunlit village green & sky blue) + `#2ECC71` Giant Zombie neon-green & `#F5C428` golden daylight contrast (from `style/tokens.json`)
+- **Character Engine:** `threejs_cel_voxel_rig` (3D cel-shaded inked voxel rigs + `512×512` 2D `CanvasTexture` faces from `style/characters.json`)
+- **Voice Engine:** Single-pass `edge-tts` (`en-US-AndrewNeural`, `rate +10%`, `pitch +4Hz`, FFmpeg silence tightening `<= 0.16s` gaps, Word 1 `<= 0.15s`)
+- **BGM Plan (3-Act Mystery → Comedy):**
+  - *Act 1 (0:00–0:11):* Curious playful marimba-mystery pulse on Frame 0 (`-19 dB`).
+  - *Drop-Out #1 (0:21–0:22.2):* Hard record-scratch silence right on *"Even weirder, Mojang erased its entire brain."*
+  - *Act 2 (0:22.2–0:32):* Quirky upbeat deadpan bassline (`-20 dB`).
+  - *Act 3 (0:32–0:38):* Energetic cinematic synth swell → hard cut on `"wake it up."`
 - **Caption Mode:** `ref_clean_white` (1–3 words, 4% height, 65% Y, zero big headlines)
 - **Ending Mode:** `punchline_hard_cut`
 
-## 2. Active Cast (Episode Roblox Toy Rigs — Keep in `videos/<name>/rigs/`, Do NOT Edit Minecraft `characters.json`)
-- `noob_hustler` — Classic yellow-head/blue-torso/green-legs cel-shaded R6 rig wearing a red sweatband, furious eyebrows, holding a basketball / burger wrapper
-- `bacon_partier` — Spiky brown bacon-hair R6 rig wearing neon shades + party hat
-- `town_crowd` — 5–6 background pastel R6 toy characters bouncing rhythmically under disco lights
+## 2. Active Cast (Pre-Locked in `style/characters.json` + 1 Scaled Variant)
+- `steve` — Cel-shaded voxel player rig in cyan tunic (existing)
+- `markus` — Cel-shaded voxel dev rig wearing black fedora (existing)
+- `giant_zombie` *(6× scaled `steve` voxel rig painted zombie-green `#4C9A2A` with dark `#1A1A1A` ink outline and blank staring dot eyes)*
 
-## 3. Clean Read-Through Script (For `videos/<name>/script.txt` & Beat-Split TTS)
+## 3. Clean Read-Through Script (For `videos/<name>/script.txt` & Edge TTS)
 <!-- Exact spoken text. Numbers spelled out. No brackets, bolding, or stage directions. -->
 
-Why is every single video on your feed suddenly yelling, "In this town, huss, huss, huss"? One weird Roblox clip pulled thirty-six million views in six days, and double-tap if your brain is already infected by this sound.
+Look at this twelve-block-tall Minecraft zombie standing in broad daylight without burning. It's not a mod. It's a real mob Mojang banned from ever spawning. Added in twenty-ten, the Giant has fifty hearts, and double-tap if you never knew it existed. Notch realized it was too overpowered, so he coded an impossible math trap. It needs light above eleven and below eight at the same time, so it can never spawn naturally. Even weirder, Mojang erased its entire brain. Summon it on Java today, and it just freezes facing south like a statue. Notch still kept it, calling it "too cool to remove." Comment "BOSS" if Mojang should wake it up.
 
-Here is the crazy part. It is not even a real Roblox game. Every single viral video copies the exact same two-step joke. Step one, invent an absurd town rule with one lonely exception. Like, "In this town, everybody goes out partying, except me."
+## 4. Beat-by-Beat Scene Blueprint (4-Step Process — Cuts Every 1.5–3s)
 
-Step two, cut to a sweating Roblox character locked inside, aggressively dribbling a basketball or wrapping burgers while panting, "Huss, huss, huss!"
+### CLIP 1 (0:00–0:10) — [1] Stranger Picture + [2] Make People Ask WHY + Native Like Flex
+| Shot | Time | Words Covered | Action & Character Expression (3D Cel Rig) | 3D Minecraft World & Camera (Three.js) | Cartoon VFX & SFX |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | 0.0–3.5s | "Look at this twelve-block-tall Minecraft zombie standing in broad daylight without burning." | **Stranger Picture (Frame 0, no fade-in):** Towering 12-block `giant_zombie` stands completely motionless in blazing golden sunlight over a tiny village while tiny `steve` pokes its massive green ankle with a stick, squinting up in confusion. | Dramatic ultra-low crane tilt starting at `steve`'s feet and racing up the Giant's towering silhouette against a bright blazing voxel sun (`0.35s` whip-zoom at `0.7s` onto its unbothered face). | Deep colossus bass boom + curious marimba pulse starts. |
+| 2 | 3.5–6.5s | "It's not a mod. It's a real mob Mojang banned from ever spawning." | A giant glowing red `BANNED` rubber stamp slams onto a floating transparent cage around the Giant (icon-only cage + red `X`, no readable prop text). | Quick `0.33s` crash-zoom + `0.35s` impact shake. | Heavy metallic slam + buzzer sting. |
+| 3 | 6.5–10.0s | "Added in twenty-ten, the Giant has fifty hearts, and double-tap if you never knew it existed." | A towering stack of gleaming red Minecraft voxel hearts shoots up beside the Giant while two pulsing red hearts pop playfully above `steve` (subtle native Like visual cue). | Smooth upward tracking pan following the towering heart stack; warm sunlit bloom. | Rapid arcade heart-stack *dings* + double heart-pop chime. |
 
-You see, that panting noise started as a shadowboxing running meme, got glued onto dreamy music, and accidentally hijacked the whole algorithm. Drop the dumbest "In this town" rule you can invent, and I will animate the funniest one. Next up, we head back to Minecraft for the secret mob Mojang banned from ever spawning.
+### CLIP 2 (0:10–0:21) — [3] Keep Something New Happening (The Impossible Math Trap)
+| Shot | Time | Words Covered | Action & Character Expression (3D Cel Rig) | 3D Minecraft World & Camera (Three.js) | Cartoon VFX & SFX |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 4 | 10.0–14.0s | "Notch realized it was too overpowered, so he coded an impossible math trap." | `markus` (black fedora) watches tiny `steve` get launched into orbit by a single Giant swipe on his voxel monitor, sweats nervously, and smashes his keyboard. | Cozy 3D studio with warm desk lamp; fast whip-pan from monitor to `markus`'s wide-eyed face. | Comic launch whistle + frantic keyboard clacks. |
+| 5 | 14.0–18.0s | "It needs light above eleven and below eight at the same time," | Split-light gag: a glowing voxel Torch (bright gold) and a dark Moon block (deep midnight blue) smash together over a floating `?` icon and short-circuit into sparks. | High-contrast 3D lighting flip (half blazing gold, half midnight navy); snappy `0.33s` zoom on sparks. | Torch crackle → electric short-circuit *BZZZT*. |
+| 6 | 18.0–21.0s | "so it can never spawn naturally." | A spinning 3D dungeon Monster Spawner cage shakes violently, puffs out a tiny sad grey smoke cloud, and gives up. | Tight macro shot on the spinning spawner cage; gentle `1.00->1.06` push-in. | Mechanical rattle → pathetic cartoon *pffft*. |
 
-## 4. Beat-by-Beat Scene, Voice Prosody & BGM Blueprint (BORE Formula)
+### CLIP 3 (0:21–0:31) — [3] New Twist (The Brain Removal + Frozen Statue Gag)
+| Shot | Time | Words Covered | Action & Character Expression (3D Cel Rig) | 3D Minecraft World & Camera (Three.js) | Cartoon VFX & SFX |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 7 | 21.0–24.5s | "Even weirder, Mojang erased its entire brain." | Top of `giant_zombie`'s square green head hinges open like a lid; a giant cartoon claw lifts out a tiny glowing pink voxel brain and drops it in a trash can. | Fast overhead angle dropping straight into the open head; **BGM cuts dead** on the reveal. | **Record-scratch hard BGM mute** → hollow lid *pop* + cartoon *plop*. |
+| 8 | 24.5–28.0s | "Summon it on Java today, and it just freezes facing south like a statue." | Bright lightning bolt summons `giant_zombie` into a village; `steve` waves his arms, jumps on its nose, and hits it—Giant doesn't blink or move an inch, staring dead south while a bird lands on its head. | Wide comedic orbit around the frozen Giant; upbeat deadpan bassline kicks back in (`-20 dB`). | Summon zap → awkward cricket chirp + wooden *knock-knock*. |
+| 9 | 28.0–31.0s | "Notch still kept it, calling it 'too cool to remove.'" | `markus` leans back in his chair with cartoon sunglasses and a proud smirk; **mouth animates ONLY on "too cool to remove."** | Medium close-up, 15° Dutch angle, warm golden rim light behind fedora. | Sunglasses *SHING* + mischievous chime. |
 
-### CLIP 1 (0:00–0:11) — [B] Build Curiosity + [O] Open Loop + Native Like Flex
-| Shot | Time | Voice Beat (Emotion / Rate / Pitch / Pause) | Action & Visual (Three.js Toy-Town) | BGM & SFX Cue |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | 0.0–3.5s | `hook_urgent` (`+10%`, `+3Hz`, `120ms`) → quote `"In this town, huss, huss, huss"` (`+14%`, `+6Hz`) | Frame 0 (no fade-in): neon pastel Roblox town square; `bacon_partier` dances under a giant disco ball, then `0.35s` whip-zoom crashes through a bedroom window onto sweating `noob_hustler` furiously shadowboxing (**mouth animates on "huss, huss, huss"**). | Dreamy weirdcore synth starts at `-19 dB` + comical rhythmic panting *HUSS* + bass thump. |
-| 2 | 3.5–7.0s | `curious_lean_in` (`+4%`, `+2Hz`, `150ms`) — *"One weird Roblox clip pulled thirty-six million views in six days,"* | Towering 3D toy-block view-counter pillar shoots violently up through the clouds, knocking `bacon_partier`'s sunglasses off. | Rising synth arpeggio + rapid counter-tick *ding-ding-ding*. |
-| 3 | 7.0–11.0s | `deadpan_sarcasm` (`-2%`, `-3Hz`, `200ms`) — *"and double-tap if your brain is already infected by this sound."* | Close-up on `noob_hustler` holding his head as two floating red cartoon heart icons pop cleanly above him (subtle native Like cue) while tiny glowing musical waves orbit his head. | Two crisp heart-pop *dings* → **Record-scratch hard BGM mute**. |
-
-### CLIP 2 (0:11–0:21) — [R] Reveal Slowly (Step 1 of the Viral Formula)
-| Shot | Time | Voice Beat (Emotion / Rate / Pitch / Pause) | Action & Visual (Three.js Toy-Town) | BGM & SFX Cue |
-| :--- | :--- | :--- | :--- | :--- |
-| 4 | 11.0–14.5s | `whisper_twist` (`-6%`, `-5Hz`, `220ms`) — *"Here is the crazy part. It is not even a real Roblox game."* | Glowing green "PLAY" button icon drops in front of `noob_hustler` and immediately shatters into plastic studs when he taps it. | **Silent beat (0.8s)** → plastic shatter *CLATTER* → bouncy comedic bassline kicks in (`-20 dB`). |
-| 5 | 14.5–17.5s | `curious_lean_in` (`+6%`, `+2Hz`, `120ms`) — *"Every single viral video copies the exact same two-step joke. Step one, invent an absurd town rule with one lonely exception."* | Fast overhead diorama pan of the pastel studded town: everyone floats upside-down or dances in sync while one tiny house sits dark with a spotlight. | Whoosh pan + crisp comic *pop*. |
-| 6 | 17.5–21.0s | `quoted_acting` (`+4%`, `+4Hz`, `180ms`) — *"Like, 'In this town, everybody goes out partying, except me.'"* | Split-beat contrast: `town_crowd` raves under rainbow lights → hard cut to `noob_hustler` peering deadpan through window blinds (**mouth animates on quote**) with a single sweat drop. | Muffled distant club beat → awkward blind-click *snick*. |
-
-### CLIP 3 (0:21–0:30) — [R] Reveal Slowly (Step 2 Comedy Peak)
-| Shot | Time | Voice Beat (Emotion / Rate / Pitch / Pause) | Action & Visual (Three.js Toy-Town) | BGM & SFX Cue |
-| :--- | :--- | :--- | :--- | :--- |
-| 7 | 21.0–26.0s | `hype_payoff` (`+10%`, `+3Hz`, `140ms`) — *"Step two, cut to a sweating Roblox character locked inside, aggressively dribbling a basketball or wrapping burgers"* | Rapid 1.2s gag montage: `noob_hustler` dribbling a glowing orange basketball at 100mph until sparks fly → snap cut to him furiously speed-wrapping blocky burgers into a mountain. | Fast cartoon basketball *boing-boing-boing* + paper crinkle zip. |
-| 8 | 26.0–30.0s | `quoted_acting` (`+14%`, `+6Hz`, `250ms`) — *"while panting, 'Huss, huss, huss!'"* | Crash-zoom (`0.33s`) onto `noob_hustler`'s face turning **rage-purple** with ear steam and speed lines (**mouth animates strictly on "Huss, huss, huss!"**), shaking the whole bedroom. | `0.35s` heavy screen shake + **BGM hard drops out** for 1.0s punchline silence. |
-
-### CLIP 4 (0:30–0:42) — [E] End Strong + Native Comment & Minecraft Subscribe Bridge
-| Shot | Time | Voice Beat (Emotion / Rate / Pitch / Pause) | Action & Visual (Three.js Toy-Town) | BGM & SFX Cue |
-| :--- | :--- | :--- | :--- | :--- |
-| 9 | 30.0–34.5s | `curious_lean_in` (`+5%`, `+1Hz`, `140ms`) — *"You see, that panting noise started as a shadowboxing running meme, got glued onto dreamy music, and accidentally hijacked the whole algorithm."* | Sleek 3D visual collage: boxing glove icon + dreamy glowing musical note slam together in mid-air, blasting a glowing algorithm arrow straight into orbit. | Upbeat cheeky phonk-lite synth swells (`-17 dB`) + impact *BOOM*. |
-| 10 | 34.5–38.5s | `hype_payoff` (`+8%`, `+3Hz`, `160ms`) — *"Drop the dumbest 'In this town' rule you can invent, and I will animate the funniest one."* | `noob_hustler` wipes his forehead, grins warmly, and points toward a glowing blank town-gate arch waiting for a rule (native Comment challenge). | Cheerful chime + confident rhythmic groove. |
-| 11 | 38.5–42.0s | `whisper_twist` (`-4%`, `-4Hz`, `0ms`) — *"Next up, we head back to Minecraft for the secret mob Mojang banned from ever spawning."* | Toy-town floor cracks open into dark Minecraft deepslate; shadowy Illusioner/Giant silhouette flashes for 1.0s with piercing glowing eyes → instant hard cut to black. | Sharp Minecraft cave-ambience riser → abrupt hard cut on "spawning." |
+### CLIP 4 (0:31–0:38) — [4] Strong Payoff + Native Comment Trigger
+| Shot | Time | Words Covered | Action & Character Expression (3D Cel Rig) | 3D Minecraft World & Camera (Three.js) | Cartoon VFX & SFX |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 10 | 31.0–38.0s | "Comment 'BOSS' if Mojang should wake it up." | Dramatic finale: `giant_zombie`'s blank dot eyes suddenly ignite bright glowing red, its massive green foot stomps down shaking the whole village, and `steve` rockets backward as the frame hard-cuts to black on `"up."` | Epic low-angle hero push-in (`1.00->1.08`) + `0.35s` heavy screen shake + HTML radial speed lines on stomp; instant hard cut. | Eyes power-up *BWOOOM* → massive ground stomp + cinematic synth hit → hard cut. |
 
 ## 5. Claims to Fact-Check (`sources.md`)
-1. The "In This Town" Roblox story animation trend surged across TikTok and YouTube Shorts in November–December 2026 (including viral clips reaching 36M+ views in under a week) using a "town rule + one exception" opener.
-2. The "Huss, huss, huss" audio originated as a running/shadowboxing heavy-breathing meme before pairing with "In this town, everybody goes out partying except me" Roblox animations and dreamcore background music.
+1. The Giant is an unused 12-block-tall (6× enlarged) zombie mob added to Minecraft Java Edition in Indev (February 2010) with 100 HP (50 hearts) that does not burn in sunlight.
+2. Natural spawning is impossible because no biome includes it and its spawn condition simultaneously requires light > 11 and < 8; Notch stated it was too overpowered yet "too cool to remove."
+3. Giants have had no movement/combat AI since Java Edition 1.8 (except a brief snapshot test in 18w50a–19w03a), so summoning one with `/summon minecraft:giant` leaves it standing frozen facing south.

@@ -1,0 +1,99 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #vfx-speed-lines {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: repeating-conic-gradient(
+        from 0deg at 50% 42%,
+        rgba(255, 255, 255, 0.42) 0deg 2deg,
+        transparent 2deg 12deg
+      );
+      -webkit-mask-image: radial-gradient(circle at 50% 42%, transparent 26%, #000 66%);
+      mask-image: radial-gradient(circle at 50% 42%, transparent 26%, #000 66%);
+    }
+
+    #vfx-flash {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 45%,
+        #ffffff 0%,
+        #ffe066 36%,
+        rgba(255, 42, 0, 0.35) 75%,
+        transparent 100%
+      );
+    }
+
+    #vfx-blackout {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: #000000;
+      z-index: 10;
+    }
+  </style>
+
+  <div id="root" data-composition-id="vfx" data-width="1080" data-height="1920" data-layout-ignore="true">
+    <div id="vfx-speed-lines"></div>
+    <div id="vfx-flash"></div>
+    <div id="vfx-blackout"></div>
+  </div>
+
+  <script>
+    (function () {
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const timing = window.TIMING || {};
+      const total = Number(timing.totalDuration || 30.912);
+      const findWord = (idx, fallback) => (words[idx] ? Number(words[idx].start) : fallback);
+
+      const wBanned = findWord(21, 6.2417);
+      const wSame = findWord(64, 17.639);
+      const wSummon = findWord(79, 22.3862);
+      const wCalling = findWord(97, 26.8229);
+      const wBoss = findWord(104, 29.0855);
+      const wWake = findWord(108, 30.3923);
+      const speechEnd = words.length ? Number(words[words.length - 1].end) : 30.8582;
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#vfx-speed-lines", { opacity: 0 }, 0);
+      tl.set("#vfx-flash", { opacity: 0 }, 0);
+      tl.set("#vfx-blackout", { opacity: 0 }, 0);
+
+      // Shot 2 banned cage + icon-only X/padlock stamp slam
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.78 }, { opacity: 0, duration: 0.36, ease: "power2.out" }, wBanned);
+      tl.fromTo("#vfx-flash", { opacity: 0.65 }, { opacity: 0, duration: 0.14, ease: "power2.out" }, wBanned);
+
+      // Shot 5 split-light short-circuit spark flash
+      tl.fromTo("#vfx-flash", { opacity: 0.58 }, { opacity: 0, duration: 0.16, ease: "power2.out" }, wSame);
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.52 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, wSame);
+
+      // Shot 8 lightning summon flash
+      tl.fromTo("#vfx-flash", { opacity: 0.68 }, { opacity: 0, duration: 0.15, ease: "power2.out" }, wSummon);
+
+      // Shot 9 sunglasses glint flash
+      tl.fromTo("#vfx-flash", { opacity: 0.38 }, { opacity: 0, duration: 0.15, ease: "power2.out" }, wCalling);
+
+      // Shot 10 eye ignition flash + stomp speed lines
+      tl.fromTo("#vfx-flash", { opacity: 0.42 }, { opacity: 0, duration: 0.16, ease: "power2.out" }, wBoss);
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.92 }, { opacity: 0, duration: 0.42, ease: "power2.out" }, wWake);
+      tl.fromTo("#vfx-flash", { opacity: 0.76 }, { opacity: 0, duration: 0.15, ease: "power2.out" }, wWake);
+
+      // Clean punchline hard cut to black right after final caption exits (no dangling caption on black)
+      const blackoutAt = Math.min(total - 0.036, Math.max(speechEnd + 0.014, total - 0.04));
+      tl.set("#vfx-blackout", { opacity: 1 }, blackoutAt);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["vfx"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

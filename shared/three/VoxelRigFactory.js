@@ -133,6 +133,13 @@ export const CHARACTER_SPECS = {
     leg: [0.16, 0.25, 0.16],
     colors: { face: 0x38bdf8, torso: 0x38bdf8, legs: 0x7dd3fc },
   },
+  giant_zombie: {
+    head: [1.08, 1.08, 1.08],
+    torso: [0.75, 0.95, 0.42],
+    arm: [0.24, 0.85, 0.24],
+    leg: [0.28, 0.85, 0.28],
+    colors: { face: 0x4c9a2a, skin: 0x52a832, torso: 0x18a8b8, legs: 0x2b3a67 },
+  },
 };
 
 function buildEarSteamGroup() {
@@ -200,7 +207,7 @@ export function createCharacterRig(charId, initialExpression = "deadpan") {
   // Arms pivot at shoulder (y = th - 0.1)
   const leftArmPivot = new THREE.Group();
   leftArmPivot.position.set(-(tw / 2 + aw / 2 + 0.03), th - 0.1, 0);
-  const leftArmColor = charId === "steve" ? 0xf2ccb0 : spec.colors.torso;
+  const leftArmColor = charId === "steve" ? 0xf2ccb0 : charId === "giant_zombie" ? spec.colors.skin : spec.colors.torso;
   const leftArmBox = createInkedBox([aw, ah, ad], leftArmColor);
   leftArmBox.group.position.set(0, -ah / 2, 0);
   leftArmPivot.add(leftArmBox.group);
@@ -211,7 +218,7 @@ export function createCharacterRig(charId, initialExpression = "deadpan") {
 
   const rightArmPivot = new THREE.Group();
   rightArmPivot.position.set(tw / 2 + aw / 2 + 0.03, th - 0.1, 0);
-  const rightArmColor = charId === "steve" ? 0xf2ccb0 : spec.colors.torso;
+  const rightArmColor = charId === "steve" ? 0xf2ccb0 : charId === "giant_zombie" ? spec.colors.skin : spec.colors.torso;
   const rightArmBox = createInkedBox([aw, ah, ad], rightArmColor);
   rightArmBox.group.position.set(0, -ah / 2, 0);
   rightArmPivot.add(rightArmBox.group);
@@ -295,9 +302,82 @@ export function createCharacterRig(charId, initialExpression = "deadpan") {
     crown.group.position.set(0, hh / 2 + 0.36, 0);
     accessoryGroup.add(brim.group, band.group, crown.group);
 
+    // Optional 3D voxel sunglasses (toggled via opts.sunglasses)
+    const glasses = new THREE.Group();
+    const lensL = createInkedBox([0.38, 0.22, 0.08], 0x111827, 1.06);
+    lensL.group.position.set(-0.24, 0.01, hd / 2 + 0.05);
+    const lensR = createInkedBox([0.38, 0.22, 0.08], 0x111827, 1.06);
+    lensR.group.position.set(0.24, 0.01, hd / 2 + 0.05);
+    const bridge = createInkedBox([0.14, 0.08, 0.06], 0x111827, 1.06);
+    bridge.group.position.set(0, 0.04, hd / 2 + 0.05);
+    const glintL = new THREE.Mesh(
+      new THREE.BoxGeometry(0.10, 0.14, 0.02),
+      new THREE.MeshBasicMaterial({ color: 0x67e8f9 })
+    );
+    glintL.position.set(-0.30, 0.02, hd / 2 + 0.10);
+    glintL.rotation.z = -0.55;
+    const glintR = glintL.clone();
+    glintR.position.set(0.18, 0.02, hd / 2 + 0.10);
+    glasses.add(lensL.group, lensR.group, bridge.group, glintL, glintR);
+    glasses.visible = false;
+    accessoryGroup.add(glasses);
+    extras.sunglasses = glasses;
+
     const earSteam = buildEarSteamGroup();
     accessoryGroup.add(earSteam);
     extras.earSteam = earSteam;
+  }
+
+  if (charId === "giant_zombie") {
+    // Classic zombie cyan-green shoulder sleeves
+    const sleeveL = createInkedBox([aw + 0.04, 0.28, ad + 0.04], 0x18a8b8, 1.05);
+    sleeveL.group.position.set(0, -0.14, 0);
+    leftArmPivot.add(sleeveL.group);
+    const sleeveR = createInkedBox([aw + 0.04, 0.28, ad + 0.04], 0x18a8b8, 1.05);
+    sleeveR.group.position.set(0, -0.14, 0);
+    rightArmPivot.add(sleeveR.group);
+
+    // Classic zombie tattered brown shirt hem patches
+    const ripL = createInkedBox([0.24, 0.22, 0.06], 0x5c4033, 1.04);
+    ripL.group.position.set(-0.18, 0.14, td / 2 + 0.01);
+    const ripR = createInkedBox([0.20, 0.16, 0.06], 0x5c4033, 1.04);
+    ripR.group.position.set(0.22, 0.10, td / 2 + 0.01);
+    torsoPivot.add(ripL.group, ripR.group);
+
+    // Hinged top-head lid for Shot 7 brain-removal gag
+    const headLidPivot = new THREE.Group();
+    headLidPivot.position.set(0, hh, -hd / 2);
+    const lid = createInkedBox([hw + 0.03, 0.16, hd + 0.03], 0x2e6a1e, 1.04);
+    lid.group.position.set(0, 0.08, hd / 2);
+    headLidPivot.add(lid.group);
+    headPivot.add(headLidPivot);
+    extras.headLidPivot = headLidPivot;
+
+    // Dark hollow interior cavity revealed when lid opens
+    const cavity = new THREE.Mesh(
+      new THREE.BoxGeometry(hw * 0.84, 0.08, hd * 0.84),
+      new THREE.MeshBasicMaterial({ color: 0x0b120d })
+    );
+    cavity.position.set(0, hh + 0.01, 0);
+    cavity.visible = false;
+    headPivot.add(cavity);
+    extras.headCavity = cavity;
+
+    // Additive-friendly glowing red eye blocks for Shot 10 climax
+    const redEyeMat = new THREE.MeshBasicMaterial({ color: 0xff1e1e });
+    const redEyeCoreMat = new THREE.MeshBasicMaterial({ color: 0xfff0a8 });
+    const redEyesGroup = new THREE.Group();
+    for (const ex of [-hw * 0.19, hw * 0.19]) {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.11, 0.03), redEyeMat);
+      bar.position.set(ex, 0.0, hd / 2 + 0.02);
+      const core = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.06, 0.02), redEyeCoreMat);
+      core.position.set(ex, 0.0, hd / 2 + 0.038);
+      redEyesGroup.add(bar, core);
+    }
+    redEyesGroup.visible = false;
+    accessoryGroup.add(redEyesGroup);
+    extras.redEyesGroup = redEyesGroup;
+    extras.redEyeMat = redEyeMat;
   }
 
   if (charId === "c418") {
@@ -353,6 +433,22 @@ export function createCharacterRig(charId, initialExpression = "deadpan") {
         if (extras.snotBubble.visible) {
           extras.snotBubble.scale.setScalar(sb);
         }
+      }
+      if (extras.sunglasses) {
+        extras.sunglasses.visible = Boolean(opts.sunglasses);
+      }
+      if (extras.redEyesGroup) {
+        const awake = expression === "red_eyes_awake" || (opts.redEyes || 0) > 0.5;
+        extras.redEyesGroup.visible = awake;
+        if (awake && opts.redEyePulse !== undefined && extras.redEyeMat) {
+          const p = 0.78 + 0.22 * Math.sin(opts.redEyePulse * Math.PI * 2);
+          extras.redEyeMat.color.setRGB(1.0 * p, 0.10 * p, 0.08 * p);
+        }
+      }
+      if (extras.headLidPivot) {
+        const open = Math.max(0, Math.min(1, opts.lidOpen || 0));
+        extras.headLidPivot.rotation.x = -open * 1.92;
+        if (extras.headCavity) extras.headCavity.visible = open > 0.08;
       }
     },
   };
