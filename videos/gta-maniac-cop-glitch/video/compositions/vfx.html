@@ -1,0 +1,122 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #vfx-halftone {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+
+    #vfx-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 56%, rgba(0, 0, 0, 0.48) 100%);
+    }
+
+    #vfx-speed-lines {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: repeating-conic-gradient(
+        from 0deg at 50% 45%,
+        rgba(255, 255, 255, 0.42) 0deg 2deg,
+        transparent 2deg 12deg
+      );
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, transparent 28%, #000 68%);
+      mask-image: radial-gradient(circle at 50% 45%, transparent 28%, #000 68%);
+    }
+
+    #vfx-flash {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 46%,
+        #ffffff 0%,
+        #00e5ff 38%,
+        rgba(255, 46, 91, 0.38) 76%,
+        transparent 100%
+      );
+    }
+
+    #vfx-glitch {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(255, 46, 91, 0.35) 0%, rgba(0, 229, 255, 0.35) 50%, rgba(255, 46, 147, 0.35) 100%);
+      mix-blend-mode: screen;
+    }
+
+    #vfx-blackout {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: #000000;
+      z-index: 10;
+    }
+  </style>
+
+  <div id="root" data-composition-id="vfx" data-width="1080" data-height="1920" data-layout-ignore="true">
+    <div id="vfx-halftone"></div>
+    <div id="vfx-vignette"></div>
+    <div id="vfx-speed-lines"></div>
+    <div id="vfx-flash"></div>
+    <div id="vfx-glitch"></div>
+    <div id="vfx-blackout"></div>
+  </div>
+
+  <script>
+    (function () {
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const timing = window.TIMING || {};
+      const total = Number(timing.totalDuration || 33.072);
+      const findWord = (idx, fb) => (words[idx] ? Number(words[idx].start) : fb);
+
+      const wWhip = 0.65;
+      const wSlam1 = findWord(45, 13.2086);
+      const wSnap = findWord(56, 16.2654);
+      const wAI = findWord(62, 18.3725);
+      const wCreated = findWord(103, 29.6082);
+      const speechEnd = words.length ? Number(words[words.length - 1].end) : 33.0172;
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#vfx-speed-lines", { opacity: 0 }, 0);
+      tl.set("#vfx-flash", { opacity: 0 }, 0);
+      tl.set("#vfx-glitch", { opacity: 0 }, 0);
+      tl.set("#vfx-blackout", { opacity: 0 }, 0);
+
+      // Shot 1 brick-wall impact burst
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.78 }, { opacity: 0, duration: 0.38, ease: "power2.out" }, wWhip);
+      tl.fromTo("#vfx-flash", { opacity: 0.56 }, { opacity: 0, duration: 0.14, ease: "power2.out" }, wWhip);
+
+      // Shot 4 first stamp slam speed lines
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.52 }, { opacity: 0, duration: 0.28, ease: "power2.out" }, wSlam1);
+
+      // Shot 5 wire snap chromatic glitch flash!
+      tl.fromTo("#vfx-glitch", { opacity: 0.92 }, { opacity: 0, duration: 0.18, ease: "power2.out" }, wSnap);
+      tl.fromTo("#vfx-flash", { opacity: 0.72 }, { opacity: 0, duration: 0.15, ease: "power2.out" }, wSnap);
+
+      // Shot 6 angry cop swarm ignition
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.62 }, { opacity: 0, duration: 0.34, ease: "power2.out" }, wAI);
+
+      // Shot 10 billion-dollar empire payoff
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.85 }, { opacity: 0, duration: 0.42, ease: "power2.out" }, wCreated);
+      tl.fromTo("#vfx-flash", { opacity: 0.52 }, { opacity: 0, duration: 0.16, ease: "power2.out" }, wCreated);
+
+      // Clean punchline hard cut to black right after final caption exits
+      const blackoutAt = Math.min(total - 0.036, Math.max(speechEnd + 0.014, total - 0.04));
+      tl.set("#vfx-blackout", { opacity: 1 }, blackoutAt);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["vfx"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

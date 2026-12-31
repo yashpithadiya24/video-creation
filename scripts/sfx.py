@@ -1730,6 +1730,103 @@ GIANT_ZOMBIE_GENERATORS = {
 }
 
 
+def make_gta_diorama_bgm(timing_path: Path) -> list[float]:
+    """3-act neon synth-crime groove -> Shot 5 vinyl-stop silence -> chase -> Vice swell."""
+    timing = json.loads(timing_path.read_text(encoding="utf-8"))
+    total_dur = float(timing["totalDuration"])
+    scenes = {s["id"]: s for s in timing["scenes"]}
+    sr = BGM_SAMPLE_RATE
+    n = int(sr * total_dur)
+    out = [0.0] * n
+
+    s05 = scenes.get("s05", {"start": 15.1405, "end": 16.7086})
+    s06 = scenes.get("s06", {"start": 16.7086, "end": 20.8839})
+    s10 = scenes.get("s10", {"start": 29.4466, "end": total_dur})
+    mute_start = float(s05["start"])
+    mute_end = min(float(s05["end"]), mute_start + 1.15)
+    act2_start = float(s06["start"])
+    act3_start = float(s10["start"])
+    hard_cut_at = max(0.0, total_dur - 0.04)
+
+    # A-minor retro synthwave arpeggio / driving bassline
+    bass_act1 = [110.0, 110.0, 130.81, 110.0, 98.0, 98.0, 123.47, 103.83]
+    bass_act2 = [110.0, 164.81, 110.0, 196.0, 130.81, 164.81, 146.83, 123.47]
+    beat_sec = 0.22  # ~136 BPM snappy chase pulse
+
+    for i in range(n):
+        t = i / sr
+        if t >= hard_cut_at:
+            continue
+        if mute_start <= t < mute_end:
+            continue
+
+        step = int(t / beat_sec)
+        local_t = t - step * beat_sec
+        sample = 0.0
+
+        if t < mute_start:
+            f = bass_act1[step % len(bass_act1)]
+            env = math.exp(-local_t * 11.0) * min(1.0, local_t / 0.005)
+            saw_like = math.sin(2 * math.pi * f * t) + 0.45 * math.sin(4 * math.pi * f * t) + 0.22 * math.sin(6 * math.pi * f * t)
+            arp = 0.14 * math.sin(2 * math.pi * (f * 4.0) * t) * math.exp(-local_t * 18.0)
+            kick = 0.26 * math.sin(2 * math.pi * (55.0 + 70.0 * math.exp(-local_t * 32.0)) * t) * math.exp(-local_t * 16.0) if step % 2 == 0 else 0.0
+            sample = (0.34 * saw_like * env + arp + kick) * 0.68
+        elif t < act3_start:
+            if t < act2_start:
+                sample = 0.0
+            else:
+                f = bass_act2[step % len(bass_act2)]
+                env = math.exp(-local_t * 13.0) * min(1.0, local_t / 0.004)
+                bass = math.sin(2 * math.pi * f * t) + 0.48 * math.sin(4 * math.pi * f * t)
+                hat = 0.06 * math.sin(2 * math.pi * 2400.0 * t) * math.exp(-local_t * 55.0)
+                siren_lfo = 0.05 * math.sin(2 * math.pi * (620.0 + 180.0 * math.sin(2 * math.pi * 1.8 * t)) * t)
+                sample = (0.36 * bass * env + hat + siren_lfo) * 0.72
+        else:
+            prog = min(1.0, (t - act3_start) / max(0.2, hard_cut_at - act3_start))
+            gain = 0.62 + 0.42 * prog
+            chord = (
+                0.34 * math.sin(2 * math.pi * 110.0 * t)
+                + 0.24 * math.sin(2 * math.pi * 164.81 * t)
+                + 0.20 * math.sin(2 * math.pi * 220.0 * t)
+                + 0.16 * math.sin(2 * math.pi * 261.63 * t)
+                + 0.12 * math.sin(2 * math.pi * 329.63 * (1.0 + 0.015 * prog) * t)
+            )
+            pulse = 0.22 * math.sin(2 * math.pi * 110.0 * t) * math.exp(-local_t * 12.0)
+            sample = (chord + pulse) * gain * 0.85
+
+        out[i] = _clamp(sample)
+
+    return out
+
+
+GTA_DIORAMA_GENERATORS = {
+    **BASE_GENERATORS,
+    "tire_screech.wav": (lambda: make_whoosh(0.32, 951, 0.70), 0.56),
+    "brick_crash.wav": (make_mega_explosion, 0.84),
+    "string_zip.wav": (make_tape_rewind_zip, 0.62),
+    "pin_thunk.wav": (make_key_thunk, 0.74),
+    "sleepy_engine.wav": (make_comic_growl, 0.48),
+    "heart_ding_1.wav": (lambda: make_tick(1568.0, 0.14, 952), 0.58),
+    "heart_ding_2.wav": (lambda: make_tick(1975.5, 0.14, 953), 0.58),
+    "stamp_slam_1.wav": (make_key_thunk, 0.78),
+    "stamp_slam_2.wav": (make_slap_pow, 0.78),
+    "stamp_slam_3.wav": (make_dark_drop, 0.78),
+    "vinyl_stop.wav": (make_record_scratch, 0.68),
+    "wire_snap_zap.wav": (make_rift_tear, 0.72),
+    "siren_wail.wav": (make_standoff_whistle, 0.64),
+    "donut_squeal.wav": (lambda: make_whoosh(0.38, 954, 0.64), 0.58),
+    "chaos_bonk.wav": (make_bonk_pop, 0.64),
+    "wrench_clatter.wav": (make_block_click, 0.62),
+    "mischievous_chime.wav": (make_chime_swell, 0.60),
+    "table_flip_whoosh.wav": (lambda: make_whoosh(0.42, 955, 0.52), 0.68),
+    "synth_riser.wav": (make_sunglasses_shing, 0.64),
+    "empire_bass_drop.wav": (make_mega_explosion, 0.82),
+    "coin_star_chime.wav": (make_kaching, 0.66),
+    "comic_boing.wav": (make_rubber_boing, 0.68),
+    "siren_bloop.wav": (make_blub_squeak, 0.58),
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate WAV sound effects for a video.")
     parser.add_argument("name", nargs="?", default=None, help="Video folder name under videos/")
@@ -1754,6 +1851,8 @@ def main() -> None:
         gens = ROBLOX_PARODY_GENERATORS
     elif args.name == "banned-minecraft-giant-zombie":
         gens = GIANT_ZOMBIE_GENERATORS
+    elif args.name == "gta-maniac-cop-glitch":
+        gens = GTA_DIORAMA_GENERATORS
     else:
         gens = BASE_GENERATORS
 
@@ -1842,6 +1941,18 @@ def main() -> None:
                 out_dir,
                 "bgm_giant_zombie.wav",
                 make_giant_zombie_bgm(timing_path),
+                target_peak=0.44,
+                sample_rate=BGM_SAMPLE_RATE,
+            )
+            created.append(bgm_path)
+            print(f"Created {bgm_path} ({bgm_path.stat().st_size} bytes)")
+    elif args.name == "gta-maniac-cop-glitch":
+        timing_path = ROOT / "videos" / args.name / "data" / "timing.json"
+        if timing_path.exists():
+            bgm_path = _write_wav(
+                out_dir,
+                "bgm_gta_diorama.wav",
+                make_gta_diorama_bgm(timing_path),
                 target_peak=0.44,
                 sample_rate=BGM_SAMPLE_RATE,
             )

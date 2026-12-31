@@ -1,0 +1,219 @@
+[
+  {
+    "id": "s01",
+    "title": "Brick Wall Cop Ram Hook",
+    "clip": 1,
+    "prototype": true,
+    "estStart": 0.0,
+    "estEnd": 3.5,
+    "text": "Watch this police car ram straight through a brick wall just to wreck one driver.",
+    "island": "crash_block",
+    "actors": ["mini_cop_car", "mini_sports_car"],
+    "camera": {
+      "move": "frame0_spotlight_action_whip_zoom_impact_shake",
+      "frame0FullBrightness": true,
+      "whipZoomAtSec": 0.65,
+      "whipZoomDurationSec": 0.35,
+      "impactShakeSec": 0.35,
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "vfx": ["halftone_overlay", "speed_lines_crash", "siren_reflections"],
+    "sfx": ["tire_screech", "brick_crash", "bgm_synthwave_start"]
+  },
+  {
+    "id": "s02",
+    "title": "Evidence Table String Whip",
+    "clip": 1,
+    "prototype": true,
+    "estStart": 3.5,
+    "estEnd": 6.5,
+    "text": "Looks broken, right? Because this single glitch accidentally invented Grand Theft Auto.",
+    "island": "table_wide",
+    "actors": ["mini_cop_car", "mini_sports_car"],
+    "props": ["blueprint_table", "conspiracy_string_1", "gold_crown_star_icon_no_logo"],
+    "camera": {
+      "move": "sweeping_crane_pullout_revealing_evidence_table",
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "vfx": ["halftone_overlay", "red_string_glow"],
+    "sfx": ["string_zip", "pin_thunk"]
+  },
+  {
+    "id": "s03",
+    "title": "Boring 1995 Racetrack and Like Cue",
+    "clip": 1,
+    "prototype": true,
+    "estStart": 6.5,
+    "estEnd": 10.0,
+    "text": "In nineteen ninety-five, it was a boring racing game called Race'n'Chase, and double-tap if you never knew that.",
+    "island": "oval_track",
+    "actors": ["mini_cop_car", "mini_sports_car"],
+    "props": ["grey_oval_racetrack", "neon_pink_double_hearts"],
+    "camera": {
+      "move": "smooth_30fps_glide_following_red_string",
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "vfx": ["desaturated_grey_snap", "double_heart_pop"],
+    "sfx": ["sleepy_engine", "heart_ding_1", "heart_ding_2"]
+  },
+  {
+    "id": "s04",
+    "title": "Publisher Stamp Slam",
+    "clip": 2,
+    "prototype": false,
+    "estStart": 10.0,
+    "estEnd": 13.5,
+    "text": "Publishers tried to cancel it every week.",
+    "island": "oval_track",
+    "actors": ["vinyl_dev"],
+    "props": ["red_x_stamp_hammer_no_text", "grey_oval_racetrack"],
+    "camera": {
+      "move": "low_angle_rhythmic_slam_cuts_with_spotlight_flicker",
+      "impactShakeSec": 0.35,
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "vfx": ["speed_lines_slam", "warm_spotlight_flicker"],
+    "sfx": ["stamp_slam_1", "stamp_slam_2", "stamp_slam_3"]
+  },
+  {
+    "id": "s05",
+    "title": "Pathfinding Wire Snap",
+    "clip": 2,
+    "prototype": false,
+    "estStart": 13.5,
+    "estEnd": 16.0,
+    "text": "Then a pathfinding bug snapped.",
+    "island": "circuit_macro",
+    "actors": [],
+    "props": ["gold_circuit_wire", "cyan_lightning_spark"],
+    "camera": {
+      "move": "extreme_macro_crash_zoom_into_snapping_wire",
+      "whipZoomDurationSec": 0.33,
+      "impactShakeSec": 0.35,
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "bgmMute": true,
+    "vfx": ["chromatic_glitch_flash", "color_snap_gold_to_siren_red"],
+    "sfx": ["vinyl_stop", "wire_snap_zap"]
+  },
+  {
+    "id": "s06",
+    "title": "Psycho Cop Swarm Charge",
+    "clip": 2,
+    "prototype": false,
+    "estStart": 16.0,
+    "estEnd": 20.0,
+    "text": "Instead of pulling players over, AI cops tried to drive straight through them at full speed.",
+    "island": "chase_road",
+    "actors": ["mini_cop_car_swarm_5", "mini_sports_car"],
+    "props": ["red_angry_windshield_brows", "siren_strobes"],
+    "camera": {
+      "move": "low_backward_tracking_ahead_of_swarm",
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "vfx": ["siren_red_cyan_strobe", "speed_lines_chase"],
+    "sfx": ["siren_wail", "bgm_chase_drop"]
+  },
+  {
+    "id": "s07",
+    "title": "Mission Ignored Donut Chaos",
+    "clip": 3,
+    "prototype": false,
+    "estStart": 20.0,
+    "estEnd": 24.0,
+    "text": "Testers ditched every mission just to provoke the psycho cops.",
+    "island": "donut_arena",
+    "actors": ["mini_sports_car", "mini_cop_car_swarm_5"],
+    "props": ["green_mission_waypoint_pillar", "pink_skid_arcs"],
+    "camera": {
+      "move": "high_energy_360_orbit_around_donut_drift",
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "vfx": ["drift_sparks", "pink_skid_glow"],
+    "sfx": ["donut_squeal", "chaos_bonk"]
+  },
+  {
+    "id": "s08",
+    "title": "Dev Wrench Drop Quote",
+    "clip": 3,
+    "prototype": false,
+    "estStart": 24.0,
+    "estEnd": 27.5,
+    "text": "Instead of patching it, the devs said, \"Hey, this is actually pretty cool,\"",
+    "island": "dev_spotlight",
+    "actors": ["vinyl_dev"],
+    "props": ["glowing_wrench", "coffee_mug"],
+    "camera": {
+      "move": "medium_closeup_15deg_dutch_angle",
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": true,
+    "mouthQuote": "Hey, this is actually pretty cool",
+    "vfx": ["warm_tungsten_rim", "halftone_overlay"],
+    "sfx": ["wrench_clatter", "mischievous_chime"]
+  },
+  {
+    "id": "s09",
+    "title": "Table Flip Vice City Reveal",
+    "clip": 3,
+    "prototype": false,
+    "estStart": 27.5,
+    "estEnd": 30.0,
+    "text": "rebuilt the whole game around chaos,",
+    "island": "table_flip",
+    "actors": ["mini_sports_car"],
+    "props": ["flippable_table_tile", "vice_magenta_skyscrapers"],
+    "camera": {
+      "move": "dramatic_180_flip_into_neon_city",
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "vfx": ["color_snap_magenta_cyan", "neon_glow_sprites"],
+    "sfx": ["table_flip_whoosh", "synth_riser"]
+  },
+  {
+    "id": "s10",
+    "title": "Billion Dollar Empire Payoff",
+    "clip": 4,
+    "prototype": true,
+    "estStart": 30.0,
+    "estEnd": 34.5,
+    "text": "and created a billion-dollar empire.",
+    "island": "vice_city_neon",
+    "actors": ["mini_sports_car"],
+    "props": ["gold_vinyl_coin_towers", "five_glowing_wanted_stars", "launch_ramp"],
+    "camera": {
+      "move": "epic_low_angle_crane_up_hero_silhouette",
+      "driftScale": [1.0, 1.08]
+    },
+    "mouthAnimated": false,
+    "vfx": ["gold_rim_bloom_sprites", "speed_lines_hero"],
+    "sfx": ["empire_bass_drop", "coin_star_chime"]
+  },
+  {
+    "id": "s11",
+    "title": "Upside Down Cop Palm Tree Punchline",
+    "clip": 4,
+    "prototype": true,
+    "estStart": 34.5,
+    "estEnd": 38.0,
+    "text": "Comment the funniest glitch you've ever hit.",
+    "island": "vice_city_neon",
+    "actors": ["mini_cop_car"],
+    "props": ["glowing_palm_tree", "roof_sweat_drop"],
+    "camera": {
+      "move": "snappy_zoom_on_spinning_upside_down_wheels",
+      "driftScale": [1.0, 1.06]
+    },
+    "mouthAnimated": false,
+    "vfx": ["punchline_hard_cut_blackout"],
+    "sfx": ["comic_boing", "siren_bloop"]
+  }
+]
