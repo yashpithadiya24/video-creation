@@ -67,18 +67,19 @@ export function createInkedBox(size, colorHex, outlineScale = OUTLINE_SCALE, opt
   const [w, h, d] = size;
   const bevel = opts.bevel !== undefined ? opts.bevel : 0.036;
   const group = new THREE.Group();
-  const geo = createBeveledBoxGeometry(w, h, d, bevel, opts.bevelSegments || 2);
+  const geo = createBeveledBoxGeometry(w, h, d, bevel, opts.bevelSegments || 1);
   const mat = createDioramaPbrMat(colorHex, opts);
   const mesh = new THREE.Mesh(geo, mat);
   mesh.castShadow = opts.castShadow !== false;
   mesh.receiveShadow = opts.receiveShadow !== false;
   group.add(mesh);
 
+  // Fast 12-triangle BoxGeometry inverted-hull outline (CPU SwiftShader-safe!)
   const outlineGeo = createBeveledBoxGeometry(
     w * outlineScale,
     h * outlineScale,
     d * outlineScale,
-    bevel * outlineScale,
+    0,
     1
   );
   const outlineMat = new THREE.MeshBasicMaterial({ color: INK_COLOR, side: THREE.BackSide });
@@ -184,8 +185,6 @@ export function createVinylCopCar() {
   const cabin = createInkedBox([1.10, 0.46, 1.18], 0xf8fafc, 1.045, {
     ...MAT_PRESETS.vinyl,
     bevel: 0.055,
-    rimColor: 0x00e5ff,
-    rimIntensity: 0.48,
   });
   cabin.group.position.set(0, 0.86, -0.06);
 
@@ -357,8 +356,6 @@ export function createVinylSportsCar() {
   const cabin = createInkedBox([1.02, 0.38, 1.08], 0xd61f7a, 1.045, {
     ...MAT_PRESETS.vinyl,
     bevel: 0.055,
-    rimColor: 0x00e5ff,
-    rimIntensity: 0.52,
   });
   cabin.group.position.set(0, 0.74, -0.14);
 
@@ -452,8 +449,6 @@ export function createVinylDevRig(initialExpression = "deadpan") {
   const torso = createInkedBox([0.78, 0.90, 0.46], 0x3b82f6, OUTLINE_SCALE, {
     ...MAT_PRESETS.fabric,
     bevel: 0.04,
-    rimColor: 0x00e5ff,
-    rimIntensity: 0.36,
   });
   torso.group.position.set(0, 0.45, 0);
   torsoPivot.add(torso.group);
@@ -525,14 +520,13 @@ export function createVinylDevRig(initialExpression = "deadpan") {
 }
 
 export function createBlueprintTable() {
-  const { map, roughnessMap, normalMap } = getBlueprintTableTextures();
+  const { map, roughnessMap } = getBlueprintTableTextures();
   const geo = new THREE.PlaneGeometry(54, 48);
   geo.rotateX(-Math.PI / 2);
+  // Keep procedural noise albedo + roughnessMap satin sheen; drop expensive full-screen normalMap
   const mat = new THREE.MeshStandardMaterial({
     map,
     roughnessMap,
-    normalMap,
-    normalScale: new THREE.Vector2(0.85, 0.85),
     roughness: 0.72,
     metalness: 0.24,
     envMapIntensity: 1.15,

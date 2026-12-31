@@ -46,7 +46,7 @@ export function buildBrickWallExplosion() {
   inst.castShadow = true;
   inst.receiveShadow = true;
 
-  const outGeo = createBeveledBoxGeometry(0.52 * 1.055, 0.30 * 1.055, 0.32 * 1.055, 0.026, 1);
+  const outGeo = createBeveledBoxGeometry(0.52 * 1.055, 0.30 * 1.055, 0.32 * 1.055, 0, 1);
   const outMat = new THREE.MeshBasicMaterial({ color: 0x1a1a1a, side: THREE.BackSide });
   const outInst = new THREE.InstancedMesh(outGeo, outMat, count);
 
@@ -136,22 +136,18 @@ export function buildOvalRacetrack() {
   const trackTex = getSurfaceTextures("track", 0x374151, 412, 2, 2);
   const innerTex = getSurfaceTextures("asphalt", 0x4b5563, 419, 2, 2);
 
-  const base = createInkedCylinder(3.4, 3.55, 0.24, 36, 0xffffff, 1.02, {
+  const base = createInkedCylinder(3.4, 3.55, 0.24, 32, 0xffffff, 1.02, {
     roughness: 0.86,
     metalness: 0.05,
     map: trackTex.map,
-    normalMap: trackTex.normalMap,
-    normalScale: new THREE.Vector2(0.9, 0.9),
   });
   base.group.scale.set(1.0, 1.0, 1.32);
   base.group.position.y = 0.12;
 
-  const innerGrass = createInkedCylinder(1.85, 1.85, 0.27, 30, 0xffffff, 1.02, {
+  const innerGrass = createInkedCylinder(1.85, 1.85, 0.27, 28, 0xffffff, 1.02, {
     roughness: 0.92,
     metalness: 0.02,
     map: innerTex.map,
-    normalMap: innerTex.normalMap,
-    normalScale: new THREE.Vector2(0.7, 0.7),
   });
   innerGrass.group.scale.set(1.0, 1.0, 1.38);
   innerGrass.group.position.y = 0.13;
@@ -224,7 +220,7 @@ export function buildWantedStar(scale = 1) {
     bevelEnabled: true,
     bevelThickness: 0.03,
     bevelSize: 0.024,
-    bevelSegments: 2,
+    bevelSegments: 1,
   });
   geo.center();
   geo.computeVertexNormals();
@@ -268,8 +264,6 @@ export function buildNeonCityCluster() {
       envMapIntensity: 1.1,
       bevel: 0.045,
       map: bTex.map,
-      normalMap: bTex.normalMap,
-      normalScale: new THREE.Vector2(0.85, 0.85),
     });
     b.group.position.set(x, h / 2, z);
     group.add(b.group);
@@ -325,7 +319,7 @@ export function buildCoinStacks() {
     [2.3, -0.3, 12],
   ];
   const totalCoins = specs.reduce((acc, s) => acc + s[2], 0);
-  const coinGeo = new THREE.CylinderGeometry(0.46, 0.46, 0.22, 16);
+  const coinGeo = new THREE.CylinderGeometry(0.46, 0.46, 0.22, 12);
   const coinMat = createDioramaPbrMat(0xffffff, {
     ...MAT_PRESETS.gold,
     emissive: 0x3b2a00,
@@ -335,7 +329,7 @@ export function buildCoinStacks() {
   inst.castShadow = true;
   inst.receiveShadow = true;
 
-  const outGeo = new THREE.CylinderGeometry(0.46 * 1.05, 0.46 * 1.05, 0.22 * 1.05, 16);
+  const outGeo = new THREE.CylinderGeometry(0.46 * 1.05, 0.46 * 1.05, 0.22 * 1.05, 12);
   const outMat = new THREE.MeshBasicMaterial({ color: 0x1a1a1a, side: THREE.BackSide });
   const outInst = new THREE.InstancedMesh(outGeo, outMat, totalCoins);
 
@@ -388,7 +382,6 @@ export function buildLaunchRamp() {
     metalness: 0.15,
     bevel: 0.03,
     map: rampTex.map,
-    normalMap: rampTex.normalMap,
   });
   deck.group.position.set(0, 0.58, 0);
   deck.group.rotation.x = -0.36;
@@ -563,8 +556,6 @@ export function buildChaseRoad() {
     metalness: 0.12,
     bevel: 0.02,
     map: roadTex.map,
-    normalMap: roadTex.normalMap,
-    normalScale: new THREE.Vector2(0.9, 0.9),
   });
   road.group.position.set(0, 0.08, -2);
   g.add(road.group);
@@ -652,7 +643,6 @@ export function buildTableFlipTile() {
     metalness: 0.16,
     bevel: 0.05,
     map: slabTex.map,
-    normalMap: slabTex.normalMap,
   });
   pivot.add(slab.group);
 

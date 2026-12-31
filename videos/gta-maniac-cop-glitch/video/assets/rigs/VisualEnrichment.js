@@ -149,7 +149,7 @@ export function createProceduralHDRI(renderer) {
 // ===== 2. CACHED BEVELED / CHAMFERED BOX GEOMETRY =====
 const bevelCache = new Map();
 
-export function createBeveledBoxGeometry(w, h, d, bevel = 0.032, segments = 2) {
+export function createBeveledBoxGeometry(w, h, d, bevel = 0.032, segments = 1) {
   const minDim = Math.min(w, h, d);
   if (minDim < 0.14 || bevel <= 0.002) {
     const key = `box_${w.toFixed(3)}_${h.toFixed(3)}_${d.toFixed(3)}`;
@@ -187,7 +187,7 @@ export function createBeveledBoxGeometry(w, h, d, bevel = 0.032, segments = 2) {
     steps: 1,
     bevelSize: b,
     bevelThickness: b,
-    curveSegments: 2,
+    curveSegments: 1,
   });
   geo.center();
   geo.computeVertexNormals();
@@ -362,7 +362,7 @@ export function getBlueprintTableTextures() {
   roughnessMap.wrapT = THREE.RepeatWrapping;
   roughnessMap.repeat.set(2, 2);
 
-  const normalMap = heightsToNormalTexture(heights, size, 1.05, 2, 2);
+  const normalMap = null;
   blueprintTexBundle = { map, roughnessMap, normalMap };
   return blueprintTexBundle;
 }

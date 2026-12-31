@@ -198,7 +198,6 @@ export function initGtaDioramaEngine({ canvas, timing, words }) {
     metalness: 0.05,
     bevel: 0.02,
     map: asphaltTex.map,
-    normalMap: asphaltTex.normalMap,
   });
   asphalt.group.position.y = 0.08;
   crashIsland.add(asphalt.group);
@@ -324,7 +323,6 @@ export function initGtaDioramaEngine({ canvas, timing, words }) {
     metalness: 0.05,
     bevel: 0.02,
     map: donutTex.map,
-    normalMap: donutTex.normalMap,
   });
   donutSlab.group.position.y = 0.08;
   donutGroup.add(donutSlab.group);
@@ -357,7 +355,6 @@ export function initGtaDioramaEngine({ canvas, timing, words }) {
     metalness: 0.16,
     bevel: 0.03,
     map: viceTex.map,
-    normalMap: viceTex.normalMap,
   });
   viceFloor.group.position.y = 0.11;
   viceIsland.add(viceFloor.group);
