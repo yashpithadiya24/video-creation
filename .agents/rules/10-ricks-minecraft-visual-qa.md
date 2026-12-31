@@ -13,3 +13,12 @@ Before approving any prototype or final render in `videos/<name>/reports/`, audi
 4. **Safe Zones & Captions:** Subject stays in `20%–70%` Y; top `18%`, bottom `28%`, right `12%` stay clear. HTML captions (if enabled) are `4%` height, `#FFFFFF` with `#111111` outline, `1–3` words at `65%` Y. Zero readable text on props.
 5. **Audio Target:** Loudness near `-14.1 LUFS`, `<= -2.0 dBFS` true peak, word 1 `<= 0.25s`.
 6. **Escalation Reference:** If lighting, shadows, or toon outlines fall short, consult `mromidev/claude-animated-shorts` (MIT) and `artemnovitckii/claude-animation-skills`, then log the verified fix in `LEARNINGS.md`.
+
+## Mandatory Per-Video 3D Enrichment Checklist (`style/visual-keywords.md`)
+
+Verify these CPU-safe 3D layers are active on every episode (strictly visual—never SEO tags or readable prop text):
+
+- [ ] **Lighting:** `HDRI Lighting` (`PMREMGenerator` / studio env map) + `Soft Shadows` (`PCFSoftShadowMap`) + `Contact Shadows` (radial discs under every character/car/prop) + `Fresnel Rim Light` + `Tone Mapping (ACESFilmic)`
+- [ ] **Surfaces:** `Procedural Noise` + `Normal Map` grain (no flat single-color floors/walls) + `PBR Materials` (distinct roughness/metalness contrast) + `Beveled Edges` on hero props + `Decals` (skid marks, scorch/impact cracks, footprints where story-relevant)
+- [ ] **Atmosphere:** `GPU Instancing` (`THREE.InstancedMesh` for repeated elements, `< 50` draw calls) + `GPU Particles` (seeded deterministic `THREE.Points`) + `Emissive Bloom` (CPU-safe additive sprites/overlays) + `Volumetric Fog / God Rays` (translucent additive cones + gentle `FogExp2`)
+- [ ] **Animation Feel:** `Squash and Stretch` + `Hit Stop` (`0.06s–0.12s` freeze on main impact) + `Secondary Motion` (`t - 0.08s` lag on hats/ears/antennas/suspension) + `Micro-Motion` (idle breathing/blinks/engine hum) + `Anticipation & Overshoot` + `Camera Damping` + `Parallax Foreground Framing` + `0.15s` `Chromatic Aberration` twist flash

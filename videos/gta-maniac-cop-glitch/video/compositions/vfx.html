@@ -17,7 +17,7 @@
     #vfx-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, transparent 56%, rgba(0, 0, 0, 0.48) 100%);
+      background: radial-gradient(circle at 50% 45%, transparent 56%, rgba(0, 0, 0, 0.46) 100%);
     }
 
     #vfx-speed-lines {
@@ -26,7 +26,7 @@
       opacity: 0;
       background: repeating-conic-gradient(
         from 0deg at 50% 45%,
-        rgba(255, 255, 255, 0.42) 0deg 2deg,
+        rgba(255, 255, 255, 0.44) 0deg 2deg,
         transparent 2deg 12deg
       );
       -webkit-mask-image: radial-gradient(circle at 50% 45%, transparent 28%, #000 68%);
@@ -46,11 +46,38 @@
       );
     }
 
+    /* 0.15s Chromatic Aberration RGB-split edge flash for twist & crash beats */
+    #vfx-chroma-r {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(255, 46, 91, 0.58) 0%, transparent 18%, transparent 82%, rgba(255, 46, 147, 0.34) 100%);
+      mix-blend-mode: screen;
+      transform: translateX(-18px);
+    }
+
+    #vfx-chroma-c {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.28) 0%, transparent 18%, transparent 82%, rgba(0, 229, 255, 0.62) 100%);
+      mix-blend-mode: screen;
+      transform: translateX(18px);
+    }
+
     #vfx-glitch {
       position: absolute;
       inset: 0;
       opacity: 0;
-      background: linear-gradient(90deg, rgba(255, 46, 91, 0.35) 0%, rgba(0, 229, 255, 0.35) 50%, rgba(255, 46, 147, 0.35) 100%);
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent 0px 26px,
+          rgba(0, 229, 255, 0.22) 26px 30px,
+          transparent 30px 64px,
+          rgba(255, 46, 91, 0.20) 64px 67px
+        ),
+        linear-gradient(90deg, rgba(255, 46, 91, 0.35) 0%, rgba(0, 229, 255, 0.35) 50%, rgba(255, 46, 147, 0.35) 100%);
       mix-blend-mode: screen;
     }
 
@@ -68,6 +95,8 @@
     <div id="vfx-vignette"></div>
     <div id="vfx-speed-lines"></div>
     <div id="vfx-flash"></div>
+    <div id="vfx-chroma-r"></div>
+    <div id="vfx-chroma-c"></div>
     <div id="vfx-glitch"></div>
     <div id="vfx-blackout"></div>
   </div>
@@ -89,18 +118,24 @@
       const tl = gsap.timeline({ paused: true });
       tl.set("#vfx-speed-lines", { opacity: 0 }, 0);
       tl.set("#vfx-flash", { opacity: 0 }, 0);
+      tl.set("#vfx-chroma-r", { opacity: 0, x: 0 }, 0);
+      tl.set("#vfx-chroma-c", { opacity: 0, x: 0 }, 0);
       tl.set("#vfx-glitch", { opacity: 0 }, 0);
       tl.set("#vfx-blackout", { opacity: 0 }, 0);
 
-      // Shot 1 brick-wall impact burst
-      tl.fromTo("#vfx-speed-lines", { opacity: 0.78 }, { opacity: 0, duration: 0.38, ease: "power2.out" }, wWhip);
+      // Shot 1 brick-wall impact burst (after 0.08s hit stop)
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.80 }, { opacity: 0, duration: 0.38, ease: "power2.out" }, wWhip + 0.08);
       tl.fromTo("#vfx-flash", { opacity: 0.56 }, { opacity: 0, duration: 0.14, ease: "power2.out" }, wWhip);
+      tl.fromTo("#vfx-chroma-r", { opacity: 0.65, x: -20 }, { opacity: 0, x: 0, duration: 0.15, ease: "power2.out" }, wWhip);
+      tl.fromTo("#vfx-chroma-c", { opacity: 0.65, x: 20 }, { opacity: 0, x: 0, duration: 0.15, ease: "power2.out" }, wWhip);
 
       // Shot 4 first stamp slam speed lines
-      tl.fromTo("#vfx-speed-lines", { opacity: 0.52 }, { opacity: 0, duration: 0.28, ease: "power2.out" }, wSlam1);
+      tl.fromTo("#vfx-speed-lines", { opacity: 0.52 }, { opacity: 0, duration: 0.28, ease: "power2.out" }, wSlam1 + 0.16);
 
-      // Shot 5 wire snap chromatic glitch flash!
-      tl.fromTo("#vfx-glitch", { opacity: 0.92 }, { opacity: 0, duration: 0.18, ease: "power2.out" }, wSnap);
+      // Shot 5 wire snap twist beat: 0.15s Chromatic Aberration RGB-split glitch flash!
+      tl.fromTo("#vfx-glitch", { opacity: 0.94 }, { opacity: 0, duration: 0.15, ease: "power2.out" }, wSnap);
+      tl.fromTo("#vfx-chroma-r", { opacity: 0.95, x: -28 }, { opacity: 0, x: 0, duration: 0.15, ease: "power2.out" }, wSnap);
+      tl.fromTo("#vfx-chroma-c", { opacity: 0.95, x: 28 }, { opacity: 0, x: 0, duration: 0.15, ease: "power2.out" }, wSnap);
       tl.fromTo("#vfx-flash", { opacity: 0.72 }, { opacity: 0, duration: 0.15, ease: "power2.out" }, wSnap);
 
       // Shot 6 angry cop swarm ignition
@@ -109,6 +144,8 @@
       // Shot 10 billion-dollar empire payoff
       tl.fromTo("#vfx-speed-lines", { opacity: 0.85 }, { opacity: 0, duration: 0.42, ease: "power2.out" }, wCreated);
       tl.fromTo("#vfx-flash", { opacity: 0.52 }, { opacity: 0, duration: 0.16, ease: "power2.out" }, wCreated);
+      tl.fromTo("#vfx-chroma-r", { opacity: 0.52, x: -16 }, { opacity: 0, x: 0, duration: 0.15, ease: "power2.out" }, wCreated);
+      tl.fromTo("#vfx-chroma-c", { opacity: 0.52, x: 16 }, { opacity: 0, x: 0, duration: 0.15, ease: "power2.out" }, wCreated);
 
       // Clean punchline hard cut to black right after final caption exits
       const blackoutAt = Math.min(total - 0.036, Math.max(speechEnd + 0.014, total - 0.04));

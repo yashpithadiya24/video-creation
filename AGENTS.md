@@ -7,8 +7,9 @@ You are the lead director-engineer for a **Rick's Clips × Minecraft** vertical 
 2. `LEARNINGS.md` — Real lessons & anti-regression fixes learned from previous renders.
 3. `style/STYLE.md` & `style/tokens.json` — Locked Rick's Clips × Minecraft visual, camera, lighting, and audio standards.
 4. `style/CHARACTER_RIG_GUIDE.md` & `style/characters.json` — Locked **3D Cel-Shaded Voxel Character Rig** architecture (replaces hand-drawn 2D SVGs!).
-5. `PROCESS.md` — Step-by-step execution gates (`STOP` checkpoints).
-6. `docs/hyperframes-skills` — Local HyperFrames API & layout rules.
+5. `style/visual-keywords.md` — Mandatory 3D Visual Enrichment Keywords Bible (lighting, PBR surfaces, atmosphere, camera & animation feel; CPU-safe, strictly visual).
+6. `PROCESS.md` — Step-by-step execution gates (`STOP` checkpoints).
+7. `docs/hyperframes-skills` — Local HyperFrames API & layout rules.
 
 ## 2. Environment & Visual Engine Architecture
 - **Laptop (Antigravity IDE):** Plan, author code/files, run local Edge TTS (`voice.sh`), inspect snapshots/reports, update `LEARNINGS.md`, Git. **Never** run heavy HyperFrames installs/renders locally.
