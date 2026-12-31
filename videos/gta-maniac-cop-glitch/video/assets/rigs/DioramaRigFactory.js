@@ -170,8 +170,8 @@ export function createVinylCopCar() {
   const dropOut = new THREE.Mesh(dropGeo, new THREE.MeshBasicMaterial({ color: INK_COLOR, side: THREE.BackSide }));
   dropOut.scale.setScalar(1.12);
   roofSweat.add(new THREE.Mesh(dropGeo, dropMat), dropOut);
-  roofSweat.scale.set(0.85, 1.25, 0.85);
-  roofSweat.position.set(0.75, 0.95, 0.45);
+  roofSweat.scale.set(0.95, 1.35, 0.95);
+  roofSweat.position.set(0.98, 0.42, -0.58);
   roofSweat.visible = false;
 
   root.add(

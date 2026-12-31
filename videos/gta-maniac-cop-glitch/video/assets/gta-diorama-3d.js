@@ -238,9 +238,9 @@ export function initGtaDioramaEngine({ canvas, timing, words }) {
   viceIsland.add(coinStacks.root);
   const wantedStars = [];
   for (let i = 0; i < 5; i++) {
-    const st = buildWantedStar(0.95);
-    const sx = (i - 2) * 1.18;
-    const sy = 5.45 + Math.cos((i - 2) * 0.5) * 0.48;
+    const st = buildWantedStar(0.76);
+    const sx = (i - 2) * 0.94;
+    const sy = 5.45 + Math.cos((i - 2) * 0.5) * 0.42;
     st.position.set(sx, sy, 1.2);
     viceIsland.add(st);
     wantedStars.push({ group: st, baseX: sx, baseY: sy, idx: i });
@@ -330,20 +330,20 @@ export function initGtaDioramaEngine({ canvas, timing, words }) {
       copCar.setSirens(tStepped * 4.5);
       copCar.spinWheels(tStepped * 18);
 
-      sportsCar.root.position.set(1.25 + clamp(tStepped - 0.12, 0, 1.5) * 0.55, 0.16, 1.45 + clamp(tStepped - 0.12, 0, 1.5) * 0.35);
-      sportsCar.root.rotation.set(0, -1.25 + clamp(tStepped - 0.12, 0, 1.2) * 0.45, 0);
+      sportsCar.root.position.set(1.18 + clamp(tStepped - 0.12, 0, 1.5) * 0.34, 0.16, 1.32 + clamp(tStepped - 0.12, 0, 1.5) * 0.22);
+      sportsCar.root.rotation.set(0, -1.18 + clamp(tStepped - 0.12, 0, 1.2) * 0.38, 0);
       sportsCar.spinWheels(tStepped * 12);
 
       keyLight.position.set(1.2 + Math.sin(tSmooth * 1.4) * 0.5, 11.5, 4.5);
-      keyLight.target.position.set(0, 0.8, 0.5);
+      keyLight.target.position.set(0.35, 0.8, 0.6);
       snapPoint.color.setHex(Math.floor(tStepped * 9) % 2 === 0 ? 0xff2e5b : 0x00e5ff);
       snapPoint.position.set(0, 3.8, 1.2);
       snapPoint.intensity = 6.0;
 
       const whipU = easeOutCubic(clamp((tSmooth - tWhipHook) / 0.35, 0, 1));
       const driftU = easeInOutCubic(u);
-      camPos.set(lerp(-3.2, -1.8, whipU) + driftU * 0.7, lerp(3.2, 2.5, whipU) + driftU * 0.3, lerp(8.6, 6.9, whipU) - driftU * 0.45);
-      lookAt.set(lerp(0.2, 0.25, whipU), lerp(1.0, 0.9, whipU), 0.7);
+      camPos.set(lerp(-3.2, -1.9, whipU) + driftU * 0.6, lerp(3.2, 2.9, whipU) + driftU * 0.25, lerp(9.2, 8.2, whipU) - driftU * 0.4);
+      lookAt.set(lerp(0.35, 0.58, whipU), lerp(1.0, 0.95, whipU), 0.78);
       applyShake(camPos, tSmooth - tWhipHook, 0.32);
     }
     // ===== SHOT 2: Crane Pull-Out + Whipping Red Conspiracy String =====
@@ -440,11 +440,11 @@ export function initGtaDioramaEngine({ canvas, timing, words }) {
       );
       const latestT = d3 >= 0 ? d3 : d2 >= 0 ? d2 : Math.max(0, d1);
       const slamCurve = latestT < 0.16 ? lerp(4.2, 1.15, easeOutCubic(latestT / 0.16)) : lerp(1.15, 3.8, clamp((latestT - 0.16) / 0.35, 0, 1));
-      stampHammer.position.set(0.35, slamCurve, -0.5);
+      stampHammer.position.set(1.05, slamCurve, -0.35);
       stampHammer.rotation.z = Math.sin(tStepped * 4) * 0.08;
 
-      devRig.root.position.set(7.6, 0.24, 0.8);
-      devRig.root.scale.setScalar(1.18);
+      devRig.root.position.set(7.0, 0.24, 0.95);
+      devRig.root.scale.setScalar(1.04);
       devRig.leftArmPivot.rotation.set(-0.65, 0, -1.18);
       devRig.rightArmPivot.rotation.set(-0.65, 0, 1.18);
       devRig.setExpression("shocked_sweat", { sweatPhase: (tStepped * 2.2) % 1 });
@@ -457,8 +457,8 @@ export function initGtaDioramaEngine({ canvas, timing, words }) {
       snapPoint.position.set(8.2, 4.2, -1.0);
       snapPoint.intensity = 5.0;
 
-      camPos.set(lerp(7.6, 8.8, u), lerp(2.8, 3.3, u), lerp(8.4, 7.6, u));
-      lookAt.set(8.1, 2.1, -1.8);
+      camPos.set(lerp(8.0, 8.9, u), lerp(3.1, 3.5, u), lerp(9.8, 8.9, u));
+      lookAt.set(8.25, 2.05, -1.4);
       applyShake(camPos, activeSlam < 0.35 ? activeSlam : -1, 0.34);
     }
     // ===== SHOT 5: Macro Circuit Wire Snap (BGM HARD MUTE + Gold -> Siren Red!) =====
@@ -495,7 +495,7 @@ export function initGtaDioramaEngine({ canvas, timing, words }) {
       snapPoint.intensity = snapped ? 7.5 : 4.5;
 
       const crashU = snapped ? easeOutCubic(clamp(snapElapsed / 0.33, 0, 1)) : 0;
-      camPos.set(0, lerp(4.0, 2.8, u), lerp(-6.2, -7.8, u) - crashU * 1.1);
+      camPos.set(0, lerp(5.4, 4.0, u), lerp(-2.2, -3.8, u) - crashU * 1.1);
       lookAt.set(0, 0.8, -14);
       applyShake(camPos, snapElapsed, 0.40);
     }
@@ -532,8 +532,8 @@ export function initGtaDioramaEngine({ canvas, timing, words }) {
       snapPoint.position.set(-22, 4.2, -14 + zSport + 1.5);
       snapPoint.intensity = 7.2;
 
-      camPos.set(-22 + Math.sin(tSmooth * 2.5) * 0.5, 3.6, -14 + zSport + 9.8);
-      lookAt.set(-22, 1.0, -14 + zSport - 2.2);
+      camPos.set(-22 + Math.sin(tSmooth * 2.5) * 0.5, 4.1, -14 + zSport + 11.4);
+      lookAt.set(-22, 1.0, -14 + zSport - 2.0);
     }
     // ===== SHOT 7: Mission Waypoint Ignored While Sports Car Donuts Around Cops =====
     else if (tSmooth < s07.end) {
@@ -622,7 +622,7 @@ export function initGtaDioramaEngine({ canvas, timing, words }) {
       snapPoint.position.set(0, 6.2, -23.5);
       snapPoint.intensity = neonMode ? 8.0 : 3.5;
 
-      camPos.set(lerp(-1.2, 0.8, u), lerp(6.2, 5.2, u), lerp(-14.0, -15.5, u));
+      camPos.set(lerp(-1.2, 0.8, u), lerp(6.8, 5.8, u), lerp(-11.4, -12.6, u));
       lookAt.set(0, 3.6, -28);
     }
     // ===== SHOT 10: Billion-Dollar Empire Payoff =====
@@ -645,7 +645,7 @@ export function initGtaDioramaEngine({ canvas, timing, words }) {
         s.group.rotation.y = Math.sin(tStepped * 3 + s.idx) * 0.35;
       }
       heroSports.root.position.set(0, 2.35 + Math.sin(tStepped * 1.8) * 0.14, 2.25);
-      heroSports.root.rotation.set(-0.42, 0.32, -0.14);
+      heroSports.root.rotation.set(-0.24, 0.62, -0.10);
       heroSports.spinWheels(tStepped * 22);
 
       scene.background.setHex(0x160a2c);
@@ -658,8 +658,8 @@ export function initGtaDioramaEngine({ canvas, timing, words }) {
       snapPoint.intensity = 7.0;
 
       const pushU = easeInOutCubic(u);
-      camPos.set(lerp(-12.6, -11.4, pushU), lerp(2.2, 3.3, pushU), lerp(11.6, 10.2, pushU));
-      lookAt.set(-12.0, lerp(2.4, 3.1, pushU), -2.2);
+      camPos.set(lerp(-12.6, -11.4, pushU), lerp(2.6, 3.5, pushU), lerp(12.8, 11.4, pushU));
+      lookAt.set(-12.0, lerp(2.7, 3.25, pushU), -2.2);
     }
     // ===== SHOT 11: Upside-Down Cop Car Spinning on Glowing Palm Tree =====
     else {
@@ -674,7 +674,7 @@ export function initGtaDioramaEngine({ canvas, timing, words }) {
       stuckCop.spinWheels(tStepped * 38);
       stuckCop.setSirens(tStepped * 6);
       stuckCop.roofSweat.visible = true;
-      stuckCop.roofSweat.position.y = 0.65 - (tStepped % 0.6) * 0.6;
+      stuckCop.roofSweat.position.set(1.02, 0.35 + (tStepped % 0.6) * 0.55, -0.62);
 
       scene.background.setHex(0x160a2c);
       keyLight.color.setHex(0xfff1d0);
