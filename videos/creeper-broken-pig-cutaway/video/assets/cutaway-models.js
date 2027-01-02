@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import {
   STYLE02_PALETTE,
+  lerp,
   mulberry32,
   createClayMaterial,
   createCreeperCamoTexture,
@@ -71,7 +72,7 @@ export function createClayCreeperCutaway() {
   });
 
   const cavityMat = new THREE.MeshStandardMaterial({
-    color: 0x20242a,
+    color: 0x2c3338,
     bumpMap: bumpTex,
     bumpScale: 0.015,
     roughness: 0.88,
@@ -81,7 +82,7 @@ export function createClayCreeperCutaway() {
 
   // Back & Left structural walls (remain intact behind the cutaway slice!)
   const ribMat = new THREE.MeshStandardMaterial({
-    color: 0x3b4938,
+    color: 0x455841,
     roughness: 0.78,
     metalness: 0.05,
   });
@@ -105,15 +106,15 @@ export function createClayCreeperCutaway() {
     fMesh.receiveShadow = true;
     fg.add(fMesh);
     if (isSlicedFoot) {
-      // Exposed miniature conduit box inside front-right foot
+      // Exposed brass capacitor cell inside front-right foot cavity
       const inner = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.54, 0.28), cavityMat);
       inner.position.set(0, 0.02, -0.02);
       fg.add(inner);
       const cell = new THREE.Mesh(
-        new THREE.BoxGeometry(0.14, 0.20, 0.14),
-        new THREE.MeshStandardMaterial({ color: 0xb0a395, roughness: 0.65, metalness: 0.2 })
+        createBeveledBox(0.16, 0.24, 0.16, 0.015),
+        new THREE.MeshStandardMaterial({ color: 0xc99738, roughness: 0.34, metalness: 0.78 })
       );
-      cell.position.set(0.02, -0.06, 0.04);
+      cell.position.set(0.02, -0.04, 0.05);
       fg.add(cell);
     }
     fg.position.set(fx, fy, fz);
@@ -181,8 +182,8 @@ export function createClayCreeperCutaway() {
   headLeftInner.position.set(-0.20, 2.60, 0);
   body.add(headLeftInner);
 
-  const headFloor = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.07, 0.88), cavityMat);
-  headFloor.position.set(0, 2.13, 0);
+  const headFloor = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.065, 0.72), ribMat);
+  headFloor.position.set(0, 2.13, -0.06);
   body.add(headFloor);
 
   // Solid emerald top roof lip framing the clock cavity (matches style-sheet.png)
@@ -209,8 +210,8 @@ export function createClayCreeperCutaway() {
   faceLeftMesh.position.set(-0.31, 2.60, 0.506);
   body.add(faceLeftMesh);
 
-  // Crisp glowing laser-slice plane bar shown only while cutting open
-  const sliceBar = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.026, 0.045), sliceEdgeMat);
+  // Crisp sleek glowing laser-slice plane bar shown only while cutting open
+  const sliceBar = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.022, 0.036), sliceEdgeMat);
   sliceBar.position.set(0.08, 2.0, 0.52);
   sliceBar.rotation.z = -0.56;
   body.add(sliceBar);
@@ -288,13 +289,13 @@ export function createClayCreeperCutaway() {
 
   body.add(tntGroup);
 
-  // 4) Glowing #FF5900 Redstone Conduit Pipes running along cavity perimeter
+  // 4) Rich molten-orange #FF5900 Redstone Conduit Pipes (stays vivid orange under ACESFilmic!)
   const conduitMat = new THREE.MeshStandardMaterial({
-    color: 0xff6e1a,
-    emissive: STYLE02_PALETTE.moltenOrange,
-    emissiveIntensity: 3.1,
+    color: 0xff3b00,
+    emissive: 0xff3300,
+    emissiveIntensity: 1.75,
     roughness: 0.3,
-    metalness: 0.15,
+    metalness: 0.12,
   });
   const conduitPaths = [
     [
@@ -394,7 +395,7 @@ export function createClayCreeperCutaway() {
     const flick = 0.85 + 0.3 * Math.abs(Math.sin(t * 23.0 + Math.sin(t * 11.0)));
     fuseGlow.scale.setScalar(0.56 * flick * (0.85 + 0.25 * pulseAmp));
     sparkCore.scale.setScalar(0.24 * flick);
-    conduitMat.emissiveIntensity = (2.7 + 0.75 * Math.sin(t * 8.5)) * conduitPower;
+    conduitMat.emissiveIntensity = (1.55 + 0.45 * Math.sin(t * 8.5)) * conduitPower;
     coreLight.intensity = (1.4 + 0.9 * flick * pulseAmp) * conduitPower;
     for (let i = 0; i < conduitGlows.length; i++) {
       conduitGlows[i].material.opacity = Math.min(1.0, (0.28 + 0.2 * Math.sin(t * 8.5 + i)) * conduitPower);
@@ -547,20 +548,26 @@ export function createClayPigMorph() {
 
   function setMorph(m) {
     // m = 0 (short horizontal pig), m = 1 (tall vertical proto-Creeper tower!)
+    // Locked clay joints: zero floating gap between legs, torso, and head at every m in [0, 1].
     const c = Math.max(0, Math.min(1, m));
-    torso.scale.set(1 - c * 0.14, 1 + c * 1.05, 1 - c * 0.62);
-    torso.position.y = 0.80 + c * 0.56;
+    const sy = 1 + c * 1.05;
+    torso.scale.set(1 - c * 0.14, sy, 1 - c * 0.62);
+    const halfTorsoH = (0.76 * sy) * 0.5;
+    const torsoY = 0.48 + halfTorsoH - 0.04; // solidly seated 0.04 inside top of 0.48 legs!
+    torso.position.y = torsoY;
     seam.scale.copy(torso.scale);
-    seam.position.y = torso.position.y;
-    head.position.set(0, 1.02 + c * 1.48, 0.80 * (1 - c));
-    head.scale.setScalar(1 + c * 0.16);
+    seam.position.y = torsoY;
+    const headScale = 1 + c * 0.12;
+    const headY = lerp(torsoY + 0.22, torsoY + halfTorsoH + 0.36 * headScale - 0.03, c);
+    head.position.set(0, headY, 0.80 * (1 - c));
+    head.scale.setScalar(headScale);
     snout.visible = c < 0.88;
     snout.scale.setScalar(Math.max(0.01, 1 - c * 1.12));
     tail.visible = c < 0.65;
-    legs[0].position.set(-0.26, 0.24, 0.44 - c * 0.16);
-    legs[1].position.set(0.26, 0.24, 0.44 - c * 0.16);
-    legs[2].position.set(-0.26, 0.24, -0.44 + c * 0.16);
-    legs[3].position.set(0.26, 0.24, -0.44 + c * 0.16);
+    legs[0].position.set(-0.25, 0.24, 0.44 - c * 0.20);
+    legs[1].position.set(0.25, 0.24, 0.44 - c * 0.20);
+    legs[2].position.set(-0.25, 0.24, -0.44 + c * 0.20);
+    legs[3].position.set(0.25, 0.24, -0.44 + c * 0.20);
     contactShadow.scale.set(1 - c * 0.24, 1 - c * 0.38, 1);
   }
 
@@ -654,8 +661,9 @@ export function createWireframeBboxAndKey() {
   capStripe.position.set(0, 0.382, 0.0);
   keyCap.add(capStripe);
 
-  keyGroup.position.set(-0.84, 0.42, 1.95);
-  keyGroup.rotation.set(0.28, 0.42, -0.10);
+  keyGroup.position.set(-1.12, 0.22, 1.65);
+  keyGroup.rotation.set(0.22, 0.48, -0.06);
+  keyGroup.scale.setScalar(0.84);
   root.add(keyGroup);
 
   return { root, wire, keyGroup, keyCap };
@@ -680,9 +688,9 @@ export function createMiniBaseExplosionDiorama() {
     roughness: 0.86,
     metalness: 0.0,
   });
-  const oakMat = createClayMaterial(0x9b7042, { roughness: 0.82, seed: 501, pixelGrid: 8 });
-  const logMat = createClayMaterial(0x5c3f24, { roughness: 0.86, seed: 502, pixelGrid: 8 });
-  const cobbleMat = createClayMaterial(0x7d8084, { roughness: 0.85, seed: 503, pixelGrid: 8 });
+  const oakMat = createClayMaterial(0xc49560, { roughness: 0.82, seed: 501, pixelGrid: 8 });
+  const logMat = createClayMaterial(0x7d5836, { roughness: 0.86, seed: 502, pixelGrid: 8 });
+  const cobbleMat = createClayMaterial(0x9ea3a8, { roughness: 0.85, seed: 503, pixelGrid: 8 });
   const glassMat = new THREE.MeshStandardMaterial({
     color: 0xdbeeff,
     roughness: 0.22,
@@ -690,7 +698,7 @@ export function createMiniBaseExplosionDiorama() {
     transparent: true,
     opacity: 0.65,
   });
-  const tableMat = createClayMaterial(0xb47b47, { roughness: 0.78, seed: 504, pixelGrid: 8 });
+  const tableMat = createClayMaterial(0xd29758, { roughness: 0.78, seed: 504, pixelGrid: 4 });
 
   // Clean studio white ceramic base plate under plinth (matches style-sheet.png swatches!)
   const plinthPlate = new THREE.Mesh(
@@ -702,9 +710,9 @@ export function createMiniBaseExplosionDiorama() {
   plinthPlate.castShadow = true;
   root.add(plinthPlate);
 
-  // 7x7 InstancedMesh matte-resin grass blocks (cratered on left-front in frozen blast!)
+  // 7x7 InstancedMesh matte-resin grass blocks (crisp BoxGeometry UVs matching style-sheet.png!)
   const intactBlocks = [];
-  const blockGeo = createBeveledBox(0.45, 0.44, 0.45, 0.015);
+  const blockGeo = new THREE.BoxGeometry(0.45, 0.44, 0.45);
   for (let gx = -3; gx <= 3; gx++) {
     for (let gz = -3; gz <= 3; gz++) {
       const dist = Math.hypot(gx + 0.4, gz - 0.35);
@@ -857,16 +865,22 @@ export function createMiniBaseExplosionDiorama() {
   debrisInst.instanceColor.needsUpdate = true;
   root.add(debrisInst);
 
-  // Soft sculpted clay-cream smoke puffs suspended around epicenter
-  const smokeMat = new THREE.MeshStandardMaterial({ color: 0xe6e1de, roughness: 0.92, metalness: 0.0 });
+  // Soft sculpted clay-cream smoke puffs in outer halo so molten blast core shines clearly!
+  const smokeMat = new THREE.MeshStandardMaterial({
+    color: 0xd8d3cf,
+    roughness: 0.94,
+    metalness: 0.0,
+    transparent: true,
+    opacity: 0.82,
+  });
   const smokePuffs = [];
   const pRng = mulberry32(420);
-  for (let i = 0; i < 16; i++) {
-    const a = (i / 16) * Math.PI * 2 + pRng() * 0.3;
-    const r = 0.52 + pRng() * 0.85;
-    const s = 0.24 + pRng() * 0.28;
-    const pm = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 1), smokeMat);
-    pm.position.set(-0.22 + Math.cos(a) * r, 1.15 + pRng() * 1.35, 0.18 + Math.sin(a) * r);
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2 + pRng() * 0.28;
+    const r = 1.05 + pRng() * 0.75; // outer halo ring (keeps front epicenter open!)
+    const s = 0.16 + pRng() * 0.16;
+    const pm = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), smokeMat);
+    pm.position.set(-0.22 + Math.cos(a) * r, 1.32 + pRng() * 1.15, 0.18 + Math.sin(a) * r);
     pm.castShadow = true;
     root.add(pm);
     smokePuffs.push({ mesh: pm, base: pm.position.clone(), seed: i * 1.3 });
@@ -951,18 +965,18 @@ export function createMiniBaseExplosionDiorama() {
     }
     debrisInst.instanceMatrix.needsUpdate = true;
 
-    // Gentle smoking wisps rising off surviving crafting table at (1.06, 0.98, 0.92)
+    // Gentle wispy smoke drifting off surviving crafting table at (1.06, 0.98, 0.92)
     for (let i = 0; i < smokePuffs.length; i++) {
       const p = smokePuffs[i];
-      if (i < 6) {
+      if (i < 5) {
         p.mesh.visible = true;
-        const cycle = ((ft * 0.65 + i * 0.17) % 1.0);
+        const cycle = ((ft * 0.58 + i * 0.20) % 1.0);
         p.mesh.position.set(
-          1.06 + Math.sin(ft * 2.5 + i) * 0.08 * cycle,
-          1.06 + cycle * 1.35,
-          0.92 + Math.cos(ft * 2.1 + i) * 0.08 * cycle
+          1.06 + Math.sin(ft * 2.2 + i * 1.8) * 0.16 * cycle + (i % 2 === 0 ? -0.06 : 0.06) * cycle,
+          1.04 + cycle * 1.25,
+          0.92 + Math.cos(ft * 2.0 + i * 1.4) * 0.12 * cycle
         );
-        p.mesh.scale.setScalar(0.32 + cycle * 0.42);
+        p.mesh.scale.setScalar(0.28 + cycle * 0.44);
       } else {
         p.mesh.visible = false;
       }
@@ -1022,25 +1036,25 @@ export function createPigAssemblySkeleton() {
     root.add(pin);
   }
 
-  // 12 heavy magnetic clay voxel tiles flying inward from bottom to top
+  // 12 heavy magnetic clay voxel tiles flying inward tightly inside macro frame
   const tiles = [];
   const specs = [
     // Legs
-    { tx: -0.27, ty: 0.24, tz: 0.44, w: 0.28, h: 0.46, d: 0.28, dx: -1.1, dy: -0.2, dz: 0.9 },
-    { tx: 0.27, ty: 0.24, tz: 0.44, w: 0.28, h: 0.46, d: 0.28, dx: 1.1, dy: -0.2, dz: 0.9 },
-    { tx: -0.27, ty: 0.24, tz: -0.44, w: 0.28, h: 0.46, d: 0.28, dx: -1.1, dy: 0.0, dz: -0.9 },
-    { tx: 0.27, ty: 0.24, tz: -0.44, w: 0.28, h: 0.46, d: 0.28, dx: 1.1, dy: 0.0, dz: -0.9 },
+    { tx: -0.27, ty: 0.24, tz: 0.44, w: 0.28, h: 0.46, d: 0.28, dx: -0.75, dy: -0.1, dz: 0.65 },
+    { tx: 0.27, ty: 0.24, tz: 0.44, w: 0.28, h: 0.46, d: 0.28, dx: 0.75, dy: -0.1, dz: 0.65 },
+    { tx: -0.27, ty: 0.24, tz: -0.44, w: 0.28, h: 0.46, d: 0.28, dx: -0.75, dy: 0.0, dz: -0.65 },
+    { tx: 0.27, ty: 0.24, tz: -0.44, w: 0.28, h: 0.46, d: 0.28, dx: 0.75, dy: 0.0, dz: -0.65 },
     // Lower torso side plates
-    { tx: -0.32, ty: 0.64, tz: -0.30, w: 0.30, h: 0.36, d: 0.64, dx: -1.3, dy: 0.2, dz: -0.3 },
-    { tx: 0.32, ty: 0.64, tz: -0.30, w: 0.30, h: 0.36, d: 0.64, dx: 1.3, dy: 0.2, dz: -0.3 },
-    { tx: -0.32, ty: 0.64, tz: 0.32, w: 0.30, h: 0.36, d: 0.64, dx: -1.3, dy: 0.2, dz: 0.4 },
-    { tx: 0.32, ty: 0.64, tz: 0.32, w: 0.30, h: 0.36, d: 0.64, dx: 1.3, dy: 0.2, dz: 0.4 },
+    { tx: -0.32, ty: 0.64, tz: -0.30, w: 0.30, h: 0.36, d: 0.64, dx: -0.9, dy: 0.15, dz: -0.2 },
+    { tx: 0.32, ty: 0.64, tz: -0.30, w: 0.30, h: 0.36, d: 0.64, dx: 0.9, dy: 0.15, dz: -0.2 },
+    { tx: -0.32, ty: 0.64, tz: 0.32, w: 0.30, h: 0.36, d: 0.64, dx: -0.9, dy: 0.15, dz: 0.3 },
+    { tx: 0.32, ty: 0.64, tz: 0.32, w: 0.30, h: 0.36, d: 0.64, dx: 0.9, dy: 0.15, dz: 0.3 },
     // Upper torso blocks
-    { tx: 0.0, ty: 1.00, tz: -0.32, w: 0.90, h: 0.38, d: 0.64, dx: 0.0, dy: 1.2, dz: -0.5 },
-    { tx: 0.0, ty: 1.00, tz: 0.32, w: 0.90, h: 0.38, d: 0.64, dx: 0.0, dy: 1.2, dz: 0.5 },
+    { tx: 0.0, ty: 1.00, tz: -0.32, w: 0.90, h: 0.38, d: 0.64, dx: 0.0, dy: 0.85, dz: -0.35 },
+    { tx: 0.0, ty: 1.00, tz: 0.32, w: 0.90, h: 0.38, d: 0.64, dx: 0.0, dy: 0.85, dz: 0.35 },
     // Head + snout
-    { tx: 0.0, ty: 1.04, tz: 0.82, w: 0.72, h: 0.68, d: 0.68, dx: 0.0, dy: 0.9, dz: 1.5 },
-    { tx: 0.0, ty: 0.94, tz: 1.22, w: 0.36, h: 0.22, d: 0.16, dx: 0.0, dy: 0.1, dz: 1.9 },
+    { tx: 0.0, ty: 1.04, tz: 0.82, w: 0.72, h: 0.68, d: 0.68, dx: 0.0, dy: 0.65, dz: 0.95 },
+    { tx: 0.0, ty: 0.94, tz: 1.22, w: 0.36, h: 0.22, d: 0.16, dx: 0.0, dy: 0.08, dz: 1.15 },
   ];
   for (const sp of specs) {
     const m = new THREE.Mesh(createBeveledBox(sp.w, sp.h, sp.d, 0.018), pinkMat);
@@ -1166,11 +1180,11 @@ export function createIntactStarterDiorama() {
     roughness: 0.86,
     metalness: 0.0,
   });
-  const oakMat = createClayMaterial(0x9b7042, { roughness: 0.82, seed: 521, pixelGrid: 8 });
-  const logMat = createClayMaterial(0x5c3f24, { roughness: 0.86, seed: 522, pixelGrid: 8 });
-  const cobbleMat = createClayMaterial(0x7d8084, { roughness: 0.85, seed: 523, pixelGrid: 8 });
+  const oakMat = createClayMaterial(0xc49560, { roughness: 0.82, seed: 521, pixelGrid: 8 });
+  const logMat = createClayMaterial(0x7d5836, { roughness: 0.86, seed: 522, pixelGrid: 8 });
+  const cobbleMat = createClayMaterial(0x9ea3a8, { roughness: 0.85, seed: 523, pixelGrid: 8 });
   const glassMat = new THREE.MeshStandardMaterial({ color: 0xdbeeff, roughness: 0.22, transparent: true, opacity: 0.65 });
-  const tableMat = createClayMaterial(0xb47b47, { roughness: 0.78, seed: 524, pixelGrid: 8 });
+  const tableMat = createClayMaterial(0xd29758, { roughness: 0.78, seed: 524, pixelGrid: 4 });
 
   const plate = new THREE.Mesh(
     createBeveledBox(3.52, 0.16, 3.52, 0.024),
@@ -1181,9 +1195,9 @@ export function createIntactStarterDiorama() {
   plate.receiveShadow = true;
   root.add(plate);
 
-  // Full 7x7 InstancedMesh grass plinth
+  // Full 7x7 InstancedMesh grass plinth (crisp BoxGeometry UVs matching style-sheet.png!)
   const grassInst = new THREE.InstancedMesh(
-    createBeveledBox(0.45, 0.44, 0.45, 0.015),
+    new THREE.BoxGeometry(0.45, 0.44, 0.45),
     [grassSideMat, grassSideMat, grassTopMat, grassSideMat, grassSideMat, grassSideMat],
     49
   );

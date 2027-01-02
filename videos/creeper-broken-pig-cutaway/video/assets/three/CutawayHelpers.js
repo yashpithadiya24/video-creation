@@ -177,13 +177,13 @@ export function getClayColorTexture(baseHex, seed = 11, pixelGrid = 0, edgeAO = 
       }
     }
   } else {
-    // Tactile hand-sculpted mottling
-    for (let i = 0; i < 420; i++) {
+    // Tactile hand-sculpted subtle mottling (silky matte clay, never blotchy)
+    for (let i = 0; i < 360; i++) {
       const x = rng() * size;
       const y = rng() * size;
-      const rad = 2 + rng() * 6;
+      const rad = 1.5 + rng() * 4.0;
       const dark = rng() > 0.5;
-      ctx.fillStyle = dark ? "rgba(0,0,0,0.035)" : "rgba(255,255,255,0.035)";
+      ctx.fillStyle = dark ? "rgba(0,0,0,0.016)" : "rgba(255,255,255,0.016)";
       ctx.beginPath();
       ctx.arc(x, y, rad, 0, Math.PI * 2);
       ctx.fill();
@@ -460,6 +460,37 @@ export function createBeveledBox(w, h, d, bevel = 0.022) {
   });
   geo.center();
   geo.computeVertexNormals();
+  // Box-project UVs cleanly into [0,1] on all 6 axes so clay/pixel textures never stretch on sides!
+  const posAttr = geo.attributes.position;
+  const normAttr = geo.attributes.normal;
+  const uvAttr = geo.attributes.uv;
+  if (posAttr && normAttr && uvAttr) {
+    const hwFull = Math.max(0.001, w * 0.5);
+    const hhFull = Math.max(0.001, h * 0.5);
+    const hdFull = Math.max(0.001, d * 0.5);
+    for (let i = 0; i < posAttr.count; i++) {
+      const nx = Math.abs(normAttr.getX(i));
+      const ny = Math.abs(normAttr.getY(i));
+      const nz = Math.abs(normAttr.getZ(i));
+      const px = posAttr.getX(i);
+      const py = posAttr.getY(i);
+      const pz = posAttr.getZ(i);
+      let u = 0;
+      let v = 0;
+      if (ny >= nx && ny >= nz) {
+        u = (px + hwFull) / (hwFull * 2);
+        v = (pz + hdFull) / (hdFull * 2);
+      } else if (nx >= ny && nx >= nz) {
+        u = (pz + hdFull) / (hdFull * 2);
+        v = (py + hhFull) / (hhFull * 2);
+      } else {
+        u = (px + hwFull) / (hwFull * 2);
+        v = (py + hhFull) / (hhFull * 2);
+      }
+      uvAttr.setXY(i, clamp(u, 0, 1), clamp(v, 0, 1));
+    }
+    uvAttr.needsUpdate = true;
+  }
   bevCache.set(k, geo);
   return geo;
 }
