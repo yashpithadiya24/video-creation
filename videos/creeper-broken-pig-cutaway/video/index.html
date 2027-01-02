@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>creeper-broken-pig-cutaway</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/lib/three/three.module.min.js"
+        }
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #eae5e3;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #eae5e3;
+      }
+      #gl {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40.296" data-fps="30" data-width="1080" data-height="1920">
+      <canvas id="gl" width="1080" height="1920" data-layout-allow-overflow="true"></canvas>
+
+      <div id="vfx" class="clip" data-composition-id="vfx" data-composition-src="compositions/vfx.html" data-start="0" data-duration="40.296" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="captions" class="clip" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="40.296" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 3"></div>
+
+      <!-- Track 1: Voiceover | Track 4: 3-Act Minimalist Marimba/Pizzicato BGM (-22 dB bed) -->
+      <audio id="voiceover" class="clip" src="assets/voice.mp3" data-start="0" data-duration="40.296" data-track-index="1" data-volume="1"></audio>
+      <audio id="bgm" class="clip" src="assets/sfx/bgm_cutaway_creeper.wav" data-start="0" data-duration="40.296" data-track-index="4" data-volume="0.24"></audio>
+
+      <!-- Track 5 & 6: 23 Unique Style 02 Tactile ASMR Foley SFX (exact WAV data-duration) -->
+      <audio id="sfx-slice" class="clip" src="assets/sfx/ceramic_slice.wav" data-start="0.052" data-duration="0.42" data-track-index="5" data-volume="0.46" data-word-index="0" data-word-offset="0"></audio>
+      <audio id="sfx-gears" class="clip" src="assets/sfx/gear_ticks.wav" data-start="0.5395" data-duration="2.52" data-track-index="5" data-volume="0.24" data-word-index="1" data-word-offset="0"></audio>
+      <audio id="sfx-plop" class="clip" src="assets/sfx/clay_plop.wav" data-start="3.60" data-duration="0.19" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-oink" class="clip" src="assets/sfx/dry_oink.wav" data-start="4.802" data-duration="0.28" data-track-index="5" data-volume="0.34" data-word-index="17" data-word-offset="0"></audio>
+      <audio id="sfx-axis" class="clip" src="assets/sfx/ui_axis_ping.wav" data-start="5.452" data-duration="0.16" data-track-index="5" data-volume="0.28" data-word-index="18" data-word-offset="0"></audio>
+      <audio id="sfx-key1" class="clip" src="assets/sfx/mech_key_1.wav" data-start="7.6395" data-duration="0.11" data-track-index="5" data-volume="0.38" data-word-index="25" data-word-offset="0"></audio>
+      <audio id="sfx-key2" class="clip" src="assets/sfx/mech_key_2.wav" data-start="7.9895" data-duration="0.11" data-track-index="5" data-volume="0.38" data-word-index="27" data-word-offset="0"></audio>
+      <audio id="sfx-key3" class="clip" src="assets/sfx/mech_key_3.wav" data-start="8.902" data-duration="0.11" data-track-index="5" data-volume="0.38" data-word-index="29" data-word-offset="0"></audio>
+      <audio id="sfx-magsnap" class="clip" src="assets/sfx/mag_snap_seq.wav" data-start="9.8995" data-duration="2.65" data-track-index="5" data-volume="0.30" data-word-index="30" data-word-offset="0.06"></audio>
+      <audio id="sfx-swap" class="clip" src="assets/sfx/clunk_swap.wav" data-start="15.3645" data-duration="0.34" data-track-index="5" data-volume="0.50" data-word-index="46" data-word-offset="0"></audio>
+      <audio id="sfx-twang" class="clip" src="assets/sfx/spring_twang.wav" data-start="15.7245" data-duration="0.48" data-track-index="6" data-volume="0.30" data-word-index="46" data-word-offset="0.36"></audio>
+      <audio id="sfx-ratchet" class="clip" src="assets/sfx/clay_ratchet.wav" data-start="19.027" data-duration="1.95" data-track-index="5" data-volume="0.40" data-word-index="59" data-word-offset="-0.15"></audio>
+      <audio id="sfx-taps" class="clip" src="assets/sfx/tiny_feet_taps.wav" data-start="21.147" data-duration="0.72" data-track-index="5" data-volume="0.34" data-word-index="66" data-word-offset="-0.13"></audio>
+      <audio id="sfx-bloop" class="clip" src="assets/sfx/irc_bloop.wav" data-start="22.902" data-duration="0.15" data-track-index="5" data-volume="0.36" data-word-index="71" data-word-offset="-0.15"></audio>
+      <audio id="sfx-carve" class="clip" src="assets/sfx/clay_carve.wav" data-start="25.502" data-duration="0.46" data-track-index="5" data-volume="0.40" data-word-index="80" data-word-offset="0"></audio>
+      <audio id="sfx-leaves" class="clip" src="assets/sfx/dry_leaf_crunch.wav" data-start="26.752" data-duration="1.65" data-track-index="5" data-volume="0.38" data-word-index="83" data-word-offset="-0.15"></audio>
+      <audio id="sfx-tnt" class="clip" src="assets/sfx/tnt_thunk.wav" data-start="29.247" data-duration="0.32" data-track-index="5" data-volume="0.50" data-word-index="90" data-word-offset="-0.08"></audio>
+      <audio id="sfx-zzzt" class="clip" src="assets/sfx/redstone_zzzt.wav" data-start="29.622" data-duration="0.38" data-track-index="5" data-volume="0.34" data-word-index="91" data-word-offset="-0.03"></audio>
+      <audio id="sfx-fuse1" class="clip" src="assets/sfx/fuse_tssss_short.wav" data-start="30.052" data-duration="0.68" data-track-index="6" data-volume="0.34" data-word-index="94" data-word-offset="-0.10"></audio>
+      <audio id="sfx-fuse2" class="clip" src="assets/sfx/fuse_tssss_swell.wav" data-start="31.2645" data-duration="1.85" data-track-index="5" data-volume="0.34" data-word-index="97" data-word-offset="0"></audio>
+      <audio id="sfx-boom" class="clip" src="assets/sfx/detonation_thoom.wav" data-start="33.68" data-duration="1.65" data-track-index="5" data-volume="0.62"></audio>
+      <audio id="sfx-clatter" class="clip" src="assets/sfx/debris_clatter.wav" data-start="37.50" data-duration="1.65" data-track-index="5" data-volume="0.40"></audio>
+      <audio id="sfx-puff" class="clip" src="assets/sfx/smoke_puff.wav" data-start="39.25" data-duration="0.52" data-track-index="5" data-volume="0.28"></audio>
+    </div>
+
+    <script src="./data/timing.js"></script>
+    <script src="./data/words.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+    <script type="module">
+      import { initCutawayEngine } from "./assets/cutaway-scene-3d.js";
+      initCutawayEngine({
+        canvas: document.getElementById("gl"),
+        timing: window.TIMING || {},
+        words: window.WORDS || [],
+      });
+    </script>
+  </body>
+</html>

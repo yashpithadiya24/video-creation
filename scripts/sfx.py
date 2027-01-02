@@ -1827,6 +1827,385 @@ GTA_DIORAMA_GENERATORS = {
 }
 
 
+# ===== Style 02: Tactile Macro Cutaway Foley & 3-Act Marimba/Pizzicato BGM =====
+
+
+def make_ceramic_slice() -> list[float]:
+    dur = 0.42
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(1021)
+    lp = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        p = t / dur
+        lp = 0.25 * lp + 0.75 * rng.uniform(-1.0, 1.0)
+        shing = (
+            math.sin(2.0 * math.pi * (2400.0 + 1800.0 * (1.0 - p)) * t) * 0.35
+            + math.sin(2.0 * math.pi * (4100.0 - 1200.0 * p) * t) * 0.22
+        ) * _envelope(t, 0.004, 0.095, dur)
+        scrape = lp * _envelope(t, 0.015, 0.14, dur) * 0.55
+        out.append(shing + scrape)
+    return out
+
+
+def make_gear_ticks(count: int = 8, spacing: float = 0.22, seed: int = 1022) -> list[float]:
+    dur = count * spacing + 0.12
+    n = int(SAMPLE_RATE * dur)
+    out = [0.0] * n
+    rng = random.Random(seed)
+    for k in range(count):
+        st = int(k * spacing * SAMPLE_RATE)
+        pitch = 1620.0 if k % 2 == 0 else 1280.0
+        hit_n = int(0.055 * SAMPLE_RATE)
+        for j in range(min(hit_n, n - st)):
+            dt = j / SAMPLE_RATE
+            sig = (
+                math.sin(2.0 * math.pi * pitch * dt) * 0.55
+                + math.sin(2.0 * math.pi * pitch * 2.4 * dt) * 0.25
+                + rng.uniform(-1.0, 1.0) * 0.35
+            ) * _envelope(dt, 0.0004, 0.009, 0.055)
+            out[st + j] += sig
+    return out
+
+
+def make_clay_plop() -> list[float]:
+    dur = 0.19
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        f = 160.0 + 190.0 * math.sin(min(1.0, t / 0.065) * math.pi)
+        body = math.sin(2.0 * math.pi * f * t) * _envelope(t, 0.002, 0.048, dur)
+        out.append(body)
+    return out
+
+
+def make_dry_oink() -> list[float]:
+    dur = 0.28
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        p = t / dur
+        f = 220.0 + 150.0 * math.sin(p * math.pi) + 28.0 * math.sin(2.0 * math.pi * 24.0 * t)
+        sig = (
+            math.sin(2.0 * math.pi * f * t) * 0.65
+            + math.sin(2.0 * math.pi * f * 2.0 * t) * 0.28
+            + math.sin(2.0 * math.pi * f * 3.0 * t) * 0.15
+        ) * _envelope(t, 0.015, 0.095, dur)
+        out.append(sig)
+    return out
+
+
+def make_mech_key_clack(seed: int = 1025, pitch: float = 1150.0) -> list[float]:
+    dur = 0.11
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(seed)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        down = (math.sin(2.0 * math.pi * pitch * t) * 0.5 + rng.uniform(-1.0, 1.0) * 0.65) * _envelope(t, 0.0004, 0.007, dur)
+        dt = max(0.0, t - 0.042)
+        up = (math.sin(2.0 * math.pi * (pitch * 0.72) * dt) * 0.4 + rng.uniform(-1.0, 1.0) * 0.45) * _envelope(dt, 0.0004, 0.008, dur - 0.042) if t >= 0.042 else 0.0
+        out.append(down + up)
+    return out
+
+
+def make_mag_snap_seq() -> list[float]:
+    dur = 2.65
+    n = int(SAMPLE_RATE * dur)
+    out = [0.0] * n
+    rng = random.Random(1028)
+    for k in range(11):
+        st = int((k * 0.21 + 0.03) * SAMPLE_RATE)
+        base_f = 420.0 + k * 42.0
+        hit_n = int(0.09 * SAMPLE_RATE)
+        for j in range(min(hit_n, n - st)):
+            dt = j / SAMPLE_RATE
+            sig = (
+                math.sin(2.0 * math.pi * (base_f * math.exp(-dt * 26.0) + 180.0) * dt) * 0.68
+                + rng.uniform(-1.0, 1.0) * _envelope(dt, 0.0004, 0.005, 0.09) * 0.55
+            ) * _envelope(dt, 0.0006, 0.022, 0.09)
+            out[st + j] += sig
+    return out
+
+
+def make_clunk_swap() -> list[float]:
+    dur = 0.34
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(1029)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        c1 = (math.sin(2.0 * math.pi * 195.0 * t) * 0.7 + rng.uniform(-1.0, 1.0) * 0.45) * _envelope(t, 0.001, 0.032, dur)
+        dt = max(0.0, t - 0.14)
+        c2 = (math.sin(2.0 * math.pi * 270.0 * dt) * 0.75 + rng.uniform(-1.0, 1.0) * 0.45) * _envelope(dt, 0.001, 0.04, dur - 0.14) if t >= 0.14 else 0.0
+        out.append(c1 + c2)
+    return out
+
+
+def make_spring_twang() -> list[float]:
+    dur = 0.48
+    n = int(SAMPLE_RATE * dur)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        f = 340.0 + 95.0 * math.sin(2.0 * math.pi * 22.0 * t) * math.exp(-t * 4.5)
+        sig = (math.sin(2.0 * math.pi * f * t) + 0.35 * math.sin(2.0 * math.pi * f * 2.0 * t)) * _envelope(t, 0.002, 0.16, dur)
+        out.append(sig)
+    return out
+
+
+def make_clay_ratchet() -> list[float]:
+    dur = 1.95
+    n = int(SAMPLE_RATE * dur)
+    out = [0.0] * n
+    rng = random.Random(1031)
+    for k in range(8):
+        st = int((k * 0.21) * SAMPLE_RATE)
+        pf = 260.0 + k * 58.0
+        for j in range(min(int(0.095 * SAMPLE_RATE), n - st)):
+            dt = j / SAMPLE_RATE
+            out[st + j] += (
+                math.sin(2.0 * math.pi * pf * dt) * 0.65
+                + rng.uniform(-1.0, 1.0) * 0.35
+            ) * _envelope(dt, 0.001, 0.022, 0.095)
+    # Final cartoon pop!
+    ps = int(1.68 * SAMPLE_RATE)
+    for j in range(min(int(0.16 * SAMPLE_RATE), n - ps)):
+        dt = j / SAMPLE_RATE
+        out[ps + j] += math.sin(2.0 * math.pi * (420.0 + 520.0 * math.exp(-dt * 20.0)) * dt) * _envelope(dt, 0.001, 0.04, 0.16)
+    return out
+
+
+def make_tiny_feet_taps() -> list[float]:
+    dur = 0.72
+    n = int(SAMPLE_RATE * dur)
+    out = [0.0] * n
+    rng = random.Random(1032)
+    for k, off in enumerate([0.0, 0.16, 0.31, 0.46]):
+        st = int(off * SAMPLE_RATE)
+        p = 1480.0 + k * 90.0
+        for j in range(min(int(0.06 * SAMPLE_RATE), n - st)):
+            dt = j / SAMPLE_RATE
+            out[st + j] += (math.sin(2.0 * math.pi * p * dt) * 0.65 + rng.uniform(-1.0, 1.0) * 0.45) * _envelope(dt, 0.0005, 0.011, 0.06)
+    return out
+
+
+def make_clay_carve() -> list[float]:
+    dur = 0.46
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(1033)
+    lp1 = lp2 = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        lp1 = 0.45 * lp1 + 0.55 * rng.uniform(-1.0, 1.0)
+        lp2 = 0.85 * lp2 + 0.15 * lp1
+        scritch = (lp1 - lp2) * (0.65 + 0.35 * math.sin(2.0 * math.pi * 16.0 * t)) * _envelope(t, 0.02, 0.18, dur)
+        out.append(scritch)
+    return out
+
+
+def make_dry_leaf_crunch() -> list[float]:
+    dur = 1.65
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(1034)
+    out = [0.0] * n
+    lp = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        lp = 0.35 * lp + 0.65 * rng.uniform(-1.0, 1.0)
+        crackle = (1.0 if rng.random() > 0.94 else 0.2) * lp
+        env = math.sin(min(1.0, t / dur) * math.pi) ** 0.7
+        out[i] += crackle * env * 0.55
+    # Domino tile clicks sweeping down
+    for k in range(14):
+        st = int((k * 0.105 + 0.04) * SAMPLE_RATE)
+        f = 920.0 - k * 28.0
+        for j in range(min(int(0.055 * SAMPLE_RATE), n - st)):
+            dt = j / SAMPLE_RATE
+            out[st + j] += math.sin(2.0 * math.pi * f * dt) * _envelope(dt, 0.0005, 0.011, 0.055) * 0.45
+    return out
+
+
+def make_tnt_thunk() -> list[float]:
+    dur = 0.32
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(1035)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        f = 135.0 * math.exp(-t * 14.0) + 52.0
+        out.append((math.sin(2.0 * math.pi * f * t) * 0.92 + rng.uniform(-1.0, 1.0) * _envelope(t, 0.0005, 0.012, dur) * 0.4) * _envelope(t, 0.002, 0.085, dur))
+    return out
+
+
+def make_redstone_zzzt() -> list[float]:
+    dur = 0.38
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(1036)
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        buzz = math.sin(2.0 * math.pi * 180.0 * t) + 0.65 * math.sin(2.0 * math.pi * 540.0 * t)
+        zap = rng.uniform(-1.0, 1.0) * 0.45
+        out.append((buzz * 0.45 + zap) * _envelope(t, 0.005, 0.14, dur))
+    return out
+
+
+def make_fuse_hiss(dur: float = 0.72, swell: bool = False, seed: int = 1037) -> list[float]:
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(seed)
+    lp = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        p = t / dur
+        lp = 0.30 * lp + 0.70 * rng.uniform(-1.0, 1.0)
+        crackle = (1.6 if rng.random() > 0.985 else 0.75) * (rng.uniform(-1.0, 1.0) - lp)
+        env = (0.28 + 0.72 * p) if swell else math.sin(min(1.0, p) * math.pi) ** 0.4
+        out.append(crackle * env * _envelope(t, 0.015, dur * 0.95, dur))
+    return out
+
+
+def make_detonation_thoom() -> list[float]:
+    dur = 1.65
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(1038)
+    lp1 = lp2 = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        sub_f = 128.0 * math.exp(-t * 4.2) + 32.0
+        sub = math.sin(2.0 * math.pi * sub_f * t) * _envelope(t, 0.003, 0.52, dur) * 0.95
+        lp1 = 0.88 * lp1 + 0.12 * rng.uniform(-1.0, 1.0)
+        lp2 = 0.92 * lp2 + 0.08 * lp1
+        rumble = lp2 * 1.6 * _envelope(t, 0.01, 0.78, dur)
+        out.append(sub + rumble)
+    return out
+
+
+def make_debris_clatter() -> list[float]:
+    dur = 1.65
+    n = int(SAMPLE_RATE * dur)
+    out = [0.0] * n
+    rng = random.Random(1039)
+    for k in range(28):
+        st = int((0.06 + (rng.random() ** 1.35) * 1.32) * SAMPLE_RATE)
+        pitch = 380.0 + rng.random() * 1150.0
+        amp = 0.25 + rng.random() * 0.48
+        for j in range(min(int(0.065 * SAMPLE_RATE), n - st)):
+            dt = j / SAMPLE_RATE
+            out[st + j] += (math.sin(2.0 * math.pi * pitch * dt) * 0.58 + rng.uniform(-1.0, 1.0) * 0.42) * _envelope(dt, 0.0005, 0.012, 0.065) * amp
+    return out
+
+
+def make_smoke_puff() -> list[float]:
+    dur = 0.52
+    n = int(SAMPLE_RATE * dur)
+    rng = random.Random(1040)
+    lp = 0.0
+    out: list[float] = []
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        lp = 0.78 * lp + 0.22 * rng.uniform(-1.0, 1.0)
+        out.append(lp * _envelope(t, 0.04, 0.18, dur))
+    return out
+
+
+def make_cutaway_creeper_bgm(timing_path: Path) -> list[float]:
+    """Minimalist precision curiosity bed: marimba + clock pulse -> mute #1 -> pizzicato -> mute #2 -> pulse."""
+    data = json.loads(timing_path.read_text(encoding="utf-8"))
+    total_dur = float(data["totalDuration"])
+    scenes = {s["id"]: s for s in data["scenes"]}
+    sr = BGM_SAMPLE_RATE
+    n = int(sr * total_dur)
+    out = [0.0] * n
+
+    s05 = scenes.get("s05", {"start": 13.2458, "end": 16.9333})
+    s06 = scenes.get("s06", {"start": 16.9333, "end": 22.1583})
+    s11 = scenes.get("s11", {"start": 33.6833, "end": 37.4207})
+
+    # Drop-Out #1: hard -inf dB silence on "he accidentally swapped its height and length"
+    mute1_s = float(s05["start"]) + 1.32
+    mute1_e = float(s06["start"])
+    # Drop-Out #2: micro-silence right before detonation
+    mute2_s = float(s11["start"]) - 0.65
+    mute2_e = float(s11["start"])
+    hard_cut_at = max(0.0, total_dur - 0.06)
+
+    # D-minor curious marimba / pizzicato motifs
+    marimba_act1 = [293.66, 349.23, 440.0, 349.23, 329.63, 293.66, 261.63, 329.63]
+    pizz_act2 = [293.66, 440.0, 349.23, 523.25, 440.0, 392.0, 349.23, 329.63]
+    step_sec = 0.28
+
+    for i in range(n):
+        t = i / sr
+        if t >= hard_cut_at:
+            continue
+        if mute1_s <= t < mute1_e:
+            continue
+        if mute2_s <= t < mute2_e:
+            continue
+
+        step = int(t / step_sec)
+        lt = t - step * step_sec
+        sample = 0.0
+
+        if t < mute1_s:
+            # Act 1: soft plucked marimba + precision clockwork tick
+            f = marimba_act1[step % len(marimba_act1)]
+            mar = (math.sin(2.0 * math.pi * f * lt) + 0.25 * math.sin(2.0 * math.pi * f * 4.0 * lt) * math.exp(-lt * 24.0)) * math.exp(-lt * 9.5) * min(1.0, lt / 0.005)
+            tick = math.sin(2.0 * math.pi * (1650.0 if step % 2 == 0 else 1240.0) * lt) * math.exp(-lt * 65.0) * 0.14
+            sample = mar * 0.42 + tick
+        elif t < mute2_s:
+            # Act 2: curious pizzicato + gentle rising tension tick
+            f = pizz_act2[step % len(pizz_act2)]
+            pizz = (math.sin(2.0 * math.pi * f * lt) + 0.42 * math.sin(2.0 * math.pi * f * 2.0 * lt) * math.exp(-lt * 14.0)) * math.exp(-lt * 13.0) * min(1.0, lt / 0.003)
+            bass = math.sin(2.0 * math.pi * (f * 0.25) * t) * math.exp(-lt * 7.0) * 0.26
+            tick = math.sin(2.0 * math.pi * 1820.0 * lt) * math.exp(-lt * 70.0) * (0.16 if step % 2 == 0 else 0.08)
+            sample = (pizz * 0.46 + bass + tick) * 0.92
+        else:
+            # Act 3: warm low cinematic pulse resolving cleanly into hard cut
+            prog = min(1.0, (t - mute2_e) / max(0.2, hard_cut_at - mute2_e))
+            sub = (math.sin(2.0 * math.pi * 73.42 * t) * 0.55 + math.sin(2.0 * math.pi * 146.83 * t) * 0.28) * (0.72 + 0.28 * math.sin(2.0 * math.pi * 1.8 * t))
+            pad = (math.sin(2.0 * math.pi * 220.0 * t) + math.sin(2.0 * math.pi * 293.66 * t)) * 0.14
+            sample = (sub + pad) * (0.78 - 0.18 * prog)
+
+        out[i] = _clamp(sample)
+
+    return out
+
+
+CUTAWAY_CREEPER_GENERATORS = {
+    "ceramic_slice.wav": (make_ceramic_slice, 0.72),
+    "gear_ticks.wav": (lambda: make_gear_ticks(10, 0.24, 1022), 0.52),
+    "clay_plop.wav": (make_clay_plop, 0.70),
+    "dry_oink.wav": (make_dry_oink, 0.62),
+    "mech_key_1.wav": (lambda: make_mech_key_clack(1025, 1180.0), 0.64),
+    "mech_key_2.wav": (lambda: make_mech_key_clack(1026, 1060.0), 0.64),
+    "mech_key_3.wav": (lambda: make_mech_key_clack(1027, 1260.0), 0.64),
+    "ui_axis_ping.wav": (lambda: make_tick(1568.0, 0.16, 1024), 0.54),
+    "mag_snap_seq.wav": (make_mag_snap_seq, 0.68),
+    "clunk_swap.wav": (make_clunk_swap, 0.76),
+    "spring_twang.wav": (make_spring_twang, 0.62),
+    "clay_ratchet.wav": (make_clay_ratchet, 0.74),
+    "tiny_feet_taps.wav": (make_tiny_feet_taps, 0.62),
+    "irc_bloop.wav": (lambda: make_tick(980.0, 0.15, 1041), 0.60),
+    "clay_carve.wav": (make_clay_carve, 0.62),
+    "dry_leaf_crunch.wav": (make_dry_leaf_crunch, 0.66),
+    "tnt_thunk.wav": (make_tnt_thunk, 0.78),
+    "redstone_zzzt.wav": (make_redstone_zzzt, 0.66),
+    "fuse_tssss_short.wav": (lambda: make_fuse_hiss(0.68, False, 1037), 0.62),
+    "fuse_tssss_swell.wav": (lambda: make_fuse_hiss(1.85, True, 1042), 0.68),
+    "detonation_thoom.wav": (make_detonation_thoom, 0.88),
+    "debris_clatter.wav": (make_debris_clatter, 0.72),
+    "smoke_puff.wav": (make_smoke_puff, 0.50),
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate WAV sound effects for a video.")
     parser.add_argument("name", nargs="?", default=None, help="Video folder name under videos/")
@@ -1853,6 +2232,8 @@ def main() -> None:
         gens = GIANT_ZOMBIE_GENERATORS
     elif args.name == "gta-maniac-cop-glitch":
         gens = GTA_DIORAMA_GENERATORS
+    elif args.name == "creeper-broken-pig-cutaway":
+        gens = CUTAWAY_CREEPER_GENERATORS
     else:
         gens = BASE_GENERATORS
 
@@ -1954,6 +2335,18 @@ def main() -> None:
                 "bgm_gta_diorama.wav",
                 make_gta_diorama_bgm(timing_path),
                 target_peak=0.44,
+                sample_rate=BGM_SAMPLE_RATE,
+            )
+            created.append(bgm_path)
+            print(f"Created {bgm_path} ({bgm_path.stat().st_size} bytes)")
+    elif args.name == "creeper-broken-pig-cutaway":
+        timing_path = ROOT / "videos" / args.name / "data" / "timing.json"
+        if timing_path.exists():
+            bgm_path = _write_wav(
+                out_dir,
+                "bgm_cutaway_creeper.wav",
+                make_cutaway_creeper_bgm(timing_path),
+                target_peak=0.36,
                 sample_rate=BGM_SAMPLE_RATE,
             )
             created.append(bgm_path)

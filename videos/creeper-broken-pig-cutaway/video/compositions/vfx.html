@@ -1,0 +1,324 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #vfx-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, transparent 58%, rgba(42, 46, 51, 0.22) 100%);
+    }
+
+    #callout-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    .tech-line {
+      fill: none;
+      stroke: #2a2e33;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tech-line.crimson {
+      stroke: #d91a2a;
+    }
+
+    .tech-dot {
+      fill: #d91a2a;
+    }
+
+    .tech-tag {
+      position: absolute;
+      font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #2a2e33;
+      background: rgba(234, 229, 227, 0.90);
+      border: 1.5px solid #2a2e33;
+      padding: 6px 12px;
+      border-radius: 4px;
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    .tech-tag.crimson {
+      color: #ffffff;
+      background: #d91a2a;
+      border-color: #d91a2a;
+    }
+
+    /* Shot 5: Swapping Height / Length Dimension Badges (pure GSAP x/y, zero CSS transform!) */
+    .dim-plate {
+      position: absolute;
+      width: 268px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.06em;
+      text-align: center;
+      color: #ffffff;
+      background: rgba(26, 29, 33, 0.94);
+      border: 2px solid #d91a2a;
+      padding: 12px 16px;
+      border-radius: 6px;
+      opacity: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .dim-plate .lbl {
+      display: block;
+      font-size: 16px;
+      color: #e89ca8;
+      letter-spacing: 0.14em;
+      margin-bottom: 2px;
+    }
+
+    /* Shot 7: Minimalist frosted-dark #minecraft 2009-08-20 IRC Card */
+    #irc-card {
+      position: absolute;
+      left: 72px;
+      top: 410px;
+      width: 440px;
+      background: rgba(26, 29, 33, 0.92);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-left: 5px solid #2a6e48;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: "JetBrains Mono", monospace;
+      color: #eae5e3;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.26);
+      opacity: 0;
+    }
+
+    #irc-head {
+      font-size: 18px;
+      color: #7bc269;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    #irc-line {
+      font-size: 22px;
+      line-height: 1.38;
+      color: #ffffff;
+    }
+
+    #irc-nick {
+      color: #e89ca8;
+      font-weight: 700;
+    }
+
+    /* 0.15s Chromatic Aberration RGB-split edge flash for s11 detonation freeze */
+    #vfx-chroma-r {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(217, 26, 42, 0.48) 0%, transparent 18%, transparent 82%, rgba(255, 89, 0, 0.34) 100%);
+      mix-blend-mode: screen;
+    }
+
+    #vfx-chroma-c {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.25) 0%, transparent 18%, transparent 82%, rgba(56, 189, 248, 0.55) 100%);
+      mix-blend-mode: screen;
+    }
+
+    #vfx-flash {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 44%, #ffffff 0%, rgba(255, 210, 120, 0.72) 38%, rgba(255, 89, 0, 0.25) 75%, transparent 100%);
+    }
+
+    #vfx-blackout {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: #1a1d21;
+      z-index: 20;
+    }
+  </style>
+
+  <div id="root" data-composition-id="vfx" data-width="1080" data-height="1920" data-layout-ignore="true">
+    <div id="vfx-vignette"></div>
+
+    <svg id="callout-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <!-- s01 Cutaway leader lines -->
+      <path id="ln-s01-gears" class="tech-line" d="M 480 610 L 340 535 L 90 535" stroke-dasharray="480" stroke-dashoffset="480" />
+      <circle id="dt-s01-gears" class="tech-dot" cx="480" cy="610" r="7" opacity="0" />
+      <path id="ln-s01-tnt" class="tech-line crimson" d="M 525 835 L 355 835 L 90 835" stroke-dasharray="460" stroke-dashoffset="460" />
+      <circle id="dt-s01-tnt" class="tech-dot" cx="525" cy="835" r="7" opacity="0" />
+
+      <!-- s02 Broken Pig callout -->
+      <path id="ln-s02-pig" class="tech-line crimson" d="M 490 790 L 365 650 L 90 650" stroke-dasharray="490" stroke-dashoffset="490" />
+      <circle id="dt-s02-pig" class="tech-dot" cx="490" cy="790" r="7" opacity="0" />
+
+      <!-- s07 Carved frown callout -->
+      <path id="ln-s07-frown" class="tech-line crimson" d="M 605 630 L 490 740 L 140 740" stroke-dasharray="520" stroke-dashoffset="520" />
+      <circle id="dt-s07-frown" class="tech-dot" cx="605" cy="630" r="7" opacity="0" />
+
+      <!-- s09 Redstone & TNT chest callout -->
+      <path id="ln-s09-fuse" class="tech-line crimson" d="M 530 680 L 350 560 L 90 560" stroke-dasharray="500" stroke-dashoffset="500" />
+      <circle id="dt-s09-fuse" class="tech-dot" cx="530" cy="680" r="7" opacity="0" />
+
+      <!-- s11 Destruction Radius callout -->
+      <path id="ln-s11-rad" class="tech-line crimson" d="M 430 920 L 320 620 L 90 620" stroke-dasharray="560" stroke-dashoffset="560" />
+      <circle id="dt-s11-rad" class="tech-dot" cx="430" cy="920" r="7" opacity="0" />
+    </svg>
+
+    <div id="tg-s01-angle" class="tech-tag" style="left: 88px; top: 382px;">35° CUTAWAY</div>
+    <div id="tg-s01-gears" class="tech-tag" style="left: 88px; top: 486px;">BRASS CLOCKWORK</div>
+    <div id="tg-s01-tnt" class="tech-tag crimson" style="left: 88px; top: 786px;">PULSING TNT CORE</div>
+
+    <div id="tg-s02-pig" class="tech-tag crimson" style="left: 88px; top: 600px;">BROKEN PIG BASE</div>
+    <div id="tg-s03-axis" class="tech-tag" style="left: 88px; top: 392px;">X / Y / Z CODE GRID</div>
+
+    <!-- s04 Coordinate ticks -->
+    <div id="tg-s04-y" class="tech-tag" style="left: 88px; top: 420px;">Y: 0.6</div>
+    <div id="tg-s04-z" class="tech-tag crimson" style="left: 88px; top: 492px;">Z: 1.4</div>
+
+    <!-- s05 Swapping Dimension Plates -->
+    <div id="dim-height" class="dim-plate" style="left: 112px; top: 430px;"><span class="lbl">HEIGHT</span>0.9 BLOCKS</div>
+    <div id="dim-length" class="dim-plate" style="left: 488px; top: 430px;"><span class="lbl">LENGTH</span>1.7 BLOCKS</div>
+
+    <!-- s07 IRC Card + Carved Frown -->
+    <div id="irc-card">
+      <div id="irc-head">#minecraft • 2009-08-20</div>
+      <div id="irc-line"><span id="irc-nick">&lt;Notch&gt;</span> haha, I'll keep it for a creepy creature. =D</div>
+    </div>
+    <div id="tg-s07-frown" class="tech-tag crimson" style="left: 112px; top: 690px;">CARVED FROWN</div>
+
+    <!-- s09 Redstone Conduit -->
+    <div id="tg-s09-fuse" class="tech-tag crimson" style="left: 88px; top: 510px;">REDSTONE CONDUIT</div>
+
+    <!-- s11 Destruction Radius -->
+    <div id="tg-s11-rad" class="tech-tag crimson" style="left: 88px; top: 568px;">DESTRUCTION RADIUS: 3 BLOCKS</div>
+
+    <div id="vfx-chroma-r"></div>
+    <div id="vfx-chroma-c"></div>
+    <div id="vfx-flash"></div>
+    <div id="vfx-blackout"></div>
+  </div>
+
+  <script>
+    (function () {
+      const timing = window.TIMING || {};
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const scenes = {};
+      for (const s of timing.scenes || []) scenes[s.id] = s;
+      const wStart = (i, fb) => (words[i] ? Number(words[i].start) : fb);
+      const speechEnd = (words[words.length - 1] && words[words.length - 1].end) || 40.2395;
+      const total = Number(timing.totalDuration || 40.296);
+
+      const s01 = scenes.s01 || { start: 0.0, end: 3.5957 };
+      const s02 = scenes.s02 || { start: 3.5957, end: 5.2707 };
+      const s03 = scenes.s03 || { start: 5.2707, end: 9.6582 };
+      const s04 = scenes.s04 || { start: 9.6582, end: 13.2458 };
+      const s05 = scenes.s05 || { start: 13.2458, end: 16.9333 };
+      const s06 = scenes.s06 || { start: 16.9333, end: 22.1583 };
+      const s07 = scenes.s07 || { start: 22.1583, end: 26.5333 };
+      const s08 = scenes.s08 || { start: 26.5333, end: 28.727 };
+      const s09 = scenes.s09 || { start: 28.727, end: 30.727 };
+      const s10 = scenes.s10 || { start: 30.727, end: 33.6833 };
+      const s11 = scenes.s11 || { start: 33.6833, end: 37.4207 };
+      const s12 = scenes.s12 || { start: 37.4207, end: 40.296 };
+
+      const tSwap = wStart(46, 15.36);
+      const tChat = wStart(71, 23.05);
+      const tCreepy = wStart(80, 25.50);
+      const tFuse = wStart(94, 30.15);
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Explicit t=0 resets for deterministic out-of-order seeking
+      tl.set([
+        "#tg-s01-angle", "#tg-s01-gears", "#tg-s01-tnt", "#tg-s02-pig", "#tg-s03-axis",
+        "#tg-s04-y", "#tg-s04-z", "#dim-height", "#dim-length", "#irc-card",
+        "#tg-s07-frown", "#tg-s09-fuse", "#tg-s11-rad",
+        "#dt-s01-gears", "#dt-s01-tnt", "#dt-s02-pig", "#dt-s07-frown", "#dt-s09-fuse", "#dt-s11-rad",
+        "#vfx-chroma-r", "#vfx-chroma-c", "#vfx-flash", "#vfx-blackout"
+      ], { opacity: 0 }, 0);
+      tl.set(["#dim-height", "#dim-length"], { x: 0, y: 0 }, 0);
+      tl.set("#ln-s01-gears", { strokeDashoffset: 480, opacity: 1 }, 0);
+      tl.set("#ln-s01-tnt", { strokeDashoffset: 460, opacity: 1 }, 0);
+      tl.set("#ln-s02-pig", { strokeDashoffset: 490, opacity: 1 }, 0);
+      tl.set("#ln-s07-frown", { strokeDashoffset: 520, opacity: 1 }, 0);
+      tl.set("#ln-s09-fuse", { strokeDashoffset: 500, opacity: 1 }, 0);
+      tl.set("#ln-s11-rad", { strokeDashoffset: 560, opacity: 1 }, 0);
+
+      // s01 Cutaway leader lines
+      tl.fromTo("#tg-s01-angle", { opacity: 0 }, { opacity: 1, duration: 0.22 }, 0.12);
+      tl.fromTo("#dt-s01-gears", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.65);
+      tl.fromTo("#ln-s01-gears", { strokeDashoffset: 480, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.36, ease: "power2.out" }, 0.65);
+      tl.fromTo("#tg-s01-gears", { opacity: 0 }, { opacity: 1, duration: 0.22 }, 0.85);
+      tl.fromTo("#dt-s01-tnt", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.15);
+      tl.fromTo("#ln-s01-tnt", { strokeDashoffset: 460, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.36, ease: "power2.out" }, 1.15);
+      tl.fromTo("#tg-s01-tnt", { opacity: 0 }, { opacity: 1, duration: 0.22 }, 1.35);
+      tl.set(["#tg-s01-angle", "#tg-s01-gears", "#tg-s01-tnt", "#dt-s01-gears", "#dt-s01-tnt", "#ln-s01-gears", "#ln-s01-tnt"], { opacity: 0 }, s02.start);
+
+      // s02 Broken Pig callout
+      tl.fromTo("#dt-s02-pig", { opacity: 0 }, { opacity: 1, duration: 0.08 }, s02.start + 0.15);
+      tl.fromTo("#ln-s02-pig", { strokeDashoffset: 490, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, s02.start + 0.15);
+      tl.fromTo("#tg-s02-pig", { opacity: 0 }, { opacity: 1, duration: 0.18 }, s02.start + 0.28);
+      tl.set(["#dt-s02-pig", "#ln-s02-pig", "#tg-s02-pig"], { opacity: 0 }, s03.start);
+
+      // s03 Wireframe badge
+      tl.fromTo("#tg-s03-axis", { opacity: 0 }, { opacity: 1, duration: 0.22 }, s03.start + 0.22);
+      tl.set("#tg-s03-axis", { opacity: 0 }, s04.start);
+
+      // s04 Coordinate ticks
+      tl.fromTo("#tg-s04-y", { opacity: 0 }, { opacity: 1, duration: 0.18 }, s04.start + 1.0);
+      tl.fromTo("#tg-s04-z", { opacity: 0 }, { opacity: 1, duration: 0.18 }, s04.start + 1.6);
+      tl.set(["#tg-s04-y", "#tg-s04-z"], { opacity: 0 }, s05.start);
+
+      // s05 Dimension Swap Plates physically cross slots!
+      tl.fromTo(["#dim-height", "#dim-length"], { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, s05.start + 0.18);
+      tl.fromTo("#dim-height", { x: 0, y: 0 }, { x: 376, y: 24, duration: 0.34, ease: "back.out(1.6)" }, tSwap);
+      tl.fromTo("#dim-length", { x: 0, y: 0 }, { x: -376, y: -24, duration: 0.34, ease: "back.out(1.6)" }, tSwap);
+      tl.set(["#dim-height", "#dim-length"], { opacity: 0 }, s06.start);
+
+      // s07 IRC Card + Carved Frown leader
+      tl.fromTo("#irc-card", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.28, ease: "power2.out" }, tChat - 0.15);
+      tl.fromTo("#dt-s07-frown", { opacity: 0 }, { opacity: 1, duration: 0.08 }, tCreepy);
+      tl.fromTo("#ln-s07-frown", { strokeDashoffset: 520, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, tCreepy);
+      tl.fromTo("#tg-s07-frown", { opacity: 0 }, { opacity: 1, duration: 0.2 }, tCreepy + 0.16);
+      tl.set(["#irc-card", "#dt-s07-frown", "#ln-s07-frown", "#tg-s07-frown"], { opacity: 0 }, s08.start);
+
+      // s09 Redstone Conduit callout + tiny orange glow flash on fuse ignition
+      tl.fromTo("#dt-s09-fuse", { opacity: 0 }, { opacity: 1, duration: 0.08 }, s09.start + 0.32);
+      tl.fromTo("#ln-s09-fuse", { strokeDashoffset: 500, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.30, ease: "power2.out" }, s09.start + 0.32);
+      tl.fromTo("#tg-s09-fuse", { opacity: 0 }, { opacity: 1, duration: 0.18 }, s09.start + 0.45);
+      tl.fromTo("#vfx-flash", { opacity: 0.35 }, { opacity: 0, duration: 0.16, ease: "power2.out" }, tFuse);
+      tl.set(["#dt-s09-fuse", "#ln-s09-fuse", "#tg-s09-fuse"], { opacity: 0 }, s10.start);
+
+      // s11 Climax Detonation Freeze: 0.15s flash + RGB split + radius callout!
+      tl.fromTo("#vfx-flash", { opacity: 0.85 }, { opacity: 0, duration: 0.18, ease: "power2.out" }, s11.start);
+      tl.fromTo("#vfx-chroma-r", { opacity: 0.9 }, { opacity: 0, duration: 0.15, ease: "power2.out" }, s11.start);
+      tl.fromTo("#vfx-chroma-c", { opacity: 0.9 }, { opacity: 0, duration: 0.15, ease: "power2.out" }, s11.start);
+      tl.fromTo("#dt-s11-rad", { opacity: 0 }, { opacity: 1, duration: 0.08 }, s11.start + 0.28);
+      tl.fromTo("#ln-s11-rad", { strokeDashoffset: 560, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, s11.start + 0.28);
+      tl.fromTo("#tg-s11-rad", { opacity: 0 }, { opacity: 1, duration: 0.20 }, s11.start + 0.42);
+      tl.set(["#dt-s11-rad", "#ln-s11-rad", "#tg-s11-rad"], { opacity: 0 }, s12.start);
+
+      // Clean cutaway hard cut right after final word (zero dangling caption!)
+      tl.set("#vfx-blackout", { opacity: 1 }, Math.min(total - 0.035, speechEnd + 0.02));
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["vfx"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

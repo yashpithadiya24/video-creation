@@ -25,8 +25,9 @@ PITCH = os.environ.get("PITCH", "+4Hz")
 
 MAX_FIRST_WORD_START = 0.15
 TARGET_FIRST_WORD_START = 0.04
-MAX_INTERNAL_GAP_SEC = 0.20
-TRIMMED_INTERNAL_GAP_SEC = 0.12
+MAX_INTERNAL_GAP_SEC = float(os.environ.get("MAX_GAP", "0.20"))
+TRIMMED_INTERNAL_GAP_SEC = float(os.environ.get("KEEP_GAP", "0.12"))
+COMPACT_GAPS = os.environ.get("COMPACT_GAPS", "1").lower() not in ("0", "false", "no", "off")
 DEFAULT_SFX_DURATION_SEC = 1.40
 SFX_MARKER_RE = re.compile(r"(\[SFX:([A-Za-z0-9_-]+)\])")
 SFX_MAP = {
@@ -583,7 +584,7 @@ def write_report(
         f"Total length: {total_duration:.4f}s",
         f"Raw first word start: {raw_first_start:.4f}s",
         f"Lead trim applied: {trim_applied:.4f}s",
-        f"Internal gaps tightened (> {MAX_INTERNAL_GAP_SEC:.2f}s -> {TRIMMED_INTERNAL_GAP_SEC:.2f}s): {gaps_trimmed_count} (-{gaps_trimmed_sec:.4f}s)",
+        f"Internal gaps tightened (enabled={COMPACT_GAPS}, > {MAX_INTERNAL_GAP_SEC:.2f}s -> {TRIMMED_INTERNAL_GAP_SEC:.2f}s): {gaps_trimmed_count} (-{gaps_trimmed_sec:.4f}s)",
         f"Final first word start: {words[0]['start']:.4f}s (limit <= {MAX_FIRST_WORD_START:.2f}s)",
         f"Total words (excluding [SFX]): {len(words)}",
         f"SFX splice slots: {len(sfx_slots)}",
@@ -679,13 +680,16 @@ async def run_voice(video_name: str) -> None:
             if text_idx == 0:
                 trim_applied = chunk_trim
 
-            # Tighten any internal pauses > 0.20s down to 0.12s inside each continuous pass
-            kept_bytes, seg_words, rm_sec, rm_cnt = compact_internal_gaps(
-                kept_bytes,
-                seg_words,
-                max_gap=MAX_INTERNAL_GAP_SEC,
-                keep_gap=TRIMMED_INTERNAL_GAP_SEC,
-            )
+            # Tighten any internal pauses > MAX_INTERNAL_GAP_SEC down to TRIMMED_INTERNAL_GAP_SEC
+            if COMPACT_GAPS:
+                kept_bytes, seg_words, rm_sec, rm_cnt = compact_internal_gaps(
+                    kept_bytes,
+                    seg_words,
+                    max_gap=MAX_INTERNAL_GAP_SEC,
+                    keep_gap=TRIMMED_INTERNAL_GAP_SEC,
+                )
+            else:
+                rm_sec, rm_cnt = 0.0, 0
             if rm_sec > 0.0:
                 gaps_trimmed_count += rm_cnt
                 gaps_trimmed_sec = round(gaps_trimmed_sec + rm_sec, 4)

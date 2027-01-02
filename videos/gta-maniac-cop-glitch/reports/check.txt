@@ -1,153 +1,0 @@
-=== 1. Generate SFX & Sync Data (gta-maniac-cop-glitch) ===
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/paper_slide.wav (22976 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/paper_flick.wav (14156 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/block_click.wav (9746 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/whoosh_fast.wav (21212 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/whoosh_soft.wav (26504 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/tire_screech.wav (28268 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/brick_crash.wav (92654 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/string_zip.wav (38852 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/pin_thunk.wav (22976 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/sleepy_engine.wav (42380 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/heart_ding_1.wav (12392 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/heart_ding_2.wav (12392 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/stamp_slam_1.wav (22976 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/stamp_slam_2.wav (44144 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/stamp_slam_3.wav (48554 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/vinyl_stop.wav (19448 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/wire_snap_zap.wav (42380 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/siren_wail.wav (75014 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/donut_squeal.wav (33560 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/chaos_bonk.wav (17684 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/wrench_clatter.wav (9746 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/mischievous_chime.wav (48554 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/table_flip_whoosh.wav (37088 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/synth_riser.wav (31796 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/empire_bass_drop.wav (92654 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/coin_star_chime.wav (37088 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/comic_boing.wav (37088 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/siren_bloop.wav (21212 bytes)
-Created /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx/bgm_gta_diorama.wav (1458518 bytes)
-Generated 29 WAV files in /content/video-creation/videos/gta-maniac-cop-glitch/video/assets/sfx
-Synced voice, timing, and words into /content/video-creation/videos/gta-maniac-cop-glitch/video
-
-=== 2. Ensure HyperFrames, Three.js, FFmpeg, and browser ===
-ffmpeg and ffprobe already installed.
-Checking HyperFrames browser...
-HyperFrames browser already installed at: /root/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.88/chrome-headless-shell-linux64/chrome-headless-shell
-Installing missing Chrome shared libraries...
-Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
-Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
-Hit:3 https://cloud.r-project.org/bin/linux/ubuntu noble-cran40/ InRelease
-Hit:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease
-Get:5 https://cli.github.com/packages stable InRelease [3,917 B]
-Hit:6 http://archive.ubuntu.com/ubuntu noble-backports InRelease
-Hit:7 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  InRelease
-Hit:8 https://ppa.launchpadcontent.net/deadsnakes/ppa/ubuntu noble InRelease
-Hit:9 https://ppa.launchpadcontent.net/graphics-drivers/ppa/ubuntu noble InRelease
-Hit:10 https://r2u.stat.illinois.edu/ubuntu noble InRelease
-Fetched 3,917 B in 1s (5,542 B/s)
-Reading package lists...
-W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
-Reading package lists...
-Building dependency tree...
-Reading state information...
-libnspr4 is already the newest version (2:4.35-1.1build1).
-libnspr4 set to manually installed.
-libnss3 is already the newest version (2:3.98-1ubuntu0.3).
-libnss3 set to manually installed.
-libpango-1.0-0 is already the newest version (1.52.1+ds-1ubuntu0.24.04.1).
-libpango-1.0-0 set to manually installed.
-libcairo2 is already the newest version (1.18.0-3build1).
-libcairo2 set to manually installed.
-The following additional packages will be installed:
-  libexpat1-dev
-The following packages will be upgraded:
-  libexpat1 libexpat1-dev
-2 upgraded, 0 newly installed, 0 to remove and 74 not upgraded.
-Need to get 256 kB of archives.
-After this operation, 2,048 B of additional disk space will be used.
-Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1-dev amd64 2.6.1-2ubuntu0.10 [152 kB]
-Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1 amd64 2.6.1-2ubuntu0.10 [104 kB]
-Fetched 256 kB in 0s (3,993 kB/s)
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 92808 files and directories currently installed.)
-Preparing to unpack .../libexpat1-dev_2.6.1-2ubuntu0.10_amd64.deb ...
-Unpacking libexpat1-dev:amd64 (2.6.1-2ubuntu0.10) over (2.6.1-2ubuntu0.9) ...
-Preparing to unpack .../libexpat1_2.6.1-2ubuntu0.10_amd64.deb ...
-Unpacking libexpat1:amd64 (2.6.1-2ubuntu0.10) over (2.6.1-2ubuntu0.9) ...
-Setting up libexpat1:amd64 (2.6.1-2ubuntu0.10) ...
-Setting up libexpat1-dev:amd64 (2.6.1-2ubuntu0.10) ...
-Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
-/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_5.so.3 is not a symbolic link
-
-/sbin/ldconfig.real: /usr/local/lib/libtbb.so.12 is not a symbolic link
-
-/sbin/ldconfig.real: /usr/local/lib/libtbbbind.so.3 is not a symbolic link
-
-/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc.so.2 is not a symbolic link
-
-/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero_v2.so.0 is not a symbolic link
-
-/sbin/ldconfig.real: /usr/local/lib/libumf.so.1 is not a symbolic link
-
-/sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link
-
-/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc_proxy.so.2 is not a symbolic link
-
-/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero.so.0 is not a symbolic link
-
-/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_0.so.3 is not a symbolic link
-
-/sbin/ldconfig.real: /usr/local/lib/libur_adapter_opencl.so.0 is not a symbolic link
-
-/sbin/ldconfig.real: /usr/local/lib/libtcm.so.1 is not a symbolic link
-
-/sbin/ldconfig.real: /usr/local/lib/libur_loader.so.0 is not a symbolic link
-
-/sbin/ldconfig.real: /usr/local/lib/libtcm_debug.so.1 is not a symbolic link
-
-
-=== 3. HyperFrames lint ===
-◆  Linting video/3 files
-
-◇  0 errors, 0 warnings
-
-=== 4. HyperFrames check ===
-◆  Checking video
-[hyperframes] check: the report is saved to /content/video-creation/videos/gta-maniac-cop-glitch/video/.hyperframes/artifacts/checks/fcc777f7-78f8-4f3f-aaf5-1e0dda54b5f3.json when the check ends, unless a warning says it could not be saved
-[INFO] [Compiler] Fetched 10 font face(s) for "Nunito" from Google Fonts (cached to /root/.cache/hyperframes/fonts/nunito)
-[INFO] [Compiler] Fetched 11 font face(s) for "Inter" from Google Fonts (cached to /root/.cache/hyperframes/fonts/inter)
-[INFO] [Compiler] Injected deterministic @font-face rules for 2 requested font families
-[hyperframes] check: starting Chrome
-
-Lint
-  ◇ 0 errors, 0 warnings
-
-  ⚠ Browser session never ran — layout, motion, and contrast below are empty placeholders, not a clean pass.
-
-Runtime
-  ✗ check_runtime_failure: Protocol error (Target.setDiscoverTargets): Target closed\x0aChrome exited with code 127 when launched on its own.\x0astderr:\x0a/root/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.88/chrome-headless-shell-linux64/chrome-headless-shell: error while loading shared libraries: libatk-1.0.so.0: cannot open shared object file: No such file or directory
-    index.html [data-composition-id] t=0s
-  1 error(s), 0 warning(s), 0 info(s)
-
-Layout
-  ◇ 0 issues across 0 sample(s)
-
-Motion
-  ◇ 0 errors, 0 warnings
-
-Contrast
-  ◇ 0/0 text checks pass WCAG AA
-
-Craft
-  ◇ skipped
-
-Audio
-  ◇ 0 errors, 0 warnings
-
-Snapshots
-  ◇ disabled
-
-◇  Check failed
-Report: /content/video-creation/videos/gta-maniac-cop-glitch/video/.hyperframes/artifacts/checks/fcc777f7-78f8-4f3f-aaf5-1e0dda54b5f3.json
-Revision: none (unversioned)

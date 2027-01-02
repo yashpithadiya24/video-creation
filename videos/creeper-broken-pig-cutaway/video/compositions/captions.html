@@ -1,0 +1,158 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Style 02 macro_clean_boxed: bold condensed white + crimson emphasis on dark #1A1D21 pill.
+       Positioned to strictly clear Shorts right 12% & bottom 28% safe zones (1204..1296px < 1382px). */
+    #cap-band {
+      position: absolute;
+      left: 72px;
+      width: 820px;
+      top: 1200px;
+      height: 98px;
+      overflow: visible;
+    }
+
+    .cap-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      overflow: visible;
+    }
+
+    .cap-pill {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: baseline;
+      gap: 0 16px;
+      background: rgba(26, 29, 33, 0.94);
+      padding: 12px 28px 14px 28px;
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cap-word {
+      display: inline-block;
+      font-family: "Oswald", "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 62px;
+      line-height: 1.0;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .cap-word.emph {
+      color: #d91a2a;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-band" aria-live="off" data-layout-allow-caption-zone="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      const words = Array.isArray(window.WORDS) ? window.WORDS : [];
+      const timing = window.TIMING || {};
+      const totalDuration = Number(timing.totalDuration || 40.296);
+      const scenes = Array.isArray(timing.scenes) ? timing.scenes : [];
+      const band = document.getElementById("cap-band");
+
+      const sceneEndWordIndices = new Set(scenes.map((s) => Number(s.wordEndIndex)));
+      const EMPH_WORDS = new Set([
+        "creeper", "creepers", "monster", "broken", "pig", "swapped", "height",
+        "length", "tall", "creepy", "typo", "deadliest", "fuse", "never", "slice", "three-d", "3d"
+      ]);
+
+      // Display cleanup without altering timing.json or voice.mp3
+      const displayText = (txt) => {
+        const t = String(txt || "");
+        if (t.toLowerCase() === "three-d") return "3D";
+        return t;
+      };
+
+      const groups = [];
+      let current = [];
+      for (let i = 0; i < words.length; i++) {
+        current.push({ ...words[i], index: i });
+        const next = words[i + 1];
+        const gap = next ? next.start - words[i].end : 999;
+        const nextChars = next
+          ? current.reduce((acc, w) => acc + displayText(w.text).length + 1, 0) + displayText(next.text).length
+          : 999;
+        if (
+          current.length >= 3 ||
+          current.some((w) => displayText(w.text).length >= 12) ||
+          (next && displayText(next.text).length >= 12) ||
+          (current.length >= 2 && nextChars > 16) ||
+          sceneEndWordIndices.has(i) ||
+          gap >= 0.20 ||
+          !next
+        ) {
+          groups.push(current);
+          current = [];
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+
+      groups.forEach((group, gIdx) => {
+        const gStart = Math.max(0.05, Number(group[0].start));
+        const isLast = gIdx === groups.length - 1;
+
+        const groupEl = document.createElement("div");
+        groupEl.id = `cap-group-${gIdx}`;
+        groupEl.className = "cap-group";
+
+        const pill = document.createElement("div");
+        pill.className = "cap-pill";
+
+        // Highlight at most 1 emphasis word per pill
+        let emphUsed = false;
+        group.forEach((w) => {
+          const span = document.createElement("span");
+          span.id = `cap-${w.id}`;
+          const disp = displayText(w.text);
+          const clean = disp.toLowerCase().replace(/[^a-z0-9-]/g, "");
+          const isEmph = !emphUsed && EMPH_WORDS.has(clean);
+          if (isEmph) emphUsed = true;
+          span.className = isEmph ? "cap-word emph" : "cap-word";
+          span.textContent = disp;
+          pill.appendChild(span);
+        });
+
+        groupEl.appendChild(pill);
+        band.appendChild(groupEl);
+
+        const nextGroupStart =
+          gIdx + 1 < groups.length ? Number(groups[gIdx + 1][0].start) : totalDuration;
+        const padEnd = isLast ? 0.01 : 0.14;
+        const gEnd = Math.min(
+          isLast ? totalDuration - 0.04 : nextGroupStart,
+          Number(group[group.length - 1].end) + padEnd
+        );
+
+        tl.set(groupEl, { opacity: 0, visibility: "hidden" }, 0);
+        tl.set(groupEl, { opacity: 1, visibility: "visible" }, gStart);
+        tl.set(groupEl, { opacity: 0, visibility: "hidden" }, gEnd);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>
