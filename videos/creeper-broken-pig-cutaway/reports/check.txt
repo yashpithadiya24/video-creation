@@ -1,35 +1,117 @@
 === 1. Generate SFX & Sync Data (creeper-broken-pig-cutaway) ===
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/ceramic_slice.wav (37088 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/gear_ticks.wav (222308 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/clay_plop.wav (16802 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/dry_oink.wav (24740 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/mech_key_1.wav (9746 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/mech_key_2.wav (9746 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/mech_key_3.wav (9746 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/ui_axis_ping.wav (14156 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/mag_snap_seq.wav (233774 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/clunk_swap.wav (30032 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/spring_twang.wav (42380 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/clay_ratchet.wav (172034 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/tiny_feet_taps.wav (63548 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/irc_bloop.wav (13274 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/clay_carve.wav (40616 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/dry_leaf_crunch.wav (145574 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/tnt_thunk.wav (28268 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/redstone_zzzt.wav (33560 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/fuse_tssss_short.wav (60020 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/fuse_tssss_swell.wav (163214 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/detonation_thoom.wav (145574 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/debris_clatter.wav (145574 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/smoke_puff.wav (45908 bytes)
-Created /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/bgm_cutaway_creeper.wav (1777096 bytes)
-Generated 24 WAV files in /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx
-Synced voice, timing, and words into /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/ceramic_slice.wav (37088 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/gear_ticks.wav (222308 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/clay_plop.wav (16802 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/dry_oink.wav (24740 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/mech_key_1.wav (9746 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/mech_key_2.wav (9746 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/mech_key_3.wav (9746 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/ui_axis_ping.wav (14156 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/mag_snap_seq.wav (233774 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/clunk_swap.wav (30032 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/spring_twang.wav (42380 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/clay_ratchet.wav (172034 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/tiny_feet_taps.wav (63548 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/irc_bloop.wav (13274 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/clay_carve.wav (40616 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/dry_leaf_crunch.wav (145574 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/tnt_thunk.wav (28268 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/redstone_zzzt.wav (33560 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/fuse_tssss_short.wav (60020 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/fuse_tssss_swell.wav (163214 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/detonation_thoom.wav (145574 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/debris_clatter.wav (145574 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/smoke_puff.wav (45908 bytes)
+Created /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx/bgm_cutaway_creeper.wav (1777096 bytes)
+Generated 24 WAV files in /content/video-creation/videos/creeper-broken-pig-cutaway/video/assets/sfx
+Synced voice, timing, and words into /content/video-creation/videos/creeper-broken-pig-cutaway/video
 
 === 2. Ensure HyperFrames, Three.js, FFmpeg, and browser ===
 ffmpeg and ffprobe already installed.
 Checking HyperFrames browser...
-HyperFrames browser already installed at: /home/node/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.88/chrome-headless-shell-linux64/chrome-headless-shell
+HyperFrames browser already installed at: /root/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.88/chrome-headless-shell-linux64/chrome-headless-shell
+Installing missing Chrome shared libraries...
+Get:1 https://cli.github.com/packages stable InRelease [3,917 B]
+Get:2 https://cloud.r-project.org/bin/linux/ubuntu noble-cran40/ InRelease [3,631 B]
+Get:3 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:4 https://r2u.stat.illinois.edu/ubuntu noble InRelease [9,161 B]
+Hit:5 http://archive.ubuntu.com/ubuntu noble InRelease
+Get:6 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:7 https://cloud.r-project.org/bin/linux/ubuntu noble-cran40/ Packages [86.5 kB]
+Hit:8 https://ppa.launchpadcontent.net/deadsnakes/ppa/ubuntu noble InRelease
+Get:9 https://r2u.stat.illinois.edu/ubuntu noble/main amd64 Packages [3,236 kB]
+Get:10 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:11 https://r2u.stat.illinois.edu/ubuntu noble/main all Packages [10.8 MB]
+Get:12 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1,649 kB]
+Get:13 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2,655 kB]
+Get:14 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1,662 kB]
+Get:15 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [55.7 kB]
+Get:16 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2,524 kB]
+Get:17 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2,242 kB]
+Get:18 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1,974 kB]
+Get:19 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.4 kB]
+Get:20 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [40.8 kB]
+Get:21 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [78.2 kB]
+Fetched 27.5 MB in 3s (8,524 kB/s)
+Reading package lists...
+W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+Reading package lists...
+Building dependency tree...
+Reading state information...
+libnspr4 is already the newest version (2:4.35-1.1build1).
+libnspr4 set to manually installed.
+libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+libnss3 set to manually installed.
+libpango-1.0-0 is already the newest version (1.52.1+ds-1ubuntu0.24.04.1).
+libpango-1.0-0 set to manually installed.
+libcairo2 is already the newest version (1.18.0-3build1).
+libcairo2 set to manually installed.
+The following additional packages will be installed:
+  libexpat1-dev
+The following packages will be upgraded:
+  libexpat1 libexpat1-dev
+2 upgraded, 0 newly installed, 0 to remove and 56 not upgraded.
+Need to get 256 kB of archives.
+After this operation, 2,048 B of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1-dev amd64 2.6.1-2ubuntu0.10 [152 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1 amd64 2.6.1-2ubuntu0.10 [104 kB]
+Fetched 256 kB in 1s (386 kB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 88290 files and directories currently installed.)
+Preparing to unpack .../libexpat1-dev_2.6.1-2ubuntu0.10_amd64.deb ...
+Unpacking libexpat1-dev:amd64 (2.6.1-2ubuntu0.10) over (2.6.1-2ubuntu0.9) ...
+Preparing to unpack .../libexpat1_2.6.1-2ubuntu0.10_amd64.deb ...
+Unpacking libexpat1:amd64 (2.6.1-2ubuntu0.10) over (2.6.1-2ubuntu0.9) ...
+Setting up libexpat1:amd64 (2.6.1-2ubuntu0.10) ...
+Setting up libexpat1-dev:amd64 (2.6.1-2ubuntu0.10) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+/sbin/ldconfig.real: /usr/local/lib/libur_adapter_opencl.so.0 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_0.so.3 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero_v2.so.0 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtcm.so.1 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libumf.so.1 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtbbbind.so.3 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtbb.so.12 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc_proxy.so.2 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libur_loader.so.0 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc.so.2 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtcm_debug.so.1 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_5.so.3 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero.so.0 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link
+
 
 === 3. HyperFrames lint ===
 ◆  Linting video/3 files
@@ -38,154 +120,35 @@ HyperFrames browser already installed at: /home/node/.cache/hyperframes/chrome/c
 
 === 4. HyperFrames check ===
 ◆  Checking video
-[hyperframes] check: the report is saved to /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/.hyperframes/artifacts/checks/2d06efe4-36de-4720-999c-78ead930eeea.json when the check ends, unless a warning says it could not be saved
-[INFO] [Compiler] Fetched 10 font face(s) for "JetBrains Mono" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/jetbrains-mono)
-[INFO] [Compiler] Fetched 9 font face(s) for "IBM Plex Mono" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/ibm-plex-mono)
-[INFO] [Compiler] Fetched 6 font face(s) for "Oswald" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/oswald)
-[INFO] [Compiler] Fetched 11 font face(s) for "Inter" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/inter)
+[hyperframes] check: the report is saved to /content/video-creation/videos/creeper-broken-pig-cutaway/video/.hyperframes/artifacts/checks/97499f24-801c-4006-80ae-f464107784b9.json when the check ends, unless a warning says it could not be saved
+[INFO] [Compiler] Fetched 10 font face(s) for "JetBrains Mono" from Google Fonts (cached to /root/.cache/hyperframes/fonts/jetbrains-mono)
+[INFO] [Compiler] Fetched 9 font face(s) for "IBM Plex Mono" from Google Fonts (cached to /root/.cache/hyperframes/fonts/ibm-plex-mono)
+[INFO] [Compiler] Fetched 6 font face(s) for "Oswald" from Google Fonts (cached to /root/.cache/hyperframes/fonts/oswald)
+[INFO] [Compiler] Fetched 11 font face(s) for "Inter" from Google Fonts (cached to /root/.cache/hyperframes/fonts/inter)
 [INFO] [Compiler] Injected deterministic @font-face rules for 4 requested font families
 [hyperframes] check: starting Chrome
-[hyperframes] check: loading the page
-[hyperframes] check: waiting for the page to be ready
-[hyperframes] check: checking samples
-[hyperframes] check: samples 1/9
-[hyperframes] check: samples 2/9
-[hyperframes] check: samples 3/9
-[hyperframes] check: samples 4/9
-[hyperframes] check: samples 5/9
-[hyperframes] check: samples 6/9
-[hyperframes] check: samples 7/9
-[hyperframes] check: samples 8/9
-[hyperframes] check: samples 9/9
-[hyperframes] check: running the overlap pass
-[hyperframes] check: craft 1/323
-[hyperframes] check: craft 6/323
-[hyperframes] check: craft 11/323
-[hyperframes] check: still running the overlap pass (1 s in this step)
-[hyperframes] check: craft 16/323
-[hyperframes] check: craft 21/323
-[hyperframes] check: craft 26/323
-[hyperframes] check: craft 31/323
-[hyperframes] check: craft 36/323
-[hyperframes] check: craft 41/323
-[hyperframes] check: craft 46/323
-[hyperframes] check: craft 51/323
-[hyperframes] check: craft 56/323
-[hyperframes] check: craft 60/323
-[hyperframes] check: craft 64/323
-[hyperframes] check: craft 68/323
-[hyperframes] check: craft 72/323
-[hyperframes] check: craft 76/323
-[hyperframes] check: craft 80/323
-[hyperframes] check: craft 84/323
-[hyperframes] check: craft 88/323
-[hyperframes] check: craft 92/323
-[hyperframes] check: craft 96/323
-[hyperframes] check: craft 100/323
-[hyperframes] check: craft 104/323
-[hyperframes] check: craft 108/323
-[hyperframes] check: craft 112/323
-[hyperframes] check: craft 116/323
-[hyperframes] check: craft 120/323
-[hyperframes] check: craft 124/323
-[hyperframes] check: craft 128/323
-[hyperframes] check: craft 132/323
-[hyperframes] check: craft 136/323
-[hyperframes] check: craft 140/323
-[hyperframes] check: craft 144/323
-[hyperframes] check: craft 148/323
-[hyperframes] check: craft 151/323
-[hyperframes] check: still running the overlap pass (0 s in this step)
-[hyperframes] check: craft 154/323
-[hyperframes] check: craft 157/323
-[hyperframes] check: craft 160/323
-[hyperframes] check: craft 163/323
-[hyperframes] check: craft 166/323
-[hyperframes] check: craft 169/323
-[hyperframes] check: craft 172/323
-[hyperframes] check: craft 175/323
-[hyperframes] check: craft 178/323
-[hyperframes] check: craft 181/323
-[hyperframes] check: craft 184/323
-[hyperframes] check: craft 187/323
-[hyperframes] check: craft 190/323
-[hyperframes] check: craft 193/323
-[hyperframes] check: craft 196/323
-[hyperframes] check: craft 199/323
-[hyperframes] check: craft 202/323
-[hyperframes] check: craft 205/323
-[hyperframes] check: craft 208/323
-[hyperframes] check: craft 211/323
-[hyperframes] check: craft 214/323
-[hyperframes] check: craft 217/323
-[hyperframes] check: craft 220/323
-[hyperframes] check: craft 223/323
-[hyperframes] check: craft 226/323
-[hyperframes] check: craft 229/323
-[hyperframes] check: craft 232/323
-[hyperframes] check: craft 235/323
-[hyperframes] check: craft 238/323
-[hyperframes] check: craft 241/323
-[hyperframes] check: still running the overlap pass (2 s in this step)
-[hyperframes] check: craft 244/323
-[hyperframes] check: craft 248/323
-[hyperframes] check: craft 252/323
-[hyperframes] check: craft 256/323
-[hyperframes] check: craft 260/323
-[hyperframes] check: craft 265/323
-[hyperframes] check: craft 270/323
-[hyperframes] check: craft 276/323
-[hyperframes] check: craft 283/323
-[hyperframes] check: craft 292/323
-[hyperframes] check: craft 304/323
-[hyperframes] check: craft 316/323
-[hyperframes] check: craft 323/323
-[hyperframes] check: overlap 1/23
-[hyperframes] check: overlap 2/23
-[hyperframes] check: overlap 3/23
-[hyperframes] check: overlap 4/23
-[hyperframes] check: overlap 5/23
-[hyperframes] check: overlap 6/23
-[hyperframes] check: overlap 7/23
-[hyperframes] check: overlap 8/23
-[hyperframes] check: overlap 9/23
-[hyperframes] check: overlap 10/23
-[hyperframes] check: overlap 11/23
-[hyperframes] check: overlap 12/23
-[hyperframes] check: overlap 13/23
-[hyperframes] check: overlap 14/23
-[hyperframes] check: overlap 15/23
-[hyperframes] check: overlap 16/23
-[hyperframes] check: overlap 17/23
-[hyperframes] check: overlap 18/23
-[hyperframes] check: overlap 19/23
-[hyperframes] check: overlap 20/23
-[hyperframes] check: overlap 21/23
-[hyperframes] check: overlap 22/23
-[hyperframes] check: overlap 23/23
-[hyperframes] check: checking samples
-[hyperframes] check: analyze 0/3
-[hyperframes] check: analyzing the samples
-[hyperframes] check: analyze 1/3
-[hyperframes] check: analyze 2/3
 
 Lint
   ◇ 0 errors, 0 warnings
 
+  ⚠ Browser session never ran — layout, motion, and contrast below are empty placeholders, not a clean pass.
+
 Runtime
-  ◇ 0 errors, 0 warnings
+  ✗ check_runtime_failure: Protocol error (Target.setDiscoverTargets): Target closed\x0aChrome exited with code 127 when launched on its own.\x0astderr:\x0a/root/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.88/chrome-headless-shell-linux64/chrome-headless-shell: error while loading shared libraries: libatk-1.0.so.0: cannot open shared object file: No such file or directory
+    index.html [data-composition-id] t=0s
+  1 error(s), 0 warning(s), 0 info(s)
 
 Layout
-  ◇ 0 issues across 9 sample(s)
+  ◇ 0 issues across 0 sample(s)
 
 Motion
   ◇ 0 errors, 0 warnings
 
 Contrast
-  ◇ 14/14 text checks pass WCAG AA
+  ◇ 0/0 text checks pass WCAG AA
 
 Craft
-  ◇ 0 errors, 0 warnings
+  ◇ skipped
 
 Audio
   ◇ 0 errors, 0 warnings
@@ -193,378 +156,6 @@ Audio
 Snapshots
   ◇ disabled
 
-◇  Check passed
-Report: /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/.hyperframes/artifacts/checks/2d06efe4-36de-4720-999c-78ead930eeea.json
-Revision: 17603c0a-7c60-4091-ad60-9c4a1378e03e (recorded-revision)
-
-=== 5. HyperFrames snapshot ===
-Snapshot times (--at): 0,0.3,1.7978,2.6968,3.8957,4.4332,4.8519,5.5707,7.4645,8.5613,9.9582,11.452,12.3489,13.5458,15.0895,16.0114,17.2333,19.5458,20.852,22.4583,24.3458,25.4396,26.8333,27.6302,28.1786,29.027,29.727,30.227,31.027,32.2052,32.9442,33.9833,35.552,36.4864,37.7207,38.8584,39.5772,40.2627
-◆  Capturing 38 frames at [0s, 0.3s, 1.798s, 2.697s, 3.896s, 4.433s, 4.852s, 5.571s, 7.465s, 8.561s, 9.958s, 11.452s, 12.349s, 13.546s, 15.089s, 16.011s, 17.233s, 19.546s, 20.852s, 22.458s, 24.346s, 25.44s, 26.833s, 27.63s, 28.179s, 29.027s, 29.727s, 30.227s, 31.027s, 32.205s, 32.944s, 33.983s, 35.552s, 36.486s, 37.721s, 38.858s, 39.577s, 40.263s] from video
-[INFO] [Compiler] Fetched 10 font face(s) for "JetBrains Mono" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/jetbrains-mono)
-[INFO] [Compiler] Fetched 9 font face(s) for "IBM Plex Mono" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/ibm-plex-mono)
-[INFO] [Compiler] Fetched 6 font face(s) for "Oswald" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/oswald)
-[INFO] [Compiler] Fetched 11 font face(s) for "Inter" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/inter)
-[INFO] [Compiler] Injected deterministic @font-face rules for 4 requested font families
-[hyperframes] browserGpuMode probe → software (WebGL unavailable)
-
-   Fonts: 30 loaded
-   Note: added an end-of-timeline frame at 40.05s. Short beats between your --at times may still be skipped — pass them explicitly.
-[hyperframes] snapshot: frame 1/39 at 0s
-[hyperframes] snapshot: frame 2/39 at 0.3s
-[hyperframes] snapshot: frame 3/39 at 1.7978s
-[hyperframes] snapshot: frame 4/39 at 2.6968s
-[hyperframes] snapshot: frame 5/39 at 3.8957s
-[hyperframes] snapshot: frame 6/39 at 4.4332s
-[hyperframes] snapshot: frame 7/39 at 4.8519s
-[hyperframes] snapshot: frame 8/39 at 5.5707s
-[hyperframes] snapshot: frame 9/39 at 7.4645s
-[hyperframes] snapshot: frame 10/39 at 8.5613s
-[hyperframes] snapshot: frame 11/39 at 9.9582s
-[hyperframes] snapshot: frame 12/39 at 11.452s
-[hyperframes] snapshot: frame 13/39 at 12.3489s
-[hyperframes] snapshot: frame 14/39 at 13.5458s
-[hyperframes] snapshot: frame 15/39 at 15.0895s
-[hyperframes] snapshot: frame 16/39 at 16.0114s
-[hyperframes] snapshot: frame 17/39 at 17.2333s
-[hyperframes] snapshot: frame 18/39 at 19.5458s
-[hyperframes] snapshot: frame 19/39 at 20.852s
-[hyperframes] snapshot: frame 20/39 at 22.4583s
-[hyperframes] snapshot: frame 21/39 at 24.3458s
-[hyperframes] snapshot: frame 22/39 at 25.4396s
-[hyperframes] snapshot: frame 23/39 at 26.8333s
-[hyperframes] snapshot: frame 24/39 at 27.6302s
-[hyperframes] snapshot: frame 25/39 at 28.1786s
-[hyperframes] snapshot: frame 26/39 at 29.027s
-[hyperframes] snapshot: frame 27/39 at 29.727s
-[hyperframes] snapshot: frame 28/39 at 30.227s
-[hyperframes] snapshot: frame 29/39 at 31.027s
-[hyperframes] snapshot: frame 30/39 at 32.2052s
-[hyperframes] snapshot: frame 31/39 at 32.9442s
-[hyperframes] snapshot: frame 32/39 at 33.9833s
-[hyperframes] snapshot: frame 33/39 at 35.552s
-[hyperframes] snapshot: frame 34/39 at 36.4864s
-[hyperframes] snapshot: frame 35/39 at 37.7207s
-[hyperframes] snapshot: frame 36/39 at 38.8584s
-[hyperframes] snapshot: frame 37/39 at 39.5772s
-[hyperframes] snapshot: frame 38/39 at 40.2627s
-[hyperframes] snapshot: frame 39/39 at 40.046s
-   Revision: 17603c0a-7c60-4091-ad60-9c4a1378e03e (recorded-revision)
-   State: /workspaces/video-creation/videos/creeper-broken-pig-cutaway/video/.hyperframes/video-state.json
-
-◇  39 snapshots saved to /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-00-at-0s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-01-at-0.3s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-02-at-1.798s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-03-at-2.697s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-04-at-3.896s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-05-at-4.433s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-06-at-4.852s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-07-at-5.571s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-08-at-7.465s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-09-at-8.561s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-10-at-9.958s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-11-at-11.452s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-12-at-12.349s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-13-at-13.546s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-14-at-15.089s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-15-at-16.011s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-16-at-17.233s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-17-at-19.546s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-18-at-20.852s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-19-at-22.458s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-20-at-24.346s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-21-at-25.44s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-22-at-26.833s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-23-at-27.63s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-24-at-28.179s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-25-at-29.027s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-26-at-29.727s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-27-at-30.227s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-28-at-31.027s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-29-at-32.205s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-30-at-32.944s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-31-at-33.983s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-32-at-35.552s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-33-at-36.486s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-34-at-37.721s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-35-at-38.858s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-36-at-39.577s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-37-at-40.263s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/frame-38-at-40.046s.png
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/contact-sheet-1.jpg (grid view for AI review)
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/contact-sheet-2.jpg (grid view for AI review)
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/contact-sheet-3.jpg (grid view for AI review)
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/contact-sheet-4.jpg (grid view for AI review)
-   /workspaces/video-creation/videos/creeper-broken-pig-cutaway/reports/frames/contact-sheet-5.jpg (grid view for AI review)
-
-=== 6. HyperFrames test render (0-3s draft) ===
-
-◆  Rendering video → /workspaces/video-creation/videos/creeper-broken-pig-cutaway/renders/test.mp4
-   30fps · draft · 1 workers
-   GPU: browser GPU (auto-detect)
-
-Checking browser...
-Browser: cache
-[INFO] [Render] Pipeline started {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","platform":"linux","arch":"x64","nodeVersion":"v22.23.5","fps":{"num":30,"den":1},"format":"mp4","quality":"draft","browserGpuMode":"auto","forceScreenshot":false,"protocolTimeout":300000,"browserTimeout":120000,"pageNavigationTimeout":60000,"playerReadyTimeout":45000}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"pipeline","status":"checkpoint","elapsedMs":5,"message":"started","format":"mp4","quality":"draft","browserGpuMode":"auto","forceScreenshot":false,"protocolTimeoutMs":300000,"pageNavigationTimeoutMs":60000,"playerReadyTimeoutMs":45000,"requestedWorkers":1}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"compile","status":"start","elapsedMs":8,"needsAlpha":false}
-  █░░░░░░░░░░░░░░░░░░░░░░░░  5%  Compiling composition
-@hf-progress {"code":"compile","pct":5}
-[INFO] [Compiler] Fetched 10 font face(s) for "JetBrains Mono" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/jetbrains-mono)
-[INFO] [Compiler] Fetched 9 font face(s) for "IBM Plex Mono" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/ibm-plex-mono)
-[INFO] [Compiler] Fetched 6 font face(s) for "Oswald" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/oswald)
-[INFO] [Compiler] Fetched 11 font face(s) for "Inter" from Google Fonts (cached to /home/node/.cache/hyperframes/fonts/inter)
-[INFO] [Compiler] Injected deterministic @font-face rules for 4 requested font families
-[INFO] Compiled composition metadata {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","entryFile":"index.html","staticDuration":40.296,"width":1080,"height":1920,"videoCount":0,"audioCount":25,"renderModeHints":{"recommendScreenshot":false,"reasons":[]}}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"compile","status":"end","elapsedMs":6270,"durationMs":6261,"needsAlpha":false}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"compile","status":"checkpoint","elapsedMs":6273,"message":"composition metadata resolved","width":1080,"height":1920,"videoCount":0,"audioCount":25,"imageCount":0,"deviceScaleFactor":1,"forceScreenshot":false,"compositionHash":"9e2cb84ca3db0e5d"}
-[INFO] [Render] Low-memory render profile active: screenshot capture, auto-worker calibration skipped. Override with --no-low-memory-mode or PRODUCER_LOW_MEMORY_MODE=false. {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","totalMemMb":7942,"thresholdMb":8192}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"browser_probe","status":"start","elapsedMs":6274,"forceScreenshot":true,"stagePhase":"calibrating"}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"browser_probe","status":"end","elapsedMs":6566,"durationMs":292,"forceScreenshot":true,"stagePhase":"calibrating"}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"browser_probe","status":"checkpoint","elapsedMs":6569,"message":"duration resolved","durationSeconds":40.296,"totalFrames":90,"compositionHash":"9e2cb84ca3db0e5d","beginFrameStalled":false}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"video_extract","status":"start","elapsedMs":6571,"videoCount":0}
-  ██░░░░░░░░░░░░░░░░░░░░░░░  10%  Extracting video frames
-@hf-progress {"code":"extract_video","pct":10}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"video_extract","status":"end","elapsedMs":6573,"durationMs":2,"videoCount":0}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"video_extract","status":"checkpoint","elapsedMs":6590,"message":"frames resolved","videoCount":0,"extractedVideoCount":0,"totalFramesExtracted":0,"maxFramesPerVideo":0,"avgFramesPerExtractedVideo":null,"vfrPreflightCount":null,"vfrPreflightMs":null,"cacheHits":null,"cacheMisses":null,"transientRetries":null,"minVideoFrameCoverageRatio":null,"authoredTimedClipCount":28}
-[INFO] [Render] No HDR sources detected, rendering SDR {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29"}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"hdr_detection","status":"checkpoint","elapsedMs":6591,"message":"resolved","requestedHdrMode":"auto","effectiveHdr":"sdr","nativeHdrVideoCount":0,"nativeHdrImageCount":0}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"audio_process","status":"start","elapsedMs":6592,"audioCount":25}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"file_server","status":"start","elapsedMs":6595,"reused":false}
-  █████░░░░░░░░░░░░░░░░░░░░  20%  Processing audio tracks
-@hf-progress {"code":"process_audio","pct":20}
-  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
-@hf-progress {"code":"start_browsers","pct":25}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"file_server","status":"end","elapsedMs":6616,"durationMs":20}
-  ██████░░░░░░░░░░░░░░░░░░░  25%  Checking browser GPU
-@hf-progress {"code":"start_browsers","pct":25}
-[hyperframes] browserGpuMode probe → software (WebGL unavailable)
-  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
-@hf-progress {"code":"start_browsers","pct":25}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"capture_calibration","status":"checkpoint","elapsedMs":7413,"message":"skipped","requestedWorkers":1,"totalFrames":90,"htmlInCanvasDetected":false,"lowMemoryMode":true,"deInversionEligible":false,"deParallelRouterEligible":false}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"worker_resolution","status":"checkpoint","elapsedMs":7417,"message":"resolved","workerCount":1}
-[INFO] streaming-encode gate {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","enabled":false,"reason":"disabled_by_config","configFlag":false,"durationCapEnabled":false,"outputFormat":"mp4","workerCount":1,"durationSeconds":3,"maxDurationSeconds":240}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"capture_strategy","status":"checkpoint","elapsedMs":7420,"message":"resolved","workerCount":1,"forceScreenshot":true,"captureBeyondViewport":null,"useStreamingEncode":false,"useLayeredComposite":false,"usePageSideCompositing":false,"hasHdrContent":false,"hasShaderTransitions":false,"isPngSequence":false}
-  ██████░░░░░░░░░░░░░░░░░░░  25%  Processing audio tracks
-@hf-progress {"code":"process_audio","pct":25}
-  ██████░░░░░░░░░░░░░░░░░░░  25%  Processing audio tracks
-@hf-progress {"code":"process_audio","pct":25}
-[INFO] [audio] phases {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","prepare":6363,"groups":0,"mix":541,"master":0,"encode":638,"guard":517}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"audio_process","status":"end","elapsedMs":14675,"durationMs":8083,"audioCount":25}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"capture_disk","status":"start","elapsedMs":14676,"stagePhase":"capturing","needsAlpha":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":0,"captureMode":"screenshot","captureOperation":"captureScreenshot"}
-[Browser:WARN] [.WebGL-0x2c54003c5600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  ██████░░░░░░░░░░░░░░░░░░░  26%  Capturing frame 1/90
-@hf-progress {"code":"capture","done":1,"total":90,"pct":26}
-[Browser:WARN] [.WebGL-0x2c54003c5600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  ██████░░░░░░░░░░░░░░░░░░░  26%  Capturing frame 2/90
-@hf-progress {"code":"capture","done":2,"total":90,"pct":26}
-[Browser:WARN] [.WebGL-0x2c54003c5600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-  ██████░░░░░░░░░░░░░░░░░░░  27%  Capturing frame 3/90
-@hf-progress {"code":"capture","done":3,"total":90,"pct":27}
-[Browser:WARN] [.WebGL-0x2c54003c5600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
-  ██████░░░░░░░░░░░░░░░░░░░  27%  Capturing frame 4/90
-@hf-progress {"code":"capture","done":4,"total":90,"pct":27}
-  ███████░░░░░░░░░░░░░░░░░░  28%  Capturing frame 5/90
-@hf-progress {"code":"capture","done":5,"total":90,"pct":28}
-  ███████░░░░░░░░░░░░░░░░░░  28%  Capturing frame 6/90
-@hf-progress {"code":"capture","done":6,"total":90,"pct":28}
-  ███████░░░░░░░░░░░░░░░░░░  29%  Capturing frame 7/90
-@hf-progress {"code":"capture","done":7,"total":90,"pct":29}
-  ███████░░░░░░░░░░░░░░░░░░  29%  Capturing frame 8/90
-@hf-progress {"code":"capture","done":8,"total":90,"pct":29}
-  ███████░░░░░░░░░░░░░░░░░░  30%  Capturing frame 9/90
-@hf-progress {"code":"capture","done":9,"total":90,"pct":30}
-  ███████░░░░░░░░░░░░░░░░░░  30%  Capturing frame 10/90
-@hf-progress {"code":"capture","done":10,"total":90,"pct":30}
-  ███████░░░░░░░░░░░░░░░░░░  31%  Capturing frame 11/90
-@hf-progress {"code":"capture","done":11,"total":90,"pct":31}
-  ███████░░░░░░░░░░░░░░░░░░  31%  Capturing frame 12/90
-@hf-progress {"code":"capture","done":12,"total":90,"pct":31}
-  ████████░░░░░░░░░░░░░░░░░  32%  Capturing frame 13/90
-@hf-progress {"code":"capture","done":13,"total":90,"pct":32}
-  ████████░░░░░░░░░░░░░░░░░  32%  Capturing frame 14/90
-@hf-progress {"code":"capture","done":14,"total":90,"pct":32}
-  ████████░░░░░░░░░░░░░░░░░  33%  Capturing frame 15/90
-@hf-progress {"code":"capture","done":15,"total":90,"pct":33}
-  ████████░░░░░░░░░░░░░░░░░  33%  Capturing frame 16/90
-@hf-progress {"code":"capture","done":16,"total":90,"pct":33}
-  ████████░░░░░░░░░░░░░░░░░  34%  Capturing frame 17/90
-@hf-progress {"code":"capture","done":17,"total":90,"pct":34}
-  ████████░░░░░░░░░░░░░░░░░  34%  Capturing frame 18/90
-@hf-progress {"code":"capture","done":18,"total":90,"pct":34}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"capture_disk","status":"checkpoint","elapsedMs":44676,"message":"stage still running","stagePhase":"capturing","needsAlpha":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":18,"captureMode":"screenshot","captureOperation":"captureScreenshot","heartbeatIndex":1,"stageElapsedMs":30000}
-  ████████░░░░░░░░░░░░░░░░░  35%  Capturing frame 19/90
-@hf-progress {"code":"capture","done":19,"total":90,"pct":35}
-  ████████░░░░░░░░░░░░░░░░░  35%  Capturing frame 20/90
-@hf-progress {"code":"capture","done":20,"total":90,"pct":35}
-  █████████░░░░░░░░░░░░░░░░  36%  Capturing frame 21/90
-@hf-progress {"code":"capture","done":21,"total":90,"pct":36}
-  █████████░░░░░░░░░░░░░░░░  36%  Capturing frame 22/90
-@hf-progress {"code":"capture","done":22,"total":90,"pct":36}
-  █████████░░░░░░░░░░░░░░░░  37%  Capturing frame 23/90
-@hf-progress {"code":"capture","done":23,"total":90,"pct":37}
-  █████████░░░░░░░░░░░░░░░░  37%  Capturing frame 24/90
-@hf-progress {"code":"capture","done":24,"total":90,"pct":37}
-  █████████░░░░░░░░░░░░░░░░  38%  Capturing frame 25/90
-@hf-progress {"code":"capture","done":25,"total":90,"pct":38}
-  █████████░░░░░░░░░░░░░░░░  38%  Capturing frame 26/90
-@hf-progress {"code":"capture","done":26,"total":90,"pct":38}
-  █████████░░░░░░░░░░░░░░░░  39%  Capturing frame 27/90
-@hf-progress {"code":"capture","done":27,"total":90,"pct":39}
-  █████████░░░░░░░░░░░░░░░░  39%  Capturing frame 28/90
-@hf-progress {"code":"capture","done":28,"total":90,"pct":39}
-  ██████████░░░░░░░░░░░░░░░  40%  Capturing frame 29/90
-@hf-progress {"code":"capture","done":29,"total":90,"pct":40}
-  ██████████░░░░░░░░░░░░░░░  40%  Capturing frame 30/90
-@hf-progress {"code":"capture","done":30,"total":90,"pct":40}
-  ██████████░░░░░░░░░░░░░░░  41%  Capturing frame 31/90
-@hf-progress {"code":"capture","done":31,"total":90,"pct":41}
-  ██████████░░░░░░░░░░░░░░░  41%  Capturing frame 32/90
-@hf-progress {"code":"capture","done":32,"total":90,"pct":41}
-  ██████████░░░░░░░░░░░░░░░  42%  Capturing frame 33/90
-@hf-progress {"code":"capture","done":33,"total":90,"pct":42}
-  ██████████░░░░░░░░░░░░░░░  42%  Capturing frame 34/90
-@hf-progress {"code":"capture","done":34,"total":90,"pct":42}
-  ██████████░░░░░░░░░░░░░░░  43%  Capturing frame 35/90
-@hf-progress {"code":"capture","done":35,"total":90,"pct":43}
-  ██████████░░░░░░░░░░░░░░░  43%  Capturing frame 36/90
-@hf-progress {"code":"capture","done":36,"total":90,"pct":43}
-  ███████████░░░░░░░░░░░░░░  44%  Capturing frame 37/90
-@hf-progress {"code":"capture","done":37,"total":90,"pct":44}
-  ███████████░░░░░░░░░░░░░░  44%  Capturing frame 38/90
-@hf-progress {"code":"capture","done":38,"total":90,"pct":44}
-  ███████████░░░░░░░░░░░░░░  45%  Capturing frame 39/90
-@hf-progress {"code":"capture","done":39,"total":90,"pct":45}
-  ███████████░░░░░░░░░░░░░░  45%  Capturing frame 40/90
-@hf-progress {"code":"capture","done":40,"total":90,"pct":45}
-  ███████████░░░░░░░░░░░░░░  46%  Capturing frame 41/90
-@hf-progress {"code":"capture","done":41,"total":90,"pct":46}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"capture_disk","status":"checkpoint","elapsedMs":74679,"message":"stage still running","stagePhase":"capturing","needsAlpha":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":41,"captureMode":"screenshot","captureOperation":"captureScreenshot","heartbeatIndex":2,"stageElapsedMs":60003}
-  ███████████░░░░░░░░░░░░░░  46%  Capturing frame 42/90
-@hf-progress {"code":"capture","done":42,"total":90,"pct":46}
-  ███████████░░░░░░░░░░░░░░  47%  Capturing frame 43/90
-@hf-progress {"code":"capture","done":43,"total":90,"pct":47}
-  ███████████░░░░░░░░░░░░░░  47%  Capturing frame 44/90
-@hf-progress {"code":"capture","done":44,"total":90,"pct":47}
-  ████████████░░░░░░░░░░░░░  48%  Capturing frame 45/90
-@hf-progress {"code":"capture","done":45,"total":90,"pct":48}
-  ████████████░░░░░░░░░░░░░  48%  Capturing frame 46/90
-@hf-progress {"code":"capture","done":46,"total":90,"pct":48}
-  ████████████░░░░░░░░░░░░░  49%  Capturing frame 47/90
-@hf-progress {"code":"capture","done":47,"total":90,"pct":49}
-  ████████████░░░░░░░░░░░░░  49%  Capturing frame 48/90
-@hf-progress {"code":"capture","done":48,"total":90,"pct":49}
-  ████████████░░░░░░░░░░░░░  50%  Capturing frame 49/90
-@hf-progress {"code":"capture","done":49,"total":90,"pct":50}
-  ████████████░░░░░░░░░░░░░  50%  Capturing frame 50/90
-@hf-progress {"code":"capture","done":50,"total":90,"pct":50}
-  ████████████░░░░░░░░░░░░░  51%  Capturing frame 51/90
-@hf-progress {"code":"capture","done":51,"total":90,"pct":51}
-  ████████████░░░░░░░░░░░░░  51%  Capturing frame 52/90
-@hf-progress {"code":"capture","done":52,"total":90,"pct":51}
-  █████████████░░░░░░░░░░░░  52%  Capturing frame 53/90
-@hf-progress {"code":"capture","done":53,"total":90,"pct":52}
-  █████████████░░░░░░░░░░░░  52%  Capturing frame 54/90
-@hf-progress {"code":"capture","done":54,"total":90,"pct":52}
-  █████████████░░░░░░░░░░░░  53%  Capturing frame 55/90
-@hf-progress {"code":"capture","done":55,"total":90,"pct":53}
-  █████████████░░░░░░░░░░░░  53%  Capturing frame 56/90
-@hf-progress {"code":"capture","done":56,"total":90,"pct":53}
-  █████████████░░░░░░░░░░░░  54%  Capturing frame 57/90
-@hf-progress {"code":"capture","done":57,"total":90,"pct":54}
-  █████████████░░░░░░░░░░░░  54%  Capturing frame 58/90
-@hf-progress {"code":"capture","done":58,"total":90,"pct":54}
-  █████████████░░░░░░░░░░░░  55%  Capturing frame 59/90
-@hf-progress {"code":"capture","done":59,"total":90,"pct":55}
-  █████████████░░░░░░░░░░░░  55%  Capturing frame 60/90
-@hf-progress {"code":"capture","done":60,"total":90,"pct":55}
-  ██████████████░░░░░░░░░░░  56%  Capturing frame 61/90
-@hf-progress {"code":"capture","done":61,"total":90,"pct":56}
-  ██████████████░░░░░░░░░░░  56%  Capturing frame 62/90
-@hf-progress {"code":"capture","done":62,"total":90,"pct":56}
-  ██████████████░░░░░░░░░░░  57%  Capturing frame 63/90
-@hf-progress {"code":"capture","done":63,"total":90,"pct":57}
-  ██████████████░░░░░░░░░░░  57%  Capturing frame 64/90
-@hf-progress {"code":"capture","done":64,"total":90,"pct":57}
-  ██████████████░░░░░░░░░░░  58%  Capturing frame 65/90
-@hf-progress {"code":"capture","done":65,"total":90,"pct":58}
-  ██████████████░░░░░░░░░░░  58%  Capturing frame 66/90
-@hf-progress {"code":"capture","done":66,"total":90,"pct":58}
-  ██████████████░░░░░░░░░░░  59%  Capturing frame 67/90
-@hf-progress {"code":"capture","done":67,"total":90,"pct":59}
-  ██████████████░░░░░░░░░░░  59%  Capturing frame 68/90
-@hf-progress {"code":"capture","done":68,"total":90,"pct":59}
-  ███████████████░░░░░░░░░░  60%  Capturing frame 69/90
-@hf-progress {"code":"capture","done":69,"total":90,"pct":60}
-  ███████████████░░░░░░░░░░  60%  Capturing frame 70/90
-@hf-progress {"code":"capture","done":70,"total":90,"pct":60}
-  ███████████████░░░░░░░░░░  61%  Capturing frame 71/90
-@hf-progress {"code":"capture","done":71,"total":90,"pct":61}
-  ███████████████░░░░░░░░░░  61%  Capturing frame 72/90
-@hf-progress {"code":"capture","done":72,"total":90,"pct":61}
-  ███████████████░░░░░░░░░░  62%  Capturing frame 73/90
-@hf-progress {"code":"capture","done":73,"total":90,"pct":62}
-  ███████████████░░░░░░░░░░  62%  Capturing frame 74/90
-@hf-progress {"code":"capture","done":74,"total":90,"pct":62}
-  ███████████████░░░░░░░░░░  63%  Capturing frame 75/90
-@hf-progress {"code":"capture","done":75,"total":90,"pct":63}
-  ███████████████░░░░░░░░░░  63%  Capturing frame 76/90
-@hf-progress {"code":"capture","done":76,"total":90,"pct":63}
-  ████████████████░░░░░░░░░  64%  Capturing frame 77/90
-@hf-progress {"code":"capture","done":77,"total":90,"pct":64}
-  ████████████████░░░░░░░░░  64%  Capturing frame 78/90
-@hf-progress {"code":"capture","done":78,"total":90,"pct":64}
-  ████████████████░░░░░░░░░  65%  Capturing frame 79/90
-@hf-progress {"code":"capture","done":79,"total":90,"pct":65}
-  ████████████████░░░░░░░░░  65%  Capturing frame 80/90
-@hf-progress {"code":"capture","done":80,"total":90,"pct":65}
-  ████████████████░░░░░░░░░  66%  Capturing frame 81/90
-@hf-progress {"code":"capture","done":81,"total":90,"pct":66}
-  ████████████████░░░░░░░░░  66%  Capturing frame 82/90
-@hf-progress {"code":"capture","done":82,"total":90,"pct":66}
-  ████████████████░░░░░░░░░  67%  Capturing frame 83/90
-@hf-progress {"code":"capture","done":83,"total":90,"pct":67}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"capture_disk","status":"checkpoint","elapsedMs":134680,"message":"stage still running","stagePhase":"capturing","needsAlpha":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":83,"captureMode":"screenshot","captureOperation":"captureScreenshot","heartbeatIndex":3,"stageElapsedMs":120004}
-  ████████████████░░░░░░░░░  67%  Capturing frame 84/90
-@hf-progress {"code":"capture","done":84,"total":90,"pct":67}
-  █████████████████░░░░░░░░  68%  Capturing frame 85/90
-@hf-progress {"code":"capture","done":85,"total":90,"pct":68}
-  █████████████████░░░░░░░░  68%  Capturing frame 86/90
-@hf-progress {"code":"capture","done":86,"total":90,"pct":68}
-  █████████████████░░░░░░░░  69%  Capturing frame 87/90
-@hf-progress {"code":"capture","done":87,"total":90,"pct":69}
-  █████████████████░░░░░░░░  69%  Capturing frame 88/90
-@hf-progress {"code":"capture","done":88,"total":90,"pct":69}
-  █████████████████░░░░░░░░  70%  Capturing frame 89/90
-@hf-progress {"code":"capture","done":89,"total":90,"pct":70}
-  █████████████████░░░░░░░░  70%  Capturing frame 90/90
-@hf-progress {"code":"capture","done":90,"total":90,"pct":70}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"capture_disk","status":"end","elapsedMs":143217,"durationMs":128541,"stagePhase":"capturing","needsAlpha":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"encode","status":"start","elapsedMs":143218,"stagePhase":"capturing","hasAudio":true,"isPngSequence":false,"isGif":false,"chunkedEncode":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
-  ██████████████████░░░░░░░  75%  Encoding video
-@hf-progress {"code":"encode","done":0,"total":90,"pct":75}
-  ███████████████████░░░░░░  79%  Encoding frame 22/90
-@hf-progress {"code":"encode","done":22,"total":90,"pct":79}
-  ████████████████████░░░░░  83%  Encoding frame 47/90
-@hf-progress {"code":"encode","done":47,"total":90,"pct":83}
-  █████████████████████░░░░  87%  Encoding frame 72/90
-@hf-progress {"code":"encode","done":72,"total":90,"pct":87}
-  ██████████████████████░░░  90%  Encoding frame 90/90
-@hf-progress {"code":"encode","done":90,"total":90,"pct":90}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"encode","status":"end","elapsedMs":145129,"durationMs":1911,"stagePhase":"capturing","hasAudio":true,"isPngSequence":false,"isGif":false,"chunkedEncode":false,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"assemble","status":"start","elapsedMs":145130,"stagePhase":"capturing","hasAudio":true,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
-  ██████████████████████░░░  90%  Assembling final video
-@hf-progress {"code":"assemble","done":0,"total":3,"pct":90}
-  ████████████████████████░  99%  Assembling final video
-@hf-progress {"code":"assemble","done":3,"total":3,"pct":99}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"assemble","status":"end","elapsedMs":145747,"durationMs":616,"stagePhase":"capturing","hasAudio":true,"workerCount":1,"forceScreenshot":true,"totalFrames":90,"framesCompleted":90,"captureMode":"screenshot","captureOperation":"encode"}
-[INFO] [Render:trace] {"renderJobId":"8ca89e14-a0cc-46bc-b751-4217d68f9b29","phase":"pipeline","status":"checkpoint","elapsedMs":145853,"message":"artifact validated","totalElapsedMs":145851}
-  █████████████████████████  100%  Render complete
-
-◇  /workspaces/video-creation/videos/creeper-broken-pig-cutaway/renders/test.mp4
-   1.1 MB · 40.3s video · rendered in 2m 25.9s
-   screenshot capture · software gpu · compile 6.6s · extract 0.0s · audio 8.1s · probe 0.3s · setup 8.1s · capture 2m 8.5s · encode 1.9s · assemble 0.6s
-   Screenshot capture (slower): BeginFrame did not run. Needs chrome-headless-shell and no --resolution upscale. Heavy compositions can stall on software GL.
-@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[234,229,227]}}
-
-=== Done ===
+◇  Check failed
+Report: /content/video-creation/videos/creeper-broken-pig-cutaway/video/.hyperframes/artifacts/checks/97499f24-801c-4006-80ae-f464107784b9.json
+Revision: none (unversioned)
