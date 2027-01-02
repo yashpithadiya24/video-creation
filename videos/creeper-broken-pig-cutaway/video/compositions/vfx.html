@@ -259,58 +259,58 @@
 
       const tl = gsap.timeline({ paused: true });
 
-      // s01 Cutaway leader lines
-      tl.fromTo("#tg-s01-angle", { opacity: 0 }, { opacity: 1, duration: 0.22 }, 0.12);
-      tl.fromTo("#dt-s01-gears", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.65);
-      tl.fromTo("#ln-s01-gears", { strokeDashoffset: 520, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.36, ease: "power2.out" }, 0.65);
-      tl.fromTo("#tg-s01-gears", { opacity: 0 }, { opacity: 1, duration: 0.22 }, 0.85);
-      tl.fromTo("#dt-s01-tnt", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.15);
-      tl.fromTo("#ln-s01-tnt", { strokeDashoffset: 480, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.36, ease: "power2.out" }, 1.15);
-      tl.fromTo("#tg-s01-tnt", { opacity: 0 }, { opacity: 1, duration: 0.22 }, 1.35);
+      // s01 Cutaway leader lines (immediateRender: false prevents t=0 bleed on seek/startup!)
+      tl.fromTo("#tg-s01-angle", { opacity: 0 }, { opacity: 1, duration: 0.22, immediateRender: false }, 0.12);
+      tl.fromTo("#dt-s01-gears", { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, 0.65);
+      tl.fromTo("#ln-s01-gears", { strokeDashoffset: 520, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.36, ease: "power2.out", immediateRender: false }, 0.65);
+      tl.fromTo("#tg-s01-gears", { opacity: 0 }, { opacity: 1, duration: 0.22, immediateRender: false }, 0.85);
+      tl.fromTo("#dt-s01-tnt", { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, 1.15);
+      tl.fromTo("#ln-s01-tnt", { strokeDashoffset: 480, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.36, ease: "power2.out", immediateRender: false }, 1.15);
+      tl.fromTo("#tg-s01-tnt", { opacity: 0 }, { opacity: 1, duration: 0.22, immediateRender: false }, 1.35);
       tl.set(["#tg-s01-angle", "#tg-s01-gears", "#tg-s01-tnt", "#dt-s01-gears", "#dt-s01-tnt", "#ln-s01-gears", "#ln-s01-tnt"], { opacity: 0 }, s02.start);
 
       // s02 Broken Pig callout
-      tl.fromTo("#dt-s02-pig", { opacity: 0 }, { opacity: 1, duration: 0.08 }, s02.start + 0.15);
-      tl.fromTo("#ln-s02-pig", { strokeDashoffset: 490, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, s02.start + 0.15);
-      tl.fromTo("#tg-s02-pig", { opacity: 0 }, { opacity: 1, duration: 0.18 }, s02.start + 0.28);
+      tl.fromTo("#dt-s02-pig", { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, s02.start + 0.15);
+      tl.fromTo("#ln-s02-pig", { strokeDashoffset: 490, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.28, ease: "power2.out", immediateRender: false }, s02.start + 0.15);
+      tl.fromTo("#tg-s02-pig", { opacity: 0 }, { opacity: 1, duration: 0.18, immediateRender: false }, s02.start + 0.28);
       tl.set(["#dt-s02-pig", "#ln-s02-pig", "#tg-s02-pig"], { opacity: 0 }, s03.start);
 
       // s03 Wireframe badge
-      tl.fromTo("#tg-s03-axis", { opacity: 0 }, { opacity: 1, duration: 0.22 }, s03.start + 0.22);
+      tl.fromTo("#tg-s03-axis", { opacity: 0 }, { opacity: 1, duration: 0.22, immediateRender: false }, s03.start + 0.22);
       tl.set("#tg-s03-axis", { opacity: 0 }, s04.start);
 
       // s04 Coordinate ticks
-      tl.fromTo("#tg-s04-y", { opacity: 0 }, { opacity: 1, duration: 0.18 }, s04.start + 1.0);
-      tl.fromTo("#tg-s04-z", { opacity: 0 }, { opacity: 1, duration: 0.18 }, s04.start + 1.6);
+      tl.fromTo("#tg-s04-y", { opacity: 0 }, { opacity: 1, duration: 0.18, immediateRender: false }, s04.start + 1.0);
+      tl.fromTo("#tg-s04-z", { opacity: 0 }, { opacity: 1, duration: 0.18, immediateRender: false }, s04.start + 1.6);
       tl.set(["#tg-s04-y", "#tg-s04-z"], { opacity: 0 }, s05.start);
 
       // s05 Dimension Swap Plates physically cross slots!
-      tl.fromTo(["#dim-height", "#dim-length"], { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, s05.start + 0.18);
-      tl.fromTo("#dim-height", { x: 0, y: 0 }, { x: 376, y: 24, duration: 0.34, ease: "back.out(1.6)" }, tSwap);
-      tl.fromTo("#dim-length", { x: 0, y: 0 }, { x: -376, y: -24, duration: 0.34, ease: "back.out(1.6)" }, tSwap);
+      tl.fromTo(["#dim-height", "#dim-length"], { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, s05.start + 0.18);
+      tl.fromTo("#dim-height", { x: 0, y: 0 }, { x: 376, y: 24, duration: 0.34, ease: "back.out(1.6)", immediateRender: false }, tSwap);
+      tl.fromTo("#dim-length", { x: 0, y: 0 }, { x: -376, y: -24, duration: 0.34, ease: "back.out(1.6)", immediateRender: false }, tSwap);
       tl.set(["#dim-height", "#dim-length"], { opacity: 0 }, s06.start);
 
       // s07 IRC Card + Carved Frown leader
-      tl.fromTo("#irc-card", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.28, ease: "power2.out" }, tChat - 0.15);
-      tl.fromTo("#dt-s07-frown", { opacity: 0 }, { opacity: 1, duration: 0.08 }, tKeep);
-      tl.fromTo("#ln-s07-frown", { strokeDashoffset: 560, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, tKeep);
-      tl.fromTo("#tg-s07-frown", { opacity: 0 }, { opacity: 1, duration: 0.2 }, tKeep + 0.16);
+      tl.fromTo("#irc-card", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.28, ease: "power2.out", immediateRender: false }, tChat - 0.15);
+      tl.fromTo("#dt-s07-frown", { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, tKeep);
+      tl.fromTo("#ln-s07-frown", { strokeDashoffset: 560, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.28, ease: "power2.out", immediateRender: false }, tKeep);
+      tl.fromTo("#tg-s07-frown", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, tKeep + 0.16);
       tl.set(["#irc-card", "#dt-s07-frown", "#ln-s07-frown", "#tg-s07-frown"], { opacity: 0 }, s08.start);
 
       // s09 Redstone Conduit callout + tiny orange glow flash on fuse ignition
-      tl.fromTo("#dt-s09-fuse", { opacity: 0 }, { opacity: 1, duration: 0.08 }, s09.start + 0.32);
-      tl.fromTo("#ln-s09-fuse", { strokeDashoffset: 500, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.30, ease: "power2.out" }, s09.start + 0.32);
-      tl.fromTo("#tg-s09-fuse", { opacity: 0 }, { opacity: 1, duration: 0.18 }, s09.start + 0.45);
-      tl.fromTo("#vfx-flash", { opacity: 0.35 }, { opacity: 0, duration: 0.16, ease: "power2.out" }, tFuse);
+      tl.fromTo("#dt-s09-fuse", { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, s09.start + 0.32);
+      tl.fromTo("#ln-s09-fuse", { strokeDashoffset: 500, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.30, ease: "power2.out", immediateRender: false }, s09.start + 0.32);
+      tl.fromTo("#tg-s09-fuse", { opacity: 0 }, { opacity: 1, duration: 0.18, immediateRender: false }, s09.start + 0.45);
+      tl.fromTo("#vfx-flash", { opacity: 0.35 }, { opacity: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, tFuse);
       tl.set(["#dt-s09-fuse", "#ln-s09-fuse", "#tg-s09-fuse"], { opacity: 0 }, s10.start);
 
       // s11 Climax Detonation Freeze: 0.15s flash + RGB split + radius callout!
-      tl.fromTo("#vfx-flash", { opacity: 0.85 }, { opacity: 0, duration: 0.18, ease: "power2.out" }, s11.start);
-      tl.fromTo("#vfx-chroma-r", { opacity: 0.9 }, { opacity: 0, duration: 0.15, ease: "power2.out" }, s11.start);
-      tl.fromTo("#vfx-chroma-c", { opacity: 0.9 }, { opacity: 0, duration: 0.15, ease: "power2.out" }, s11.start);
-      tl.fromTo("#dt-s11-rad", { opacity: 0 }, { opacity: 1, duration: 0.08 }, s11.start + 0.28);
-      tl.fromTo("#ln-s11-rad", { strokeDashoffset: 620, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, s11.start + 0.28);
-      tl.fromTo("#tg-s11-rad", { opacity: 0 }, { opacity: 1, duration: 0.20 }, s11.start + 0.42);
+      tl.fromTo("#vfx-flash", { opacity: 0.85 }, { opacity: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, s11.start);
+      tl.fromTo("#vfx-chroma-r", { opacity: 0.9 }, { opacity: 0, duration: 0.15, ease: "power2.out", immediateRender: false }, s11.start);
+      tl.fromTo("#vfx-chroma-c", { opacity: 0.9 }, { opacity: 0, duration: 0.15, ease: "power2.out", immediateRender: false }, s11.start);
+      tl.fromTo("#dt-s11-rad", { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, s11.start + 0.28);
+      tl.fromTo("#ln-s11-rad", { strokeDashoffset: 620, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, duration: 0.34, ease: "power2.out", immediateRender: false }, s11.start + 0.28);
+      tl.fromTo("#tg-s11-rad", { opacity: 0 }, { opacity: 1, duration: 0.20, immediateRender: false }, s11.start + 0.42);
       tl.set(["#dt-s11-rad", "#ln-s11-rad", "#tg-s11-rad"], { opacity: 0 }, s12.start);
 
       // Clean cutaway hard cut right after final word (zero dangling caption!)

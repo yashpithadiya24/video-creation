@@ -256,7 +256,8 @@ export function createClayCreeperCutaway() {
     roughness: 0.72,
     metalness: 0.0,
   });
-  const tntMesh = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.56, 0.46), [
+  // Depth 0.38 (z=-0.15..+0.23) stays tucked cleanly 0.04 inside torsoOuter (+0.27) when closed!
+  const tntMesh = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.56, 0.38), [
     tntSideMat,
     tntSideMat,
     tntTopMat,
